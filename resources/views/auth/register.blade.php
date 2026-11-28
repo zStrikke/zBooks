@@ -85,7 +85,7 @@
             <div class="flex w-full max-w-136 -rotate-[1.5deg] flex-col gap-4 rounded-md bg-[#fbfaf3] px-9 pb-8 pt-9 shadow-[0_30px_60px_-32px_rgba(23,32,43,0.45)]">
                 <div class="flex items-baseline justify-between gap-4 border-b-2 border-tinta pb-3">
                     <p class="font-display text-xl font-extrabold">{{ __('Travel card') }}</p>
-                    <p class="font-mono text-[0.95rem] font-semibold tracking-wider">ZB-4K7Q-92XM</p>
+                    <p class="font-mono text-[0.95rem] font-semibold tracking-wider">7K3M-Q9TD</p>
                 </div>
                 <div class="flex flex-col">
                     @foreach ([

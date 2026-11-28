@@ -1,6 +1,6 @@
 # ADR-0015: Formato del ZBID: 8 caracteres aleatorios en Base32 de Crockford
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (2026-11-28, PO)
 - **Fecha:** 2026-11-28
 - **Decisores:** PO, Claude
 
@@ -43,6 +43,7 @@ Elegimos la **opción 3**: **8 caracteres** en Base32 de Crockford, generados co
 - Las colisiones son posibles, aunque rarísimas: el reintento es obligatorio y está probado.
 
 **Seguimiento**
+- Implementado en la #107: `App\Books\Zbid` (leer y mostrar) y `App\Books\ZbidGenerator` (generar, con reintento). El índice único y el «nunca se reutiliza» llegan con la tabla `books` (#108).
 - Medir las capturas fallidas por ZBID inexistente cuando llegue la v0.4.0.
 
 ## Referencias

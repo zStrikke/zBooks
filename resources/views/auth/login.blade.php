@@ -72,7 +72,7 @@
                 <p class="text-[#3d3416]">{{ __('Type the code on the label inside it.') }}</p>
                 <form method="GET" action="{{ route('zbid.buscar') }}" role="search" class="flex flex-wrap gap-3">
                     <label for="zbid-login" class="w-full text-[0.95rem] font-semibold">{{ __('Book code') }}</label>
-                    <input id="zbid-login" name="codigo" type="text" required placeholder="ZB-4K7Q-92XM" autocomplete="off" spellcheck="false"
+                    <input id="zbid-login" name="codigo" type="text" required placeholder="7K3M-Q9TD" autocomplete="off" spellcheck="false"
                            class="h-12.5 min-w-0 flex-1 basis-55 rounded-lg border-2 border-tinta bg-white/90 px-3.5 font-mono text-lg uppercase tracking-wider focus:outline-none">
                     <button type="submit" class="h-12.5 rounded-lg bg-tinta px-5.5 font-bold text-papel hover:bg-tinta/85">{{ __('Search book') }}</button>
                 </form>

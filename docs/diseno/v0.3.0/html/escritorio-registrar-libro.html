@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar un libro (escritorio) · diseño v0.3.0</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+label{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:15px;margin-bottom:6px}
+.in{box-sizing:border-box;width:100%;height:48px;border:2px solid #b9c1b4;border-radius:8px;background:#fff;padding:0 14px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;color:#17202b}
+.ta{box-sizing:border-box;width:100%;border:2px solid #b9c1b4;border-radius:8px;background:#fff;padding:12px 14px;font-family:'Source Serif 4',serif;font-size:16px;line-height:1.5;color:#17202b;resize:none}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700}
+.btn2{min-height:48px;padding:0 18px;border:2px solid #17202b;border-radius:8px;background:transparent;color:#17202b;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;white-space:nowrap}
+.help{margin:6px 0 0;font-size:14px;color:#4a5563}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid #b9c1b4;border-radius:999px;background:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;color:#17202b;margin:0}
+.chip.on{border-color:#4c3ba0;background:#ece9f8;color:#3a2d80}
+.catalog{background:#fffdf7;border:1px solid #ddd5bf;border-radius:6px;box-shadow:0 1px 0 #e9e2cc}
+.ticket{position:relative;display:flex;background:#efe4c6;border-radius:8px;color:#17202b}
+.stub{box-sizing:border-box;width:34px;display:flex;align-items:center;justify-content:center;border-right:2px dashed #b29d63;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(180deg);color:#5c4f2a}
+.notch{position:absolute;left:25px;width:16px;height:16px;border-radius:50%}
+.zbid{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em}
+.stamp{display:inline-block;border:2px solid #4c3ba0;border-radius:4px;padding:2px 8px;color:#4c3ba0;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;transform:rotate(-3deg)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div style="min-height:1080px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif">
+<header style="border-bottom:1px solid #d3d9cf">
+<div style="max-width:72rem;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="#" style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;color:#17202b;text-decoration:none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a>
+<nav aria-label="Principal" style="display:flex;gap:24px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600"><a href="#" style="color:#17202b;text-decoration:none">Cómo funciona</a><span style="color:#5f6875">Libros cerca</span><span style="color:#5f6875">Zonas</span></nav>
+<form role="search" style="margin-left:auto;display:flex;border:1px solid #d3d9cf;border-radius:6px;background:#fff"><label for="zb-d" class="sr">Código ZBID del libro</label><input id="zb-d" placeholder="Código del libro" style="width:170px;border:0;background:transparent;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:14px"><button type="submit" style="border:0;background:none;padding:0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#4c3ba0;font-size:14px">Buscar</button></form>
+<button type="button" aria-label="Tus notificaciones" style="width:44px;height:44px;border:0;background:none;color:#17202b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10 21a2 2 0 0 0 4 0"></path></svg></button>
+<button type="button" aria-label="Abrir el menú de zStrikke" style="width:40px;height:40px;border-radius:50%;border:0;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px">ZS</button>
+</div>
+</header>
+
+<main style="max-width:72rem;margin:0 auto;padding:40px 24px 72px">
+<p style="margin:0 0 8px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:#4a5563"><a href="#">Mis libros</a> <span aria-hidden="true">›</span> Registrar libro</p>
+<h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:40px;font-weight:800;letter-spacing:-0.5px">Registrar un libro</h1>
+<p style="margin:8px 0 0;font-size:18px;line-height:1.5;color:#4a5563;max-width:38rem">Rellena su ficha y te daremos su ZBID, el código que lo acompañará en todo su viaje.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;margin-top:32px;align-items:flex-start">
+<form class="catalog" style="flex:1 1 440px;min-width:0">
+<div style="padding:18px 28px 14px;border-bottom:2px solid #c2554b;display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+<span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px">Ficha de alta del ejemplar</span>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5f6875">ZBID ····-····</span>
+</div>
+<div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:22px">
+<div>
+<label for="isbn">ISBN <span style="font-weight:400;color:#4a5563">(opcional)</span></label>
+<div style="display:flex;gap:10px">
+<input id="isbn" class="in" value="978-84-08-17951-7" style="font-family:'IBM Plex Mono',monospace;font-size:16px">
+<button type="button" class="btn2">Buscar datos</button>
+</div>
+<p class="help" style="color:#2e6b3f;display:flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Encontrado en Open Library. Revisa los datos antes de registrarlo.</p>
+</div>
+<div>
+<label for="titulo">Título</label>
+<input id="titulo" class="in" value="La sombra del viento">
+</div>
+<div>
+<label for="autor">Autor</label>
+<input id="autor" class="in" value="Carlos Ruiz Zafón">
+</div>
+<div style="max-width:260px">
+<label for="idioma">Idioma</label>
+<select id="idioma" class="in"><option>Español</option><option>Catalán</option><option>Inglés</option><option>Otro</option></select>
+</div>
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="padding:0;margin-bottom:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:15px">Estado</legend>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<label class="chip"><input type="radio" name="estado" style="accent-color:#4c3ba0">Nuevo</label>
+<label class="chip on"><input type="radio" name="estado" checked style="accent-color:#4c3ba0">Bueno</label>
+<label class="chip"><input type="radio" name="estado" style="accent-color:#4c3ba0">Usado</label>
+<label class="chip"><input type="radio" name="estado" style="accent-color:#4c3ba0">Gastado</label>
+</div>
+</fieldset>
+<div>
+<label for="nota">Nota <span style="font-weight:400;color:#4a5563">(opcional)</span></label>
+<textarea id="nota" class="ta" rows="2" maxlength="280" placeholder="Por qué te gustó, a quién se lo recomendarías…"></textarea>
+<p class="help" style="display:flex;justify-content:space-between;gap:12px"><span>La verá quien lo encuentre. No pongas datos personales.</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px">0/280</span></p>
+</div>
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-top:4px">
+<button type="submit" class="btn">Registrar y obtener su ZBID</button>
+<a href="#" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:15px">Cancelar</a>
+</div>
+</div>
+</form>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">Así quedará</h2>
+<div class="ticket" style="min-height:200px">
+<span class="notch" style="top:-8px;background:#f4f6f1"></span>
+<span class="notch" style="bottom:-8px;background:#f4f6f1"></span>
+<div class="stub">zBooks · ejemplar</div>
+<div style="padding:20px 22px;flex:1;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5c4f2a">ZBID</span>
+<span class="zbid" style="font-size:34px;color:#6e5f33">····-····</span>
+<span style="margin-top:8px;font-size:18px;font-weight:600">La sombra del viento</span>
+<span style="font-size:15px;color:#5c4f2a">Carlos Ruiz Zafón</span>
+<span class="stamp" style="align-self:flex-end;margin-top:8px">Se asigna al registrar</span>
+</div>
+</div>
+<div>
+<h3 style="margin:8px 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700">Después</h3>
+<ol style="margin:0;padding-left:22px;font-size:16px;line-height:1.7;color:#17202b">
+<li>Descarga e imprime su etiqueta.</li>
+<li>Pégala por dentro de la cubierta.</li>
+<li>Libéralo cuando quieras <span style="color:#4a5563">(llega en la v0.4.0)</span>.</li>
+</ol>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>
