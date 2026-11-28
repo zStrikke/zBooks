@@ -66,7 +66,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
     Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
+    Route::get('/b/{zbid}/label', [BookController::class, 'label'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.label');
 });
+
+// URL corta del QR de la etiqueta (#32): lleva a la ficha
+Route::get('/c/{zbid}', [BookController::class, 'short'])
+    ->where('zbid', '[0-9A-Za-z -]{8,12}')
+    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->name('books.short');
 
 // Ficha del ejemplar: pública (la verá quien lo encuentre), con el mismo límite que el buscador
 Route::get('/b/{zbid}', [BookController::class, 'show'])

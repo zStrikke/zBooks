@@ -48,10 +48,7 @@ class BookController extends Controller
      */
     public function show(Request $request, string $zbid): View|RedirectResponse
     {
-        $codigo = Zbid::fromInput($zbid);
-        $book = $codigo ? Book::with('work')->firstWhere('zbid', $codigo->value) : null;
-
-        abort_if($book === null, 404);
+        $book = $this->find($zbid);
 
         if ($zbid !== $book->code()->formatted()) {
             return redirect()->route('books.show', $book->code()->formatted(), 301);
@@ -62,6 +59,35 @@ class BookController extends Controller
             'entries' => $book->journalEntries()->oldest('id')->get(),
             'isHolder' => $request->user()?->can('manage', $book) ?? false,
         ]);
+    }
+
+    /**
+     * URL corta del QR (#32): /c/{ZBID} lleva a la ficha. Es la que va impresa en la
+     * etiqueta, así que no cambia aunque cambie la ficha.
+     */
+    public function short(string $zbid): RedirectResponse
+    {
+        $codigo = Zbid::fromInput($zbid);
+        abort_unless($codigo !== null && Book::zbidTaken($codigo->value), 404);
+
+        return to_route('books.show', $codigo->formatted());
+    }
+
+    /** Etiqueta para imprimir (#32, ADR-0016): solo para su poseedor */
+    public function label(Request $request, string $zbid): View
+    {
+        $book = $this->find($zbid);
+        abort_unless($this->user($request)->can('manage', $book), 404);
+
+        return view('books.label', ['book' => $book]);
+    }
+
+    /** El ejemplar de un ZBID escrito como sea, o 404 */
+    private function find(string $zbid): Book
+    {
+        $codigo = Zbid::fromInput($zbid);
+
+        return Book::with('work')->where('zbid', $codigo?->value)->firstOrFail();
     }
 
     private function user(Request $request): User

@@ -8,6 +8,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Los ejemplos de código de la portada, el registro y el login usan el formato nuevo (`7K3M-Q9TD` en lugar de `ZB-4K7Q-92XM`) (#107).
 
 ### Added
+- Etiqueta para imprimir (`/b/{ZBID}/label`, solo para el poseedor, enlazada desde su ficha): una hoja A4 con la etiqueta grande (ZBID, QR, qué hacer al encontrarlo y la nota), pegatinas para la contraportada, tiras para el lomo y cómo prepararlo. «Imprimir o guardar como PDF» usa el navegador (ADR-0016). El QR, en SVG con corrección de errores M, lleva a la URL corta `/c/{ZBID}`, que redirige a la ficha; también sale en la vista previa de la ficha del poseedor (#32).
+- `bacon/bacon-qr-code` como dependencia directa; antes llegaba con Fortify (#32).
 - Mis libros (`/books`, en el menú de usuario): los ejemplares que tienes, del más reciente al más antiguo, con título, autor, ZBID y estado; vacía, invita a registrar el primero (#109).
 - La ficha del ejemplar (`/b/{ZBID}`) es pública: título, autor, estado, la nota de quien lo registró y el diario, sin decir nunca quién lo registró ni quién lo tiene (ADR-0010). Su poseedor ve además la vista previa de la etiqueta. El buscador de ZBID lleva a la ficha si el libro existe, y avisa si no; búsquedas y fichas tienen un límite de 30 por minuto (#109).
 - El perfil cuenta los libros registrados (#109).
