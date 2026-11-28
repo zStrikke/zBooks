@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro capturado (escritorio) · diseño v0.4.0</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+.catalog{background:#fffdf7;border:1px solid #ddd5bf;border-radius:6px;box-shadow:0 1px 0 #e9e2cc}
+.stamp{display:inline-block;border:2px solid #4c3ba0;border-radius:4px;padding:2px 8px;color:#4c3ba0;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;transform:rotate(-2deg);white-space:nowrap}
+th{text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;color:#4a5563;padding:10px 16px;border-bottom:2px solid #c2554b}
+td{padding:12px 16px;border-bottom:1px solid #e3dcc6;font-size:15px;line-height:1.45;vertical-align:top}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;text-decoration:none}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:2px solid #17202b;border-radius:8px;color:#17202b;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;text-decoration:none}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div style="min-height:1080px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif">
+<header style="border-bottom:1px solid #d3d9cf">
+<div style="max-width:72rem;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="#" style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;color:#17202b;text-decoration:none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a>
+<nav aria-label="Principal" style="display:flex;gap:24px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600"><a href="#" style="color:#17202b;text-decoration:none">Cómo funciona</a><span style="color:#5f6875">Libros cerca</span><span style="color:#5f6875">Zonas</span></nav>
+<form role="search" style="margin-left:auto;display:flex;border:1px solid #d3d9cf;border-radius:6px;background:#fff"><label for="zb" class="sr">Código ZBID del libro</label><input id="zb" placeholder="Código del libro" style="width:170px;border:0;background:transparent;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:14px"><button type="submit" style="border:0;background:none;padding:0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#4c3ba0;font-size:14px">Buscar</button></form>
+<button type="button" aria-label="Abrir el menú de marcos_lee" style="width:40px;height:40px;border-radius:50%;border:0;background:#1f3a33;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px">ML</button>
+</div>
+</header>
+
+<main style="max-width:72rem;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+<svg width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="Matasellos: capturado en Barcelona" style="transform:rotate(-8deg)">
+<circle cx="60" cy="60" r="54" fill="none" stroke="#4c3ba0" stroke-width="3"></circle>
+<circle cx="60" cy="60" r="44" fill="none" stroke="#4c3ba0" stroke-width="1.5"></circle>
+<text x="60" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4c3ba0">CAPTURADO</text>
+<line x1="22" y1="62" x2="98" y2="62" stroke="#4c3ba0" stroke-width="1.5"></line>
+<text x="60" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4c3ba0">BARCELONA</text>
+</svg>
+<div>
+<h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:42px;font-weight:800;letter-spacing:-0.5px">Ya está en tu estantería</h1>
+<p style="margin:8px 0 0;font-size:19px;color:#4a5563"><em>La sombra del viento</em>, de Carlos Ruiz Zafón · <span style="font-family:'IBM Plex Mono',monospace;font-weight:600">7K3M-Q9TD</span></p>
+</div>
+</div>
+
+<div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">
+<section aria-labelledby="viaje-e" class="catalog" style="flex:1 1 560px;min-width:0;overflow:hidden">
+<div style="padding:16px 20px 6px"><h2 id="viaje-e" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">Su viaje hasta ahora</h2></div>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th scope="col">Cuándo</th><th scope="col">Qué pasó</th><th scope="col">Dónde</th><th scope="col">Quién</th></tr></thead>
+<tbody>
+<tr><td><span class="stamp">nov 2026</span></td><td>Registrado</td><td style="color:#4a5563">—</td><td>Un usuario</td></tr>
+<tr><td><span class="stamp">esta semana</span></td><td>Liberado</td><td>Parc de la Ciutadella, Barcelona</td><td>Un usuario</td></tr>
+<tr style="background:#f6f4fd"><td style="border-bottom:0"><span class="stamp">ahora</span></td><td style="border-bottom:0"><strong>Capturado</strong><br><em style="color:#4a5563">«Estaba en un banco de la estación de Sants. ¡Gracias por dejarlo!»</em></td><td style="border-bottom:0">Barcelona</td><td style="border-bottom:0"><strong>Tú</strong></td></tr>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="ahora-e" style="flex:0 1 340px;min-width:280px;display:flex;flex-direction:column;gap:18px">
+<h2 id="ahora-e" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800">Y ahora</h2>
+<ol style="margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;flex-direction:column;gap:6px">
+<li>Léelo con calma: no hay prisa.</li>
+<li>Cuando lo termines, déjalo en un sitio público.</li>
+<li>Márcalo como liberado desde su ficha, con el punto donde lo dejas.</li>
+</ol>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#" class="btn">Ver su ficha</a><a href="#" class="btn2">Ir a Mis libros</a></div>
+<p style="margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55;color:#4a5563"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:0 0 18px;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>Quien lo liberó recibirá un aviso con la ciudad. En la ficha pública sales como «un usuario»; «Tú» solo lo ves tú.</span></p>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>
