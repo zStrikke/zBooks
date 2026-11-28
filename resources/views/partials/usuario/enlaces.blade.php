@@ -17,6 +17,10 @@
         <svg class="size-5 text-tinta-suave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
         {{ __('My account') }}
     </a>
+    <a href="{{ route('books.create') }}" class="{{ $fila }}" @if (request()->routeIs('books.create')) aria-current="page" @endif>
+        <svg class="size-5 text-tinta-suave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM11 8v6M8 11h6"/></svg>
+        {{ __('Register a book') }}
+    </a>
     @foreach ($proximamente as [$texto, $version, $icono])
         <span class="{{ $fila }} cursor-not-allowed text-tinta-suave/60 hover:bg-transparent" title="{{ __('Available in version :version', ['version' => $version]) }}">
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icono }}"/></svg>

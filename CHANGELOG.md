@@ -8,6 +8,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Los ejemplos de código de la portada, el registro y el login usan el formato nuevo (`7K3M-Q9TD` en lugar de `ZB-4K7Q-92XM`) (#107).
 
 ### Added
+- Registrar un libro (`/books/new`, con sesión y email verificado, enlazado desde el menú de usuario): título y autor obligatorios; ISBN (10 o 13 cifras, con su dígito de control), idioma, estado y una nota pública de hasta 280 caracteres, opcionales. Crea la obra (o la reutiliza si el ISBN ya existe), el ejemplar con su ZBID en la estantería de quien lo registra y la primera entrada de su diario. Lleva a la ficha del ejemplar (`/b/{ZBID}`, de momento solo para su poseedor), que acepta el código como se escriba y redirige a su forma con guion (#108).
+- Tablas `works`, `books` y `journal_entries`, con borrado lógico: un ZBID nunca vuelve a quedar libre. Estados del ejemplar, estados físicos y tipos de entrada del diario como enums, y restricciones en la base de datos (#108).
 - ZBID con el formato del ADR-0015: `App\Books\Zbid` lee el código como lo escriba una persona (sin distinguir mayúsculas, sin guiones ni espacios, O como 0 e I o L como 1) y `App\Books\ZbidGenerator` genera códigos aleatorios con `random_int`, reintentando si alguno ya existe. El buscador de la cabecera y la portada lo usa: muestra el código con su guion o avisa si lo escrito no es un ZBID, sin repetirlo en la página (#107).
 - Maquetas de la v0.3.0 (registrar libro, Mis libros con y sin libros, ficha del ejemplar del poseedor y pública, y la hoja de etiquetas A4) en `docs/diseno/v0.3.0` (#108, #109, #32).
 - ADR-0015 (formato del ZBID, aceptado) y [alcance del MVP](docs/notas/2026-11-28-alcance-mvp.md) de la v0.3.0 a la v0.5.0 (#106).

@@ -3,6 +3,7 @@
 use App\Books\Zbid;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\EmailVerificationNoticeController;
+use App\Http\Controllers\BookController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ZoneController;
@@ -55,4 +56,11 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::delete('/zone', [ZoneController::class, 'destroy'])->name('.zone.destroy');
     Route::patch('/zone/active', [ZoneController::class, 'toggle'])->name('.zone.toggle');
     Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
+});
+
+// Libros (#108). Ficha en /b/{zbid}: de momento solo para su poseedor; la vista pública llega con la #109.
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
+    Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
+    Route::get('/b/{zbid}', [BookController::class, 'show'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.show');
 });
