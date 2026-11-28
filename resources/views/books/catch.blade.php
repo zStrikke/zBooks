@@ -1,8 +1,9 @@
 {{--
     Capturar un libro (#130), también sin cuenta (#131). Diseño: docs/diseno/v0.4.0
     (capturar con y sin cuenta). Sin cuenta lleva el antispam: campo trampa y tiempo mínimo.
-    Dónde lo encontró es opcional: la ciudad (autocompletada) o un punto, con el aviso de
-    sitios públicos. «¿Qué haces con él?»: quedárselo o decir dónde lo ha dejado (punto exacto).
+    Primero «¿Qué haces con él?» y después un solo «dónde» (#145): si se lo queda, dónde lo
+    encontró (opcional: ciudad, punto o nada); si ya lo ha dejado, dónde (punto exacto y
+    obligatorio), y dónde lo encontró pasa a un desplegable opcional.
 --}}
 @php
     use App\Actions\Books\CaptureBook;
@@ -60,7 +61,8 @@
 
             @error('book') <p role="alert" class="rounded-lg border border-error/30 bg-error/5 px-4 py-3 font-semibold text-error">{{ $message }}</p> @enderror
 
-            <form method="POST" action="{{ route('books.catch.store', $zbid) }}" x-data="{ donde: @js($donde), resultado: @js($resultado) }"
+            <form method="POST" action="{{ route('books.catch.store', $zbid) }}" x-data="{ donde: @js($donde), resultado: @js($resultado), verEncontrado: @js($resultado === 'left' && $donde !== 'none') }"
+                  x-init="$watch('resultado', (r) => { if (r === 'left' && ! verEncontrado) donde = 'none' })"
                   class="relative rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc]" novalidate>
                 @csrf
                 @if ($invitado)
@@ -84,6 +86,37 @@
                         @error('comment') <p id="comment-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 
+                    <fieldset class="flex flex-col gap-3">
+                        <legend class="mb-2 font-display text-[0.95rem] font-bold">{{ __('What do you do with it?') }}</legend>
+                        <div class="flex flex-wrap gap-3">
+                            <label class="{{ $opcion }}">
+                                <input type="radio" name="outcome" value="keep" x-model="resultado" @checked($resultado === 'keep') class="mt-1 size-5 shrink-0 accent-sello">
+                                <span><span class="block font-display font-bold">{{ __('I keep it to read it') }}</span><span class="mt-0.5 block text-sm text-tinta-suave">{{ $invitado ? __('When you finish it, leave it in a public place and come back to tell it here.') : __('It goes to your shelf. When you finish it, release it from its page.') }}</span></span>
+                            </label>
+                            <label class="{{ $opcion }}">
+                                <input type="radio" name="outcome" value="left" x-model="resultado" @checked($resultado === 'left') class="mt-1 size-5 shrink-0 accent-sello">
+                                <span><span class="block font-display font-bold">{{ __('I have already left it somewhere else') }}</span><span class="mt-0.5 block text-sm text-tinta-suave">{{ __('Mark where, so someone else can find it.') }}</span></span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <template x-if="resultado === 'left'">
+                        <section aria-labelledby="dejado-titulo" class="flex flex-col gap-3 border-l-[3px] border-sello bg-[#f6f4fd] p-4">
+                            <h3 id="dejado-titulo" class="font-display text-[0.95rem] font-bold">{{ __('Where have you left it?') }}</h3>
+                            <p class="-mt-1.5 text-sm text-tinta-suave">{{ __('Mark the exact spot, or as close as you can, so someone else can find it.') }}</p>
+                            @include('books.partials.aviso-sitio-publico')
+                            @include('books.partials.mapa-punto', ['prefijo' => 'left_', 'id' => 'dejado', 'etiquetaMapa' => __('Map: tap where you left the book')])
+                            <div class="flex flex-col gap-1.5">
+                                <label for="left_place" class="font-display text-[0.95rem] font-bold">{{ __('Name of the place') }}</label>
+                                <input id="left_place" name="left_place" value="{{ old('left_place') }}" maxlength="{{ ReleaseBook::PLACE_MAX }}" class="{{ $campo }}">
+                                @error('left_place') <p class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
+                            </div>
+                        </section>
+                    </template>
+
+                    {{-- Dónde lo encontró: con «me lo quedo», a la vista; con «ya lo he dejado», en un desplegable (#145) --}}
+                    <button type="button" x-show="resultado === 'left' && ! verEncontrado" x-cloak @click="verEncontrado = true"
+                            class="self-start font-display text-[0.95rem] font-semibold text-sello underline">{{ __('And where did you find it? (optional)') }}</button>
+                    <div x-show="resultado === 'keep' || verEncontrado" @style(['display: none' => $resultado === 'left' && $donde === 'none'])>
                     <fieldset class="flex flex-col gap-3">
                         <legend class="mb-2 font-display text-[0.95rem] font-bold">{{ __('Where did you find it?') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></legend>
                         <div class="flex flex-wrap gap-2">
@@ -134,31 +167,7 @@
                             <p class="text-sm font-semibold text-error">{{ __('Choose a town from the list or mark the spot on the map.') }}</p>
                         @endif
                     </fieldset>
-
-                    <fieldset class="flex flex-col gap-3">
-                        <legend class="mb-2 font-display text-[0.95rem] font-bold">{{ __('What do you do with it?') }}</legend>
-                        <div class="flex flex-wrap gap-3">
-                            <label class="{{ $opcion }}">
-                                <input type="radio" name="outcome" value="keep" x-model="resultado" @checked($resultado === 'keep') class="mt-1 size-5 shrink-0 accent-sello">
-                                <span><span class="block font-display font-bold">{{ __('I keep it to read it') }}</span><span class="mt-0.5 block text-sm text-tinta-suave">{{ $invitado ? __('When you finish it, leave it in a public place and come back to tell it here.') : __('It goes to your shelf. When you finish it, release it from its page.') }}</span></span>
-                            </label>
-                            <label class="{{ $opcion }}">
-                                <input type="radio" name="outcome" value="left" x-model="resultado" @checked($resultado === 'left') class="mt-1 size-5 shrink-0 accent-sello">
-                                <span><span class="block font-display font-bold">{{ __('I have already left it somewhere else') }}</span><span class="mt-0.5 block text-sm text-tinta-suave">{{ __('Mark where, so someone else can find it.') }}</span></span>
-                            </label>
-                        </div>
-                        <template x-if="resultado === 'left'">
-                            <div class="flex flex-col gap-3 border-l-[3px] border-sello bg-[#f6f4fd] p-4">
-                                @include('books.partials.aviso-sitio-publico')
-                                @include('books.partials.mapa-punto', ['prefijo' => 'left_', 'id' => 'dejado', 'etiquetaMapa' => __('Map: tap where you left the book')])
-                                <div class="flex flex-col gap-1.5">
-                                    <label for="left_place" class="font-display text-[0.95rem] font-bold">{{ __('Name of the place') }}</label>
-                                    <input id="left_place" name="left_place" value="{{ old('left_place') }}" maxlength="{{ ReleaseBook::PLACE_MAX }}" class="{{ $campo }}">
-                                    @error('left_place') <p class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
-                                </div>
-                            </div>
-                        </template>
-                    </fieldset>
+                    </div>
 
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                         <button type="submit" class="min-h-[3.25rem] rounded-lg bg-sello px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro">{{ $invitado ? __('Tell it without an account') : __('Catch the book') }}</button>
