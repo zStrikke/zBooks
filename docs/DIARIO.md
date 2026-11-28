@@ -1525,3 +1525,4 @@ Todas las historias de la v0.4.0 hechas. Queda cerrar la iteración: probar el c
 
 ### Siguiente paso
 Prueba manual del PO con el guion de la PR → retro de la iteración 3 → cierre de la v0.4.0.
+- **De paso (PO):** fuera «Cómo funciona» de la cabecera; sigue en la portada y en el pie.
