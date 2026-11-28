@@ -43,7 +43,7 @@
                 </form>
             @else
                 <div class="flex flex-col gap-2.5 sm:flex-row">
-                    <a href="{{ route('register') }}" class="{{ $boton }} bg-sello text-white hover:bg-sello-oscuro">{{ __('Create an account') }}</a>
+                    <a href="{{ route('register', array_filter(['e' => request()->query('e')])) }}" class="{{ $boton }} bg-sello text-white hover:bg-sello-oscuro">{{ __('Create an account') }}</a>
                     <a href="{{ route('login') }}" class="{{ $boton }} border-2 border-tinta hover:bg-white">{{ __('I already have an account') }}</a>
                 </div>
                 <p class="text-[0.95rem] text-tinta-suave">{{ __('When you finish you will come back here. This link works once and expires on :date.', ['date' => $entry->claim_expires_at?->locale(app()->getLocale())->translatedFormat('j \d\e F')]) }}</p>

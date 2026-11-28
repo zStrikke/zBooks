@@ -20,6 +20,7 @@ class ClaimYourCatch extends Notification implements ShouldQueue
     public function __construct(
         public readonly JournalEntry $caught,
         public readonly string $token,
+        public readonly ?string $sealedEmail = null,
     ) {
         $this->afterCommit();
     }
@@ -40,7 +41,7 @@ class ClaimYourCatch extends Notification implements ShouldQueue
             ->subject(__('Your catch of «:title» on zBooks', ['title' => $titulo]))
             ->greeting(__('Thank you for telling it!'))
             ->line(__('If you create an account (or log in) while you still have the book, this catch and the book will be yours.'))
-            ->action(__('Make the catch mine'), route('claims.show', $this->token))
+            ->action(__('Make the catch mine'), route('claims.show', array_filter(['token' => $this->token, 'e' => $this->sealedEmail])))
             ->line(__('The link works once and expires in :days days.', ['days' => ClaimLinks::DAYS]))
             ->line(__('We have not kept your email: if you lose this message, the catch will stay as «a guest».'));
     }
