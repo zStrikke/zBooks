@@ -31,4 +31,6 @@ if $EXEC sh -c "php artisan insights --no-interaction --format=json > $DIR/insig
 
 paso "Panel"
 echo
+# Sin vistas compiladas viejas: el panel se pinta siempre con la plantilla actual
+$EXEC php artisan view:clear >/dev/null 2>&1
 $EXEC php artisan zbooks:panel

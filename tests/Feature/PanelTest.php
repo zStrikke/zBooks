@@ -123,13 +123,38 @@ describe('fuentes', function () {
     });
 });
 
-it('genera el HTML con todas las pestañas', function () {
-    Http::fake(['api.github.com/*' => Http::response([], 503)]);
-    $dir = sys_get_temp_dir().'/zbooks-panel-'.uniqid();
+describe('HTML', function () {
+    beforeEach(function () {
+        Http::fake(['api.github.com/*' => Http::response([], 503)]);
+        $this->dir = sys_get_temp_dir().'/zbooks-panel-'.uniqid();
+    });
 
-    $this->artisan('zbooks:panel', ['--dir' => $dir])->assertSuccessful();
+    afterEach(fn () => File::deleteDirectory($this->dir));
 
-    $html = File::get($dir.'/index.html');
-    expect($html)->toContain('Panel de zBooks', 'id="p-tests"', 'id="p-bd"', 'id="p-pantallas"', 'id="p-contenedores"', 'erDiagram', 'Sin informe de tests');
-    File::deleteDirectory($dir);
+    it('sin informes, genera todas las pestañas y dice qué falta', function () {
+        $this->artisan('zbooks:panel', ['--dir' => $this->dir])->assertSuccessful();
+
+        expect(File::get($this->dir.'/index.html'))
+            ->toContain('Panel de zBooks', 'id="p-tests"', 'id="p-bd"', 'id="p-pantallas"', 'id="p-contenedores"', 'erDiagram')
+            ->toContain('No hay informe de tests', 'No hay informe de PHP Insights');
+    });
+
+    it('con los informes de tests, Insights y git, pinta todas las secciones', function () {
+        File::ensureDirectoryExists($this->dir);
+        $junit = '<testsuites><testcase name="it lee" file="tests/Unit/ZbidTest.php::it lee" time="0.1"/></testsuites>';
+        File::put($this->dir.'/junit.xml', $junit);
+        File::put($this->dir.'/junit-critico.xml', $junit);
+        File::put($this->dir.'/git-log.txt', now()->toDateString()."\n");
+        File::put($this->dir.'/insights.json', json_encode([
+            'summary' => ['code' => 98.8, 'complexity' => 99.3, 'architecture' => 100, 'style' => 100],
+            'Code' => [['title' => 'Forbidden setter', 'file' => 'app/X.php', 'line' => 49, 'message' => 'No']],
+            'Complexity' => [], 'Architecture' => [], 'Style' => [], 'Security' => [],
+        ]));
+
+        $this->artisan('zbooks:panel', ['--dir' => $this->dir])->assertSuccessful();
+
+        expect(File::get($this->dir.'/index.html'))
+            ->toContain('1 crítico', 'Forbidden setter', '1 aviso', '0 avisos', 'commits por semana')
+            ->not->toContain('No hay informe');
+    });
 });
