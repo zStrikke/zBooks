@@ -50,7 +50,7 @@ it('en producción el seeder no crea el usuario admin', function () {
 
     expect(User::where('email', config('zbooks.dev_admin.email'))->exists())->toBeFalse()
         ->and(Role::count())->toBe(3);
-});
+})->group('critico');
 
 it('hasRole() distingue los roles del usuario', function (RoleName $role, bool $expected) {
     $user = User::factory()->create();

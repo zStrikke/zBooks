@@ -38,7 +38,7 @@ it('no revela si un email tiene cuenta', function () {
         ->assertSessionHas('status', __('passwords.sent', locale: 'es'));
 
     Notification::assertNothingSent();
-});
+})->group('critico');
 
 it('el enlace lleva a la pantalla de nueva contraseña con el email', function () {
     $token = Password::createToken($this->user);
@@ -73,7 +73,7 @@ it('la contraseña nueva cumple las mismas reglas que en el registro', function 
         'email' => 'zstrikke@example.com',
         'password' => 'corta',
     ])->assertSessionHasErrors('password');
-});
+})->group('critico');
 
 it('un enlace caducado o falso no sirve', function () {
     $token = Password::createToken($this->user);
@@ -90,4 +90,4 @@ it('un enlace caducado o falso no sirve', function () {
         'email' => 'zstrikke@example.com',
         'password' => 'otra-clave-larga',
     ])->assertSessionHasErrors('email');
-});
+})->group('critico');

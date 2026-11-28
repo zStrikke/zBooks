@@ -38,6 +38,19 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 
 La rutina: **`make format && make check`** antes de cada `git push`.
 
+**`make panel`** genera el panel del proyecto en `storage/app/panel/index.html` (fuera de git). Ejecuta los tests y PHP Insights y junta en un solo HTML, que abre con doble clic y sin internet:
+- **Resumen:** versión, tests, Actions, PRs y commits, notas de Insights y tablas;
+- **Tests**, agrupados por fichero, con duración y los críticos en rojo;
+- **Base de datos:** el esquema real, con un diagrama ER generado para compararlo con el diagrama 06;
+- **Datos:** filas por tabla;
+- **Actions:** qué hacen, sus reglas y quién las usa;
+- **Rutas**, con su middleware;
+- **Calidad**, con los avisos de Insights agrupados;
+- **Pantallas validadas** de `docs/diseno`;
+- **Contenedores** de Docker Compose.
+
+Tarda lo que los tests más Insights (un par de minutos). Las PRs las cuenta con la API de GitHub: sin conexión, la tarjeta lo dice.
+
 > **Para no olvidarlo:** un *hook* de Git que ejecuta `make check` antes de cada push y lo cancela si falla. Es local, no se sube al repo:
 > ```bash
 > printf '#!/bin/sh\nmake check\n' > .git/hooks/pre-push && chmod +x .git/hooks/pre-push
@@ -232,7 +245,10 @@ Si ya lo habías subido, el siguiente push necesita `--force-with-lease`.
 - **Larastan:** casi siempre falta un tipo (`: string`, `@return array<int, Book>`) o se llama a algo que no existe. El mensaje dice el fichero y la línea.
 - **PHP Insights:** `make insights` dice qué regla falla. Si choca con Pint, manda Pint (las reglas que chocan ya están quitadas en `config/insights.php`).
 
-No añadas excepciones ni bajes niveles para que pase: coméntalo en el PR.
+No añadas excepciones ni bajes niveles para que pase: coméntalo en el PR. La única exclusión es el código del panel (`app/Panel`), una herramienta de desarrollo: Pint y Larastan sí lo revisan.
+
+**Marcar un test como crítico.**
+Los tests que protegen seguridad, privacidad o datos llevan `->group('critico')` detrás del `it(...)`. El panel los cuenta y los pinta en rojo, y `make test c="--group=critico"` ejecuta solo esos. Si escribes uno de ese tipo, márcalo en el mismo PR.
 
 **En local pasa y en la CI falla.**
 - Mira el paso que falla en la pestaña *Checks* del PR: los errores salen también anotados en las líneas del código.

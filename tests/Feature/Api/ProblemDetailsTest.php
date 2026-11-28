@@ -83,7 +83,7 @@ it('no filtra el mensaje de un error 500 en producción', function () {
         ->assertHeader('Content-Type', 'application/problem+json')
         ->assertJsonPath('detail', 'An unexpected error occurred.')
         ->assertDontSee('s3cret');
-});
+})->group('critico');
 
 it('limita la API a 60 peticiones por minuto y avisa cuándo reintentar', function () {
     foreach (range(1, 60) as $_) {
@@ -95,7 +95,7 @@ it('limita la API a 60 peticiones por minuto y avisa cuándo reintentar', functi
         ->assertHeader('Content-Type', 'application/problem+json')
         ->assertHeader('Retry-After')
         ->assertJsonPath('status', 429);
-});
+})->group('critico');
 
 it('no cambia las páginas de error de la web', function () {
     $this->get('/no-existe')

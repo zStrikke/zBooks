@@ -32,13 +32,13 @@ describe('acceso', function () {
     it('pide iniciar sesión', function () {
         $this->get('/books/new')->assertRedirect('/login');
         $this->post('/books', datosDeLibro())->assertRedirect('/login');
-    });
+    })->group('critico');
 
     it('pide el email verificado', function () {
         $this->actingAs(User::factory()->unverified()->create())
             ->get('/books/new')
             ->assertRedirect(route('verification.notice'));
-    });
+    })->group('critico');
 
     it('muestra el formulario', function () {
         $this->actingAs($this->user)->get('/books/new')
@@ -169,7 +169,7 @@ describe('ficha', function () {
         $book = Book::factory()->create();
 
         $this->actingAs($this->user)->get('/b/'.$book->code()->formatted())->assertNotFound();
-    });
+    })->group('critico');
 
     it('un ZBID que no existe o no es válido da 404', function (string $codigo) {
         $this->actingAs($this->user)->get("/b/{$codigo}")->assertNotFound();

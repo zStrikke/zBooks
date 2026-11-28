@@ -50,7 +50,7 @@ it('rechaza credenciales incorrectas con un mensaje en español', function (stri
         ->assertSeeText('El email, el nombre de usuario o la contraseña no son correctos.')
         // Fortify lo pasa a minúsculas (fortify.lowercase_usernames)
         ->assertSee('value="'.mb_strtolower($login).'"', false);
-})->with([
+})->group('critico')->with([
     'contraseña mal' => ['zStrikke', 'otra-clave'],
     'usuario que no existe' => ['nadie', 'una-clave-larga'],
     'email que no existe' => ['nadie@example.com', 'una-clave-larga'],
@@ -69,7 +69,7 @@ it('bloquea tras 5 intentos fallidos en un minuto', function () {
     $this->travel(61)->seconds();
     $this->post('/login', ['login' => 'zStrikke', 'password' => 'una-clave-larga']);
     $this->assertAuthenticated();
-});
+})->group('critico');
 
 it('«Mantener la sesión iniciada» guarda la cookie de recordar', function () {
     $response = $this->post('/login', ['login' => 'zStrikke', 'password' => 'una-clave-larga', 'remember' => '1']);
@@ -90,7 +90,7 @@ it('el logout cierra la sesión y la invalida', function () {
 
     $this->assertGuest();
     expect(session('dato'))->toBeNull();
-});
+})->group('critico');
 
 it('con la sesión iniciada no se ve el login', function () {
     $this->actingAs($this->user)->get('/login')->assertRedirect();

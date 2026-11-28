@@ -38,4 +38,9 @@ return [
         'url' => env('NOMINATIM_URL', 'https://nominatim.openstreetmap.org/search'),
         'user_agent' => env('NOMINATIM_USER_AGENT', 'zBooks/0.2 (+https://github.com/zStrikke/zBooks)'),
     ],
+
+    /*
+    | Repositorio en GitHub: el panel del proyecto (#115) cuenta sus PRs.
+    */
+    'repository' => 'zStrikke/zBooks',
 ];

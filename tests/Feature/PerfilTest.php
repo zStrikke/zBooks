@@ -20,11 +20,11 @@ beforeEach(function () {
 describe('quién lo ve', function () {
     it('sin sesión pide iniciarla', function () {
         $this->get('/u/zStrikke')->assertRedirect('/login');
-    });
+    })->group('critico');
 
     it('otro miembro recibe un 404, como si no existiera', function (string $url) {
         $this->actingAs(User::factory()->create())->get($url)->assertNotFound();
-    })->with(['/u/zStrikke', '/u/zstrikke']);
+    })->group('critico')->with(['/u/zStrikke', '/u/zstrikke']);
 
     it('un 404 igual que el de un username que no existe: no sirve para averiguarlos', function () {
         $otro = User::factory()->create();
@@ -33,7 +33,7 @@ describe('quién lo ve', function () {
         $noExiste = $this->actingAs($otro)->get('/u/nadie');
 
         expect($existe->status())->toBe($noExiste->status())->toBe(404);
-    });
+    })->group('critico');
 
     it('pide el email verificado', function () {
         $this->actingAs($this->user->forceFill(['email_verified_at' => null]))
@@ -88,7 +88,7 @@ it('la ficha lleva el sello de alta y la firma del miembro', function () {
 
 it('no muestra el email', function () {
     $this->actingAs($this->user)->get('/u/zStrikke')->assertDontSee('zstrikke@example.com');
-});
+})->group('critico');
 
 it('escapa la bio: el HTML se muestra como texto', function () {
     $this->user->forceFill(['bio' => '<script>alert(1)</script>'])->save();
@@ -96,7 +96,7 @@ it('escapa la bio: el HTML se muestra como texto', function () {
     $this->actingAs($this->user)->get('/u/zStrikke')
         ->assertDontSee('<script>alert(1)</script>', false)
         ->assertSee('&lt;script&gt;', false);
-});
+})->group('critico');
 
 it('sin bio no deja un párrafo vacío', function () {
     $this->user->forceFill(['bio' => null])->save();

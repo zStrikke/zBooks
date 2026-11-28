@@ -2,6 +2,9 @@
 
 use Illuminate\Database\Eloquent\Model;
 
+// Todas son críticas: nada de depuración ni funciones peligrosas en producción (#115)
+pest()->group('critico');
+
 /*
 | Tests de arquitectura: reglas sobre el código, no sobre su comportamiento.
 | Fallan si alguien deja un dd() olvidado o usa env() fuera de config/.

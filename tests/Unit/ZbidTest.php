@@ -23,7 +23,7 @@ describe('generar', function () {
         $codigos = array_map(fn () => $generador->generate(fn (): bool => false)->value, range(1, 500));
 
         expect(array_unique($codigos))->toHaveCount(500);
-    });
+    })->group('critico');
 
     it('si el código ya existe, genera otro', function () {
         $secuencia = [...array_fill(0, 8, 0), ...array_fill(0, 8, 31)];

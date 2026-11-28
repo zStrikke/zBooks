@@ -54,7 +54,7 @@ it('cada texto de la web tiene su traducción al español', function () {
     }
 
     expect($sinTraducir)->toBe([], "Faltan en lang/es.json:\n".implode("\n", $sinTraducir));
-});
+})->group('critico');
 
 it('encuentra los textos de las vistas', function () {
     // Si el patrón dejara de encontrar textos, el test de arriba pasaría sin comprobar nada

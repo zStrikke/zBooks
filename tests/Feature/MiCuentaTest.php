@@ -20,13 +20,13 @@ beforeEach(function () {
 describe('acceso', function () {
     it('pide iniciar sesión', function () {
         $this->get('/account')->assertRedirect('/login');
-    });
+    })->group('critico');
 
     it('pide el email verificado', function () {
         $this->actingAs(User::factory()->unverified()->create())
             ->get('/account')
             ->assertRedirect(route('verification.notice'));
-    });
+    })->group('critico');
 
     it('muestra las secciones y la vista previa de la ficha', function () {
         $this->actingAs($this->user)->get('/account')
@@ -117,7 +117,7 @@ describe('avatar', function () {
             ->assertSessionHasErrorsIn('updateProfile', 'avatar');
 
         expect($this->user->fresh()->avatar)->toBeNull();
-    })->with([
+    })->group('critico')->with([
         'gif' => fn () => UploadedFile::fake()->image('foto.gif', 100, 100),
         'pdf' => fn () => UploadedFile::fake()->create('cv.pdf', 100, 'application/pdf'),
         '3 MB' => fn () => UploadedFile::fake()->image('foto.jpg', 100, 100)->size(3000),
@@ -157,7 +157,7 @@ describe('contraseña', function () {
             ->assertSessionHasErrorsIn('updatePassword', $campo);
 
         expect(Hash::check('contraseña-vieja', $this->user->fresh()->password))->toBeTrue();
-    })->with([
+    })->group('critico')->with([
         'actual incorrecta' => [['current_password' => 'otra', 'password' => 'una-contraseña-nueva', 'password_confirmation' => 'una-contraseña-nueva'], 'current_password'],
         'no coinciden' => [['current_password' => 'contraseña-vieja', 'password' => 'una-contraseña-nueva', 'password_confirmation' => 'otra-distinta'], 'password'],
         'demasiado corta' => [['current_password' => 'contraseña-vieja', 'password' => 'corta', 'password_confirmation' => 'corta'], 'password'],

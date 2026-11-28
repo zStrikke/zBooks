@@ -23,7 +23,7 @@ describe('buscador de ZBID (#107)', function () {
             ->assertOk()
             ->assertSee('Eso no parece un código de zBooks')
             ->assertDontSee('alert(1)', escape: false);
-    });
+    })->group('critico');
 
     it('sin código, explica qué escribir', function () {
         $this->get(route('zbid.buscar'))
