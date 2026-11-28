@@ -67,6 +67,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
     Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
     Route::get('/b/{zbid}/label', [BookController::class, 'label'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.label');
+    Route::get('/b/{zbid}/edit', [BookController::class, 'edit'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.edit');
+    Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
 });
 
 // URL corta del QR de la etiqueta (#32): lleva a la ficha

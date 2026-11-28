@@ -1258,3 +1258,19 @@ Maquetas de la v0.3.0 (registrar, Mis libros, ficha del ejemplar, etiqueta) → 
 - **Página para imprimir, no PDF en el servidor** (PO, ADR-0016): igual que la maqueta y sin dependencias; dompdf no habría respetado el diseño y Chrome sin pantalla pedía otro contenedor.
 - **`bacon/bacon-qr-code` en lugar de `chillerlan/php-qrcode`:** ya estaba instalado por Fortify. Se declara como dependencia directa para no depender de que Fortify lo siga trayendo.
 - **El QR no se comprueba leyéndolo en los tests:** haría falta un lector como dependencia solo para eso. Los tests comprueban la URL que lleva y el SVG; la lectura se comprobó a mano con OpenCV.
+
+---
+
+## [2026-11-28] #048 — Corregir los datos de un libro (#110)
+**Iteración:** 2 (v0.3.0)
+
+### Hecho
+- **`/b/{ZBID}/edit`** y `PATCH /b/{ZBID}`, solo el poseedor: título, autor, idioma, estado y nota. «Corregir datos» se activa en la ficha y vuelve a ella con «Datos corregidos».
+- **`UpdateBook`**: si la obra es solo de este ejemplar, la corrige; si la comparten otros (mismo ISBN), este pasa a una obra propia y los demás no cambian.
+- **Los campos del formulario, en un parcial** (`books/partials/campos`) que comparten registrar y corregir.
+- 12 tests nuevos (305 en total).
+
+### Decisiones
+- **Sin maqueta nueva:** es el formulario de registrar, ya validado, con lo que hay ahora y el ticket del ZBID con «No cambia».
+- **La obra separada pierde el ISBN:** la columna es única, y si el título no coincide con el de los demás ejemplares, ese ISBN ya no la describe. Cambiar solo el estado o la nota no separa la obra.
+- **El ISBN no se corrige aquí:** corregirlo es cambiar de obra. Si hace falta, llegará con el ISBN automático (#111).
