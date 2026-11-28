@@ -23,3 +23,5 @@ Cada línea indica la sección afectada y la decisión que lo justifica (ADR, is
 - **5. RF-09 (etiqueta):** página para imprimir en A4 (el PDF lo hace el navegador), con QR hacia la URL corta `/c/{ZBID}`. ADR-0016 · #32.
 - **5. RF-10:** la ficha del ejemplar es pública y nunca dice quién lo registró ni quién lo tiene; buscador y ficha con límite de intentos. ADR-0010 · #109.
 - **11. Stack:** Open Library desde el servidor (caché, User-Agent) y `bacon/bacon-qr-code` para el QR. #111 · #32.
+- **5. RF-11 a RF-14 (ciclo):** liberar en un punto del mapa con nombre del sitio y pista opcional, con aviso de solo sitios públicos; capturar con o sin cuenta, con comentario corto y, a elegir, la ciudad (autocompletada) o un punto; el email del invitado no se guarda (solo un token para reclamar). #129 · #130 · #131 · #132 · [Refinamiento de la v0.4.0](../notas/2026-11-28-refinamiento-v0.4.0.md).
+- **15. Planificación:** el aviso por email al capturar pasa de la v0.5.0 a la v0.4.0 (#133); los comentarios libres en el diario, fuera del MVP (#134); la #33 deja la API y el panel de administración para sus hitos.

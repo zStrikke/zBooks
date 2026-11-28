@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Changed
+- Versión `0.4.0-dev` y refinamiento de la v0.4.0: liberar y capturar (#135).
+
 ## [0.3.0] - 2026-11-28
 
 ### Changed

@@ -1,61 +1,76 @@
 # 03 · Estados del ejemplar (`BookStatus`)
 
+> **El estado dice quién tiene el libro; el diario guarda qué pasó y dónde.** Refinamiento de la v0.4.0 ([notas](../notas/2026-11-28-refinamiento-v0.4.0.md)).
+
 ```mermaid
 stateDiagram-v2
     direction LR
+    state capturar <<choice>>
+
     [*] --> ON_SHELF : registrar
+    ON_SHELF --> RELEASED : liberar
+    CAUGHT --> ON_SHELF : reclamar (#132)
 
-    ON_SHELF --> RELEASED : liberar (wild / ZBZ / controlada)
-    ON_SHELF --> ARCHIVED : archivar
-    ON_SHELF --> LOST : marcar perdido
+    ON_SHELF --> capturar : capturar<br/>(otro)
+    RELEASED --> capturar : capturar
+    CAUGHT --> capturar : capturar
 
-    RELEASED --> ON_SHELF : capturado por un miembro<br/>(pasa a su estantería)
-    RELEASED --> CAUGHT : capturado por un visitante anónimo
-    RELEASED --> LOST : registrador lo marca perdido<br/>(12 meses sin actividad)
-
-    CAUGHT --> ON_SHELF : el visitante se registra<br/>y lo reclama
-    CAUGHT --> RELEASED : se libera de nuevo
-    CAUGHT --> LOST : registrador lo marca perdido<br/>(12 meses sin actividad)
-
-    LOST --> ON_SHELF : capturado por un miembro
-    LOST --> CAUGHT : capturado anónimamente
-
-    ARCHIVED --> ON_SHELF : desarchivar
-    ARCHIVED --> [*]
+    capturar --> ON_SHELF : usuario,<br/>me lo quedo
+    capturar --> CAUGHT : invitado,<br/>me lo quedo
+    capturar --> RELEASED : ya lo he dejado
 ```
+
+Fuera del MVP: `LOST` (marcar perdido), `ARCHIVED` (archivar) y la liberación controlada.
+
+## La regla clave
+
+**Se puede capturar en cualquier estado, menos un libro que tengo yo.** El libro físico se mueve diga lo que diga la base de datos: quien tiene la etiqueta en la mano lo ha encontrado.
+
+- Si lo tenía otro usuario (`ON_SHELF`), para él se da por liberado: pasa a «De viaje» en sus libros y le llega el aviso (#133).
+- Al capturar se elige **«¿Qué haces con él?»**: *me lo quedo* (una entrada «capturado») o *ya lo he dejado en otro sitio* (dos entradas, «capturado» y «liberado», con el punto donde lo dejó).
+- **No se inventan entradas.** Si alguien no cuenta nada, el diario salta de «capturado» a «capturado», y el mapa del viaje (v0.5.0) une los sitios conocidos por orden y se salta los tramos sin ubicación.
+
+## Dónde se sabe que estuvo un libro
+
+| Momento | Ubicación |
+|---|---|
+| Liberar | Punto concreto, **obligatorio**, con aviso de solo sitios públicos |
+| Capturar | Opcional: la ciudad (autocompletada) o un punto concreto |
+| Capturar y «ya lo he dejado» | El punto donde lo dejó, obligatorio, como al liberar |
+
+La ubicación es de cada entrada del diario (`journal_entries`), no del libro.
 
 ## Casos típicos relatados
 
 ### 1. El viaje habitual
-Lucía registra *La sombra del viento* y le pega la etiqueta: el libro nace en `ON_SHELF`, en su estantería. Un sábado lo deja en un banco de la estación de Sants y lo marca como liberado: pasa a `RELEASED` y deja de tener poseedor. Esa misma tarde Marcos, que tiene cuenta, lo encuentra e introduce el ZBID: el libro vuelve a `ON_SHELF`, ahora en la estantería de Marcos. Cuando lo termina, lo deja en la cafetería de su barrio, que es una zona ZBZ, y el ciclo empieza de nuevo (`RELEASED`).
+Lucía registra *La sombra del viento*: nace en `ON_SHELF`, en su estantería. Lo deja en un banco de la estación de Sants y lo marca como liberado en ese punto: `RELEASED`, sin poseedor. Marcos, que tiene cuenta, lo encuentra y se lo queda: `ON_SHELF` en su estantería. Lucía recibe un email.
 
-### 2. El hallazgo anónimo
-Ana no tiene cuenta. Encuentra el libro en el tren, escanea el QR y escribe «¡Lo encontré camino a Girona!». El libro pasa a `CAUGHT`: sabemos que alguien lo tiene, pero no quién. Dos semanas después Ana se registra y, desde la ficha del libro, lo reclama: pasa a `ON_SHELF` en su estantería y ya puede liberarlo ella.
+### 2. El invitado que lo vuelve a dejar
+Ana no tiene cuenta. Encuentra el libro en el tren, escanea el QR, escribe «¡Camino a Girona!» y, como ya lo ha dejado en la biblioteca de Girona, elige *ya lo he dejado* y marca el punto. El diario guarda «capturado» y «liberado», y el libro queda `RELEASED` en la biblioteca.
 
-### 3. Perdido… y recuperado
-Lucía libera otro libro en el parque de la Ciutadella. Pasan 12 meses sin ninguna entrada en el diario. El sistema avisa a Lucía, que lo marca como perdido (`LOST`). Dos años más tarde, Jordi lo compra en un mercadillo, ve la etiqueta e introduce el ZBID: el libro vuelve a `ON_SHELF` en la estantería de Jordi y Lucía recibe una notificación de que su libro ha reaparecido.
+### 3. El que se olvida de liberarlo
+Marcos termina el libro y lo deja en una cafetería sin decir nada: sigue en su estantería (`ON_SHELF`). Jordi lo encuentra y lo captura igual. El libro pasa a la estantería de Jordi; para Marcos se da por liberado y le llega el aviso. El diario: «capturado» (Marcos) → «capturado» (Jordi).
+
+### 4. Cuántas veces lo han capturado
+Se cuentan las entradas «capturado» del diario. El estado de `books` es solo un atajo para saber quién lo tiene ahora.
 
 ## Significado de cada estado
 
-| Estado | Significado | Poseedor (`current_holder_id`) |
+| Estado | Quién lo tiene | Poseedor (`current_holder_id`) |
 |---|---|---|
-| `ON_SHELF` | En la estantería de un miembro, no liberado | El miembro |
-| `RELEASED` | Liberado, esperando a ser encontrado (o en camino a un destinatario) | `null` |
-| `CAUGHT` | Encontrado por alguien **sin cuenta** | `null` (desconocido) |
-| `LOST` | Se da por perdido; se puede recuperar si alguien lo captura | `null` |
-| `ARCHIVED` | Retirado por su poseedor (deteriorado, se lo queda…) | El miembro |
+| `ON_SHELF` | Un usuario conocido | El usuario |
+| `RELEASED` | Nadie: está en un sitio esperando | `null` |
+| `CAUGHT` | Alguien sin cuenta, que no sabemos quién es | `null` |
 
 ## Reglas
 
-- Solo el **poseedor actual** puede liberar o archivar (Policy).
-- **Marcar como perdido:**
-  - Desde `ON_SHELF`: el poseedor actual, en cualquier momento.
-  - Desde `RELEASED` o `CAUGHT`: el **registrador original**, cuando han pasado **12 meses** sin entradas de diario.
-  - Una tarea programada avisa al registrador cuando su libro cumple esos 12 meses.
-- Una liberación **controlada** (a un destinatario) sigue siendo `RELEASED` hasta que el destinatario confirma la captura.
-- Cada transición genera una `JournalEntry`. El estado actual es una caché de la última entrada relevante.
+- Solo el **poseedor actual** puede liberar desde su ficha (Policy).
+- Capturar: cualquiera, con o sin cuenta, menos el poseedor actual.
+- Cada transición es una `JournalEntry`. El estado actual es una caché de la última entrada.
 
 ## Decisiones del PO
+
+- [x] Se puede capturar en cualquier estado menos uno que tengo yo; al capturar se puede decir dónde se ha dejado (refinamiento de la v0.4.0).
 
 - [x] Un libro liberado se puede marcar como perdido tras **12 meses** sin actividad.
 - [x] Lo puede marcar el **registrador original**, aunque ya no sea el poseedor.
