@@ -289,5 +289,25 @@
                 <p role="status" class="font-display font-semibold text-ruta">✓ {{ __('Zone removed') }}</p>
             @endif
         </section>
+
+        {{-- Avisos por email (#133) --}}
+        <section id="avisos" aria-labelledby="avisos-titulo" class="flex scroll-mt-6 flex-col gap-4 rounded-[14px] border border-linea bg-white p-5 lg:col-start-2 lg:p-8">
+            <h2 id="avisos-titulo" class="text-2xl font-extrabold">{{ __('Email notices') }}</h2>
+            <form method="POST" action="{{ route('account.notices.update') }}" class="flex flex-col gap-4">
+                @csrf
+                @method('PATCH')
+                <label class="flex items-start gap-3">
+                    <input type="checkbox" name="notify_catches" value="1" @checked($user->notify_catches) class="mt-1 size-5 shrink-0 accent-sello">
+                    <span>
+                        <span class="block font-display font-bold">{{ __('When someone finds one of my books') }}</span>
+                        <span class="block text-[0.95rem] text-tinta-suave">{{ __('The ones you registered, released or had. We tell you where, never who.') }}</span>
+                    </span>
+                </label>
+                <button type="submit" class="self-start rounded-lg border-2 border-tinta px-5 py-2.5 font-display font-bold hover:bg-papel">{{ __('Save') }}</button>
+                @if ($estado === App\Http\Controllers\CatchNoticeController::UPDATED)
+                    <p role="status" class="font-display font-semibold text-ruta">✓ {{ __('Notices saved') }}</p>
+                @endif
+            </form>
+        </section>
     </div>
 </x-layouts::app>

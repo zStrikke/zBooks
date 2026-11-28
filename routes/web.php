@@ -4,6 +4,7 @@ use App\Books\Zbid;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\CatchNoticeController;
 use App\Http\Controllers\IsbnLookupController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PlaceController;
@@ -56,6 +57,9 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::patch('/profile', [AccountController::class, 'updateProfile'])->name('.profile.update');
     Route::delete('/avatar', [AccountController::class, 'destroyAvatar'])->name('.avatar.destroy');
 
+    // Avisos por email cuando capturan tus libros (#133)
+    Route::patch('/notices', [CatchNoticeController::class, 'update'])->name('.notices.update');
+
     // Mi zona (#18)
     Route::put('/zone', [ZoneController::class, 'update'])->name('.zone.update');
     Route::delete('/zone', [ZoneController::class, 'destroy'])->name('.zone.destroy');
@@ -93,6 +97,13 @@ Route::post('/b/{zbid}/catch', [BookController::class, 'capture'])
 Route::get('/b/{zbid}/caught', [BookController::class, 'caught'])
     ->where('zbid', '[0-9A-Za-z -]{8,12}')
     ->name('books.caught');
+
+// Dejar de recibir los avisos de capturas desde el email (#133): firmado, sin sesión
+Route::get('/notices/catches/off/{user}', [CatchNoticeController::class, 'confirmOff'])
+    ->middleware('signed')
+    ->name('notifications.catches.off');
+Route::post('/notices/catches/off/{user}', [CatchNoticeController::class, 'off'])
+    ->middleware(['signed', 'throttle:10,1']);
 
 // Buscadores de sitios para capturar (#130, #131). Públicos: también capturan los invitados
 Route::get('/places/cities', [PlaceController::class, 'cities'])->middleware('throttle:30,1')->name('places.cities');

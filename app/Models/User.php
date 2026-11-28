@@ -8,6 +8,7 @@ use App\Notifications\ResetPassword;
 use App\Notifications\VerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,7 +21,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['username', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
@@ -95,6 +96,12 @@ class User extends Authenticatable implements MustVerifyEmail
             ));
     }
 
+    /** Los avisos en cola (#133) van en el idioma de su cuenta */
+    public function preferredLocale(): string
+    {
+        return (string) ($this->locale ?? config('app.locale'));
+    }
+
     /**
      * Número de socio para la ficha del perfil: el id con ceros delante (42 → 000042).
      */
@@ -113,6 +120,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'privacy_accepted_at' => 'datetime',
+            'notify_catches' => 'boolean',
             'password' => 'hashed',
         ];
     }
