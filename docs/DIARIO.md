@@ -1528,3 +1528,4 @@ Prueba manual del PO con el guion de la PR → retro de la iteración 3 → cier
 - **De paso (PO):** fuera «Cómo funciona» de la cabecera; sigue en la portada y en el pie.
 - **Mapa de la ciudad (#153):** al elegir la ciudad al capturar, un mapa pequeño con su círculo. El radio (3 km) vive ahora en `App\Books\CityArea`, compartido con la ficha.
 - **Email en el registro (#155):** el enlace para reclamar lleva el email cifrado; «Crear una cuenta» lo pasa al registro, que lo descifra para rellenar el campo y avisa de que no se guarda. Nunca en claro en una URL, ni en la base de datos ni en la sesión.
+- **Restos de versiones pasadas (#137):** la portada ya deja registrar el primer libro; fuera «Mis capturas» del menú (lo capturado está en Mis libros) y el «próximamente en la 0.4.0» de registrar.

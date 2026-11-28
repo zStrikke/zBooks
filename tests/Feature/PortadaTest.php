@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 it('muestra la portada', function () {
     $this->get('/')
         ->assertOk()
@@ -38,4 +40,9 @@ it('la cabecera ya no enlaza a «Cómo funciona»: está en la portada y en el p
 
     expect($cabecera[0] ?? '')->not->toContain('#como-funciona')
         ->and($html)->toContain('id="como-funciona"');
+});
+
+it('«Registrar mi primer libro» funciona: sin sesión lleva a crear la cuenta; con sesión, a registrar el libro', function () {
+    $this->get('/')->assertSee('href="'.route('register').'"', false)->assertDontSee('Disponible en la versión 0.3.0');
+    $this->actingAs(User::factory()->create())->get('/')->assertSee('href="'.route('books.create').'"', false);
 });

@@ -9,10 +9,11 @@
                 {{ __('You register the book, stick a label with its code on it and leave it on a bench, a train or a café. Everyone who finds it tells where it was, and you see its journey on the map.') }}
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 font-display">
-                <span class="cursor-not-allowed rounded-md bg-sello/50 px-5 py-3 font-semibold text-white"
-                      title="{{ __('Available in version :version', ['version' => '0.3.0']) }}">
+                {{-- Con sesión, a registrar el libro; sin ella, a crear la cuenta primero (#137) --}}
+                <a href="{{ auth()->check() ? route('books.create') : route('register') }}"
+                   class="rounded-md bg-sello px-5 py-3 font-semibold text-white hover:bg-sello-oscuro">
                     {{ __('Register my first book') }}
-                </span>
+                </a>
                 <a href="#como-funciona" class="font-semibold text-sello underline decoration-2 underline-offset-4 hover:text-sello-oscuro">
                     {{ __('See how it works') }}
                 </a>

@@ -90,7 +90,7 @@
                     <ol class="list-decimal space-y-1 pl-5">
                         <li>{{ __('Download and print its label.') }}</li>
                         <li>{{ __('Stick it inside the cover.') }}</li>
-                        <li>{{ __('Release it whenever you want') }} <span class="text-tinta-suave">({{ __('coming in version :version', ['version' => '0.4.0']) }})</span>.</li>
+                        <li>{{ __('Release it whenever you want') }}.</li>
                     </ol>
                 </div>
             </aside>
