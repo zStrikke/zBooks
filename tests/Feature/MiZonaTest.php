@@ -180,7 +180,7 @@ describe('buscador de direcciones', function () {
 
         $this->actingAs($this->user)->getJson('/account/zone/search?q=Plaça del Sol')
             ->assertOk()
-            ->assertExactJson(['results' => [['name' => 'Plaça del Sol, Gràcia, Barcelona', 'latitude' => 41.4031, 'longitude' => 2.1567]]]);
+            ->assertExactJson(['results' => [['name' => 'Plaça del Sol, Gràcia, Barcelona', 'label' => 'Plaça del Sol, Gràcia, Barcelona', 'latitude' => 41.4031, 'longitude' => 2.1567]]]);
 
         Http::assertSent(fn (Request $peticion) => str_starts_with($peticion->header('User-Agent')[0], 'zBooks/')
             && $peticion['q'] === 'plaça del sol'

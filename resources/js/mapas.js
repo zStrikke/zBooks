@@ -146,3 +146,73 @@ export function fichaMapa(config) {
 function esTactil() {
     return window.matchMedia('(pointer: coarse)').matches;
 }
+
+// Capturar (#130): ciudad o pueblo con autocompletado, para que la misma ciudad
+// se escriba siempre igual. Guarda el nombre corto y su punto aproximado.
+export function ciudadBuscador(config) {
+    let temporizador = null;
+    let peticion = null;
+
+    return {
+        consulta: config.nombre ?? '',
+        nombre: config.nombre ?? '',
+        lat: config.lat,
+        lon: config.lon,
+        resultados: [],
+        buscando: false,
+        aviso: '',
+
+        init() {
+            this.$watch('consulta', (valor) => {
+                // Escribir de nuevo deshace la elección: hay que elegir de la lista
+                if (valor !== this.nombre) {
+                    this.nombre = '';
+                    this.lat = null;
+                    this.lon = null;
+                }
+                this.programar();
+            });
+        },
+
+        elegir(lugar) {
+            this.nombre = lugar.name;
+            this.consulta = lugar.name;
+            this.lat = lugar.latitude;
+            this.lon = lugar.longitude;
+            this.resultados = [];
+        },
+
+        programar() {
+            clearTimeout(temporizador);
+            if (this.nombre !== '' || this.consulta.trim().length < MINIMO_LETRAS) {
+                peticion?.abort();
+                this.resultados = [];
+                this.buscando = false;
+                return;
+            }
+            this.buscando = true;
+            temporizador = setTimeout(() => this.buscar(), ESPERA_BUSQUEDA_MS);
+        },
+
+        async buscar() {
+            peticion?.abort();
+            peticion = new AbortController();
+            this.aviso = '';
+            try {
+                const respuesta = await fetch(`${config.url}?q=${encodeURIComponent(this.consulta)}`, {
+                    headers: { Accept: 'application/json' },
+                    signal: peticion.signal,
+                });
+                const datos = await respuesta.json();
+                this.resultados = datos.results ?? [];
+                if (!respuesta.ok) this.aviso = datos.message ?? config.textos.error;
+                else if (this.resultados.length === 0) this.aviso = config.textos.sinResultados;
+                this.buscando = false;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                this.aviso = config.textos.error;
+                this.buscando = false;
+            }
+        },
+    };
+}

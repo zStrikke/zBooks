@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - «Dónde está*» en la ficha de un libro liberado: mapa, sitio y pista, con la nota de que es la última ubicación registrada. No se enseña si el libro está en la estantería de alguien (#129).
 - Mis libros con el grupo «De viaje»: los que registré o liberé y ya no tengo, con lo último que les pasó y dónde (#129).
 - El perfil cuenta los libros liberados (#129).
+- Capturar un libro con cuenta (`/b/{ZBID}/catch`, desde «Lo he encontrado» en la ficha): en cualquier estado menos si ya lo tengo. Comentario sin enlaces; dónde lo encontré, opcional (ciudad con autocompletado de Nominatim, un punto con el aviso de sitios públicos, o no decirlo); y «¿Qué haces con él?»: me lo quedo (pasa a mi estantería) o ya lo he dejado en otro sitio (deja también «liberado» con su punto). Pantalla de libro capturado con matasellos. Si lo tenía otro usuario, a él le sigue en «De viaje». El perfil cuenta los capturados (#130).
 - Privacidad del ciclo (ADR-0010): las fechas públicas del diario y de «Dónde está» van con la franja del día («28 nov. 2026 · tarde»), nunca la hora, y pasados 30 días solo la fecha. Quien escribió una entrada se ve como «Tú»; los demás, como «Un usuario». La regla vive en `PublicMoment` y `JournalEntryPolicy` (#33).
 
 ### Changed

@@ -2,43 +2,42 @@
 
 Caso: un **miembro** encuentra un libro e introduce su ZBID.
 
+> Al día con la #130 (v0.4.0). Lo que va a la cola (aviso por email, #133) llega en la segunda tanda; puntos e insignias, después del MVP.
+
 ```mermaid
 sequenceDiagram
     autonumber
     actor U as Miembro
-    participant LW as Livewire<br/>CatchForm
-    participant RL as RateLimiter
-    participant P as BookPolicy
-    participant A as CatchBook<br/>(Action)
+    participant C as BookController
+    participant A as CaptureBook<br/>(Action)
     participant DB as PostgreSQL
-    participant EV as Event bus
-    participant Q as Cola (Redis)
+    participant N as Nominatim
 
-    U->>LW: introduce ZBID
-    LW->>RL: ¿intentos disponibles?
-    RL-->>LW: ok
-    LW->>DB: buscar Book por zbid
-    alt ZBID no existe
-        DB-->>LW: null
-        LW-->>U: error "ZBID no encontrado"
-    else ZBID existe
-        DB-->>LW: Book + diario
-        LW-->>U: ficha del libro y formulario
-        U->>LW: "Lo he encontrado" (lugar + comentario)
-        LW->>P: can('catch', book)
-        P-->>LW: permitido
-        LW->>A: execute(book, user, data)
+    U->>C: QR (/c/ZBID) o buscador → ficha
+    U->>C: «Lo he encontrado»
+    alt ya lo tiene
+        C-->>U: vuelve a su ficha
+    else cualquier otro estado
+        C-->>U: formulario de captura
+        opt dónde: ciudad o pueblo
+            U->>C: GET /places/cities?q=…
+            C->>N: búsqueda (solo poblaciones, caché 7 días)
+            N-->>U: Girona, Barcelona…
+        end
+        U->>C: comentario + dónde + «¿Qué haces con él?»
+        C->>A: capture(user, book, datos)
         activate A
-        A->>DB: BEGIN
-        A->>DB: INSERT journal_entries (CAUGHT)
-        A->>DB: UPDATE books (status, current_holder_id)
+        A->>DB: BEGIN · SELECT … FOR UPDATE
+        A->>DB: INSERT journal_entries (caught, sitio opcional)
+        alt me lo quedo
+            A->>DB: UPDATE books (on_shelf, poseedor = yo)
+        else ya lo he dejado
+            A->>DB: INSERT journal_entries (released, punto exacto)
+            A->>DB: UPDATE books (released, sin poseedor)
+        end
         A->>DB: COMMIT
-        A->>EV: dispatch BookCaught
         deactivate A
-        EV->>Q: NotifyPreviousReaders
-        EV->>Q: AwardPoints
-        EV->>Q: CheckBadges
-        LW-->>U: "¡Capturado!" + redirección al diario
+        C-->>U: «Libro capturado» (matasellos y su viaje)
     end
 ```
 

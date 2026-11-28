@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Books\CaptureBook;
 use App\Actions\Books\RegisterBook;
 use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\UpdateBook;
 use App\Books\Zbid;
+use App\Enums\JournalEntryType;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
@@ -15,7 +17,7 @@ use Illuminate\View\View;
 
 /**
  * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109),
- * liberarlo (#129).
+ * liberarlo (#129) y capturarlo (#130).
  * La ficha es pública, pero nunca dice quién lo registró ni quién lo tiene
  * (ADR-0010); su poseedor ve además la etiqueta y lo que puede hacer con él.
  */
@@ -121,6 +123,55 @@ class BookController extends Controller
         $releaser->release($user, $book, $request->only(['latitude', 'longitude', 'place_name', 'hint']));
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::RELEASED);
+    }
+
+    /** Capturar (#130): cualquiera con sesión, menos quien ya lo tiene */
+    public function catchForm(Request $request, string $zbid): View|RedirectResponse
+    {
+        $book = $this->find($zbid);
+
+        if ($this->user($request)->can('manage', $book)) {
+            return to_route('books.show', $book->code()->formatted());
+        }
+
+        return view('books.catch', [
+            'book' => $book,
+            'entries' => $book->journalEntries()->oldest('id')->get(),
+        ]);
+    }
+
+    public function capture(Request $request, string $zbid, CaptureBook $capturer): RedirectResponse
+    {
+        $book = $this->find($zbid);
+
+        $entry = $capturer->capture($this->user($request), $book, $request->only([
+            'comment', 'found', 'found_latitude', 'found_longitude', 'found_place',
+            'outcome', 'left_latitude', 'left_longitude', 'left_place',
+        ]));
+
+        return to_route('books.caught', $book->code()->formatted())->with('captured', $entry->id);
+    }
+
+    /** Libro capturado (#130): la confirmación, justo después de capturarlo */
+    public function caught(Request $request, string $zbid): View|RedirectResponse
+    {
+        $book = $this->find($zbid);
+        $entry = $book->journalEntries()
+            ->where('id', session('captured'))
+            ->where('type', JournalEntryType::Caught)
+            ->where('user_id', $this->user($request)->id)
+            ->first();
+
+        if ($entry === null) {
+            return to_route('books.show', $book->code()->formatted());
+        }
+
+        return view('books.caught', [
+            'book' => $book,
+            'entry' => $entry,
+            'entries' => $book->journalEntries()->oldest('id')->get(),
+            'kept' => $book->current_holder_id === $entry->user_id,
+        ]);
     }
 
     /** Etiqueta para imprimir (#32, ADR-0016): solo para su poseedor */
