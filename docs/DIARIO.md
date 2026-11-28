@@ -1526,3 +1526,4 @@ Todas las historias de la v0.4.0 hechas. Queda cerrar la iteración: probar el c
 ### Siguiente paso
 Prueba manual del PO con el guion de la PR → retro de la iteración 3 → cierre de la v0.4.0.
 - **De paso (PO):** fuera «Cómo funciona» de la cabecera; sigue en la portada y en el pie.
+- **Mapa de la ciudad (#153):** al elegir la ciudad al capturar, un mapa pequeño con su círculo. El radio (3 km) vive ahora en `App\Books\CityArea`, compartido con la ficha.

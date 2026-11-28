@@ -152,6 +152,9 @@ function esTactil() {
 export function ciudadBuscador(config) {
     let temporizador = null;
     let peticion = null;
+    let L = null;
+    let mapa = null;
+    let circulo = null;
 
     return {
         consulta: config.nombre ?? '',
@@ -172,6 +175,20 @@ export function ciudadBuscador(config) {
                 }
                 this.programar();
             });
+            if (this.lat !== null) this.$nextTick(() => this.pintar());
+        },
+
+        // Mapa pequeño con la ciudad elegida (#153): el mismo círculo que en la ficha
+        async pintar() {
+            if (this.lat === null || !this.$refs.mapa) return;
+            const punto = [this.lat, this.lon];
+            if (!mapa) {
+                ({ L, mapa } = await crearMapa(this.$refs.mapa, { ...config, centro: punto, zoom: 11 }, { dragging: !esTactil() }));
+            }
+            circulo ??= L.circle(punto, { radius: config.radioCiudad, color: '#4c3ba0', weight: 2.5, dashArray: '8 6', fillOpacity: 0.12 }).addTo(mapa);
+            circulo.setLatLng(punto);
+            mapa.invalidateSize();
+            mapa.fitBounds(circulo.getBounds(), { padding: [12, 12] });
         },
 
         elegir(lugar) {
@@ -180,6 +197,7 @@ export function ciudadBuscador(config) {
             this.lat = lugar.latitude;
             this.lon = lugar.longitude;
             this.resultados = [];
+            this.$nextTick(() => this.pintar());
         },
 
         programar() {
