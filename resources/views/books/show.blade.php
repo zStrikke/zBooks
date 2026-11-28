@@ -1,7 +1,8 @@
 {{--
-    Ficha del ejemplar (#108, #109). Diseño: docs/diseno/v0.3.0 (ficha del poseedor y pública).
-    Pública: nunca dice quién lo registró ni quién lo tiene (ADR-0010). Su poseedor ve además
-    la etiqueta y qué puede hacer con el libro.
+    Ficha del ejemplar (#108, #109). Diseño: docs/diseno/v0.3.0 (ficha del poseedor y pública)
+    y v0.4.0 (ficha de un libro liberado). Pública: nunca dice quién lo registró ni quién lo
+    tiene (ADR-0010). Su poseedor ve además la etiqueta y qué puede hacer con el libro.
+    «Dónde está» es la última ubicación registrada (ADR-0018), solo si nadie lo tiene en su estantería.
 --}}
 @php
     use App\Http\Controllers\BookController;
@@ -10,9 +11,11 @@
     $zbid = $book->code()->formatted();
     $recienRegistrado = $isHolder && session('status') === BookController::REGISTERED;
     $recienCorregido = $isHolder && session('status') === BookController::UPDATED;
+    $recienLiberado = session('status') === BookController::RELEASED;
     $estado = $isHolder ? $book->status->label() : $book->status->publicLabel();
     $dt = 'font-display text-[0.8125rem] font-semibold text-tinta-suave';
-    $sello = '-rotate-3 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello';
+    $sello = '-rotate-3 whitespace-nowrap rounded border-2 px-2 py-0.5 font-mono text-xs font-semibold '
+        .($book->status === App\Enums\BookStatus::Released ? 'border-ruta text-ruta' : 'border-sello text-sello');
 @endphp
 
 <x-layouts::app :title="$obra->title">
@@ -23,6 +26,12 @@
 
         @if ($recienCorregido)
             <p role="status" class="mb-6 rounded-lg border border-ruta/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-ruta">✓ {{ __('Details corrected.') }}</p>
+        @endif
+
+        @if ($recienLiberado)
+            <p role="status" class="mb-6 rounded-lg border border-ruta/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-ruta">
+                ✓ {{ __('Released! Its journey starts now: you will follow it in «Travelling», in My books.') }}
+            </p>
         @endif
 
         @if ($recienRegistrado)
@@ -95,6 +104,10 @@
                     </figure>
                 @endif
 
+                @if ($whereabouts)
+                    @include('books.partials.donde-esta', ['entrada' => $whereabouts])
+                @endif
+
                 @if ($isHolder)
                     {{-- En móvil, la etiqueta va aquí, después de la nota --}}
                     <section aria-labelledby="etiqueta-movil" class="flex flex-col gap-3.5 lg:hidden">
@@ -113,7 +126,7 @@
                         @foreach ($entries as $entrada)
                             <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
                                 <span class="-rotate-2 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello">{{ $isHolder ? $entrada->created_at?->translatedFormat('j M Y') : $entrada->created_at?->translatedFormat('M Y') }}</span>
-                                <span>{{ $entrada->type->label() }}</span>
+                                <span>{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-tinta-suave">· {{ $entrada->place_name }}</span>@endif</span>
                                 <span class="ml-auto text-tinta-suave">{{ $isHolder && $entrada->user_id === auth()->id() ? __('You') : __('A member') }}</span>
                             </li>
                         @endforeach
@@ -122,7 +135,7 @@
 
                 @if ($isHolder)
                     <div class="flex flex-wrap items-center gap-4">
-                        <button type="button" disabled class="min-h-12 rounded-lg border-2 border-dashed border-[#9aa3ae] px-5 font-display font-bold text-tinta-suave">{{ __('Release') }} <span class="font-mono text-xs font-medium">v0.4.0</span></button>
+                        <a href="{{ route('books.release', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg bg-sello px-5 font-display font-bold text-white hover:bg-sello-oscuro">{{ __('Release') }}</a>
                         <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg border-2 border-tinta px-5 font-display font-bold hover:bg-white">{{ __('Correct its details') }}</a>
                         <p class="text-tinta-suave">{{ __('When you release it, its journey will start here.') }}</p>
                     </div>

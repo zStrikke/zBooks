@@ -4,8 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Added
+- Liberar un libro (`/b/{ZBID}/release`, solo su poseedor): punto exacto en el mapa (con «Usar mi ubicación» y buscador), nombre del sitio y pista opcional, sin enlaces, con el aviso de solo sitios públicos. Deja la entrada «liberado» en el diario y el libro se queda sin poseedor (#129).
+- La ubicación vive en cada entrada del diario (`place_name`, `location`, `location_kind`), sin tabla `releases` (ADR-0018) (#129).
+- «Dónde está*» en la ficha de un libro liberado: mapa, sitio y pista, con la nota de que es la última ubicación registrada. No se enseña si el libro está en la estantería de alguien (#129).
+- Mis libros con el grupo «De viaje»: los que registré o liberé y ya no tengo, con lo último que les pasó y dónde (#129).
+- El perfil cuenta los libros liberados (#129).
+
 ### Changed
 - Versión `0.4.0-dev` y refinamiento de la v0.4.0: liberar y capturar (#135).
+- En la ficha pública, el estado liberado se lee «Liberado, esperando lector» y el capturado, «En manos de un lector» (#129).
 
 ## [0.3.0] - 2026-11-28
 

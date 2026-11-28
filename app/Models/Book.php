@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -80,6 +81,30 @@ class Book extends Model
     public function journalEntries(): HasMany
     {
         return $this->hasMany(JournalEntry::class);
+    }
+
+    /**
+     * La última entrada del diario: qué fue lo último que pasó (Mis libros, #129).
+     *
+     * @return HasOne<JournalEntry, $this>
+     */
+    public function latestEntry(): HasOne
+    {
+        return $this->hasOne(JournalEntry::class)->latestOfMany();
+    }
+
+    /**
+     * Dónde está, para la ficha (#129, ADR-0018): la última entrada con sitio, solo
+     * si el libro está liberado o en manos de un lector. En la estantería de un
+     * usuario no se dice dónde estuvo: llevaría hasta él.
+     */
+    public function whereabouts(): ?JournalEntry
+    {
+        if (! in_array($this->status, [BookStatus::Released, BookStatus::Caught], true)) {
+            return null;
+        }
+
+        return $this->journalEntries()->whereNotNull('location')->latest('id')->first();
     }
 
     /**

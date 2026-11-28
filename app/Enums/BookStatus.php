@@ -3,8 +3,8 @@
 namespace App\Enums;
 
 /**
- * Estado del ejemplar (diagrama 03). En la v0.3.0 solo existe `OnShelf`; el
- * resto llega con el ciclo del libro (v0.4.0).
+ * Estado del ejemplar (diagrama 03): dice quién lo tiene; qué pasó y dónde lo
+ * guarda el diario (ADR-0018). `Lost` y `Archived` llegan después del MVP.
  */
 enum BookStatus: string
 {
@@ -20,7 +20,7 @@ enum BookStatus: string
         return match ($this) {
             self::OnShelf => __('On a member\'s shelf'),
             self::Released => __('Released, waiting to be found'),
-            self::Caught => __('Found by someone'),
+            self::Caught => __('In a reader\'s hands'),
             self::Lost => __('Lost'),
             self::Archived => __('Retired'),
         };
@@ -31,7 +31,7 @@ enum BookStatus: string
     {
         return match ($this) {
             self::OnShelf => __('On your shelf'),
-            self::Released => __('Released'),
+            self::Released => __('Travelling'),
             self::Caught => __('Caught by a guest'),
             self::Lost => __('Lost'),
             self::Archived => __('Archived'),
