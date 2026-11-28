@@ -1,6 +1,6 @@
 # ADR-0018: La ubicación vive en el diario, no en el libro ni en una tabla de liberaciones
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-28
 - **Decisores:** PO, Claude
 
