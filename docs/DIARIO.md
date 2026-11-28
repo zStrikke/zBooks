@@ -1367,10 +1367,12 @@ Primero con las [preguntas para empezar un refinamiento](APRENDIZAJES.md#pregunt
 - **Dónde se encontró, a elegir:** la ciudad, con autocompletado para que nadie la escriba distinta, o un punto concreto, con un aviso de que es para bibliotecas, parques…, nunca domicilios.
 - **El email del invitado no se guarda:** se le manda el enlace para reclamar y queda solo un token cifrado.
 - **Comentarios libres, fuera del MVP.**
+- **El estado dice quién tiene el libro; el diario guarda qué pasó y dónde** (al revisar la PR). El PO vio que mezclábamos el tiempo con el sitio. Se puede capturar en cualquier estado menos uno propio; al capturar se elige «me lo quedo» o «ya lo he dejado en otro sitio»; liberar pide un punto obligatorio. El histórico, con capturas repetidas, es el diario. Diagrama 03 rehecho; #130, #131 y #133 al día.
 
 ### Lo que salió de las preguntas
 - «¿Qué es básico?» sacó dos cosas que no estaban: el aviso al liberador y ver en Mis libros los libros que están de viaje.
 - «¿De quién es cada dato?» dejó claro que el ciclo es del ejemplar: la obra no se toca (ADR-0017).
+- Lo que no sacaron las preguntas: qué pasa cuando el libro se mueve sin pasar por la web. Lo vio el PO al revisar. Pregunta para la próxima: **¿qué pasa en el mundo real que la web no se entera?**
 
 ### Pendiente
 - **Análisis funcional v1.6** (#136): en su propia PR, para que esta sea corta de revisar.

@@ -24,6 +24,7 @@ Y para cerrar: como mucho **tres acciones**, concretas y con responsable. Las qu
 7. **¿Qué ADRs e issues abiertas afectan o se quedan desfasados con lo que vamos a hacer?**
 8. **¿Qué pantallas hay que diseñar (en móvil y en escritorio) y qué servicios externos intervienen?**
 9. **¿Cabe en una iteración con un ritmo que deje revisar bien?**
+10. **¿Qué pasa en el mundo real sin que la web se entere?** Un libro se mueve aunque nadie lo marque: el modelo tiene que aguantarlo (refinamiento de la v0.4.0).
 
 ## Lecciones
 

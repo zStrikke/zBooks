@@ -26,7 +26,7 @@ Refinamiento del 2026-11-28 (#135), con las [preguntas para empezar un refinamie
 | Dato | De quién | Al crearlo | Cambiarlo / borrarlo |
 |---|---|---|---|
 | Liberación (punto, nombre del sitio, pista) | Del ejemplar; la hace su poseedor | Entrada «liberado» en el diario; el libro se queda sin poseedor | No se edita en la v0.4.0 |
-| Captura (comentario, dónde) | De quien captura; el invitado, sin cuenta | Entrada «capturado»; el libro pasa a su estantería, o a `caught` si es invitado | No se edita en la v0.4.0 |
+| Captura (comentario, dónde) | De quien captura; el invitado, sin cuenta | Entrada «capturado» (y «liberado» si ya lo ha dejado); el libro pasa a su estantería, a `caught` si es invitado, o a `released` | No se edita en la v0.4.0 |
 | Email del invitado | Del invitado | Se envía el enlace para reclamar y **no se guarda**: solo queda un token cifrado | El enlace caduca a los 30 días |
 
 La obra no cambia en todo el ciclo: liberar y capturar son del ejemplar.
@@ -44,6 +44,13 @@ La obra no cambia en todo el ciclo: liberar y capturar son del ejemplar.
    - un punto concreto en el mapa, con un aviso antes: es para bibliotecas, parques…, nunca domicilios.
 3. **El email del invitado no se guarda.**
 4. **Comentarios libres en el diario, fuera del MVP** (#134).
+5. **El estado dice quién tiene el libro; el diario guarda qué pasó y dónde.** Al revisar esta PR, el PO vio que mezclábamos estados en el tiempo con estados geográficos.
+   - El histórico es `journal_entries`, con las entradas repetidas que haga falta (capturado, capturado…). Las veces que se ha capturado son sus entradas «capturado».
+   - Se puede capturar en **cualquier estado menos un libro que tengo yo**: el libro se mueve aunque nadie lo marque. Si lo tenía otro usuario, para él se da por liberado.
+   - **Dónde estuvo:** al liberar, un punto obligatorio; al capturar, opcional (ciudad o punto).
+   - Al capturar, **«¿Qué haces con él?»**: *me lo quedo* o *ya lo he dejado en otro sitio* (se guarda también «liberado», con su punto). Así un invitado también puede liberar.
+   - Si nadie cuenta nada, no se inventan entradas: el mapa del viaje une los sitios conocidos por orden.
+   - [Diagrama 03](../diagramas/03-estados-ejemplar.md) rehecho.
 
 **7. ADRs e issues afectados.**
 - ADR-0010 (privacidad) y #33: se aplican ahora; la API y el panel de administración salen de la #33.
@@ -70,4 +77,4 @@ Servicios: OpenStreetMap y Leaflet (mapa), Nominatim (ciudad), correo en cola (a
 
 - **Privacidad:** que ni el diario, ni el email, ni la ficha digan quién tiene el libro.
 - **El invitado:** que su email no se guarde y que el antispam no deje capturar por fuerza bruta.
-- **Transiciones de estado:** quién puede liberar o capturar en cada estado (diagrama 03).
+- **Capturar en cualquier estado:** que capturar un libro que tiene otro usuario no rompa nada (su «De viaje», el aviso) y que nadie capture uno suyo (diagrama 03).
