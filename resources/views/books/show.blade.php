@@ -125,9 +125,9 @@
                     <ol>
                         @foreach ($entries as $entrada)
                             <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
-                                <span class="-rotate-2 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello">{{ $isHolder ? $entrada->created_at?->translatedFormat('j M Y') : $entrada->created_at?->translatedFormat('M Y') }}</span>
+                                <span class="-rotate-2 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello">{{ $entrada->moment()->label() }}</span>
                                 <span>{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-tinta-suave">· {{ $entrada->place_name }}</span>@endif</span>
-                                <span class="ml-auto text-tinta-suave">{{ $isHolder && $entrada->user_id === auth()->id() ? __('You') : __('A member') }}</span>
+                                <span class="ml-auto text-tinta-suave">{{ $entrada->authorFor(auth()->user()) }}</span>
                             </li>
                         @endforeach
                     </ol>
