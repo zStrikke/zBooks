@@ -96,7 +96,7 @@ describe('ficha pública', function () {
 
     it('el poseedor ve además la etiqueta, el ZBID y que lo registró él', function () {
         $this->actingAs($this->user)->get($this->url)
-            ->assertSeeText(['Su etiqueta', 'Descargar etiqueta (PDF)', 'Corregir datos', 'En tu estantería', 'Tú'])
+            ->assertSeeText(['Su etiqueta', 'Imprimir etiqueta (PDF)', 'Corregir datos', 'En tu estantería', 'Tú'])
             ->assertSee('Vista previa de la etiqueta con el ZBID '.$this->book->code()->formatted(), false)
             ->assertDontSeeText('¿Lo tienes en la mano?');
     });

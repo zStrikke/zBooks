@@ -1,6 +1,6 @@
 {{--
-    Vista previa de la etiqueta grande (#109, diseño v0.3.0): lo mismo que se
-    imprimirá, en pequeño. El QR de verdad llega con la etiqueta en PDF (#32).
+    Vista previa de la etiqueta grande (#109, #32, diseño v0.3.0): lo mismo que se
+    imprimirá, en pequeño, con su QR de verdad.
 --}}
 @props(['book'])
 
@@ -17,7 +17,7 @@
         <span class="font-mono text-[1.3125rem] font-semibold tracking-wider">{{ $book->code()->formatted() }}</span>
     </div>
     <div aria-hidden="true" class="flex items-center gap-2.5">
-        <span class="flex size-[70px] shrink-0 items-center justify-center border-2 border-dashed border-tinta font-mono text-xs">QR</span>
+        <span class="w-[70px] shrink-0 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" data-qr>{!! \App\Books\LabelQr::svg(\App\Books\LabelQr::url($book)) !!}</span>
         <span class="font-serif text-[0.65625rem] leading-snug">{{ __('Scan the code or enter it on zBooks and tell where you found me.') }}</span>
     </div>
     @if ($book->note)

@@ -42,7 +42,10 @@
                     <section aria-labelledby="etiqueta" class="hidden flex-col gap-3.5 lg:flex">
                         <h2 id="etiqueta" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
                         <x-etiqueta-mini :book="$book" />
-                        <button type="button" disabled class="min-h-12 rounded-lg border-2 border-dashed border-[#9aa3ae] font-display font-bold text-tinta-suave">{{ __('Download label (PDF)') }} <span class="font-mono text-xs font-medium">{{ __('soon') }}</span></button>
+                        <a href="{{ route('books.label', $zbid) }}" class="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-sello px-5 font-display font-bold text-white hover:bg-sello-oscuro">
+                            <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
+                            {{ __('Print label (PDF)') }}
+                        </a>
                     </section>
                 @endif
             </div>
@@ -86,7 +89,7 @@
                     <section aria-labelledby="etiqueta-movil" class="flex flex-col gap-3.5 lg:hidden">
                         <h2 id="etiqueta-movil" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
                         <x-etiqueta-mini :book="$book" />
-                        <button type="button" disabled class="min-h-[3.25rem] rounded-lg border-2 border-dashed border-[#9aa3ae] font-display font-bold text-tinta-suave">{{ __('Download label (PDF)') }} <span class="font-mono text-xs font-medium">{{ __('soon') }}</span></button>
+                        <a href="{{ route('books.label', $zbid) }}" class="flex min-h-[3.25rem] items-center justify-center gap-2 rounded-lg bg-sello px-5 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro">{{ __('Print label (PDF)') }}</a>
                     </section>
                 @endif
 
