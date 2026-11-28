@@ -114,7 +114,7 @@
                     </template>
 
                     {{-- Dónde lo encontró: solo con «me lo quedo» (#145). Contarlo también al dejarlo: #147 --}}
-                    <div x-show="resultado === 'keep'" @style(['display: none' => $resultado === 'left'])> $resultado === 'left' && $donde === 'none'])>
+                    <div x-show="resultado === 'keep'" @style(['display: none' => $resultado === 'left'])>
                     <fieldset class="flex flex-col gap-3">
                         <legend class="mb-2 font-display text-[0.95rem] font-bold">{{ __('Where did you find it?') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></legend>
                         <div class="flex flex-wrap gap-2">

@@ -50,7 +50,11 @@ it('la ficha y el formulario no piden cuenta', function () {
     $this->get(route('books.catch', $this->zbid))
         ->assertOk()
         ->assertSeeText(['¡Lo has encontrado!', 'No hace falta registrarse', '¿Tienes cuenta?', 'Contarlo sin cuenta', 'saldrás como «un invitado»'])
-        ->assertSee('name="'.GuestCaptureGuard::HONEYPOT.'"', false);
+        ->assertSee('name="'.GuestCaptureGuard::HONEYPOT.'"', false)
+        ->assertSee('name="email"', false)
+        // Ningún trozo de Blade se cuela en la página
+        ->assertDontSee('$resultado', false)
+        ->assertDontSee('$donde', false);
 })->group('critico');
 
 describe('capturar', function () {
