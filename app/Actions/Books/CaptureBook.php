@@ -22,6 +22,10 @@ use Illuminate\Validation\ValidationException;
  * Deja la entrada «capturado», con la ciudad o el punto si se cuentan. Si quien
  * captura ya lo ha dejado en otro sitio, deja también «liberado» con su punto.
  * Nunca inventa entradas: si lo tenía otro usuario, para él queda de viaje.
+ *
+ * Sin cuenta (#131), la entrada es de «un invitado» y, si se lo queda, el libro
+ * pasa a `caught`, sin poseedor. El antispam de los invitados va antes, en la web
+ * (App\Books\GuestCaptureGuard).
  */
 class CaptureBook
 {
@@ -36,7 +40,7 @@ class CaptureBook
      *
      * @throws ValidationException si ya es su poseedor
      */
-    public function capture(User $user, Book $book, array $input): JournalEntry
+    public function capture(?User $user, Book $book, array $input): JournalEntry
     {
         /** @var array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string} $data */
         $data = Validator::make($input, self::rules())->validate();
@@ -45,12 +49,13 @@ class CaptureBook
             // Como al liberar: una captura y una liberación a la vez no se pisan
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
-            if ($book->current_holder_id === $user->id) {
+            if ($user !== null && $book->current_holder_id === $user->id) {
                 throw ValidationException::withMessages(['book' => __('You already have this book on your shelf.')]);
             }
 
             $caught = $book->journalEntries()->create([
-                'user_id' => $user->id,
+                'user_id' => $user?->id,
+                'by_guest' => $user === null,
                 'type' => JournalEntryType::Caught,
                 'body' => self::text($data['comment'] ?? null),
                 ...self::foundPlace($data),
@@ -58,7 +63,7 @@ class CaptureBook
 
             $data['outcome'] === 'left'
                 ? $this->leave($user, $book, $data)
-                : $book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id]);
+                : $book->update(self::keptBy($user));
 
             return $caught;
         });
@@ -89,10 +94,11 @@ class CaptureBook
      *
      * @param  array<string, mixed>  $data
      */
-    private function leave(User $user, Book $book, array $data): void
+    private function leave(?User $user, Book $book, array $data): void
     {
         $book->journalEntries()->create([
-            'user_id' => $user->id,
+            'user_id' => $user?->id,
+            'by_guest' => $user === null,
             'type' => JournalEntryType::Released,
             'place_name' => trim((string) $data['left_place']),
             'location' => Point::makeGeodetic((float) $data['left_latitude'], (float) $data['left_longitude']),
@@ -126,5 +132,17 @@ class CaptureBook
         $text = trim((string) $text);
 
         return $text === '' ? null : $text;
+    }
+
+    /**
+     * «Me lo quedo»: a su estantería; si es un invitado, «en manos de un lector».
+     *
+     * @return array<string, mixed>
+     */
+    private static function keptBy(?User $user): array
+    {
+        return $user === null
+            ? ['status' => BookStatus::Caught, 'current_holder_id' => null]
+            : ['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id];
     }
 }

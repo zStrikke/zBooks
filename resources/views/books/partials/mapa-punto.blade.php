@@ -15,7 +15,7 @@
         'zoom' => 13,
         'teselas' => config('zbooks.map.tiles'),
         'atribucion' => config('zbooks.map.attribution'),
-        'urlBusqueda' => route('account.zone.search'),
+        'urlBusqueda' => route('places.search'),
         'textos' => [
             'sinGeolocalizacion' => __('Your browser cannot share your location. Search the place or tap the map.'),
             'geolocalizacionDenegada' => __('We could not get your location. Check the permission, or search the place or tap the map.'),

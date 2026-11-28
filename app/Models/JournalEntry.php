@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Gate;
  *
  * @property int $book_id
  * @property int|null $user_id
+ * @property bool $by_guest La escribió alguien sin cuenta (#131)
  * @property JournalEntryType $type
  * @property string|null $body Al liberar, la pista para encontrarlo
  * @property string|null $place_name
@@ -36,9 +37,13 @@ class JournalEntry extends Model
         return PublicMoment::of($this->created_at ?? now());
     }
 
-    /** Quién la escribió, como lo puede ver $viewer: «Tú» o «Un usuario» (ADR-0010) */
+    /** Quién la escribió, como lo puede ver $viewer: «Tú», «Un usuario» o «Un invitado» (ADR-0010) */
     public function authorFor(?User $viewer): string
     {
+        if ($this->by_guest) {
+            return __('A guest');
+        }
+
         return Gate::forUser($viewer)->allows('viewAuthor', $this) ? __('You') : __('A member');
     }
 
@@ -65,6 +70,7 @@ class JournalEntry extends Model
     {
         return [
             'type' => JournalEntryType::class,
+            'by_guest' => 'boolean',
             'location' => Point::class,
             'location_kind' => LocationKind::class,
         ];

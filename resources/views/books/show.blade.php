@@ -126,12 +126,12 @@
                         @foreach ($entries as $entrada)
                             <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
                                 <span class="-rotate-2 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello">{{ $entrada->moment()->label() }}</span>
-                                <span class="min-w-0 flex-1">{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-tinta-suave">· {{ $entrada->place_name }}</span>@endif
+                                <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-tinta-suave">· {{ $entrada->place_name }}</span>@endif
                                     @if ($entrada->type === App\Enums\JournalEntryType::Caught && $entrada->body)
                                         <em class="block text-tinta-suave">«{{ $entrada->body }}»</em>
                                     @endif
                                 </span>
-                                <span class="text-tinta-suave">{{ $entrada->authorFor(auth()->user()) }}</span>
+                                <span class="ml-auto text-tinta-suave sm:ml-0">{{ $entrada->authorFor(auth()->user()) }}</span>
                             </li>
                         @endforeach
                     </ol>

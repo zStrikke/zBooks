@@ -1,11 +1,15 @@
 {{--
-    Capturar un libro (#130). Diseño: docs/diseno/v0.4.0 (capturar con cuenta).
+    Capturar un libro (#130), también sin cuenta (#131). Diseño: docs/diseno/v0.4.0
+    (capturar con y sin cuenta). Sin cuenta lleva el antispam: campo trampa y tiempo mínimo.
     Dónde lo encontró es opcional: la ciudad (autocompletada) o un punto, con el aviso de
     sitios públicos. «¿Qué haces con él?»: quedárselo o decir dónde lo ha dejado (punto exacto).
 --}}
 @php
     use App\Actions\Books\CaptureBook;
     use App\Actions\Books\ReleaseBook;
+    use App\Books\GuestCaptureGuard;
+
+    $invitado = auth()->guest();
 
     $obra = $book->work;
     $zbid = $book->code()->formatted();
@@ -47,14 +51,26 @@
         <div class="flex min-w-0 flex-1 flex-col gap-5">
             <div>
                 <h1 class="text-[1.875rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{{ __('You have found it!') }}</h1>
-                <p class="mt-1.5 text-tinta-suave lg:text-lg">{{ __('Tell it in its journal so its journey goes on.') }}</p>
+                <p class="mt-1.5 text-tinta-suave lg:text-lg">{{ $invitado ? __('Tell it in its journal. No need to sign up.') : __('Tell it in its journal so its journey goes on.') }}</p>
             </div>
+
+            @if ($invitado)
+                <p class="rounded-lg bg-papel-hondo px-4 py-3">{{ __('Have you got an account?') }} <a href="{{ route('login') }}" class="font-semibold text-sello underline">{{ __('Log in now') }}</a> {{ __('and the catch will be yours.') }}</p>
+            @endif
 
             @error('book') <p role="alert" class="rounded-lg border border-error/30 bg-error/5 px-4 py-3 font-semibold text-error">{{ $message }}</p> @enderror
 
             <form method="POST" action="{{ route('books.catch.store', $zbid) }}" x-data="{ donde: @js($donde), resultado: @js($resultado) }"
-                  class="rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc]" novalidate>
+                  class="relative rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc]" novalidate>
                 @csrf
+                @if ($invitado)
+                    {{-- Antispam (#131): una persona no ve este campo; un bot lo rellena --}}
+                    <div class="absolute -left-[9999px]" aria-hidden="true">
+                        <label for="{{ GuestCaptureGuard::HONEYPOT }}">{{ __('Leave this field empty') }}</label>
+                        <input id="{{ GuestCaptureGuard::HONEYPOT }}" name="{{ GuestCaptureGuard::HONEYPOT }}" tabindex="-1" autocomplete="off">
+                    </div>
+                    <input type="hidden" name="{{ GuestCaptureGuard::STARTED }}" value="{{ GuestCaptureGuard::startedToken() }}">
+                @endif
                 <div class="border-b-2 border-ficha-raya px-5 pb-2.5 pt-4 lg:px-6">
                     <span class="font-display text-[1.0625rem] font-bold">{{ __('Catch card') }}</span>
                 </div>
@@ -124,7 +140,7 @@
                         <div class="flex flex-wrap gap-3">
                             <label class="{{ $opcion }}">
                                 <input type="radio" name="outcome" value="keep" x-model="resultado" @checked($resultado === 'keep') class="mt-1 size-5 shrink-0 accent-sello">
-                                <span><span class="block font-display font-bold">{{ __('I keep it to read it') }}</span><span class="mt-0.5 block text-sm text-tinta-suave">{{ __('It goes to your shelf. When you finish it, release it from its page.') }}</span></span>
+                                <span><span class="block font-display font-bold">{{ __('I keep it to read it') }}</span><span class="mt-0.5 block text-sm text-tinta-suave">{{ $invitado ? __('When you finish it, leave it in a public place and come back to tell it here.') : __('It goes to your shelf. When you finish it, release it from its page.') }}</span></span>
                             </label>
                             <label class="{{ $opcion }}">
                                 <input type="radio" name="outcome" value="left" x-model="resultado" @checked($resultado === 'left') class="mt-1 size-5 shrink-0 accent-sello">
@@ -145,8 +161,8 @@
                     </fieldset>
 
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                        <button type="submit" class="min-h-[3.25rem] rounded-lg bg-sello px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro">{{ __('Catch the book') }}</button>
-                        <p class="text-sm text-tinta-suave">{{ __('In its journal you will appear as «a member».') }}</p>
+                        <button type="submit" class="min-h-[3.25rem] rounded-lg bg-sello px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro">{{ $invitado ? __('Tell it without an account') : __('Catch the book') }}</button>
+                        <p class="text-sm text-tinta-suave">{{ $invitado ? __('In its journal you will appear as «a guest».') : __('In its journal you will appear as «a member».') }}</p>
                     </div>
                 </div>
             </form>

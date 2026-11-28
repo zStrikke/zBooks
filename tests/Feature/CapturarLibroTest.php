@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
 
 /*
-| Capturar un libro con cuenta (#130): en cualquier estado menos si ya lo tengo
+| Capturar un libro con cuenta (#130): en cualquier estado menos si ya lo tengo.
+| Sin cuenta: CapturarSinCuentaTest (#131)
 */
 
 beforeEach(function () {
@@ -33,11 +34,6 @@ function capturar(User $user, array $datos = []): TestResponse
 }
 
 describe('acceso', function () {
-    it('pide iniciar sesión y el email verificado (sin cuenta llega con la #131)', function () {
-        $this->get(route('books.catch', $this->zbid))->assertRedirect('/login');
-        $this->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep'])->assertRedirect('/login');
-    })->group('critico');
-
     it('la ficha invita a capturarlo y el formulario pregunta dónde y qué haces con él', function () {
         $this->actingAs($this->marcos)->get('/b/'.$this->zbid)->assertSee(route('books.catch', $this->zbid), false);
 
