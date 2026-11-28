@@ -54,9 +54,7 @@ class CaptureBook
             // Como al liberar: una captura y una liberación a la vez no se pisan
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
-            if ($user !== null && $book->current_holder_id === $user->id) {
-                throw ValidationException::withMessages(['book' => __('You already have this book on your shelf.')]);
-            }
+            self::ensureNotHolder($user, $book);
 
             $previousHolder = $book->current_holder_id;
             $caught = $book->journalEntries()->create([
@@ -164,5 +162,13 @@ class CaptureBook
         return $user === null
             ? ['status' => BookStatus::Caught, 'current_holder_id' => null]
             : ['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id];
+    }
+
+    /** Nadie captura un libro que ya tiene */
+    private static function ensureNotHolder(?User $user, Book $book): void
+    {
+        if ($user !== null && $book->current_holder_id === $user->id) {
+            throw ValidationException::withMessages(['book' => __('You already have this book on your shelf.')]);
+        }
     }
 }

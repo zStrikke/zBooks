@@ -9,6 +9,7 @@ use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -19,6 +20,8 @@ use Illuminate\Support\Facades\Gate;
  * @property int $book_id
  * @property int|null $user_id
  * @property bool $by_guest La escribió alguien sin cuenta (#131)
+ * @property string|null $claim_token_hash Para reclamarla con el enlace del email (#132)
+ * @property Carbon|null $claim_expires_at
  * @property JournalEntryType $type
  * @property string|null $body Al liberar, la pista para encontrarlo
  * @property string|null $place_name
@@ -30,6 +33,9 @@ class JournalEntry extends Model
     use SoftDeletes;
 
     protected $guarded = ['id'];
+
+    /** El token para reclamarla nunca sale del servidor */
+    protected $hidden = ['claim_token_hash'];
 
     /** Cuándo pasó, como se puede enseñar en público: fecha y franja (ADR-0010) */
     public function moment(): PublicMoment
@@ -71,6 +77,7 @@ class JournalEntry extends Model
         return [
             'type' => JournalEntryType::class,
             'by_guest' => 'boolean',
+            'claim_expires_at' => 'datetime',
             'location' => Point::class,
             'location_kind' => LocationKind::class,
         ];

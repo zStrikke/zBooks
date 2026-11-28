@@ -63,6 +63,12 @@
                 @else
                     <p class="lg:text-lg">{{ __('Its page already says where you left it, so the next reader can go and find it.') }}</p>
                 @endif
+                @if ($guest && session('claim_sent'))
+                    <p role="status" class="flex gap-2.5 rounded-lg bg-papel-hondo px-4 py-3 text-[0.95rem] leading-normal">
+                        <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#1e7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        <span>{{ __('We have sent you a link to keep this catch if you create an account. It works once and expires in :days days. Your email has not been kept.', ['days' => App\Books\ClaimLinks::DAYS]) }}</span>
+                    </p>
+                @endif
                 @if ($guest)
                     <section aria-labelledby="cuenta" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cartulina-borde bg-[#fbf6e8] p-5">
                         <h3 id="cuenta" class="text-xl font-extrabold">{{ __('Fancy releasing yours?') }}</h3>
