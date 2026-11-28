@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Books\RegisterBook;
+use App\Actions\Books\UpdateBook;
 use App\Books\Zbid;
 use App\Models\Book;
 use App\Models\User;
@@ -19,6 +20,8 @@ use Illuminate\View\View;
 class BookController extends Controller
 {
     public const REGISTERED = 'book-registered';
+
+    public const UPDATED = 'book-updated';
 
     public function index(Request $request): View
     {
@@ -71,6 +74,25 @@ class BookController extends Controller
         abort_unless($codigo !== null && Book::zbidTaken($codigo->value), 404);
 
         return to_route('books.show', $codigo->formatted());
+    }
+
+    /** Corregir los datos (#110): solo su poseedor */
+    public function edit(Request $request, string $zbid): View
+    {
+        $book = $this->find($zbid);
+        abort_unless($this->user($request)->can('manage', $book), 404);
+
+        return view('books.edit', ['book' => $book, 'languages' => Work::languageNames()]);
+    }
+
+    public function update(Request $request, string $zbid, UpdateBook $updater): RedirectResponse
+    {
+        $book = $this->find($zbid);
+        abort_unless($this->user($request)->can('manage', $book), 404);
+
+        $updater->update($book, $request->only(['title', 'author', 'language', 'condition', 'note']));
+
+        return to_route('books.show', $book->code()->formatted())->with('status', self::UPDATED);
     }
 
     /** Etiqueta para imprimir (#32, ADR-0016): solo para su poseedor */

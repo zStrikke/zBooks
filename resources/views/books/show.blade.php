@@ -9,6 +9,7 @@
     $obra = $book->work;
     $zbid = $book->code()->formatted();
     $recienRegistrado = $isHolder && session('status') === BookController::REGISTERED;
+    $recienCorregido = $isHolder && session('status') === BookController::UPDATED;
     $estado = $isHolder ? $book->status->label() : $book->status->publicLabel();
     $dt = 'font-display text-[0.8125rem] font-semibold text-tinta-suave';
     $sello = '-rotate-3 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello';
@@ -18,6 +19,10 @@
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
         @if ($isHolder)
             <p class="mb-4 font-display text-[0.95rem] text-tinta-suave"><a href="{{ route('books.index') }}" class="text-sello underline">{{ __('My books') }}</a> <span aria-hidden="true">›</span> {{ $obra->title }}</p>
+        @endif
+
+        @if ($recienCorregido)
+            <p role="status" class="mb-6 rounded-lg border border-ruta/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-ruta">✓ {{ __('Details corrected.') }}</p>
         @endif
 
         @if ($recienRegistrado)
@@ -112,7 +117,7 @@
                 @if ($isHolder)
                     <div class="flex flex-wrap items-center gap-4">
                         <button type="button" disabled class="min-h-12 rounded-lg border-2 border-dashed border-[#9aa3ae] px-5 font-display font-bold text-tinta-suave">{{ __('Release') }} <span class="font-mono text-xs font-medium">v0.4.0</span></button>
-                        <button type="button" disabled class="min-h-12 rounded-lg border-2 border-dashed border-[#9aa3ae] px-5 font-display font-bold text-tinta-suave">{{ __('Correct its details') }} <span class="font-mono text-xs font-medium">{{ __('soon') }}</span></button>
+                        <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg border-2 border-tinta px-5 font-display font-bold hover:bg-white">{{ __('Correct its details') }}</a>
                         <p class="text-tinta-suave">{{ __('When you release it, its journey will start here.') }}</p>
                     </div>
                 @else

@@ -1,10 +1,8 @@
 {{-- Registrar un libro (#108). Diseño: docs/diseno/v0.3.0 (registrar libro) --}}
 @php
     use App\Enums\BookCondition;
-    use App\Models\Book;
 
     $campo = 'h-12 w-full rounded-lg border-2 border-linea-fuerte bg-white px-3.5 font-display text-[1.0625rem] focus:border-sello focus:outline-none';
-    $condicion = old('condition', BookCondition::Good->value);
 @endphp
 
 <x-layouts::app :title="__('Register a book')">
@@ -45,56 +43,7 @@
                         @error('isbn') <p id="isbn-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 
-                    <div class="flex flex-col gap-1.5">
-                        <label for="title" class="text-[0.95rem] font-semibold">{{ __('Title') }}</label>
-                        <input id="title" name="title" type="text" required maxlength="255" value="{{ old('title') }}"
-                               @error('title') aria-invalid="true" aria-describedby="title-error" @enderror class="{{ $campo }}">
-                        @error('title') <p id="title-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div class="flex flex-col gap-1.5">
-                        <label for="author" class="text-[0.95rem] font-semibold">{{ __('Author') }}</label>
-                        <input id="author" name="author" type="text" required maxlength="255" value="{{ old('author') }}"
-                               @error('author') aria-invalid="true" aria-describedby="author-error" @enderror class="{{ $campo }}">
-                        @error('author') <p id="author-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div class="flex flex-col gap-1.5 lg:max-w-[16rem]">
-                        <label for="language" class="text-[0.95rem] font-semibold">{{ __('Language') }}</label>
-                        <select id="language" name="language" class="{{ $campo }}">
-                            @foreach ($languages as $codigo => $nombre)
-                                <option value="{{ $codigo }}" @selected(old('language', 'es') === $codigo)>{{ $nombre }}</option>
-                            @endforeach
-                            <option value="" @selected(old('language', 'es') === '')>{{ __('Other') }}</option>
-                        </select>
-                        @error('language') <p class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
-                    </div>
-
-                    <fieldset>
-                        <legend class="mb-2 font-display text-[0.95rem] font-semibold">{{ __('Condition') }}</legend>
-                        <div class="flex flex-wrap gap-2.5">
-                            @foreach (BookCondition::cases() as $caso)
-                                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-linea-fuerte bg-white px-4 text-[0.95rem] font-semibold has-checked:border-sello has-checked:bg-[#ece9f8] has-checked:text-sello-oscuro has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sello">
-                                    <input type="radio" name="condition" value="{{ $caso->value }}" @checked($condicion === $caso->value) class="accent-sello">
-                                    {{ $caso->label() }}
-                                </label>
-                            @endforeach
-                        </div>
-                        @error('condition') <p class="mt-1.5 text-sm font-semibold text-error">{{ $message }}</p> @enderror
-                    </fieldset>
-
-                    <div x-data="{ nota: @js((string) old('note', '')) }" class="flex flex-col gap-1.5">
-                        <label for="note" class="text-[0.95rem] font-semibold">{{ __('Note') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></label>
-                        <textarea id="note" name="note" rows="2" maxlength="{{ Book::NOTE_MAX }}" x-model="nota"
-                                  placeholder="{{ __('Why you liked it, who you would recommend it to…') }}"
-                                  aria-describedby="note-ayuda @error('note') note-error @enderror"
-                                  class="w-full resize-none rounded-lg border-2 border-linea-fuerte bg-white px-3.5 py-3 font-serif leading-normal focus:border-sello focus:outline-none">{{ old('note') }}</textarea>
-                        <p id="note-ayuda" class="flex justify-between gap-3 text-sm text-tinta-suave">
-                            <span>{{ __('Whoever finds it will see it. Do not include personal details.') }}</span>
-                            <span class="font-mono text-[0.8125rem]" aria-hidden="true"><span x-text="nota.length">{{ mb_strlen((string) old('note', '')) }}</span>/{{ Book::NOTE_MAX }}</span>
-                        </p>
-                        @error('note') <p id="note-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
-                    </div>
+                    @include('books.partials.campos', ['valores' => ['title' => '', 'author' => '', 'language' => 'es', 'condition' => BookCondition::Good->value, 'note' => '']])
 
                     <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
                         <button type="submit" class="min-h-12 rounded-lg bg-sello px-6 font-display text-base font-bold text-white hover:bg-sello-oscuro">{{ __('Register and get its ZBID') }}</button>
