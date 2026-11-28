@@ -3,7 +3,7 @@
     (capturar con y sin cuenta). Sin cuenta lleva el antispam: campo trampa y tiempo mínimo.
     Primero «¿Qué haces con él?» y después un solo «dónde» (#145): si se lo queda, dónde lo
     encontró (opcional: ciudad, punto o nada); si ya lo ha dejado, dónde (punto exacto y
-    obligatorio), y dónde lo encontró pasa a un desplegable opcional.
+    obligatorio). Contar además dónde lo encontró al dejarlo queda para más adelante.
 --}}
 @php
     use App\Actions\Books\CaptureBook;
@@ -61,8 +61,8 @@
 
             @error('book') <p role="alert" class="rounded-lg border border-error/30 bg-error/5 px-4 py-3 font-semibold text-error">{{ $message }}</p> @enderror
 
-            <form method="POST" action="{{ route('books.catch.store', $zbid) }}" x-data="{ donde: @js($donde), resultado: @js($resultado), verEncontrado: @js($resultado === 'left' && $donde !== 'none') }"
-                  x-init="$watch('resultado', (r) => { if (r === 'left' && ! verEncontrado) donde = 'none' })"
+            <form method="POST" action="{{ route('books.catch.store', $zbid) }}" x-data="{ donde: @js($donde), resultado: @js($resultado) }"
+                  x-init="$watch('resultado', (r) => { if (r === 'left') donde = 'none' })"
                   class="relative rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc]" novalidate>
                 @csrf
                 @if ($invitado)
@@ -113,10 +113,8 @@
                         </section>
                     </template>
 
-                    {{-- Dónde lo encontró: con «me lo quedo», a la vista; con «ya lo he dejado», en un desplegable (#145) --}}
-                    <button type="button" x-show="resultado === 'left' && ! verEncontrado" x-cloak @click="verEncontrado = true"
-                            class="self-start font-display text-[0.95rem] font-semibold text-sello underline">{{ __('And where did you find it? (optional)') }}</button>
-                    <div x-show="resultado === 'keep' || verEncontrado" @style(['display: none' => $resultado === 'left' && $donde === 'none'])>
+                    {{-- Dónde lo encontró: solo con «me lo quedo» (#145). Contarlo también al dejarlo: #147 --}}
+                    <div x-show="resultado === 'keep'" @style(['display: none' => $resultado === 'left'])> $resultado === 'left' && $donde === 'none'])>
                     <fieldset class="flex flex-col gap-3">
                         <legend class="mb-2 font-display text-[0.95rem] font-bold">{{ __('Where did you find it?') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></legend>
                         <div class="flex flex-wrap gap-2">

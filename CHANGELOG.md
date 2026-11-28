@@ -18,7 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Changed
 - Versión `0.4.0-dev` y refinamiento de la v0.4.0: liberar y capturar (#135).
-- Capturar: primero «¿Qué haces con él?» y después un solo «dónde». Si me lo quedo, dónde lo encontré (opcional); si ya lo he dejado, dónde (punto obligatorio, «marca el sitio exacto o lo más aproximado que puedas»), y dónde lo encontré pasa a un desplegable opcional (#145).
+- Capturar: primero «¿Qué haces con él?» y después un solo «dónde». Si me lo quedo, dónde lo encontré (opcional); si ya lo he dejado, solo dónde (punto obligatorio, «marca el sitio exacto o lo más aproximado que puedas») (#145, #148). Contar también dónde lo encontré al dejarlo, al backlog (#147).
 - En el diario, en móvil, la fecha y quién van en una línea y lo que pasó debajo: no se pisan (#131).
 - En la ficha pública, el estado liberado se lee «Liberado, esperando lector» y el capturado, «En manos de un lector» (#129).
 

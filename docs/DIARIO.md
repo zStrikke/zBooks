@@ -1495,3 +1495,4 @@ Fin de la primera tanda: revisión del PO. Después, la segunda: #131 capturar s
 
 ### Pendiente
 - Las maquetas de captura del lienzo siguen con el orden antiguo.
+- **Ajuste (#148):** con «ya lo he dejado» ya no se pregunta dónde lo encontró. Tenía sentido para el viaje, pero complicaba el formulario. Al backlog (#147); el servidor ya lo acepta, falta la pantalla.
