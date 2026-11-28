@@ -1,7 +1,7 @@
 {{--
     Registrar un libro (#108). Diseño: docs/diseno/v0.3.0 (registrar libro).
-    «Buscar datos» (#111) rellena la ficha desde zBooks (si la obra ya existe, manda ella:
-    ADR-0017) o desde Open Library. Sin JavaScript, el formulario funciona igual.
+    «Buscar datos» (#111) rellena la ficha desde zBooks (si la obra ya existe) o desde Open
+    Library, y la bloquea: el ISBN manda (ADR-0017). Sin JavaScript, el formulario funciona igual.
 --}}
 @php
     use App\Enums\BookCondition;
@@ -23,7 +23,7 @@
                 rellenado: false,
                 mensajes: @js([
                     'zbooks' => __('This book is already on zBooks: we will use its details, which are the same for every copy.'),
-                    'found' => __('Found on Open Library. Check the details before registering it.'),
+                    'found' => __('Found on Open Library: we will use its details.'),
                     'not_found' => __('Open Library does not have this ISBN: fill in the details by hand.'),
                     'unavailable' => __('Open Library is not answering right now: fill in the details by hand.'),
                 ]),
@@ -37,7 +37,7 @@
                         const datos = await r.json();
                         this.estado = datos.status;
                         this.mensaje = datos.message ?? this.mensajes[datos.status] ?? '';
-                        if (datos.work) { this.rellenar(datos.work, datos.status === 'zbooks'); }
+                        if (datos.work) { this.rellenar(datos.work, true); }
                     } catch (e) {
                         this.estado = 'unavailable';
                         this.mensaje = this.mensajes.unavailable;

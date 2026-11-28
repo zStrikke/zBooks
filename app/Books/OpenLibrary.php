@@ -80,8 +80,8 @@ class OpenLibrary
         $portada = data_get($detalles, 'covers.0');
 
         return [
-            'title' => trim((string) $detalles['title']),
-            'author' => $autores ? implode(', ', $autores) : trim((string) ($detalles['by_statement'] ?? '')),
+            'title' => TextCase::title((string) $detalles['title']),
+            'author' => implode(', ', array_map(TextCase::author(...), $autores ?: [(string) ($detalles['by_statement'] ?? '')])),
             'language' => self::LANGUAGES[$idioma] ?? null,
             'cover_url' => is_int($portada) && $portada > 0 ? "https://covers.openlibrary.org/b/id/{$portada}-M.jpg" : null,
         ];

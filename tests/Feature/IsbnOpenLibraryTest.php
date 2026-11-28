@@ -49,6 +49,15 @@ describe('cliente de Open Library', function () {
         expect((new OpenLibrary)->lookup(ISBN_SOMBRA))->toMatchArray(['author' => 'Neil Gaiman, Terry Pratchett', 'language' => null, 'cover_url' => null]);
     });
 
+    it('arregla las mayúsculas de títulos y autores que vienen todo en minúsculas', function () {
+        Http::fake(['openlibrary.org/*' => Http::response(respuestaOpenLibrary([
+            'title' => 'cien años de soledad',
+            'authors' => [['name' => 'gabriel garcía márquez']],
+        ]))]);
+
+        expect((new OpenLibrary)->lookup(ISBN_SOMBRA))->toMatchArray(['title' => 'Cien años de soledad', 'author' => 'Gabriel García Márquez']);
+    });
+
     it('si no lo tiene, devuelve false; si no responde, null', function () {
         Http::fake(['openlibrary.org/*' => Http::sequence()->push([])->push('', 503)]);
 
@@ -125,6 +134,14 @@ describe('registrar con ISBN', function () {
 
         expect(Work::sole()->cover_url)->toBe('https://covers.openlibrary.org/b/id/12345-M.jpg');
     });
+
+    it('si Open Library lo tiene, sus datos mandan sobre lo escrito (ADR-0017)', function () {
+        Http::fake(['openlibrary.org/*' => Http::response(respuestaOpenLibrary(['languages' => []]))]);
+
+        $this->actingAs($this->user)->post('/books', ['isbn' => ISBN_SOMBRA, 'title' => 'Otro título', 'author' => 'Otra persona', 'language' => 'ca']);
+
+        expect(Work::sole()->only(['title', 'author', 'language']))->toBe(['title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón', 'language' => 'ca']);
+    })->group('critico');
 
     it('si Open Library no responde, se registra igual, sin portada', function () {
         Http::fake(['openlibrary.org/*' => Http::response('', 503)]);

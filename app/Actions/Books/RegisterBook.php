@@ -70,9 +70,9 @@ class RegisterBook
     }
 
     /**
-     * Con ISBN, la obra se reutiliza si ya existe: sus datos mandan (ADR-0017). Si es
-     * nueva, guarda la portada de Open Library (#111). Sin ISBN, cada ejemplar tiene
-     * su propia obra.
+     * El ISBN manda (ADR-0017): con ISBN, la obra se reutiliza si ya existe; si es
+     * nueva y Open Library la tiene, sus datos y su portada mandan sobre lo escrito
+     * (#111). Sin ISBN, o si Open Library no la tiene, valen los datos escritos.
      *
      * @param  array{isbn?: string|null, title: string, author: string, language?: string|null}  $data
      */
@@ -96,6 +96,6 @@ class RegisterBook
 
         $openLibrary = $this->openLibrary->lookup($isbn);
 
-        return Work::create([...$datos, 'isbn' => $isbn, 'cover_url' => is_array($openLibrary) ? $openLibrary['cover_url'] : null]);
+        return Work::create([...$datos, ...array_filter(is_array($openLibrary) ? $openLibrary : []), 'isbn' => $isbn]);
     }
 }

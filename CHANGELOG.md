@@ -8,7 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Los ejemplos de código de la portada, el registro y el login usan el formato nuevo (`7K3M-Q9TD` en lugar de `ZB-4K7Q-92XM`) (#107).
 
 ### Added
-- «Buscar datos» al registrar un libro: con el ISBN, rellena título, autor e idioma. Si la obra ya está en zBooks, usa sus datos y los bloquea (ADR-0017); si no, los trae de Open Library (desde el servidor, con caché de 7 días, 4 s de espera y User-Agent propio) y se pueden revisar antes de guardar. Es opcional: sin JavaScript, sin ISBN o si Open Library no responde, se registra a mano (#111).
+- «Buscar datos» al registrar un libro: con el ISBN, rellena título, autor e idioma desde zBooks, si la obra ya existe, o desde Open Library (desde el servidor, con caché de 7 días, 4 s de espera y User-Agent propio), y los bloquea: el ISBN manda (ADR-0017), también en el servidor. Arregla las mayúsculas de lo que viene todo en minúsculas o en mayúsculas: el título, solo la primera letra; los autores, cada nombre. Es opcional: sin JavaScript, sin ISBN o si Open Library no lo tiene o no responde, se registra a mano (#111).
 - Portada de Open Library en la obra, visible en la ficha y en Mis libros; sin portada, la tapa de tela (#111).
 
 ### Changed

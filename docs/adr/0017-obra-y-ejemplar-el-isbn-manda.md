@@ -36,6 +36,10 @@ Motivos del PO: el ISBN es la fuente de la verdad, y dejar libertad en el títul
 - Un error en una obra con ISBN no se puede arreglar desde la web hasta que haya moderación (v0.6.0).
 - Si alguien escribe mal el ISBN, su ejemplar queda unido a otra obra. Para eso hará falta poder cambiar el ISBN de un ejemplar (backlog).
 
+## Revisiones
+
+- **2026-11-28 (#111):** lo que llega de Open Library al registrar una obra nueva con ISBN también manda: se bloquea en el formulario, y el servidor guarda los datos de Open Library aunque se envíe otra cosa. Solo si Open Library no tiene el ISBN, o no responde, valen los datos escritos.
+
 ## Referencias
 
 - Issue #110 · #111 · diagrama 06 · `App\Actions\Books\UpdateBook`
