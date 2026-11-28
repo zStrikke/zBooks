@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Privacidad del ciclo (ADR-0010): las fechas públicas del diario y de «Dónde está» van con la franja del día («28 nov. 2026 · tarde»), nunca la hora, y pasados 30 días solo la fecha. Quien escribió una entrada se ve como «Tú»; los demás, como «Un usuario». La regla vive en `PublicMoment` y `JournalEntryPolicy` (#33).
 
 ### Changed
+- Un test crítico recorre el ciclo entero (registrar, liberar, capturar sin cuenta, reclamar, liberar y capturar dejándolo), con avisos, privacidad y perfiles; y las maquetas de la v0.4.0 están al día con lo programado (#151).
 - Versión `0.4.0-dev` y refinamiento de la v0.4.0: liberar y capturar (#135).
 - Capturar: primero «¿Qué haces con él?» y después un solo «dónde». Si me lo quedo, dónde lo encontré (opcional); si ya lo he dejado, solo dónde (punto obligatorio, «marca el sitio exacto o lo más aproximado que puedas») (#145, #148). Contar también dónde lo encontré al dejarlo, al backlog (#147).
 - En el diario, en móvil, la fecha y quién van en una línea y lo que pasó debajo: no se pisan (#131).
