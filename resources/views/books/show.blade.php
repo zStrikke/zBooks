@@ -126,8 +126,12 @@
                         @foreach ($entries as $entrada)
                             <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
                                 <span class="-rotate-2 whitespace-nowrap rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello">{{ $entrada->moment()->label() }}</span>
-                                <span>{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-tinta-suave">· {{ $entrada->place_name }}</span>@endif</span>
-                                <span class="ml-auto text-tinta-suave">{{ $entrada->authorFor(auth()->user()) }}</span>
+                                <span class="min-w-0 flex-1">{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-tinta-suave">· {{ $entrada->place_name }}</span>@endif
+                                    @if ($entrada->type === App\Enums\JournalEntryType::Caught && $entrada->body)
+                                        <em class="block text-tinta-suave">«{{ $entrada->body }}»</em>
+                                    @endif
+                                </span>
+                                <span class="text-tinta-suave">{{ $entrada->authorFor(auth()->user()) }}</span>
                             </li>
                         @endforeach
                     </ol>
@@ -143,9 +147,9 @@
                     <section aria-labelledby="encontrado" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cartulina-borde bg-[#fbf6e8] p-5 lg:flex-row lg:items-center lg:justify-between">
                         <div>
                             <h2 id="encontrado" class="text-xl font-extrabold">{{ __('Have you got it in your hands?') }}</h2>
-                            <p class="mt-1.5">{{ __('Very soon you will be able to tell here where you found it, even without an account.') }}</p>
+                            <p class="mt-1.5">{{ __('Tell where you found it so its journey goes on.') }}</p>
                         </div>
-                        <button type="button" disabled class="min-h-[3.25rem] shrink-0 rounded-lg border-2 border-dashed border-[#9aa3ae] px-5 font-display text-[1.0625rem] font-bold text-tinta-suave">{{ __('I have found it') }} <span class="font-mono text-xs font-medium">v0.4.0</span></button>
+                        <a href="{{ route('books.catch', $zbid) }}" class="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center rounded-lg bg-sello px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro">{{ __('I have found it') }}</a>
                     </section>
                 @endif
 

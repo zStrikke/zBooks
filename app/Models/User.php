@@ -77,7 +77,8 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * «De viaje» en Mis libros (#129): los que registré o liberé y ya no tengo.
+     * «De viaje» en Mis libros (#129): los que registré, liberé o tuve y ya no
+     * tengo. Si alguien captura uno que estaba en mi estantería, aquí sigue (#130).
      *
      * @return Builder<Book>
      */
@@ -89,7 +90,8 @@ class User extends Authenticatable implements MustVerifyEmail
                 ->orWhere('current_holder_id', '!=', $this->id))
             ->where(fn (Builder $q) => $q->where('registered_by', $this->id)->orWhereHas(
                 'journalEntries',
-                fn (Builder $e) => $e->where('user_id', $this->id)->where('type', JournalEntryType::Released),
+                fn (Builder $e) => $e->where('user_id', $this->id)
+                    ->whereIn('type', [JournalEntryType::Released, JournalEntryType::Caught]),
             ));
     }
 

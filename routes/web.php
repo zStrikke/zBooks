@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\IsbnLookupController;
 use App\Http\Controllers\LegalController;
+use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ZoneController;
 use App\Models\Book;
@@ -62,7 +63,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
 });
 
-// Libros (#108, #109) y liberar (#129)
+// Libros (#108, #109), liberar (#129) y capturar (#130)
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
@@ -77,8 +78,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->where('zbid', '[0-9A-Za-z -]{8,12}')
         ->middleware('throttle:30,1')
         ->name('books.release.store');
+    Route::get('/b/{zbid}/catch', [BookController::class, 'catchForm'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->name('books.catch');
+    Route::post('/b/{zbid}/catch', [BookController::class, 'capture'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->middleware('throttle:10,1')
+        ->name('books.catch.store');
+    Route::get('/b/{zbid}/caught', [BookController::class, 'caught'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->name('books.caught');
     Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
 });
+
+// Ciudades para «¿Dónde lo encontraste?» (#130). Pública: también capturan los invitados (#131)
+Route::get('/places/cities', [PlaceController::class, 'cities'])->middleware('throttle:30,1')->name('places.cities');
 
 // URL corta del QR de la etiqueta (#32): lleva a la ficha
 Route::get('/c/{zbid}', [BookController::class, 'short'])
