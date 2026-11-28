@@ -41,7 +41,7 @@ describe('guardar', function () {
         // Distancia real en PostGIS entre lo guardado y la casa: más de 0 y menos de media celda
         $metros = DB::scalar('SELECT ST_Distance(location, ST_MakePoint(?, ?)::geography) FROM user_zones', [2.15667, 41.40312]);
         expect($metros)->toBeGreaterThan(0)->toBeLessThan(180);
-    });
+    })->group('critico');
 
     it('al mudarse, la zona nueva sustituye a la anterior', function () {
         guardarZona([]);
@@ -79,7 +79,7 @@ describe('guardar', function () {
         $this->actingAs(User::factory()->unverified()->create())
             ->put('/account/zone', [...$this->casa, 'radius_m' => 2500, 'source' => 'map'])
             ->assertRedirect(route('verification.notice'));
-    });
+    })->group('critico');
 });
 
 describe('interruptor', function () {
@@ -134,7 +134,7 @@ describe('base de datos', function () {
         $fila();
 
         expect($fila)->toThrow(QueryException::class);
-    });
+    })->group('critico');
 
     it('no admite un radio fuera de 0,5–25 km o de los pasos de 500 m, ni una zona de radio sin punto', function (array $columnas) {
         expect(fn () => DB::table('user_zones')->insert([
@@ -158,7 +158,7 @@ describe('privacidad', function () {
             ->assertDontSee((string) $zona->location->getLatitude())
             ->assertDontSee((string) $zona->location->getLongitude())
             ->assertDontSee('41.40312');
-    });
+    })->group('critico');
 
     it('Mi cuenta solo enseña el punto redondeado', function () {
         guardarZona([]);
@@ -167,7 +167,7 @@ describe('privacidad', function () {
             ->assertOk()
             ->assertSee((string) $this->user->homeZone->location->getLatitude())
             ->assertDontSee('41.40312');
-    });
+    })->group('critico');
 });
 
 describe('buscador de direcciones', function () {
@@ -204,7 +204,7 @@ describe('buscador de direcciones', function () {
         $this->actingAs($this->user)->getJson('/account/zone/search?q=Sants')
             ->assertStatus(429)
             ->assertJson(['message' => 'Demasiadas búsquedas. Prueba de nuevo en un momento.']);
-    });
+    })->group('critico');
 
     it('con menos de 3 letras no busca, y si Nominatim falla devuelve una lista vacía', function () {
         Http::fake(['nominatim.openstreetmap.org/*' => Http::response('error', 500)]);

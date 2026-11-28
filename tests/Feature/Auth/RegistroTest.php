@@ -77,7 +77,7 @@ it('el email lleva un enlace firmado que caduca en 60 minutos', function () {
     expect($mail->actionUrl)->toContain('/email/verify/'.$user->id.'/')
         ->toContain('expires='.now()->addMinutes(60)->getTimestamp())
         ->toContain('signature=');
-});
+})->group('critico');
 
 it('guarda el email en minúsculas', function () {
     registrar(['email' => 'ZStrikke@Example.COM']);
@@ -111,25 +111,25 @@ it('el username es único sin distinguir mayúsculas', function () {
 
     registrar(['username' => 'ZSTRIKKE', 'email' => 'otro@example.com'])
         ->assertSessionHasErrors(['username' => 'Ese nombre de usuario ya está en uso.']);
-});
+})->group('critico');
 
 it('la base de datos tampoco admite el mismo username con otras mayúsculas', function () {
     User::factory()->create(['username' => 'zStrikke']);
 
     expect(fn () => User::factory()->create(['username' => 'zstrikke']))
         ->toThrow(UniqueConstraintViolationException::class);
-});
+})->group('critico');
 
 it('el email es único', function () {
     User::factory()->create(['email' => 'zstrikke@example.com']);
 
     registrar(['email' => 'ZStrikke@example.com'])->assertSessionHasErrors('email');
-});
+})->group('critico');
 
 it('no admite nombres reservados', function (string $username) {
     registrar(['username' => $username])
         ->assertSessionHasErrors(['username' => 'Ese nombre de usuario está reservado. Elige otro.']);
-})->with(['admin', 'ADMIN', 'zBooks', 'api', 'soporte']);
+})->group('critico')->with(['admin', 'ADMIN', 'zBooks', 'api', 'soporte']);
 
 it('muestra los errores en español y conserva lo escrito, salvo la contraseña', function () {
     // assertSessionHasErrors() vacía la sesión: se comprueba al volver al formulario
@@ -153,7 +153,7 @@ it('en producción rechaza contraseñas filtradas', function () {
     )]);
 
     registrar(['password' => 'password1234'])->assertSessionHasErrors('password');
-});
+})->group('critico');
 
 it('un usuario con sesión iniciada no ve el registro', function () {
     $this->actingAs(User::factory()->create())

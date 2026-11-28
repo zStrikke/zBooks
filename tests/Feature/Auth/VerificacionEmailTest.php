@@ -67,7 +67,7 @@ it('reenvía como mucho un email por minuto, sin página de error', function () 
     $this->travel(61)->seconds();
     $this->post('/email/verification-notification');
     Notification::assertSentToTimes($user, VerifyEmailNotification::class, 2);
-});
+})->group('critico');
 
 it('la cuenta atrás del aviso es el límite real del servidor', function () {
     $user = User::factory()->unverified()->create();
@@ -112,14 +112,14 @@ it('un enlace caducado no verifica', function () {
 
     $this->actingAs($user)->get($enlace)->assertForbidden();
     expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
-});
+})->group('critico');
 
 it('un enlace manipulado no verifica', function () {
     $user = User::factory()->unverified()->create();
 
     $this->actingAs($user)->get(enlaceDeVerificacion($user).'x')->assertForbidden();
     expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
-});
+})->group('critico');
 
 it('sin verificar se navega, pero las rutas que escriben llevan al aviso', function () {
     Route::middleware(['web', 'auth', 'verified'])->post('/_prueba-escritura', fn () => 'ok');
@@ -133,4 +133,4 @@ it('sin verificar se navega, pero las rutas que escriben llevan al aviso', funct
 
     $user->markEmailAsVerified();
     $this->post('/_prueba-escritura')->assertOk();
-});
+})->group('critico');

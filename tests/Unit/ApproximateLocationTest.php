@@ -20,7 +20,7 @@ it('mueve el punto, pero nunca más de media celda de la rejilla (~177 m)', func
     [$rLat, $rLon] = ApproximateLocation::round($lat, $lon);
 
     expect(metrosEntre($lat, $lon, $rLat, $rLon))->toBeLessThan(180);
-})->with([
+})->group('critico')->with([
     'Gràcia' => [41.40312, 2.15667],
     'Madrid' => [40.41678, -3.70379],
     'Quito, en el ecuador' => [-0.18065, -78.46784],
@@ -31,7 +31,7 @@ it('dos casas de la misma calle caen en el mismo punto', function () {
     // Dos portales a unos 20 m, dentro de la misma celda de 250 m
     expect(ApproximateLocation::round(41.403210, 2.156700))
         ->toBe(ApproximateLocation::round(41.403350, 2.156850));
-});
+})->group('critico');
 
 it('redondear un punto ya redondeado no lo cambia', function () {
     $una = ApproximateLocation::round(41.40312, 2.15667);
