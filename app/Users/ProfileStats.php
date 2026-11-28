@@ -2,14 +2,16 @@
 
 namespace App\Users;
 
+use App\Enums\JournalEntryType;
 use App\Models\Book;
+use App\Models\JournalEntry;
 use App\Models\User;
 
 /**
  * Cifras del perfil (#16). Solo números, nunca qué libros (ADR-0010).
  *
- * Registrados cuenta desde la #109; liberados y capturados llegan con la v0.4.0
- * (#21): hasta entonces son 0, que es su valor real.
+ * Registrados cuenta desde la #109 y liberados desde la #129; capturados llega
+ * con la #130: hasta entonces es 0, que es su valor real.
  */
 readonly class ProfileStats
 {
@@ -23,6 +25,11 @@ readonly class ProfileStats
     {
         $registered = Book::withTrashed()->where('registered_by', $user->id)->count();
 
-        return new self(registered: $registered, released: 0, caught: 0);
+        $released = JournalEntry::query()
+            ->where('user_id', $user->id)
+            ->where('type', JournalEntryType::Released)
+            ->count();
+
+        return new self(registered: $registered, released: $released, caught: 0);
     }
 }

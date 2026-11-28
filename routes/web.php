@@ -62,7 +62,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
 });
 
-// Libros (#108, #109)
+// Libros (#108, #109) y liberar (#129)
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
@@ -70,6 +70,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
     Route::get('/b/{zbid}/label', [BookController::class, 'label'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.label');
     Route::get('/b/{zbid}/edit', [BookController::class, 'edit'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.edit');
+    Route::get('/b/{zbid}/release', [BookController::class, 'releaseForm'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->name('books.release');
+    Route::post('/b/{zbid}/release', [BookController::class, 'release'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->middleware('throttle:30,1')
+        ->name('books.release.store');
     Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
 });
 

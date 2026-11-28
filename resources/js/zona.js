@@ -20,7 +20,7 @@ export function redondear(lat, lon) {
     return [Number(latR.toFixed(6)), Number(Math.max(lonR, -180).toFixed(6))];
 }
 
-const iconoHtml = '<svg width="28" height="38" viewBox="0 0 28 38" aria-hidden="true"><path d="M14 0C6.3 0 0 6.1 0 13.7 0 24 14 38 14 38s14-14 14-24.3C28 6.1 21.7 0 14 0z" fill="#4c3ba0"/><circle cx="14" cy="13.5" r="5.5" fill="#f5c842"/></svg>';
+export const iconoHtml = '<svg width="28" height="38" viewBox="0 0 28 38" aria-hidden="true"><path d="M14 0C6.3 0 0 6.1 0 13.7 0 24 14 38 14 38s14-14 14-24.3C28 6.1 21.7 0 14 0z" fill="#4c3ba0"/><circle cx="14" cy="13.5" r="5.5" fill="#f5c842"/></svg>';
 
 export function zonaMapa(config) {
     let L = null;

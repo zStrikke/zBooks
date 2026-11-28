@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\JournalEntryType;
 use App\Enums\ZoneKind;
 use App\Notifications\ResetPassword;
 use App\Notifications\VerifyEmail;
@@ -9,6 +10,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -72,6 +74,23 @@ class User extends Authenticatable implements MustVerifyEmail
     public function heldBooks(): HasMany
     {
         return $this->hasMany(Book::class, 'current_holder_id');
+    }
+
+    /**
+     * «De viaje» en Mis libros (#129): los que registré o liberé y ya no tengo.
+     *
+     * @return Builder<Book>
+     */
+    public function travellingBooks(): Builder
+    {
+        return Book::query()
+            ->where(fn (Builder $q) => $q
+                ->whereNull('current_holder_id')
+                ->orWhere('current_holder_id', '!=', $this->id))
+            ->where(fn (Builder $q) => $q->where('registered_by', $this->id)->orWhereHas(
+                'journalEntries',
+                fn (Builder $e) => $e->where('user_id', $this->id)->where('type', JournalEntryType::Released),
+            ));
     }
 
     /**

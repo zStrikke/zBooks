@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Books\RegisterBook;
+use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\UpdateBook;
 use App\Books\Zbid;
 use App\Models\Book;
@@ -13,7 +14,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109).
+ * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109),
+ * liberarlo (#129).
  * La ficha es pública, pero nunca dice quién lo registró ni quién lo tiene
  * (ADR-0010); su poseedor ve además la etiqueta y lo que puede hacer con él.
  */
@@ -23,10 +25,15 @@ class BookController extends Controller
 
     public const UPDATED = 'book-updated';
 
+    public const RELEASED = 'book-released';
+
     public function index(Request $request): View
     {
+        $user = $this->user($request);
+
         return view('books.index', [
-            'books' => $this->user($request)->heldBooks()->with('work')->latest('id')->get(),
+            'books' => $user->heldBooks()->with('work')->latest('id')->get(),
+            'travelling' => $user->travellingBooks()->with(['work', 'latestEntry'])->latest('updated_at')->get(),
         ]);
     }
 
@@ -60,6 +67,7 @@ class BookController extends Controller
         return view('books.show', [
             'book' => $book,
             'entries' => $book->journalEntries()->oldest('id')->get(),
+            'whereabouts' => $book->whereabouts(),
             'isHolder' => $request->user()?->can('manage', $book) ?? false,
         ]);
     }
@@ -93,6 +101,26 @@ class BookController extends Controller
         $updater->update($book, $request->only(['title', 'author', 'language', 'condition', 'note']));
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::UPDATED);
+    }
+
+    /** Liberar (#129): solo su poseedor */
+    public function releaseForm(Request $request, string $zbid): View
+    {
+        $book = $this->find($zbid);
+        abort_unless($this->user($request)->can('manage', $book), 404);
+
+        return view('books.release', ['book' => $book]);
+    }
+
+    public function release(Request $request, string $zbid, ReleaseBook $releaser): RedirectResponse
+    {
+        $book = $this->find($zbid);
+        $user = $this->user($request);
+        abort_unless($user->can('manage', $book), 404);
+
+        $releaser->release($user, $book, $request->only(['latitude', 'longitude', 'place_name', 'hint']));
+
+        return to_route('books.show', $book->code()->formatted())->with('status', self::RELEASED);
     }
 
     /** Etiqueta para imprimir (#32, ADR-0016): solo para su poseedor */
