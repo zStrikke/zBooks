@@ -35,7 +35,7 @@
                     <label for="zbid-portada" class="block font-display text-sm font-semibold">{{ __('Book code') }}</label>
                     <div class="mt-2 flex flex-col gap-3 sm:flex-row">
                         <input id="zbid-portada" name="codigo" type="text" required autocomplete="off" spellcheck="false"
-                               placeholder="ZB-4K7Q-92XM"
+                               placeholder="7K3M-Q9TD"
                                class="min-w-0 flex-1 rounded-md border-2 border-tinta/80 bg-white/90 px-3 py-2.5 font-mono text-lg uppercase tracking-wider placeholder:text-tinta/35 focus:border-sello focus:outline-none">
                         <button type="submit"
                                 class="rounded-md bg-sello px-5 py-2.5 font-semibold text-white hover:bg-sello-oscuro">

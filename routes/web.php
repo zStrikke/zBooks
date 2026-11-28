@@ -1,5 +1,6 @@
 <?php
 
+use App\Books\Zbid;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\LegalController;
@@ -10,11 +11,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
-// Búsqueda por ZBID: de momento solo informa; la funcionalidad llega en la v0.4.0.
+// Búsqueda por ZBID (#107): lee el código como lo escriba la persona (ADR-0015).
+// La ficha del ejemplar llega con la #109.
 Route::get('/zbid', function (Request $request) {
-    $codigo = mb_strtoupper(trim((string) $request->query('codigo', '')));
+    $escrito = trim((string) $request->query('codigo', ''));
 
-    return view('zbid.buscar', ['codigo' => mb_substr($codigo, 0, 20)]);
+    return view('zbid.buscar', [
+        'escrito' => $escrito !== '',
+        'zbid' => Zbid::fromInput($escrito),
+    ]);
 })->name('zbid.buscar');
 
 // Textos legales (RGPD y LSSI, issue #48)

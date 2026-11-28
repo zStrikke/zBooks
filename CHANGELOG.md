@@ -4,8 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Changed
+- Los ejemplos de código de la portada, el registro y el login usan el formato nuevo (`7K3M-Q9TD` en lugar de `ZB-4K7Q-92XM`) (#107).
+
 ### Added
-- ADR-0015 (formato del ZBID, propuesto) y [alcance del MVP](docs/notas/2026-11-28-alcance-mvp.md) de la v0.3.0 a la v0.5.0 (#106).
+- ZBID con el formato del ADR-0015: `App\Books\Zbid` lee el código como lo escriba una persona (sin distinguir mayúsculas, sin guiones ni espacios, O como 0 e I o L como 1) y `App\Books\ZbidGenerator` genera códigos aleatorios con `random_int`, reintentando si alguno ya existe. El buscador de la cabecera y la portada lo usa: muestra el código con su guion o avisa si lo escrito no es un ZBID, sin repetirlo en la página (#107).
+- Maquetas de la v0.3.0 (registrar libro, Mis libros con y sin libros, ficha del ejemplar del poseedor y pública, y la hoja de etiquetas A4) en `docs/diseno/v0.3.0` (#108, #109, #32).
+- ADR-0015 (formato del ZBID, aceptado) y [alcance del MVP](docs/notas/2026-11-28-alcance-mvp.md) de la v0.3.0 a la v0.5.0 (#106).
 
 ## [0.2.0] - 2026-11-28
 
