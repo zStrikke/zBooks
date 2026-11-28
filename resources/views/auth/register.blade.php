@@ -1,4 +1,8 @@
-{{-- Registro (#10, #69). Diseño: docs/diseno/v0.2.0. El formulario va al POST /register de Fortify --}}
+{{-- Registro (#10, #69). Diseño: docs/diseno/v0.2.0. El formulario va al POST /register de Fortify.
+     Si llega desde el enlace para reclamar una captura (#155), sale con el email de ese enlace (cifrado en la URL) --}}
+@php
+    $emailDelEnlace = App\Books\ClaimLinks::emailFromLink(request()->query('e'));
+@endphp
 <x-layouts::app :title="__('Create your account')">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-18 gap-y-10 px-4 py-10 sm:px-6 lg:py-16">
         <section class="flex w-full max-w-md flex-col gap-6 lg:flex-1">
@@ -24,12 +28,12 @@
                 <div class="flex flex-wrap gap-5">
                     <div class="flex min-w-50 flex-1 flex-col gap-1.5">
                         <label for="email" class="text-[0.95rem] font-semibold">{{ __('Email') }}</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required
+                        <input id="email" name="email" type="email" value="{{ old('email', $emailDelEnlace) }}" autocomplete="email" required
                                placeholder="{{ __('you@email.com') }}"
                                aria-describedby="email-ayuda @error('email') email-error @enderror"
                                @error('email') aria-invalid="true" @enderror
                                class="campo @error('email') campo-error @enderror">
-                        <p id="email-ayuda" class="text-sm text-tinta-suave">{{ __('Never shown to anyone.') }}</p>
+                        <p id="email-ayuda" class="text-sm text-tinta-suave">{{ $emailDelEnlace ? __('We took it from the link we sent you; we do not keep it. Never shown to anyone.') : __('Never shown to anyone.') }}</p>
                         @error('email') <p id="email-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 

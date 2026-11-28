@@ -1527,3 +1527,4 @@ Todas las historias de la v0.4.0 hechas. Queda cerrar la iteración: probar el c
 Prueba manual del PO con el guion de la PR → retro de la iteración 3 → cierre de la v0.4.0.
 - **De paso (PO):** fuera «Cómo funciona» de la cabecera; sigue en la portada y en el pie.
 - **Mapa de la ciudad (#153):** al elegir la ciudad al capturar, un mapa pequeño con su círculo. El radio (3 km) vive ahora en `App\Books\CityArea`, compartido con la ficha.
+- **Email en el registro (#155):** el enlace para reclamar lleva el email cifrado; «Crear una cuenta» lo pasa al registro, que lo descifra para rellenar el campo y avisa de que no se guarda. Nunca en claro en una URL, ni en la base de datos ni en la sesión.

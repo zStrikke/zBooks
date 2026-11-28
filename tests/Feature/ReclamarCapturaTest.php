@@ -1,5 +1,6 @@
 <?php
 
+use App\Books\ClaimLinks;
 use App\Books\GuestCaptureGuard;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
@@ -160,6 +161,41 @@ describe('el enlace', function () {
         $token = capturaConEmail();
 
         $this->post(route('claims.claim', $token))->assertRedirect('/login');
+    });
+});
+
+describe('el registro con el email puesto (#155)', function () {
+    it('el enlace lleva el email cifrado, nunca en claro', function () {
+        capturaConEmail();
+
+        Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $aviso) {
+            $url = $aviso->toMail()->actionUrl;
+
+            expect($url)->not->toContain('ana.invitada')->not->toContain(urlencode('ana.invitada@ejemplo.test'))
+                ->and($url)->toContain('e=')
+                ->and(ClaimLinks::emailFromLink($aviso->sealedEmail))->toBe('ana.invitada@ejemplo.test');
+
+            return true;
+        });
+    })->group('critico');
+
+    it('«Crear una cuenta» pasa el email cifrado y el registro sale con él puesto, avisando de que no se guarda', function () {
+        $token = capturaConEmail();
+        $sellado = ClaimLinks::sealEmail('ana.invitada@ejemplo.test');
+
+        $this->get(route('claims.show', ['token' => $token, 'e' => $sellado]))
+            ->assertSee(e(route('register', ['e' => $sellado])), false);
+
+        $this->get(route('register', ['e' => $sellado]))
+            ->assertSee('value="ana.invitada@ejemplo.test"', false)
+            ->assertSeeText('Lo hemos sacado del enlace que te enviamos; no lo guardamos');
+
+        expect(session()->all())->not->toContain('ana.invitada@ejemplo.test');
+    });
+
+    it('un email cifrado falso o manipulado no rellena nada', function () {
+        $this->get(route('register', ['e' => 'no-es-cifrado']))->assertSee('value=""', false)->assertDontSeeText('Lo hemos sacado del enlace');
+        $this->get(route('register', ['e' => ClaimLinks::sealEmail('<script>')]))->assertDontSee('<script>', false);
     });
 });
 
