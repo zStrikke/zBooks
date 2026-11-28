@@ -1,5 +1,6 @@
 {{--
-    Búsqueda por ZBID (#107). $zbid es null si lo escrito no es un ZBID (ADR-0015).
+    Búsqueda por ZBID (#107, #109). Si el libro existe, la ruta lleva a su ficha;
+    aquí solo se llega si no existe ($zbid leído) o si no es un ZBID ($zbid null).
     Lo que escribió la persona no se repite en la página: solo el código ya leído.
 --}}
 <x-layouts::app :title="__('Search a book')">
@@ -11,7 +12,7 @@
                 {{ __('You searched for') }} <span class="rounded bg-etiqueta px-2 py-0.5 font-mono font-medium tracking-wider">{{ $zbid->formatted() }}</span>.
             </p>
             <p class="mt-4 text-tinta-suave">
-                {{ __('Book pages arrive very soon. Keep the code on the label: then you will be able to tell where you found the book.') }}
+                {{ __('There is no book with that code. Check that it is written exactly as on the label.') }}
             </p>
         @elseif ($escrito)
             <p class="mt-6" role="alert">

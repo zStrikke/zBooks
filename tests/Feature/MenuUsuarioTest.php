@@ -35,7 +35,7 @@ it('con sesión, el avatar abre el menú con saludo, cifras, zona y enlaces', fu
 
 it('lo que aún no existe sale desactivado, con su versión', function () {
     $this->actingAs($this->user)->get('/')
-        ->assertSeeInOrder(['Mis libros', 'v0.3.0', 'Mis capturas', 'v0.4.0', 'Amigos', 'v0.10.0']);
+        ->assertSeeInOrder(['Mis libros', 'Registrar un libro', 'Mis capturas', 'v0.4.0', 'Amigos', 'v0.10.0']);
 });
 
 it('el interruptor de la zona: sin zona lleva a elegirla; con zona, enseña si está encendida', function () {

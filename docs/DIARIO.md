@@ -1221,3 +1221,24 @@ Maquetas de la v0.3.0 (registrar, Mis libros, ficha del ejemplar, etiqueta) → 
 - **El código del panel queda fuera de PHP Insights** (`config/insights.php`): es una herramienta de desarrollo y bajaba las notas de la app (complejidad de 99 a 92). Pint y Larastan sí lo revisan.
 - **Mermaid 12.3.0** como dependencia de desarrollo, incrustado en el HTML (unos 5,5 MB): a cambio, el panel funciona sin conexión.
 - **Se hizo con la PR #114 abierta**, por petición del PO: una excepción a «una sola PR a la vez» (CONTRIBUTING §1).
+
+---
+
+## [2026-11-28] #046 — Mis libros y ficha pública del ejemplar (#109)
+**Iteración:** 2 (v0.3.0)
+
+### Hecho
+- **Mis libros** (`/books`), activado en el menú: lista de fichas de catálogo con lomo, ZBID y sello de estado; vacía, con el cajón del fichero y una invitación a registrar el primero.
+- **Ficha pública** en `/b/{ZBID}`: sin sesión se ve título, autor, estado («en la estantería de un usuario»), nota, diario («un usuario», fecha solo con mes y año) y «¿Lo tienes en la mano?», desactivado hasta la v0.4.0.
+- **Vista del poseedor:** migas, vista previa de la etiqueta, el ZBID en los datos, el diario con «Tú» y la fecha completa. «Descargar etiqueta», «Corregir datos» y «Liberar» salen desactivados hasta la #32, la #110 y la v0.4.0.
+- **Buscador:** si el libro existe, va a la ficha; si no, avisa. El buscador y la ficha comparten un límite de 30 peticiones por minuto.
+- **Perfil:** los libros registrados ya cuentan de verdad.
+- 18 tests nuevos (282 en total).
+
+### Decisiones
+- **Dos etiquetas de estado:** una para el poseedor («En tu estantería») y otra pública que nunca habla de nadie («En la estantería de un usuario»).
+- **Fechas en público, solo mes y año** para el registro, en la línea del ADR-0010; las franjas horarias llegan con liberar y capturar (#33).
+- **El límite de intentos protege el ZBID:** junto con el formato del ADR-0015, hace inviable ir probando códigos.
+
+### Problemas / bloqueos
+- Un test de «nunca enseña el nombre de usuario» fallaba sin motivo: el nombre de prueba, `zStrikke`, aparece en el enlace del pie a GitHub. Los tests de privacidad usan ahora un nombre que no sale en ningún otro sitio.

@@ -34,6 +34,9 @@ class Book extends Model
 
     public const NOTE_MAX = 280;
 
+    /** Búsquedas y fichas por minuto e IP: los ZBID no se pueden ir probando (ADR-0015) */
+    public const SEARCH_ATTEMPTS_PER_MINUTE = 30;
+
     protected $guarded = ['id'];
 
     /** Un ZBID está ocupado aunque su ejemplar esté borrado: nunca se reutiliza (ADR-0015) */
