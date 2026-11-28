@@ -104,3 +104,4 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
 | Diagramas | [`docs/diagramas/`](docs/diagramas/) | En el mismo PR que cambia el diseño |
 | Maquetas de pantallas | [`docs/diseno/`](docs/diseno/) | Antes de programar una pantalla nueva; se enlazan desde su issue |
 | Retrospectiva | En el diario | Al cerrar cada iteración |
+| Aprendizajes y preguntas para la retro | [`docs/APRENDIZAJES.md`](docs/APRENDIZAJES.md) | Se repasa al empezar cada retro; las acciones que funcionan pasan a lecciones |
