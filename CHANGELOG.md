@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
 ### Changed
 - Los ejemplos de código de la portada, el registro y el login usan el formato nuevo (`7K3M-Q9TD` en lugar de `ZB-4K7Q-92XM`) (#107).
 
@@ -94,6 +96,7 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/zStrikke/zBooks/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/zStrikke/zBooks/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/zStrikke/zBooks/releases/tag/v0.1.0

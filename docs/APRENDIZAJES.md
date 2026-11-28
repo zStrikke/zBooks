@@ -13,6 +13,18 @@ Lo que vamos aprendiendo en zBooks y queremos llevarnos a futuros proyectos. Sal
 
 Y para cerrar: como mucho **tres acciones**, concretas y con responsable. Las que funcionen pasan a las lecciones de abajo.
 
+## Preguntas para empezar un refinamiento
+
+1. **¿Qué tramo del objetivo (la frase del MVP) cubre esta versión, y cómo sabremos que está hecho?** Una demo de una línea: «registro un libro y veo su ZBID».
+2. **¿Qué es básico y lo estamos dando por hecho?** Lo central del producto (en zBooks, los libros) antes que lo que lo rodea.
+3. **¿Qué entra y qué no?** Cada idea pasa por la frase; lo que no la ayuda va al backlog.
+4. **En cada historia con datos: ¿de quién es cada dato, y qué pasa al crearlo, cambiarlo, compartirlo y borrarlo?**
+5. **¿Qué es público y qué es privado? ¿Quién puede ver y hacer cada cosa?**
+6. **¿Qué decisiones de producto hay que tomar antes de programar?** Se apuntan y se preguntan en el refinamiento, no a mitad.
+7. **¿Qué ADRs e issues abiertas afectan o se quedan desfasados con lo que vamos a hacer?**
+8. **¿Qué pantallas hay que diseñar (en móvil y en escritorio) y qué servicios externos intervienen?**
+9. **¿Cabe en una iteración con un ritmo que deje revisar bien?**
+
 ## Lecciones
 
 Entre paréntesis, la versión en la que salieron.
@@ -25,6 +37,7 @@ Entre paréntesis, la versión en la que salieron.
 - **En decisiones de producto y privacidad, preguntar antes de construir.** Cada vez que no se hizo, hubo que dar marcha atrás. (v0.1.0, v0.2.0, v0.3.0)
 - **En cada historia con datos, preguntar de quién es cada cosa** (en zBooks, qué es de la obra y qué del ejemplar) y qué pasa al crearla, cambiarla y compartirla. (v0.3.0)
 - **Cuando un ADR cambia el comportamiento, revisar los criterios de las issues abiertas** a las que afecta. (v0.3.0)
+- **Lo básico del objeto central primero:** en zBooks, la búsqueda por ISBN acabó siendo la fuente de la verdad y se había dejado para el final. (v0.3.0)
 
 ### Proceso
 
@@ -32,6 +45,7 @@ Entre paréntesis, la versión en la que salieron.
 - **Una sola PR abierta a la vez:** varias en paralelo acaban en conflictos (en el diario, el CHANGELOG…). (v0.2.0)
 - **Una vez una PR está «lista para revisar», no se le sube nada más.** Antes de subir, comprobar que sigue abierta; si ya está fusionada, abrir otra desde la rama principal. (v0.3.0)
 - **Cada rama sale de la rama principal recién actualizada.** (v0.1.0)
+- **Un ritmo que deje revisar:** cada PR dice dónde mirar con calma (privacidad, datos, decisiones); si no da tiempo a revisar eso, se baja el ritmo. Confiar sin revisar no es revisar. (v0.3.0)
 - **En cada cierre, comprobar que el diario, las issues y la documentación no se han quedado desfasados.** (v0.1.0)
 
 ### Calidad
