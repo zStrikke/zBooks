@@ -39,6 +39,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Diagrama ER: `user_zones` con modo radio o área y nueva tabla `areas`.
 
 ### Security
+- Laravel 13.44, Symfony 8.1.12/8.1.13 y webauthn-lib 5.3.17 por 18 avisos de seguridad publicados en noviembre, que ponían `master` en rojo; `composer audit` limpio (#101).
 - Symfony 8.1.11 y contratos 3.8.1 por avisos de seguridad; `composer audit` limpio (#60).
 
 ### Fixed
