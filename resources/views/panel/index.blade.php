@@ -145,7 +145,7 @@ td{padding:7px 10px;border-bottom:1px solid var(--hondo);vertical-align:top}
         <a class="tarjeta" href="#tests" style="text-decoration:none;color:inherit">
             <h3>Tests</h3>
             @if ($tests)
-                <div class="fila">{!! $donut($numCriticos, $numTests) !!}<div><div class="cifra">{{ $numTests }}</div><div class="pequeno"><span style="color:var(--rojo);font-weight:700">{{ $numCriticos }} críticos</span> · {{ number_format($tiempoTotal, 1, ',', '.') }} s</div>@if ($numFallos)<span class="chip rojo">{{ $numFallos }} fallan</span>@else<span class="chip verde">todos pasan</span>@endif</div></div>
+                <div class="fila">{!! $donut($numCriticos, $numTests) !!}<div><div class="cifra">{{ $numTests }}</div><div class="pequeno"><span style="color:var(--rojo);font-weight:700">{{ $numCriticos }} {{ $numCriticos === 1 ? 'crítico' : 'críticos' }}</span> · {{ number_format($tiempoTotal, 1, ',', '.') }} s</div>@if ($numFallos)<span class="chip rojo">{{ $numFallos }} fallan</span>@else<span class="chip verde">todos pasan</span>@endif</div></div>
             @else
                 <p class="pequeno">Sin informe de tests: genera el panel con <code>make panel</code>.</p>
             @endif
@@ -331,8 +331,11 @@ td{padding:7px 10px;border-bottom:1px solid var(--hondo);vertical-align:top}
             @endforeach
         </div>
         @foreach (InsightsReport::CATEGORIES as $cat)
-            @php $grupos = $insights['groups'][$cat] ?? []; @endphp
-            <h3>{{ $nombresCategoria[$cat] }} <span @class(['chip', 'verde' => ! $grupos, 'rojo' => (bool) $grupos])>@php $n = array_sum(array_map('count', $grupos)); @endphp{{ $n }} {{ $n === 1 ? 'aviso' : 'avisos' }}</span></h3>
+            @php
+                $grupos = $insights['groups'][$cat] ?? [];
+                $n = array_sum(array_map('count', $grupos));
+            @endphp
+            <h3>{{ $nombresCategoria[$cat] }} <span @class(['chip', 'verde' => ! $grupos, 'rojo' => (bool) $grupos])>{{ $n }} {{ $n === 1 ? 'aviso' : 'avisos' }}</span></h3>
             @foreach ($grupos as $titulo => $donde)
                 <details class="grupo"><summary><span class="titulo-grupo">{{ $titulo }}</span><span class="chip">{{ count($donde) }}</span></summary>
                     <ul class="lista">@foreach ($donde as $d)<li class="mono pequeno">{{ $d }}</li>@endforeach</ul>
