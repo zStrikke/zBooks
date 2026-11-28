@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 - Interruptor de Mi zona, en el menú de usuario y en Mi cuenta: apagarlo desactiva la zona sin borrarla y encenderlo la reactiva tal como estaba; sin zona, lleva a elegirla. Columna `user_zones.is_active` (#99).
 - `make descargar-docs`: baja la carpeta `docs/` de `master` en GitHub a un zip con la fecha (#97).
@@ -28,6 +30,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Guía del desarrollador: comandos, flujo de issue a PR, archivos de referencia y casos frecuentes (#51).
 
 ### Changed
+- `CONTRIBUTING`: reglas de alcance de una iteración (el MVP en una frase, las ideas nuevas van a una issue, una sola PR abierta a la vez) (#103).
 - Cabecera: con sesión, el avatar abre un menú de usuario (en escritorio, un desplegable; en móvil, un panel lateral desde la izquierda que también lleva la navegación y el buscador de ZBID) (saludo, libros liberados y capturados, estado de Mi zona, Mi perfil, Mi cuenta, Cerrar sesión). Lo que aún no existe sale desactivado con su versión: Mis libros, Mis capturas, Amigos y Dar feedback. Al lado, una campana abre «Tus notificaciones» con los tipos que llegarán, desactivados: mensajes privados, capturas de tus libros, libros liberados cerca, eventos y solicitudes de amistad (#95).
 - El perfil (`/u/{username}`) deja de ser público: pide sesión y solo lo ve el propio miembro (y sus amigos, cuando llegue la #37). Los demás reciben un 404, como si no existiera (#93).
 - Portada: «Cómo funciona» muestra el ciclo del libro con una línea que vuelve del último paso al primero, y la línea discontinua lleva menos guiones (#91).
@@ -69,5 +72,6 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/zStrikke/zBooks/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/zStrikke/zBooks/releases/tag/v0.1.0

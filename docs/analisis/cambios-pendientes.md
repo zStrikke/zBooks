@@ -6,9 +6,14 @@ Cada línea indica la sección afectada y la decisión que lo justifica (ADR, is
 
 ## Pendientes
 
-- **2. Alcance / 5. RF-05 (zona):** el usuario elige la precisión: geolocalización, punto en el mapa (redondeado a ~500 m) o barrio/ciudad del catálogo. ADR-0013 · #18 · #54.
+- **2. Alcance / 5. RF-05 (zona):** el usuario elige la precisión: geolocalización, punto en el mapa o buscador de direcciones, redondeado a ~250 m, con radio de 0,5 a 25 km; o barrio/ciudad del catálogo (#54). La zona se puede apagar sin borrarla. ADR-0013 · #18 · #54 · #99.
 - **10. Modelo de datos:** `user_zones` con `kind`, `mode` y `source`; nueva tabla `areas`. ADR-0013 · diagrama 06.
 - **11. Stack:** Fortify con pantallas propias en lugar de Breeze; `spatie/laravel-permission` y `laravel-magellan` confirmados. ADR-0012.
-- **15. Planificación:** #14, #17 y #19 pasan a la v0.3.0; la #43 se divide (base en español en la v0.2.0; inglés, catalán y selector en la v0.3.0, #53); zona por barrio o ciudad en la v0.3.0 (#54). Diario #018.
+- **15. Planificación:** #14 y #19 pasan a la v0.3.0 (la #17, Mi cuenta, volvió a la v0.2.0); la #43 se divide (base en español en la v0.2.0; inglés, catalán y selector en la v0.3.0, #53); zona por barrio o ciudad en la v0.3.0 (#54). Diario #018.
 - **1. Objetivos / nuevo apartado:** métrica principal del producto: **libros capturados al mes**. Diario #018.
 - **5. RF-01:** reglas de username (conserva mayúsculas al mostrarse, único sin distinguirlas, nombres reservados, no editable de momento) y contraseña estándar de Laravel. #10.
+- **5. RF-03 (perfil):** el perfil deja de ser público: solo lo ve el propio miembro, y sus amigos cuando llegue la #37. ADR-0010 · #93.
+- **11. Stack:** las pantallas de cuenta usan Blade y Alpine, no Livewire; mapas con Leaflet y OpenStreetMap, geocodificación con Nominatim desde el servidor. #69 · ADR-0014.
+- **11. Stack / idiomas:** los textos de la web se escriben en inglés y se traducen (`lang/es.json`). #43.
+- **15. Planificación:** la API v1 pasa a su propio hito (v0.11.0). ADR-0007 · #74.
+- **2. Alcance / 15. Planificación:** el MVP se define en una frase (registrar, liberar, capturar, seguir el viaje) y lo demás queda fuera hasta completarlo. Se revisará la hoja de ruta en el refinamiento de la v0.3.0. Diario #041.

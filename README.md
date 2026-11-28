@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.1.0](https://github.com/zStrikke/zBooks/releases/tag/v0.1.0)** publicada: entorno Docker, calidad, CI y esqueleto de la API. Siguiente: **iteración 1** (v0.2.0, usuarios y autenticación).
+🟢 **[v0.2.0](https://github.com/zStrikke/zBooks/releases/tag/v0.2.0)** publicada: registro, login, perfil, Mi cuenta y Mi zona. Siguiente: **iteración 2** (v0.3.0, libros y ZBID), primer paso del MVP.
 
 ## Stack
 
