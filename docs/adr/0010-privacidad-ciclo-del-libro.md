@@ -63,6 +63,15 @@ Combinamos la **2** y la **3**.
 
 El perfil sigue enseñando solo cifras: cerrarlo es una capa más, no sustituye a la regla de no mostrar qué libros ni dónde.
 
+## Revisión 2026-11-28
+
+**Implementado en la #33.** La regla vive en dos piezas:
+
+- `App\Privacy\PublicMoment`: fecha y franja en `app.display_timezone`, y solo la fecha pasados 30 días. La web enseña «28 nov. 2026 · tarde»; la API (v0.11.0) usará `on()` y `period()`.
+- `App\Policies\JournalEntryPolicy::viewAuthor`: hoy solo el autor se ve a sí mismo («Tú»); los demás ven «Un usuario». Los amigos (#37) y el panel de administración (v0.6.0) se añadirán ahí.
+
+La hora exacta es la de la entrada del diario (`journal_entries.created_at`, UTC): no hacen falta `released_at` ni `caught_at` (ADR-0018). «Un invitado» llega con la captura sin cuenta (#131). Un test recorre la ficha y Mis libros y falla si aparece una hora o un autor ajeno.
+
 ## Referencias
 
 - Issues #33 y #37 · Épicas #21 y #27 · Historia #16 (perfil) · #93 (perfil solo para el miembro y sus amigos)

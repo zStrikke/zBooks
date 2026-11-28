@@ -28,7 +28,7 @@
         <h2 id="donde-esta" class="text-lg font-extrabold lg:text-xl">{{ __('Where it is') }}*</h2>
         <p class="font-serif text-[1.0625rem] font-semibold">{{ $esCiudad ? __('Somewhere in :place', ['place' => $entrada->place_name]) : $entrada->place_name }}</p>
         <p class="text-[0.95rem] text-tinta-suave">
-            {{ $liberado ? __('Released') : __('Caught') }} · {{ $entrada->created_at?->translatedFormat('M Y') }}@if ($esCiudad) · {{ __('we only know the city') }}@endif
+            {{ $liberado ? __('Released') : __('Caught') }} · {{ $entrada->moment()->label() }}@if ($esCiudad) · {{ __('we only know the city') }}@endif
         </p>
         @if ($liberado && $entrada->body)
             <p class="mt-1.5 font-serif italic leading-normal">{{ __('Hint') }}: «{{ $entrada->body }}»</p>
