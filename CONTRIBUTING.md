@@ -19,6 +19,17 @@ flowchart LR
 - **Refinamiento:** antes de empezar una iteración, PO y Claude dividen su épica en historias con criterios de aceptación.
 - **Historias y tareas:** se crean con las plantillas de issue y cada una pertenece a un hito (versión).
 
+### Alcance de una iteración
+
+Acordado en la retro de la v0.2.0, en la que el alcance creció con ideas improvisadas (diario #041).
+
+- **El MVP en una frase:** *registro un libro, obtengo su ZBID, lo libero en un sitio, alguien lo captura con el código y yo veo su viaje.* Hasta que eso funcione de principio a fin, lo que no sirva a esa frase queda fuera.
+- **La pregunta filtro:** ¿esto ayuda a que un libro llegue a su siguiente lector? Si solo hace la web más social, va al backlog.
+- **Las ideas nuevas van a una issue, nunca a la iteración en curso.** Durante una iteración solo entran bugs y lo que bloquee su objetivo. Ajustar algo que ya está en el alcance (un texto, un detalle de diseño) sí vale.
+- **Reservar basta:** lo que vendrá se apunta en su issue y, si condiciona el modelo de datos o la privacidad, en un ADR. No se construye antes de tiempo.
+- **Una sola PR abierta a la vez.** Evita frentes en paralelo y conflictos en el diario y el CHANGELOG.
+- Claude avisa cuando una petición se sale de la iteración y propone crear la issue en lugar de hacerla.
+
 ## 2. Tablero (GitHub Projects)
 
 Columnas: **Backlog → Todo → In Progress → In Review → Done**.
