@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Fixed
+- La portada tenía «Registrar mi primer libro» desactivado: ahora lleva a crear la cuenta o, con sesión, a registrar el libro. Fuera «Mis capturas (v0.4.0)» del menú de usuario, porque lo capturado está en Mis libros, y el «(próximamente en la 0.4.0)» de registrar un libro (#137).
+
 ### Added
 - Liberar un libro (`/b/{ZBID}/release`, solo su poseedor): punto exacto en el mapa (con «Usar mi ubicación» y buscador), nombre del sitio y pista opcional, sin enlaces, con el aviso de solo sitios públicos. Deja la entrada «liberado» en el diario y el libro se queda sin poseedor (#129).
 - La ubicación vive en cada entrada del diario (`place_name`, `location`, `location_kind`), sin tabla `releases` (ADR-0018) (#129).
