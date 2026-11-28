@@ -12,6 +12,7 @@ use Illuminate\View\View;
 /**
  * Reclamar una captura hecha sin cuenta (#132): el enlace del email. Sin sesión,
  * pide entrar o crear una cuenta y vuelve aquí; con sesión, un botón la reclama.
+ * Solo mientras el libro siga en manos del invitado.
  */
 class ClaimController extends Controller
 {
@@ -31,6 +32,7 @@ class ClaimController extends Controller
             'entry' => $entry,
             'book' => $entry->book()->with('work')->firstOrFail(),
             'expired' => $entry->claim_expires_at?->isPast() ?? true,
+            'moved' => ! ClaimCapture::stillHeld($entry),
         ]);
     }
 
@@ -42,10 +44,13 @@ class ClaimController extends Controller
         $user = $request->user();
         abort_unless($user instanceof User, 401);
 
-        $enEstanteria = $claimer->claim($user, $entry);
+        $zbid = $entry->book()->firstOrFail()->code()->formatted();
 
-        return to_route('books.show', $entry->book()->firstOrFail()->code()->formatted())
-            ->with('status', self::CLAIMED)
-            ->with('claimed_to_shelf', $enEstanteria);
+        // Si el libro ya siguió su viaje, de vuelta a la página del enlace, que lo explica
+        if (! $claimer->claim($user, $entry)) {
+            return to_route('claims.show', $token);
+        }
+
+        return to_route('books.show', $zbid)->with('status', self::CLAIMED);
     }
 }

@@ -121,7 +121,7 @@ describe('el enlace', function () {
         $token = capturaConEmail();
         $ana = User::factory()->create(['username' => 'ana_ya_socia']);
 
-        reclamar($ana, $token)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('claimed_to_shelf', true);
+        reclamar($ana, $token)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'capture-claimed');
 
         $entrada = JournalEntry::where('type', JournalEntryType::Caught)->first();
         expect($entrada->user_id)->toBe($ana->id)
@@ -163,27 +163,33 @@ describe('el enlace', function () {
     });
 });
 
-describe('si el libro ya siguió su viaje', function () {
-    it('la captura se reclama, pero el libro no cambia de manos', function () {
+describe('solo mientras el libro siga en sus manos (decisión del PO)', function () {
+    it('si alguien lo captura después, el enlace ya no sirve y nada cambia', function () {
         $token = capturaConEmail();
         $marcos = User::factory()->create();
         $this->actingAs($marcos)->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep']);
         $this->app['auth']->forgetGuards();
 
-        $ana = User::factory()->create();
-        reclamar($ana, $token)->assertSessionHas('claimed_to_shelf', false);
+        $this->get(route('claims.show', $token))->assertOk()->assertSeeText(['El libro ya ha seguido su viaje', 'como «un invitado»'])->assertDontSeeText('Quedarme la captura');
 
-        expect(JournalEntry::where('type', JournalEntryType::Caught)->oldest('id')->first()->user_id)->toBe($ana->id)
+        $ana = User::factory()->create();
+        reclamar($ana, $token)->assertRedirect(route('claims.show', $token));
+
+        expect(JournalEntry::where('type', JournalEntryType::Caught)->oldest('id')->first()->by_guest)->toBeTrue()
             ->and($this->book->fresh()->current_holder_id)->toBe($marcos->id);
     })->group('critico');
 
-    it('si lo dejó en otro sitio, también se lleva esa liberación y el libro sigue liberado', function () {
-        $token = capturaConEmail(['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82']);
-        $ana = User::factory()->create();
+    it('si ya lo ha dejado en otro sitio, no se pide ni se usa el email', function () {
+        test()->travel(-10)->seconds();
+        $abierto = GuestCaptureGuard::startedToken();
+        test()->travelBack();
 
-        reclamar($ana, $token)->assertSessionHas('claimed_to_shelf', false);
+        $this->post(route('books.catch.store', $this->zbid), [
+            'found' => 'none', 'outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82',
+            'email' => 'ana.invitada@ejemplo.test', 'started' => $abierto, 'website' => '',
+        ])->assertRedirect()->assertSessionHas('claim_sent', false);
 
-        expect(JournalEntry::where('user_id', $ana->id)->pluck('type')->all())->toBe([JournalEntryType::Caught, JournalEntryType::Released])
-            ->and($this->book->fresh()->status)->toBe(BookStatus::Released);
-    });
+        Notification::assertSentOnDemandTimes(ClaimYourCatch::class, 0);
+        expect(JournalEntry::whereNotNull('claim_token_hash')->exists())->toBeFalse();
+    })->group('critico');
 });

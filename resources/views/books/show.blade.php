@@ -30,7 +30,7 @@
 
         @if (session('status') === App\Http\Controllers\ClaimController::CLAIMED)
             <p role="status" class="mb-6 rounded-lg border border-ruta/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-ruta">
-                ✓ {{ session('claimed_to_shelf') ? __('The catch is yours, and the book is on your shelf.') : __('The catch is yours. The book has already moved on, so it stays where it is.') }}
+                ✓ {{ __('The catch is yours, and the book is on your shelf.') }}
             </p>
         @endif
 

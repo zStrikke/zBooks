@@ -3,7 +3,6 @@
 namespace App\Actions\Books;
 
 use App\Enums\BookStatus;
-use App\Enums\JournalEntryType;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
@@ -11,53 +10,42 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Reclamar una captura hecha sin cuenta (#132, diagrama 03: CAUGHT → ON_SHELF).
- * La entrada pasa a ser del miembro (y la liberación que hizo en el mismo
- * momento, si dijo dónde lo dejó). El libro pasa a su estantería solo si nadie
- * lo ha movido desde entonces; si no, la captura es suya, pero el libro sigue
- * su viaje. El enlace no vuelve a servir.
+ *
+ * Decisión del PO: el invitado puede hacerse cuenta mientras el libro siga en
+ * sus manos. Si ya lo ha movido alguien (o él mismo lo dejó), la oportunidad
+ * se pierde y la captura se queda como «un invitado». Reclamarla siempre trae
+ * el libro a su estantería. El enlace no vuelve a servir.
  */
 class ClaimCapture
 {
-    /** @return bool si el libro ha pasado a su estantería */
+    /** ¿Sigue el libro en manos de quien hizo esta captura? */
+    public static function stillHeld(JournalEntry $caught): bool
+    {
+        $book = $caught->book;
+
+        return $book->status === BookStatus::Caught
+            && ! $book->journalEntries()->where('id', '>', $caught->id)->exists();
+    }
+
+    /** @return bool false si el libro ya había seguido su viaje: no se reclama nada */
     public function claim(User $user, JournalEntry $caught): bool
     {
         return DB::transaction(function () use ($user, $caught): bool {
-            $book = Book::query()->lockForUpdate()->findOrFail($caught->book_id);
-            $siguientes = $book->journalEntries()->where('id', '>', $caught->id)->oldest('id')->get();
+            Book::query()->lockForUpdate()->findOrFail($caught->book_id);
 
-            // La liberación del mismo envío: «ya lo he dejado en otro sitio» (#130)
-            $suya = self::sameSubmission($caught, $siguientes->first());
-            $despues = $siguientes->reject(fn (JournalEntry $e): bool => $e->is($suya));
-
-            foreach (array_filter([$caught, $suya]) as $entrada) {
-                $entrada->forceFill(self::claimedBy($user))->save();
+            if (! self::stillHeld($caught->fresh() ?? $caught)) {
+                return false;
             }
 
-            $sigueAhi = $despues->isEmpty() && $book->status === BookStatus::Caught;
-            if ($sigueAhi) {
-                $book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id]);
-            }
+            $caught->forceFill([
+                'user_id' => $user->id,
+                'by_guest' => false,
+                'claim_token_hash' => null,
+                'claim_expires_at' => null,
+            ])->save();
+            $caught->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id]);
 
-            return $sigueAhi;
+            return true;
         });
-    }
-
-    /** La liberación del mismo envío («ya lo he dejado en otro sitio», #130): justo después y como invitado */
-    private static function sameSubmission(JournalEntry $caught, ?JournalEntry $next): ?JournalEntry
-    {
-        $mismoEnvio = $next !== null
-            && $next->by_guest
-            && $next->type === JournalEntryType::Released
-            && abs(($next->created_at?->getTimestamp() ?? 0) - ($caught->created_at?->getTimestamp() ?? 0)) <= 5;
-
-        return $mismoEnvio ? $next : null;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private static function claimedBy(User $user): array
-    {
-        return ['user_id' => $user->id, 'by_guest' => false, 'claim_token_hash' => null, 'claim_expires_at' => null];
     }
 }

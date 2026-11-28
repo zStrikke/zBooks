@@ -39,7 +39,7 @@ class ClaimYourCatch extends Notification implements ShouldQueue
         return (new MailMessage)
             ->subject(__('Your catch of «:title» on zBooks', ['title' => $titulo]))
             ->greeting(__('Thank you for telling it!'))
-            ->line(__('If you create an account (or log in), this catch will be yours, and the book too if nobody has caught it since.'))
+            ->line(__('If you create an account (or log in) while you still have the book, this catch and the book will be yours.'))
             ->action(__('Make the catch mine'), route('claims.show', $this->token))
             ->line(__('The link works once and expires in :days days.', ['days' => ClaimLinks::DAYS]))
             ->line(__('We have not kept your email: if you lose this message, the catch will stay as «a guest».'));

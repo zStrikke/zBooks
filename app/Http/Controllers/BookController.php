@@ -154,8 +154,11 @@ class BookController extends Controller
 
         if (! $user instanceof User) {
             $guard->check($request, $book);
-            // El email para reclamarla (#132): se valida, se usa para enviar el enlace y no se guarda
-            $email = $request->validate(['email' => ['nullable', 'string', 'email', 'max:254']])['email'] ?? null;
+            // El email para reclamarla (#132): se valida, se usa para enviar el enlace y no se guarda.
+            // Solo si se lo queda: si ya lo ha dejado, no hay nada que reclamar.
+            $email = $request->input('outcome') === 'keep'
+                ? $request->validate(['email' => ['nullable', 'string', 'email', 'max:254']])['email'] ?? null
+                : null;
         }
 
         $entry = $capturer->capture($user instanceof User ? $user : null, $book, $request->only([
