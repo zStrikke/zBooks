@@ -258,6 +258,18 @@ Los tests que protegen seguridad, privacidad o datos llevan `->group('critico')`
 **Me piden cambios en la revisión.**
 Haz los cambios en la misma rama, commit y push: el PR se actualiza solo. Contesta en cada hilo («Hecho en abc123» o por qué no) y marca la conversación como resuelta.
 
+### Probar los emails
+
+**¿Dónde llegan los emails en local?**
+A **Mailpit**: http://localhost:8025. Es una bandeja de entrada falsa: recoge todos los emails que manda zBooks en local, a cualquier dirección, y no envía nada de verdad. Además del mensaje enseña sus cabeceras y el código (HTML y texto), que es más o menos lo que ve un proveedor de correo real.
+
+- Los emails van en cola: con `make up` el servicio `queue` ya los envía. Si cambias el código de una notificación, `make queue-restart`.
+- **Verificar el email o cambiar la contraseña:** crea una cuenta o pide «He olvidado mi contraseña».
+- **Han capturado tu libro** (#133): libera un libro con una cuenta y captúralo con otra, o sin sesión.
+- **Reclamar una captura** (#132): sin sesión, captura un libro con «Me lo quedo para leerlo» y pon un email cualquiera (`yo@prueba.test`). El enlace del mensaje lleva a quedarse la captura.
+
+**¿Y en producción?** Los emails los entrega un proveedor (por decidir en el despliegue, v0.6.0), que guarda un registro técnico de cada envío (a quién, asunto, si llegó) durante unos días. zBooks no guarda el email de los invitados, pero ese registro existe: hay que configurar la retención mínima y contarlo en la política de privacidad.
+
 ### Base de datos y dependencias
 
 **Necesito cambiar una tabla.**

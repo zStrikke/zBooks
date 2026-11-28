@@ -6,6 +6,7 @@ use App\Actions\Books\CaptureBook;
 use App\Actions\Books\RegisterBook;
 use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\UpdateBook;
+use App\Books\ClaimLinks;
 use App\Books\GuestCaptureGuard;
 use App\Books\Zbid;
 use App\Enums\BookStatus;
@@ -153,6 +154,11 @@ class BookController extends Controller
 
         if (! $user instanceof User) {
             $guard->check($request, $book);
+            // El email para reclamarla (#132): se valida, se usa para enviar el enlace y no se guarda.
+            // Solo si se lo queda: si ya lo ha dejado, no hay nada que reclamar.
+            $email = $request->input('outcome') === 'keep'
+                ? $request->validate(['email' => ['nullable', 'string', 'email', 'max:254']])['email'] ?? null
+                : null;
         }
 
         $entry = $capturer->capture($user instanceof User ? $user : null, $book, $request->only([
@@ -160,7 +166,14 @@ class BookController extends Controller
             'outcome', 'left_latitude', 'left_longitude', 'left_place',
         ]));
 
-        return to_route('books.caught', $book->code()->formatted())->with('captured', $entry->id);
+        $email = (string) ($email ?? '');
+        if ($email !== '') {
+            ClaimLinks::send($entry, $email);
+        }
+
+        return to_route('books.caught', $book->code()->formatted())
+            ->with('captured', $entry->id)
+            ->with('claim_sent', $email !== '');
     }
 
     /** Libro capturado (#130, #131): la confirmación, justo después de capturarlo */

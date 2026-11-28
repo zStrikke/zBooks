@@ -5,6 +5,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CatchNoticeController;
+use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\IsbnLookupController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PlaceController;
@@ -104,6 +105,16 @@ Route::get('/notices/catches/off/{user}', [CatchNoticeController::class, 'confir
     ->name('notifications.catches.off');
 Route::post('/notices/catches/off/{user}', [CatchNoticeController::class, 'off'])
     ->middleware(['signed', 'throttle:10,1']);
+
+// Reclamar una captura hecha sin cuenta (#132): el enlace del email. Reclamarla pide sesión
+Route::get('/claims/{token}', [ClaimController::class, 'show'])
+    ->where('token', '[A-Za-z0-9]{48}')
+    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->name('claims.show');
+Route::post('/claims/{token}', [ClaimController::class, 'claim'])
+    ->where('token', '[A-Za-z0-9]{48}')
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('claims.claim');
 
 // Buscadores de sitios para capturar (#130, #131). Públicos: también capturan los invitados
 Route::get('/places/cities', [PlaceController::class, 'cities'])->middleware('throttle:30,1')->name('places.cities');

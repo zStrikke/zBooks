@@ -167,6 +167,17 @@
                     </fieldset>
                     </div>
 
+                    @if ($invitado)
+                        {{-- Reclamarla después (#132): solo si se lo queda. El email se usa para enviar el enlace y no se guarda --}}
+                        <div x-show="resultado === 'keep'" @style(['display: none' => $resultado === 'left']) class="flex max-w-md flex-col gap-1.5">
+                            <label for="email" class="font-display text-[0.95rem] font-bold">{{ __('Your email') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></label>
+                            <input id="email" name="email" type="email" :disabled="resultado !== 'keep'" autocomplete="email" value="{{ old('email') }}" placeholder="{{ __('you@email.com') }}"
+                                   aria-describedby="email-ayuda @error('email') email-error @enderror" @error('email') aria-invalid="true" @enderror class="{{ $campo }}">
+                            <p id="email-ayuda" class="text-sm text-tinta-suave">{{ __('We send you a link to keep this catch if you ever create an account. We do not keep your email.') }}</p>
+                            @error('email') <p id="email-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
+                        </div>
+                    @endif
+
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                         <button type="submit" class="min-h-[3.25rem] rounded-lg bg-sello px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro">{{ $invitado ? __('Tell it without an account') : __('Catch the book') }}</button>
                         <p class="text-sm text-tinta-suave">{{ $invitado ? __('In its journal you will appear as «a guest».') : __('In its journal you will appear as «a member».') }}</p>
