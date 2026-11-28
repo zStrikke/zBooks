@@ -19,3 +19,7 @@ Cada línea indica la sección afectada y la decisión que lo justifica (ADR, is
 - **2. Alcance / 15. Planificación:** el MVP se define en una frase (registrar, liberar, capturar, seguir el viaje) y lo demás queda fuera hasta completarlo. Alcance de la v0.3.0 a la v0.5.0 recortado; zona de viaje, idiomas y zona por barrio al hito Post-MVP. [Alcance del MVP](../notas/2026-11-28-alcance-mvp.md) · Diario #041 y #042.
 - **5. RF-10:** sin filtros ni archivar en el MVP. **RF-13:** la captura anónima entra en el MVP (texto corto, email opcional para reclamarla). **RF-20:** «Libros cerca» entra en el MVP en versión sencilla. **RF-21 y RF-22:** zonas ZBZ y notificaciones internas, fuera del MVP. Notas del 2026-11-28.
 - **10. Modelo de datos / glosario:** formato del ZBID (8 caracteres en Base32 de Crockford, `XXXX-XXXX`). ADR-0015.
+- **5. RF-06 a RF-10 (libros):** obra y ejemplar; con ISBN, los datos de la obra vienen de zBooks o de Open Library y no se corrigen desde un ejemplar (el ISBN manda). La nota del ejemplar es pública (hasta 280 caracteres). ADR-0017 · #108 · #110 · #111.
+- **5. RF-09 (etiqueta):** página para imprimir en A4 (el PDF lo hace el navegador), con QR hacia la URL corta `/c/{ZBID}`. ADR-0016 · #32.
+- **5. RF-10:** la ficha del ejemplar es pública y nunca dice quién lo registró ni quién lo tiene; buscador y ficha con límite de intentos. ADR-0010 · #109.
+- **11. Stack:** Open Library desde el servidor (caché, User-Agent) y `bacon/bacon-qr-code` para el QR. #111 · #32.
