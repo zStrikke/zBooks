@@ -129,6 +129,9 @@
                                     'lat' => old('found') === 'city' && is_numeric(old('found_latitude')) ? (float) old('found_latitude') : null,
                                     'lon' => old('found') === 'city' && is_numeric(old('found_longitude')) ? (float) old('found_longitude') : null,
                                     'url' => route('places.cities'),
+                                    'teselas' => config('zbooks.map.tiles'),
+                                    'atribucion' => config('zbooks.map.attribution'),
+                                    'radioCiudad' => App\Books\CityArea::RADIUS_M,
                                     'textos' => [
                                         'sinResultados' => __('No towns found with that name.'),
                                         'error' => __('The search is not available right now. Try again later or choose another option.'),
@@ -146,6 +149,9 @@
                                     </template>
                                 </ul>
                                 <p x-show="aviso" x-text="aviso" x-cloak role="status" class="text-sm font-semibold text-error"></p>
+                                <div x-show="lat !== null" x-cloak class="overflow-hidden rounded-lg border-2 border-linea-fuerte">
+                                    <div x-ref="mapa" class="h-44" role="img" :aria-label="@js(__('Map of')) + ' ' + nombre"></div>
+                                </div>
                                 <p class="text-sm text-tinta-suave">{{ __('Only the city is saved, not where you were.') }}</p>
                             </div>
                         </template>

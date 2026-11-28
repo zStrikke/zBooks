@@ -15,7 +15,7 @@
             'lat' => $entrada->location?->getLatitude(),
             'lon' => $entrada->location?->getLongitude(),
             'ciudad' => $esCiudad,
-            'radioCiudad' => 3000,
+            'radioCiudad' => App\Books\CityArea::RADIUS_M,
             'centro' => [$entrada->location?->getLatitude(), $entrada->location?->getLongitude()],
             'zoom' => $esCiudad ? 12 : 16,
             'teselas' => config('zbooks.map.tiles'),
