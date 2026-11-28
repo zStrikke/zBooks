@@ -71,7 +71,10 @@ return [
     */
 
     'exclude' => [
-        //  'path/to/directory-or-file'
+        // Panel del proyecto (#115): herramienta de desarrollo, no código de producto.
+        // Pint y Larastan sí la revisan; aquí solo bajaría las notas de la app.
+        'app/Panel',
+        'app/Console/Commands/ProjectPanel.php',
     ],
 
     'add' => [
