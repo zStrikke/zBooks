@@ -14,6 +14,18 @@ enum BookStatus: string
     case Lost = 'lost';
     case Archived = 'archived';
 
+    /** Cómo lo ve cualquiera en la ficha pública: nunca quién lo tiene (ADR-0010) */
+    public function publicLabel(): string
+    {
+        return match ($this) {
+            self::OnShelf => __('On a member\'s shelf'),
+            self::Released => __('Released, waiting to be found'),
+            self::Caught => __('Found by someone'),
+            self::Lost => __('Lost'),
+            self::Archived => __('Retired'),
+        };
+    }
+
     /** Cómo se ve en la ficha y en Mis libros, desde el punto de vista del poseedor */
     public function label(): string
     {

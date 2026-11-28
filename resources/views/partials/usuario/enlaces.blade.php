@@ -2,7 +2,6 @@
 @php
     $yo = auth()->user();
     $proximamente = [
-        [__('My books'), '0.3.0', 'M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM8 7h6'],
         [__('My catches'), '0.4.0', 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-4.5-4.5'],
         [__('Friends'), '0.10.0', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 6'],
     ];
@@ -16,6 +15,10 @@
     <a href="{{ route('account') }}" class="{{ $fila }}" @if (request()->routeIs('account')) aria-current="page" @endif>
         <svg class="size-5 text-tinta-suave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
         {{ __('My account') }}
+    </a>
+    <a href="{{ route('books.index') }}" class="{{ $fila }}" @if (request()->routeIs('books.index')) aria-current="page" @endif>
+        <svg class="size-5 text-tinta-suave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM8 7h6"/></svg>
+        {{ __('My books') }}
     </a>
     <a href="{{ route('books.create') }}" class="{{ $fila }}" @if (request()->routeIs('books.create')) aria-current="page" @endif>
         <svg class="size-5 text-tinta-suave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM11 8v6M8 11h6"/></svg>

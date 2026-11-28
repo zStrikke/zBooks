@@ -165,10 +165,13 @@ describe('ficha', function () {
         $this->actingAs($this->user)->get('/b/'.strtolower($book->zbid))->assertRedirect("/b/{$formateado}")->assertStatus(301);
     });
 
-    it('de momento, solo la ve su poseedor', function () {
+    it('otro miembro ve la ficha pública, sin lo que solo es del poseedor', function () {
         $book = Book::factory()->create();
 
-        $this->actingAs($this->user)->get('/b/'.$book->code()->formatted())->assertNotFound();
+        $this->actingAs($this->user)->get('/b/'.$book->code()->formatted())
+            ->assertOk()
+            ->assertSeeText('¿Lo tienes en la mano?')
+            ->assertDontSeeText(['Su etiqueta', 'Corregir datos']);
     })->group('critico');
 
     it('un ZBID que no existe o no es válido da 404', function (string $codigo) {

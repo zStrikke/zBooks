@@ -10,6 +10,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -61,6 +62,16 @@ class User extends Authenticatable implements MustVerifyEmail
     public function homeZone(): HasOne
     {
         return $this->hasOne(UserZone::class)->where('kind', ZoneKind::Home);
+    }
+
+    /**
+     * Libros que tiene ahora en su estantería (#109): Mis libros.
+     *
+     * @return HasMany<Book, $this>
+     */
+    public function heldBooks(): HasMany
+    {
+        return $this->hasMany(Book::class, 'current_holder_id');
     }
 
     /**

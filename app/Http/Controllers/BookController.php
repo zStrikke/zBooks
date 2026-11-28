@@ -12,12 +12,20 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Libros (#108): registrar uno y su ficha. De momento la ficha solo la ve su
- * poseedor; la vista pública y Mis libros llegan con la #109.
+ * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109).
+ * La ficha es pública, pero nunca dice quién lo registró ni quién lo tiene
+ * (ADR-0010); su poseedor ve además la etiqueta y lo que puede hacer con él.
  */
 class BookController extends Controller
 {
     public const REGISTERED = 'book-registered';
+
+    public function index(Request $request): View
+    {
+        return view('books.index', [
+            'books' => $this->user($request)->heldBooks()->with('work')->latest('id')->get(),
+        ]);
+    }
 
     public function create(): View
     {
@@ -43,13 +51,17 @@ class BookController extends Controller
         $codigo = Zbid::fromInput($zbid);
         $book = $codigo ? Book::with('work')->firstWhere('zbid', $codigo->value) : null;
 
-        abort_unless($book !== null && $this->user($request)->can('manage', $book), 404);
+        abort_if($book === null, 404);
 
         if ($zbid !== $book->code()->formatted()) {
             return redirect()->route('books.show', $book->code()->formatted(), 301);
         }
 
-        return view('books.show', ['book' => $book]);
+        return view('books.show', [
+            'book' => $book,
+            'entries' => $book->journalEntries()->oldest('id')->get(),
+            'isHolder' => $request->user()?->can('manage', $book) ?? false,
+        ]);
     }
 
     private function user(Request $request): User

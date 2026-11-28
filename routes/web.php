@@ -7,21 +7,24 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ZoneController;
+use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
-// Búsqueda por ZBID (#107): lee el código como lo escriba la persona (ADR-0015).
-// La ficha del ejemplar llega con la #109.
+// Búsqueda por ZBID (#107, #109): lee el código como lo escriba la persona (ADR-0015)
+// y, si existe, lleva a su ficha. Con límite de intentos: los ZBID no se pueden ir probando.
 Route::get('/zbid', function (Request $request) {
     $escrito = trim((string) $request->query('codigo', ''));
+    $zbid = Zbid::fromInput($escrito);
 
-    return view('zbid.buscar', [
-        'escrito' => $escrito !== '',
-        'zbid' => Zbid::fromInput($escrito),
-    ]);
-})->name('zbid.buscar');
+    if ($zbid !== null && Book::zbidTaken($zbid->value)) {
+        return to_route('books.show', $zbid->formatted());
+    }
+
+    return view('zbid.buscar', ['escrito' => $escrito !== '', 'zbid' => $zbid]);
+})->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')->name('zbid.buscar');
 
 // Textos legales (RGPD y LSSI, issue #48)
 Route::get('/legal-notice', [LegalController::class, 'notice'])->name('legal.notice');
@@ -58,9 +61,15 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
 });
 
-// Libros (#108). Ficha en /b/{zbid}: de momento solo para su poseedor; la vista pública llega con la #109.
+// Libros (#108, #109)
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
     Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
-    Route::get('/b/{zbid}', [BookController::class, 'show'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.show');
 });
+
+// Ficha del ejemplar: pública (la verá quien lo encuentre), con el mismo límite que el buscador
+Route::get('/b/{zbid}', [BookController::class, 'show'])
+    ->where('zbid', '[0-9A-Za-z -]{8,12}')
+    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->name('books.show');
