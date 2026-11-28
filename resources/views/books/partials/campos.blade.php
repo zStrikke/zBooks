@@ -12,21 +12,21 @@
 @if ($conObra ?? true)
 <div class="flex flex-col gap-1.5">
     <label for="title" class="text-[0.95rem] font-semibold">{{ __('Title') }}</label>
-    <input id="title" name="title" type="text" required maxlength="255" value="{{ old('title', $valores['title']) }}"
+    <input id="title" name="title" x-ref="title" type="text" required maxlength="255" value="{{ old('title', $valores['title']) }}"
            @error('title') aria-invalid="true" aria-describedby="title-error" @enderror class="{{ $campo }}">
     @error('title') <p id="title-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
 </div>
 
 <div class="flex flex-col gap-1.5">
     <label for="author" class="text-[0.95rem] font-semibold">{{ __('Author') }}</label>
-    <input id="author" name="author" type="text" required maxlength="255" value="{{ old('author', $valores['author']) }}"
+    <input id="author" name="author" x-ref="author" type="text" required maxlength="255" value="{{ old('author', $valores['author']) }}"
            @error('author') aria-invalid="true" aria-describedby="author-error" @enderror class="{{ $campo }}">
     @error('author') <p id="author-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
 </div>
 
 <div class="flex flex-col gap-1.5 lg:max-w-[16rem]">
     <label for="language" class="text-[0.95rem] font-semibold">{{ __('Language') }}</label>
-    <select id="language" name="language" class="{{ $campo }}">
+    <select id="language" name="language" x-ref="language" class="{{ $campo }}">
         @foreach ($languages as $codigo => $nombre)
             <option value="{{ $codigo }}" @selected(old('language', $valores['language']) === $codigo)>{{ $nombre }}</option>
         @endforeach

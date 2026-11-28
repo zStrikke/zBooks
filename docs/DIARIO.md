@@ -1274,3 +1274,21 @@ Maquetas de la v0.3.0 (registrar, Mis libros, ficha del ejemplar, etiqueta) → 
 - **Sin maqueta nueva:** es el formulario de registrar, ya validado, con lo que hay ahora y el ticket del ZBID con «No cambia».
 - **El ISBN manda** (PO, ADR-0017): con ISBN, los datos son de la obra y no se corrigen desde un ejemplar. La primera versión de la PR separaba el ejemplar en una obra propia; se descartó tras debatirlo, porque rompía el vínculo con el ISBN y dejaba escribir el mismo título de mil formas.
 - **Lo que queda pendiente:** hasta la #111, los datos de una obra con ISBN son los que escribió quien la registró primero. Cambiar el ISBN de un ejemplar mal registrado va al backlog (#121).
+
+---
+
+## [2026-11-28] #049 — Autocompletar por ISBN con Open Library (#111)
+**Iteración:** 2 (v0.3.0)
+
+### Hecho
+- **`App\Books\OpenLibrary`**: la API de libros de Open Library (`jscmd=details`) desde el servidor. Devuelve título, autor (varios, separados por comas), idioma (códigos MARC pasados a los nuestros) y portada. Guarda en caché 7 días lo que encuentra y lo que no; los fallos de red no se guardan.
+- **«Buscar datos»** (`GET /books/isbn`) responde con un estado: `zbooks` (la obra ya existe y manda: los campos se rellenan y se bloquean), `found`, `not_found`, `unavailable` o `invalid`. Si cambias el ISBN, se vacía lo que rellenó la búsqueda.
+- **Portada:** una obra nueva con ISBN guarda la portada de Open Library, que se ve en la ficha y en Mis libros; sin portada, la tapa de tela.
+- **`Http::preventStrayRequests()`** en los tests: ninguno sale a internet por descuido.
+- 14 tests nuevos (319 en total).
+
+### Decisiones
+- **Primero zBooks, luego Open Library:** si la obra ya existe, sus datos mandan (ADR-0017) y ni se pregunta fuera.
+- **Lo de Open Library se puede revisar** antes de guardar (criterio de la issue); una vez guardada la obra con ISBN, ya no se corrige (ADR-0017).
+- **La portada se enlaza a `covers.openlibrary.org`**, sin descargarla, con `referrerpolicy="no-referrer"` para no contarle a Open Library desde qué ficha se pide. Descargarlas a nuestro almacenamiento queda para cuando haga falta.
+- **Sin el botón cuando no hay JavaScript:** el formulario se ve y funciona igual, solo sin autocompletar.

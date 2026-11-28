@@ -3,6 +3,7 @@
 namespace App\Actions\Books;
 
 use App\Books\Isbn;
+use App\Books\OpenLibrary;
 use App\Books\ZbidGenerator;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
@@ -22,7 +23,7 @@ use Illuminate\Validation\Rule;
  */
 class RegisterBook
 {
-    public function __construct(private ZbidGenerator $zbids) {}
+    public function __construct(private ZbidGenerator $zbids, private OpenLibrary $openLibrary) {}
 
     /**
      * @param  array<string, mixed>  $input
@@ -69,8 +70,9 @@ class RegisterBook
     }
 
     /**
-     * Con ISBN, la obra se reutiliza si ya existe (sus datos no cambian: corregirlos
-     * es la #110). Sin ISBN, cada ejemplar tiene su propia obra.
+     * Con ISBN, la obra se reutiliza si ya existe: sus datos mandan (ADR-0017). Si es
+     * nueva, guarda la portada de Open Library (#111). Sin ISBN, cada ejemplar tiene
+     * su propia obra.
      *
      * @param  array{isbn?: string|null, title: string, author: string, language?: string|null}  $data
      */
@@ -83,6 +85,17 @@ class RegisterBook
         ];
         $isbn = Isbn::normalize((string) ($data['isbn'] ?? ''));
 
-        return $isbn === null ? Work::create($datos) : Work::firstOrCreate(['isbn' => $isbn], $datos);
+        if ($isbn === null) {
+            return Work::create($datos);
+        }
+
+        $existente = Work::firstWhere('isbn', $isbn);
+        if ($existente !== null) {
+            return $existente;
+        }
+
+        $openLibrary = $this->openLibrary->lookup($isbn);
+
+        return Work::create([...$datos, 'isbn' => $isbn, 'cover_url' => is_array($openLibrary) ? $openLibrary['cover_url'] : null]);
     }
 }

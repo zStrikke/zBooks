@@ -34,7 +34,11 @@
                 @foreach ($books as $book)
                     <li class="rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc]">
                         <a href="{{ route('books.show', $book->code()->formatted()) }}" class="flex items-center gap-3.5 px-3.5 py-3 hover:bg-white/60 lg:gap-5 lg:px-5 lg:py-3.5">
-                            <span aria-hidden="true" class="h-[52px] w-9 shrink-0 rounded-sm bg-tela shadow-[inset_0_0_0_3px_#1f3a33,inset_0_0_0_4px_#c9a64a] lg:h-[60px] lg:w-[42px]"></span>
+                            @if ($book->work->cover_url)
+                                <img src="{{ $book->work->cover_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" class="h-[52px] w-9 shrink-0 rounded-sm object-cover lg:h-[60px] lg:w-[42px]">
+                            @else
+                                <span aria-hidden="true" class="h-[52px] w-9 shrink-0 rounded-sm bg-tela shadow-[inset_0_0_0_3px_#1f3a33,inset_0_0_0_4px_#c9a64a] lg:h-[60px] lg:w-[42px]"></span>
+                            @endif
                             <span class="flex min-w-0 flex-1 flex-col gap-1.5 lg:flex-row lg:items-center lg:gap-5">
                                 <span class="min-w-0 lg:flex-1">
                                     <span class="block font-serif text-lg font-semibold leading-tight lg:text-xl">{{ $book->work->title }}</span>

@@ -40,6 +40,14 @@ return [
     ],
 
     /*
+    | Open Library (#111): datos de un libro por su ISBN, desde el servidor.
+    */
+    'open_library' => [
+        'url' => env('OPEN_LIBRARY_URL', 'https://openlibrary.org/api/books'),
+        'user_agent' => env('OPEN_LIBRARY_USER_AGENT', 'zBooks/0.3 (+https://github.com/zStrikke/zBooks)'),
+    ],
+
+    /*
     | Repositorio en GitHub: el panel del proyecto (#115) cuenta sus PRs.
     */
     'repository' => 'zStrikke/zBooks',
