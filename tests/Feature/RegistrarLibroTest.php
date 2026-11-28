@@ -1,0 +1,177 @@
+<?php
+
+use App\Books\Zbid;
+use App\Enums\BookCondition;
+use App\Enums\BookStatus;
+use App\Enums\JournalEntryType;
+use App\Models\Book;
+use App\Models\User;
+use App\Models\Work;
+
+/*
+| Registrar un libro (#108): obra, ejemplar con ZBID y primera entrada del diario
+*/
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+});
+
+function datosDeLibro(array $cambios = []): array
+{
+    return [
+        'title' => 'La sombra del viento',
+        'author' => 'Carlos Ruiz Zafón',
+        'language' => 'es',
+        'condition' => 'good',
+        'note' => 'Me lo regaló mi abuela. Que llegue lejos.',
+        ...$cambios,
+    ];
+}
+
+describe('acceso', function () {
+    it('pide iniciar sesión', function () {
+        $this->get('/books/new')->assertRedirect('/login');
+        $this->post('/books', datosDeLibro())->assertRedirect('/login');
+    });
+
+    it('pide el email verificado', function () {
+        $this->actingAs(User::factory()->unverified()->create())
+            ->get('/books/new')
+            ->assertRedirect(route('verification.notice'));
+    });
+
+    it('muestra el formulario', function () {
+        $this->actingAs($this->user)->get('/books/new')
+            ->assertOk()
+            ->assertSeeText(['Registrar un libro', 'Ficha de alta del ejemplar', 'Título', 'Autor', 'Estado', 'Se asigna al registrar']);
+    });
+
+    it('el menú de usuario enlaza a registrar un libro', function () {
+        $this->actingAs($this->user)->get('/')->assertSee(route('books.create'), false);
+    });
+});
+
+describe('registrar', function () {
+    it('crea la obra, el ejemplar en mi estantería y la primera entrada del diario', function () {
+        $this->actingAs($this->user)->post('/books', datosDeLibro());
+
+        $book = Book::sole();
+        expect($book->status)->toBe(BookStatus::OnShelf)
+            ->and($book->condition)->toBe(BookCondition::Good)
+            ->and($book->registered_by)->toBe($this->user->id)
+            ->and($book->current_holder_id)->toBe($this->user->id)
+            ->and($book->note)->toBe('Me lo regaló mi abuela. Que llegue lejos.')
+            ->and($book->work->title)->toBe('La sombra del viento')
+            ->and($book->work->author)->toBe('Carlos Ruiz Zafón')
+            ->and($book->work->language)->toBe('es')
+            ->and($book->work->isbn)->toBeNull()
+            ->and(Zbid::fromInput($book->zbid)?->value)->toBe($book->zbid);
+
+        $entrada = $book->journalEntries()->sole();
+        expect($entrada->type)->toBe(JournalEntryType::Registered)
+            ->and($entrada->user_id)->toBe($this->user->id);
+    });
+
+    it('lleva a la ficha, con el ZBID bien visible', function () {
+        $respuesta = $this->actingAs($this->user)->post('/books', datosDeLibro());
+        $zbid = Book::sole()->code()->formatted();
+
+        $respuesta->assertRedirect("/b/{$zbid}");
+        $this->actingAs($this->user)->followingRedirects()->post('/books', datosDeLibro(['title' => 'Otro']))
+            ->assertSeeText(['¡Registrado!', 'Otro', 'En tu estantería'])
+            ->assertDontSee('book-registered');
+        $this->actingAs($this->user)->get("/b/{$zbid}")->assertSee($zbid);
+    });
+
+    it('solo título y autor son obligatorios', function () {
+        $this->actingAs($this->user)
+            ->post('/books', ['title' => 'Rayuela', 'author' => 'Julio Cortázar'])
+            ->assertSessionHasNoErrors();
+
+        $book = Book::sole();
+        expect($book->condition)->toBeNull()->and($book->note)->toBeNull()->and($book->work->language)->toBeNull();
+    });
+
+    it('cada libro tiene su propio ZBID', function () {
+        $this->actingAs($this->user)->post('/books', datosDeLibro());
+        $this->actingAs($this->user)->post('/books', datosDeLibro());
+
+        expect(Book::pluck('zbid')->unique())->toHaveCount(2);
+    });
+
+    it('una nota en blanco se guarda como null', function () {
+        $this->actingAs($this->user)->post('/books', datosDeLibro(['note' => "  \n "]));
+
+        expect(Book::sole()->note)->toBeNull();
+    });
+});
+
+describe('ISBN', function () {
+    it('lo guarda como ISBN-13 sin guiones', function () {
+        $this->actingAs($this->user)->post('/books', datosDeLibro(['isbn' => '0-306-40615-2']));
+
+        expect(Work::sole()->isbn)->toBe('9780306406157');
+    });
+
+    it('si la obra ya existe, la reutiliza sin cambiar sus datos', function () {
+        $obra = Work::factory()->create(['isbn' => '9780306406157', 'title' => 'Título original']);
+
+        $this->actingAs($this->user)->post('/books', datosDeLibro(['isbn' => '978-0-306-40615-7', 'title' => 'Escrito distinto']));
+
+        expect(Work::count())->toBe(1)
+            ->and(Book::sole()->work_id)->toBe($obra->id)
+            ->and($obra->fresh()->title)->toBe('Título original');
+    });
+
+    it('sin ISBN, cada ejemplar tiene su propia obra', function () {
+        $this->actingAs($this->user)->post('/books', datosDeLibro());
+        $this->actingAs($this->user)->post('/books', datosDeLibro());
+
+        expect(Work::count())->toBe(2);
+    });
+
+    it('rechaza un ISBN que no es válido', function () {
+        $this->actingAs($this->user)
+            ->from('/books/new')
+            ->post('/books', datosDeLibro(['isbn' => '978-0-306-40615-8']))
+            ->assertRedirect('/books/new')
+            ->assertSessionHasErrors(['isbn' => 'El ISBN no es válido: revisa las 10 o 13 cifras junto al código de barras.']);
+
+        expect(Book::count())->toBe(0);
+    });
+});
+
+describe('validación', function () {
+    it('no registra sin los datos obligatorios o con datos fuera de lo permitido', function (array $cambios, string $campo) {
+        $this->actingAs($this->user)
+            ->post('/books', datosDeLibro($cambios))
+            ->assertSessionHasErrors($campo);
+
+        expect(Book::count())->toBe(0)->and(Work::count())->toBe(0);
+    })->with([
+        'sin título' => [['title' => ''], 'title'],
+        'sin autor' => [['author' => '  '], 'author'],
+        'nota de más de 280' => [['note' => str_repeat('a', 281)], 'note'],
+        'estado inventado' => [['condition' => 'roto'], 'condition'],
+        'idioma inventado' => [['language' => 'klingon'], 'language'],
+    ]);
+});
+
+describe('ficha', function () {
+    it('acepta el ZBID como lo escriba una persona y redirige a su forma con guion', function () {
+        $book = Book::factory()->for($this->user, 'holder')->create(['registered_by' => $this->user->id]);
+        $formateado = $book->code()->formatted();
+
+        $this->actingAs($this->user)->get('/b/'.strtolower($book->zbid))->assertRedirect("/b/{$formateado}")->assertStatus(301);
+    });
+
+    it('de momento, solo la ve su poseedor', function () {
+        $book = Book::factory()->create();
+
+        $this->actingAs($this->user)->get('/b/'.$book->code()->formatted())->assertNotFound();
+    });
+
+    it('un ZBID que no existe o no es válido da 404', function (string $codigo) {
+        $this->actingAs($this->user)->get("/b/{$codigo}")->assertNotFound();
+    })->with(['no existe' => '0000-0000', 'no es válido' => 'UUUU-UUUU']);
+});
