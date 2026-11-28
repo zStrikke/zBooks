@@ -2,7 +2,7 @@
 
 Caso: un **miembro** encuentra un libro e introduce su ZBID.
 
-> Al día con la #130 (v0.4.0). Lo que va a la cola (aviso por email, #133) llega en la segunda tanda; puntos e insignias, después del MVP.
+> Al día con la #130, la #131 y la #133 (v0.4.0). Puntos e insignias, después del MVP.
 
 ```mermaid
 sequenceDiagram
@@ -12,6 +12,7 @@ sequenceDiagram
     participant A as CaptureBook<br/>(Action)
     participant DB as PostgreSQL
     participant N as Nominatim
+    participant Q as Cola (Redis)
 
     U->>C: QR (/c/ZBID) o buscador → ficha
     U->>C: «Lo he encontrado»
@@ -35,8 +36,10 @@ sequenceDiagram
             A->>DB: INSERT journal_entries (released, punto exacto)
             A->>DB: UPDATE books (released, sin poseedor)
         end
+        A->>Q: BookCaught a quien lo registró, lo liberó o lo tenía (tras el COMMIT)
         A->>DB: COMMIT
         deactivate A
+        Q-->>Q: email: dónde y el comentario, nunca quién
         C-->>U: «Libro capturado» (matasellos y su viaje)
     end
 ```
