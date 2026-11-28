@@ -1426,7 +1426,7 @@ Primera tanda: #129 liberar → #33 privacidad → #130 capturar con cuenta.
 - **Autor:** `JournalEntryPolicy::viewAuthor`. Hoy solo el autor se ve a sí mismo; los amigos (#37) entrarán ahí.
 - **Test de barrido:** recorre la ficha (sin sesión, otro usuario, quien escribió) y Mis libros, y falla si aparece una hora exacta o un nombre o email ajeno.
 - Revisión del ADR-0010 con cómo se ha implementado.
-- 365 tests; 96 críticos.
+- 365 tests; 95 críticos.
 
 ### Diferencia con las maquetas
 - Las maquetas decían «esta semana», «ayer» o «ahora». El ADR-0010 dice fecha y franja, y es lo que se ha hecho: «hace un rato» daría la hora casi exacta.
