@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha del ejemplar, vista del poseedor (escritorio) · diseño v0.3.0</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;min-height:48px;padding:0 20px;border:0;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;text-decoration:none}
+.btn2{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:0 18px;border:2px solid #17202b;border-radius:8px;background:transparent;color:#17202b;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;text-decoration:none}
+.catalog{background:#fffdf7;border:1px solid #ddd5bf;border-radius:6px;box-shadow:0 1px 0 #e9e2cc}
+.zbid{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em}
+.stamp{display:inline-block;border:2px solid #4c3ba0;border-radius:4px;padding:2px 8px;color:#4c3ba0;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;transform:rotate(-3deg);white-space:nowrap}
+.sr{position:absolute;left:-9999px}
+.mini{box-sizing:border-box;position:relative;width:100%;max-width:300px;align-self:center;border:2px solid #17202b;border-radius:8px;background:#fff;padding:26px 18px 14px;display:flex;flex-direction:column;gap:8px;color:#17202b;box-shadow:0 12px 24px -14px rgba(23,32,43,.55);transform:rotate(-1.5deg)}
+.mini .hole{position:absolute;top:9px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #17202b;box-sizing:border-box}
+th{text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;color:#4a5563;padding:10px 14px;border-bottom:2px solid #c2554b}
+td{padding:0 14px;height:44px;border-bottom:1px solid #e3dcc6;font-size:15px}
+dt{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;color:#4a5563}
+dd{margin:2px 0 0;font-size:17px}
+</style>
+</head>
+<body>
+<div style="min-height:1260px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif">
+<header style="border-bottom:1px solid #d3d9cf">
+<div style="max-width:72rem;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="#" style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;color:#17202b;text-decoration:none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a>
+<nav aria-label="Principal" style="display:flex;gap:24px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600"><a href="#" style="color:#17202b;text-decoration:none">Cómo funciona</a><span style="color:#5f6875">Libros cerca</span><span style="color:#5f6875">Zonas</span></nav>
+<form role="search" style="margin-left:auto;display:flex;border:1px solid #d3d9cf;border-radius:6px;background:#fff"><label for="zb-f" class="sr">Código ZBID del libro</label><input id="zb-f" placeholder="Código del libro" style="width:170px;border:0;background:transparent;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:14px"><button type="submit" style="border:0;background:none;padding:0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#4c3ba0;font-size:14px">Buscar</button></form>
+<button type="button" aria-label="Tus notificaciones" style="width:44px;height:44px;border:0;background:none;color:#17202b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10 21a2 2 0 0 0 4 0"></path></svg></button>
+<button type="button" aria-label="Abrir el menú de zStrikke" style="width:40px;height:40px;border-radius:50%;border:0;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px">ZS</button>
+</div>
+</header>
+
+<main style="max-width:72rem;margin:0 auto;padding:32px 24px 72px">
+<p style="margin:0 0 24px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:#4a5563"><a href="#">Mis libros</a> <span aria-hidden="true">›</span> La sombra del viento</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:0 1 330px;min-width:280px;display:flex;flex-direction:column;gap:22px">
+<div aria-hidden="true" style="align-self:center;width:200px;height:290px;border-radius:4px 10px 10px 4px;background:#1f3a33;box-shadow:inset 10px 0 0 #18302a,0 14px 28px -16px rgba(23,32,43,.6);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px;box-sizing:border-box">
+<div style="width:100%;border-top:1px solid #c9a64a;border-bottom:1px solid #c9a64a;padding:14px 0">
+<div style="font-size:22px;font-weight:600;line-height:1.2;color:#f4ecd6">La sombra del viento</div>
+<div style="margin-top:8px;font-size:13px;font-style:italic;color:#e6c66a">Carlos Ruiz Zafón</div>
+</div>
+</div>
+
+<section aria-labelledby="etiqueta" style="display:flex;flex-direction:column;gap:14px;padding-top:6px">
+<h2 id="etiqueta" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800">Su etiqueta</h2>
+<div class="mini" role="img" aria-label="Vista previa de la etiqueta con el ZBID 7K3M-Q9TD y su código QR">
+<span class="hole"></span>
+<div aria-hidden="true" style="display:flex;align-items:center;gap:6px;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800"><svg width="16" height="16" viewBox="0 0 32 32"><rect x="4" y="5" width="10" height="22" rx="2" fill="#17202b"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="none" stroke="#17202b" stroke-width="2"></rect></svg>zBooks</div>
+<div aria-hidden="true" style="font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:800;line-height:1.1">Este libro está de viaje</div>
+<div aria-hidden="true" style="font-size:12px;line-height:1.4">Léeme y déjame donde otro lector pueda encontrarme.</div>
+<div aria-hidden="true" style="border-top:2px dashed #17202b;border-bottom:2px dashed #17202b;padding:6px 0;display:flex;align-items:baseline;justify-content:space-between"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px">ZBID</span><span class="zbid" style="font-size:21px">7K3M-Q9TD</span></div>
+<div aria-hidden="true" style="display:flex;gap:10px;align-items:center">
+<svg width="70" height="70" viewBox="0 0 25 25" shape-rendering="crispEdges" style="flex:0 0 70px"><rect width="25" height="25" fill="#fff"></rect><path fill="#17202b" d="M0 0h7v7H0zM18 0h7v7h-7zM0 18h7v7H0z"></path><path fill="#fff" d="M1 1h5v5H1zM19 1h5v5h-5zM1 19h5v5H1z"></path><path fill="#17202b" d="M2 2h3v3H2zM20 2h3v3h-3zM2 20h3v3H2zM9 0h2v1H9zM12 1h1v2h-1zM14 0h2v1h-2zM9 3h1v2H9zM11 4h3v1h-3zM15 3h1v3h-1zM8 6h1v1H8zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM0 9h2v1H0zM3 8h1v2H3zM5 9h3v1H5zM9 8h2v2H9zM12 9h1v3h-1zM14 8h3v1h-3zM18 9h2v1h-2zM21 8h1v2h-1zM23 9h2v1h-2zM1 11h1v2H1zM4 12h2v1H4zM7 11h1v3H7zM9 12h2v1H9zM13 12h3v1h-3zM17 11h1v2h-1zM19 12h3v1h-3zM23 11h1v3h-1zM0 15h3v1H0zM5 14h1v2H5zM9 15h1v1H9zM11 14h2v2h-2zM14 15h1v1h-1zM16 14h2v1h-2zM20 15h2v1h-2zM24 15h1v2h-1zM8 17h2v1H8zM11 18h1v2h-1zM13 17h2v1h-2zM16 18h1v1h-1zM18 18h3v1h-3zM22 17h1v2h-1zM9 20h1v2H9zM12 21h3v1h-3zM16 20h2v2h-2zM19 21h1v3h-1zM21 20h3v1h-3zM8 23h3v1H8zM13 23h1v2h-1zM15 24h3v1h-3zM21 23h2v2h-2zM24 22h1v1h-1z"></path></svg>
+<span style="font-size:10.5px;line-height:1.4">Escanea el código o entra en [dominio]/c/7K3MQ9TD y cuenta dónde me encontraste.</span>
+</div>
+</div>
+<a href="#" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Descargar etiqueta (PDF)</a>
+<p style="margin:-4px 0 0;font-size:14px;line-height:1.5;color:#4a5563;text-align:center">Una hoja A4 con la etiqueta y pegatinas para el lomo.</p>
+</section>
+</div>
+
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:42px;font-weight:600;line-height:1.1">La sombra del viento</h1>
+<span class="stamp">En tu estantería</span>
+</div>
+<p style="margin:8px 0 0;font-size:21px;font-style:italic;color:#4a5563">Carlos Ruiz Zafón</p>
+<dl style="margin:20px 0 0;display:flex;gap:40px;flex-wrap:wrap">
+<div><dt>ZBID</dt><dd class="zbid" style="font-size:17px">7K3M-Q9TD</dd></div>
+<div><dt>Idioma</dt><dd>Español</dd></div>
+<div><dt>Estado</dt><dd>Bueno</dd></div>
+<div><dt>Registrado</dt><dd>28 nov 2026</dd></div>
+</dl>
+</div>
+
+<figure style="margin:0" class="catalog">
+<blockquote style="margin:0;padding:18px 22px 6px;font-size:19px;font-style:italic;line-height:1.5">«Me lo regaló mi abuela. Que llegue lejos.»</blockquote>
+<figcaption style="padding:0 22px 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;color:#4a5563">Nota de quien lo registró · la ve cualquiera con el código</figcaption>
+</figure>
+
+<section aria-labelledby="diario" class="catalog" style="overflow:hidden">
+<div style="padding:16px 20px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+<h2 id="diario" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">Diario del ejemplar</h2>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5c4f2a">7K3M-Q9TD</span>
+</div>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th scope="col">Fecha</th><th scope="col">Qué pasó</th><th scope="col">Dónde</th><th scope="col">Quién</th></tr></thead>
+<tbody>
+<tr><td><span class="stamp" style="transform:rotate(-2deg)">28 nov 2026</span></td><td>Registrado</td><td style="color:#4a5563">—</td><td>Tú</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td style="border-bottom:0"></td><td style="border-bottom:0"></td><td style="border-bottom:0"></td><td style="border-bottom:0"></td></tr>
+</tbody>
+</table>
+</section>
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<button type="button" disabled style="min-height:48px;padding:0 22px;border:2px dashed #9aa3ae;border-radius:8px;background:transparent;color:#4a5563;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700">Liberar <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500">v0.4.0</span></button>
+<a href="#" style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700">Corregir datos</a>
+<p style="margin:0;font-size:16px;color:#4a5563">Cuando lo liberes, aquí empezará su viaje.</p>
+</div>
+
+<p style="margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55;color:#4a5563"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:0 0 18px;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>La ficha es pública para quien tenga el código, pero nadie ve quién lo registró ni quién lo tiene. <a href="#">Verla como la ve otra persona</a></span></p>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

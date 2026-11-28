@@ -16,7 +16,24 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
+| [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
 | [v0.2.0](v0.2.0/) | Registro, iniciar sesión, verificar email, perfil público, Mi cuenta y Mi zona (móvil y escritorio) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (privado: hay que compartirlo para que otros lo vean) | #10, #11, #16, #17, #18 |
+
+
+### v0.3.0
+
+Regla desde esta versión: **cada pantalla, en móvil y en escritorio**.
+
+| Pantalla | Móvil | Escritorio | Issue |
+|---|---|---|---|
+| Registrar un libro | [captura](v0.3.0/capturas/movil-registrar-libro.png) · [html](v0.3.0/html/movil-registrar-libro.html) | [captura](v0.3.0/capturas/escritorio-registrar-libro.png) · [html](v0.3.0/html/escritorio-registrar-libro.html) | #108 |
+| Mis libros | [captura](v0.3.0/capturas/movil-mis-libros.png) · [html](v0.3.0/html/movil-mis-libros.html) | [captura](v0.3.0/capturas/escritorio-mis-libros.png) · [html](v0.3.0/html/escritorio-mis-libros.html) | #109 |
+| Mis libros, vacía | [captura](v0.3.0/capturas/movil-mis-libros-vacia.png) · [html](v0.3.0/html/movil-mis-libros-vacia.html) | [captura](v0.3.0/capturas/escritorio-mis-libros-vacia.png) · [html](v0.3.0/html/escritorio-mis-libros-vacia.html) | #109 |
+| Ficha del ejemplar (poseedor) | [captura](v0.3.0/capturas/movil-ficha-ejemplar.png) · [html](v0.3.0/html/movil-ficha-ejemplar.html) | [captura](v0.3.0/capturas/escritorio-ficha-ejemplar.png) · [html](v0.3.0/html/escritorio-ficha-ejemplar.html) | #109, #32 |
+| Ficha del ejemplar (pública) | [captura](v0.3.0/capturas/movil-ficha-ejemplar-publica.png) · [html](v0.3.0/html/movil-ficha-ejemplar-publica.html) | [captura](v0.3.0/capturas/escritorio-ficha-ejemplar-publica.png) · [html](v0.3.0/html/escritorio-ficha-ejemplar-publica.html) | #109 |
+| Hoja de etiquetas (A4, por libro) | [captura](v0.3.0/capturas/etiqueta-a4.png) · [html](v0.3.0/html/etiqueta-a4.html) | | #32 |
+
+**Ideas:** el ZBID como ticket troquelado; el formulario de alta, Mis libros y el diario como fichas de catálogo de biblioteca, con la raya roja y la fecha sellada; la nota de quien lo registró, pública y corta, como cita; la etiqueta grande con agujero de etiqueta de equipaje. La hoja A4 es en blanco y negro, para imprimirla en casa. El QR de las maquetas es un dibujo y `[dominio]` está pendiente de producción.
 
 ### v0.2.0
 
