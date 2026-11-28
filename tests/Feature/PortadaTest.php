@@ -31,3 +31,11 @@ describe('buscador de ZBID (#107)', function () {
             ->assertSee('Escribe el código de la etiqueta del libro');
     });
 });
+
+it('la cabecera ya no enlaza a «Cómo funciona»: está en la portada y en el pie', function () {
+    $html = $this->get('/')->getContent();
+    preg_match('~<header\b.*?</header>~s', $html, $cabecera);
+
+    expect($cabecera[0] ?? '')->not->toContain('#como-funciona')
+        ->and($html)->toContain('id="como-funciona"');
+});

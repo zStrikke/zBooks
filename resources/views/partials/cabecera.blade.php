@@ -22,7 +22,6 @@
         </a>
 
         <nav aria-label="{{ __('Main') }}" class="hidden items-center gap-6 text-[0.95rem] font-medium lg:flex">
-            <a href="{{ route('home') }}#como-funciona" class="hover:text-sello">{{ __('How it works') }}</a>
             <span class="cursor-not-allowed text-tinta-suave/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Books nearby') }}</span>
             <span class="cursor-not-allowed text-tinta-suave/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Zones') }}</span>
         </nav>
@@ -89,7 +88,6 @@
             @endauth
 
             <nav aria-label="{{ __('Main (mobile)') }}" class="flex flex-col px-2 py-2">
-                <a href="{{ route('home') }}#como-funciona" @click="abierto = false" class="rounded-md px-3 py-2.5 hover:bg-papel">{{ __('How it works') }}</a>
                 <span class="flex items-center rounded-md px-3 py-2.5 text-tinta-suave/60">{{ __('Books nearby') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
                 <span class="flex items-center rounded-md px-3 py-2.5 text-tinta-suave/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
             </nav>

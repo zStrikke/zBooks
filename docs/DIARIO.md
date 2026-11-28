@@ -1512,3 +1512,17 @@ Fin de la primera tanda: revisión del PO. Después, la segunda: #131 capturar s
 
 ### Siguiente paso
 Todas las historias de la v0.4.0 hechas. Queda cerrar la iteración: probar el ciclo entero, maquetas de captura al día y retro.
+
+---
+
+## [2026-11-28] #060 — El ciclo entero en un test y maquetas al día (#151)
+**Iteración:** 3 (v0.4.0)  ·  **Cierre**
+
+### Hecho
+- **`CicloCompletoTest`** (crítico): la frase del MVP de punta a punta. Lucía registra y libera → un invitado lo captura con su email y lo reclama al hacerse cuenta → lo vuelve a liberar → Marcos lo captura y lo deja en otro sitio. Comprueba estados, el diario en orden, a quién llegan los avisos, que en público no hay nombres ni horas y los perfiles.
+- **Maquetas al día** en el lienzo y en `docs/diseno/v0.4.0`: captura con un solo «dónde», el email del invitado solo con «Me lo quedo», reclamar sin el caso de «la captura sin el libro» y fechas con franja.
+- 424 tests; 125 críticos.
+
+### Siguiente paso
+Prueba manual del PO con el guion de la PR → retro de la iteración 3 → cierre de la v0.4.0.
+- **De paso (PO):** fuera «Cómo funciona» de la cabecera; sigue en la portada y en el pie.

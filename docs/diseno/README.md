@@ -25,6 +25,8 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 Decisiones al validarlas: «No decirlo» como opción de dónde se encontró; cada ubicación lleva un asterisco: *es la última ubicación registrada*; si solo se sabe la ciudad, un círculo sobre ella en lugar de chincheta; el estado capturado se lee «En manos de un lector»; el email lleva «Dejar de recibir estos avisos».
 
+**Al día con lo programado (#151):** la captura pregunta primero «¿Qué haces con él?» y después un solo «dónde» (#145, #148); el email del invitado, solo con «Me lo quedo»; reclamar solo mientras el libro siga en sus manos (#132); las fechas públicas van con franja (#33).
+
 | Pantalla | Móvil | Escritorio | Issue |
 |---|---|---|---|
 | Liberar un libro | [captura](v0.4.0/capturas/movil-liberar.png) · [html](v0.4.0/html/movil-liberar.html) | [captura](v0.4.0/capturas/escritorio-liberar.png) · [html](v0.4.0/html/escritorio-liberar.html) | #129 |
