@@ -33,3 +33,4 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 | [0014](0014-mapas-teselas-y-geocodificacion.md) | Mapas: Leaflet, teselas de OpenStreetMap y Nominatim desde el servidor | Aceptado | 2026-11-05 |
 | [0015](0015-formato-del-zbid.md) | Formato del ZBID: 8 caracteres aleatorios en Base32 de Crockford | Aceptado | 2026-11-28 |
 | [0016](0016-etiqueta-como-pagina-para-imprimir.md) | La etiqueta es una página para imprimir; el PDF lo hace el navegador | Aceptado | 2026-11-28 |
+| [0017](0017-obra-y-ejemplar-el-isbn-manda.md) | Obra y ejemplar: el ISBN manda sobre los datos de la obra | Aceptado | 2026-11-28 |

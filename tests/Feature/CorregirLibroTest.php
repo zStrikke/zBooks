@@ -6,8 +6,8 @@ use App\Models\User;
 use App\Models\Work;
 
 /*
-| Corregir los datos de un libro (#110): solo el poseedor, el ZBID no cambia y
-| una obra compartida no se toca
+| Corregir los datos de un libro (#110, ADR-0017): solo el poseedor, el ZBID no
+| cambia y, si tiene ISBN, el título, el autor y el idioma son los de la obra
 */
 
 beforeEach(function () {
@@ -74,32 +74,34 @@ describe('corregir', function () {
         expect($this->book->fresh()->zbid)->toBe($this->book->zbid);
     })->group('critico');
 
-    it('si la obra es solo suya, la corrige sin crear otra', function () {
+    it('sin ISBN, corrige su obra, que es solo suya', function () {
         $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos());
 
         expect(Work::count())->toBe(1)->and($this->book->fresh()->work_id)->toBe($this->book->work_id);
     });
 
-    it('si la obra la comparten otros ejemplares, pasa a una obra propia y los demás no cambian', function () {
+    it('con ISBN, el título, el autor y el idioma no se tocan, aunque se envíen; el estado y la nota, sí', function () {
         $this->book->work->update(['isbn' => '9780306406157']);
         $otro = Book::factory()->create(['work_id' => $this->book->work_id]);
 
-        $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos());
+        $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos(['language' => 'en']))->assertSessionHasNoErrors();
 
         $mio = $this->book->fresh();
-        expect($mio->work_id)->not->toBe($otro->work_id)
-            ->and($mio->work->title)->toBe('La sombra del viento')
-            ->and($mio->work->isbn)->toBeNull()
-            ->and($otro->fresh()->work->title)->toBe('La sombra del vento')
-            ->and($otro->fresh()->work->isbn)->toBe('9780306406157');
+        expect($mio->work_id)->toBe($otro->work_id)
+            ->and($mio->work->only(['title', 'author', 'language', 'isbn']))->toBe(['title' => 'La sombra del vento', 'author' => 'Carlos Ruiz', 'language' => 'es', 'isbn' => '9780306406157'])
+            ->and($mio->condition)->toBe(BookCondition::Used)
+            ->and($mio->note)->toBe('Nota nueva')
+            ->and(Work::count())->toBe(1);
     })->group('critico');
 
-    it('cambiar solo el estado o la nota no separa una obra compartida', function () {
-        $otro = Book::factory()->create(['work_id' => $this->book->work_id]);
+    it('con ISBN, el formulario enseña los datos de la obra sin campos para cambiarlos', function () {
+        $this->book->work->update(['isbn' => '9780306406157']);
 
-        $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos(['title' => 'La sombra del vento', 'author' => 'Carlos Ruiz']));
-
-        expect($this->book->fresh()->work_id)->toBe($otro->work_id)->and($this->book->fresh()->note)->toBe('Nota nueva');
+        $this->actingAs($this->user)->get("/b/{$this->zbid}/edit")
+            ->assertSeeText(['Estos datos vienen con el ISBN', 'La sombra del vento', '9780306406157'])
+            ->assertDontSee('name="title"', false)
+            ->assertDontSee('name="author"', false)
+            ->assertSee('name="note"', false);
     });
 
     it('valida como al registrar', function (array $cambios, string $campo) {

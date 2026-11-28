@@ -1,6 +1,7 @@
 {{--
     Campos de la ficha de un libro (#108, #110): los comparten registrar y corregir.
     $valores trae lo que hay ahora (vacío al registrar); old() manda si el formulario volvió con errores.
+    $conObra = false quita título, autor e idioma: con ISBN no se corrigen (ADR-0017).
 --}}
 @php
     use App\Enums\BookCondition;
@@ -8,6 +9,7 @@
 
     $campo = 'h-12 w-full rounded-lg border-2 border-linea-fuerte bg-white px-3.5 font-display text-[1.0625rem] focus:border-sello focus:outline-none';
 @endphp
+@if ($conObra ?? true)
 <div class="flex flex-col gap-1.5">
     <label for="title" class="text-[0.95rem] font-semibold">{{ __('Title') }}</label>
     <input id="title" name="title" type="text" required maxlength="255" value="{{ old('title', $valores['title']) }}"
@@ -32,6 +34,7 @@
     </select>
     @error('language') <p class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
 </div>
+@endif
 
 <fieldset>
     <legend class="mb-2 font-display text-[0.95rem] font-semibold">{{ __('Condition') }}</legend>

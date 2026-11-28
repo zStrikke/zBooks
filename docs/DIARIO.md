@@ -1266,11 +1266,11 @@ Maquetas de la v0.3.0 (registrar, Mis libros, ficha del ejemplar, etiqueta) → 
 
 ### Hecho
 - **`/b/{ZBID}/edit`** y `PATCH /b/{ZBID}`, solo el poseedor: título, autor, idioma, estado y nota. «Corregir datos» se activa en la ficha y vuelve a ella con «Datos corregidos».
-- **`UpdateBook`**: si la obra es solo de este ejemplar, la corrige; si la comparten otros (mismo ISBN), este pasa a una obra propia y los demás no cambian.
+- **`UpdateBook`**: sin ISBN corrige título, autor, idioma, estado y nota; con ISBN, solo el estado y la nota (ADR-0017). El formulario enseña entonces los datos de la obra sin campos para editarlos.
 - **Los campos del formulario, en un parcial** (`books/partials/campos`) que comparten registrar y corregir.
 - 12 tests nuevos (305 en total).
 
 ### Decisiones
 - **Sin maqueta nueva:** es el formulario de registrar, ya validado, con lo que hay ahora y el ticket del ZBID con «No cambia».
-- **La obra separada pierde el ISBN:** la columna es única, y si el título no coincide con el de los demás ejemplares, ese ISBN ya no la describe. Cambiar solo el estado o la nota no separa la obra.
-- **El ISBN no se corrige aquí:** corregirlo es cambiar de obra. Si hace falta, llegará con el ISBN automático (#111).
+- **El ISBN manda** (PO, ADR-0017): con ISBN, los datos son de la obra y no se corrigen desde un ejemplar. La primera versión de la PR separaba el ejemplar en una obra propia; se descartó tras debatirlo, porque rompía el vínculo con el ISBN y dejaba escribir el mismo título de mil formas.
+- **Lo que queda pendiente:** hasta la #111, los datos de una obra con ISBN son los que escribió quien la registró primero. Cambiar el ISBN de un ejemplar mal registrado va al backlog (#121).
