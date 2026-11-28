@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Added
+- ADR-0015 (formato del ZBID, propuesto) y [alcance del MVP](docs/notas/2026-11-28-alcance-mvp.md) de la v0.3.0 a la v0.5.0 (#106).
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
