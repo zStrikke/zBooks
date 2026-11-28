@@ -1212,7 +1212,7 @@ Maquetas de la v0.3.0 (registrar, Mis libros, ficha del ejemplar, etiqueta) → 
 ### Hecho
 - **`make panel`** (`scripts/panel.sh` + `php artisan zbooks:panel`): ejecuta los tests y PHP Insights, apunta la actividad de git y genera `storage/app/panel/index.html`. Un solo fichero, con Mermaid dentro, que abre sin servidor ni internet.
 - **Nueve pestañas:** resumen con gráficos SVG, tests, base de datos (esquema de `pg_catalog` y diagrama ER generado), datos, Actions, rutas, calidad, pantallas validadas y contenedores.
-- **Tests críticos en el código:** `->group('critico')` en los 44 del informe de la v0.2.0 (64 casos con datasets) y en la aleatoriedad del ZBID.
+- **Tests críticos en el código:** `->group('critico')` en los 44 del informe de la v0.2.0 (64 casos con datasets), en la aleatoriedad del ZBID y en el acceso a registrar libros y a su ficha (#108).
 - 14 tests nuevos del panel.
 
 ### Decisiones
