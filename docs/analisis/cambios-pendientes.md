@@ -16,4 +16,6 @@ Cada línea indica la sección afectada y la decisión que lo justifica (ADR, is
 - **11. Stack:** las pantallas de cuenta usan Blade y Alpine, no Livewire; mapas con Leaflet y OpenStreetMap, geocodificación con Nominatim desde el servidor. #69 · ADR-0014.
 - **11. Stack / idiomas:** los textos de la web se escriben en inglés y se traducen (`lang/es.json`). #43.
 - **15. Planificación:** la API v1 pasa a su propio hito (v0.11.0). ADR-0007 · #74.
-- **2. Alcance / 15. Planificación:** el MVP se define en una frase (registrar, liberar, capturar, seguir el viaje) y lo demás queda fuera hasta completarlo. Se revisará la hoja de ruta en el refinamiento de la v0.3.0. Diario #041.
+- **2. Alcance / 15. Planificación:** el MVP se define en una frase (registrar, liberar, capturar, seguir el viaje) y lo demás queda fuera hasta completarlo. Alcance de la v0.3.0 a la v0.5.0 recortado; zona de viaje, idiomas y zona por barrio al hito Post-MVP. [Alcance del MVP](../notas/2026-11-28-alcance-mvp.md) · Diario #041 y #042.
+- **5. RF-10:** sin filtros ni archivar en el MVP. **RF-13:** la captura anónima entra en el MVP (texto corto, email opcional para reclamarla). **RF-20:** «Libros cerca» entra en el MVP en versión sencilla. **RF-21 y RF-22:** zonas ZBZ y notificaciones internas, fuera del MVP. Notas del 2026-11-28.
+- **10. Modelo de datos / glosario:** formato del ZBID (8 caracteres en Base32 de Crockford, `XXXX-XXXX`). ADR-0015.
