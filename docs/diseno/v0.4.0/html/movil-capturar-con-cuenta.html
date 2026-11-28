@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capturar un libro con cuenta (móvil) · diseño v0.4.0</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+.catalog{background:#fffdf7;border:1px solid #ddd5bf;border-radius:6px;box-shadow:0 1px 0 #e9e2cc}
+.ticket{position:relative;display:flex;background:#efe4c6;border-radius:8px;color:#17202b}
+.stub{box-sizing:border-box;width:34px;display:flex;align-items:center;justify-content:center;border-right:2px dashed #b29d63;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(180deg);color:#5c4f2a}
+.notch{position:absolute;left:25px;width:16px;height:16px;border-radius:50%;background:#f4f6f1}
+.zbid{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em}
+.lab{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700}
+.help{margin:0;font-size:14px;line-height:1.5;color:#4a5563}
+.in{box-sizing:border-box;width:100%;height:48px;border:2px solid #b9c1b4;border-radius:8px;background:#fff;padding:0 14px;font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:#17202b}
+.ta{height:auto;min-height:104px;padding:10px 14px;line-height:1.5;resize:none}
+.btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;padding:0 22px;border:0;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;text-decoration:none}
+.f{display:flex;flex-direction:column;gap:8px}
+fieldset{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px}
+legend{padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid #d3d9cf;border-radius:22px;background:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600}
+.seg label.on{border-color:#4c3ba0;background:#f1eefb;color:#3a2d80}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid #d3d9cf;border-radius:10px;background:#fff}
+.opt.on{border-color:#4c3ba0;background:#f6f4fd}
+.opt input{margin:4px 0 0;width:20px;height:20px;accent-color:#4c3ba0;flex:0 0 20px}
+.ot{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700}
+.od{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#4a5563}
+.sug{list-style:none;margin:0;padding:4px 0;border:2px solid #4c3ba0;border-top:0;border-radius:0 0 8px 8px;background:#fff}
+.sug li{padding:10px 14px;font-size:16px}
+</style>
+</head>
+<body>
+<div style="width:390px;min-height:1700px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif">
+<header style="border-bottom:1px solid #d3d9cf">
+<div style="padding:12px 16px;display:flex;align-items:center;gap:12px">
+<button type="button" aria-label="Abrir el menú de marcos_lee" style="width:40px;height:40px;border-radius:50%;border:0;background:#1f3a33;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px">ML</button>
+<a href="#" style="display:flex;align-items:center;gap:6px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:#17202b;text-decoration:none"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a>
+</div>
+</header>
+
+<main style="padding:20px 16px 40px;display:flex;flex-direction:column;gap:20px">
+<div class="ticket">
+<span class="notch" style="top:-8px"></span><span class="notch" style="bottom:-8px"></span>
+<div class="stub">ejemplar</div>
+<div style="padding:12px 16px;flex:1;display:flex;flex-direction:column;gap:2px">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5c4f2a">Has encontrado el ZBID</span>
+<span class="zbid" style="font-size:26px">7K3M-Q9TD</span>
+</div>
+</div>
+<div>
+<h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-0.3px">¡Lo has encontrado!</h1>
+<p style="margin:6px 0 0;font-size:17px;line-height:1.5;color:#4a5563"><em>La sombra del viento</em>, de Carlos Ruiz Zafón. Cuéntalo en su diario para que su viaje siga.</p>
+</div>
+
+<form class="catalog">
+<div style="padding:14px 16px 10px;border-bottom:2px solid #c2554b"><span class="lab" style="font-size:17px">Ficha de captura</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:22px">
+
+<div class="f">
+<label for="com" class="lab">Cuéntalo en el diario</label>
+<textarea id="com" class="in ta">Estaba en un banco de la estación de Sants. ¡Gracias por dejarlo!</textarea>
+<p class="help" style="display:flex;justify-content:space-between;gap:12px"><span>Sin enlaces.</span><span>66 / 280</span></p>
+</div>
+
+<fieldset>
+<legend class="lab">¿Dónde lo encontraste? <span style="font-weight:400;color:#4a5563">(opcional)</span></legend>
+<div class="seg">
+<label class="on"><input type="radio" name="donde" checked style="accent-color:#4c3ba0">Ciudad o pueblo</label>
+<label><input type="radio" name="donde" style="accent-color:#4c3ba0">Un punto en el mapa</label>
+<label><input type="radio" name="donde" style="accent-color:#4c3ba0">No decirlo</label>
+</div>
+<div style="margin-top:6px">
+<label for="ciudad" style="position:absolute;left:-9999px">Ciudad o pueblo</label>
+<input id="ciudad" class="in" value="Barcel" style="border-color:#4c3ba0;border-radius:8px 8px 0 0">
+<ul class="sug" aria-label="Sugerencias">
+<li style="background:#f1eefb"><strong>Barcel</strong>ona, Cataluña, España</li>
+<li><strong>Barcel</strong>os, Braga, Portugal</li>
+</ul>
+</div>
+<p class="help">Solo se guarda la ciudad, no dónde estabas.</p>
+</fieldset>
+
+<fieldset>
+<legend class="lab">¿Qué haces con él?</legend>
+<label class="opt on"><input type="radio" name="que" checked><span><span class="ot">Me lo quedo para leerlo</span><span class="od">Pasa a tu estantería. Cuando lo termines, libéralo desde su ficha.</span></span></label>
+<label class="opt"><input type="radio" name="que"><span><span class="ot">Ya lo he dejado en otro sitio</span><span class="od">Marca dónde, para que lo encuentre otra persona.</span></span></label>
+</fieldset>
+
+<button type="submit" class="btn">Capturar el libro</button>
+<p class="help">Quien lo liberó recibirá un aviso con la ciudad, nunca con tu nombre.</p>
+</div>
+</form>
+</main>
+</div>
+</body>
+</html>

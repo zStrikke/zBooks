@@ -16,9 +16,27 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
+| [v0.4.0](v0.4.0/) | Liberar, capturar con y sin cuenta, libro capturado, reclamar, ficha de un libro liberado o con solo la ciudad, Mis libros con «De viaje» y el email del aviso | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.4.0) | #129–#133 |
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
 | [v0.2.0](v0.2.0/) | Registro, iniciar sesión, verificar email, perfil público, Mi cuenta y Mi zona (móvil y escritorio) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (privado: hay que compartirlo para que otros lo vean) | #10, #11, #16, #17, #18 |
 
+
+### v0.4.0
+
+Decisiones al validarlas: «No decirlo» como opción de dónde se encontró; cada ubicación lleva un asterisco: *es la última ubicación registrada*; si solo se sabe la ciudad, un círculo sobre ella en lugar de chincheta; el estado capturado se lee «En manos de un lector»; el email lleva «Dejar de recibir estos avisos».
+
+| Pantalla | Móvil | Escritorio | Issue |
+|---|---|---|---|
+| Liberar un libro | [captura](v0.4.0/capturas/movil-liberar.png) · [html](v0.4.0/html/movil-liberar.html) | [captura](v0.4.0/capturas/escritorio-liberar.png) · [html](v0.4.0/html/escritorio-liberar.html) | #129 |
+| Capturar con cuenta | [captura](v0.4.0/capturas/movil-capturar-con-cuenta.png) · [html](v0.4.0/html/movil-capturar-con-cuenta.html) | [captura](v0.4.0/capturas/escritorio-capturar-con-cuenta.png) · [html](v0.4.0/html/escritorio-capturar-con-cuenta.html) | #130 |
+| Capturar sin cuenta | [captura](v0.4.0/capturas/movil-capturar-sin-cuenta.png) · [html](v0.4.0/html/movil-capturar-sin-cuenta.html) | [captura](v0.4.0/capturas/escritorio-capturar-sin-cuenta.png) · [html](v0.4.0/html/escritorio-capturar-sin-cuenta.html) | #131 |
+| Libro capturado | [captura](v0.4.0/capturas/movil-libro-capturado.png) · [html](v0.4.0/html/movil-libro-capturado.html) | [captura](v0.4.0/capturas/escritorio-libro-capturado.png) · [html](v0.4.0/html/escritorio-libro-capturado.html) | #130 |
+| Captura sin cuenta, hecha | [captura](v0.4.0/capturas/movil-capturado-sin-cuenta.png) · [html](v0.4.0/html/movil-capturado-sin-cuenta.html) | [captura](v0.4.0/capturas/escritorio-capturado-sin-cuenta.png) · [html](v0.4.0/html/escritorio-capturado-sin-cuenta.html) | #131 |
+| Reclamar una captura | [captura](v0.4.0/capturas/movil-reclamar-captura.png) · [html](v0.4.0/html/movil-reclamar-captura.html) | [captura](v0.4.0/capturas/escritorio-reclamar-captura.png) · [html](v0.4.0/html/escritorio-reclamar-captura.html) | #132 |
+| Ficha de un libro liberado | [captura](v0.4.0/capturas/movil-ficha-liberado.png) · [html](v0.4.0/html/movil-ficha-liberado.html) | [captura](v0.4.0/capturas/escritorio-ficha-liberado.png) · [html](v0.4.0/html/escritorio-ficha-liberado.html) | #129 · #33 |
+| Ficha, solo se sabe la ciudad | [captura](v0.4.0/capturas/movil-ficha-solo-ciudad.png) · [html](v0.4.0/html/movil-ficha-solo-ciudad.html) | [captura](v0.4.0/capturas/escritorio-ficha-solo-ciudad.png) · [html](v0.4.0/html/escritorio-ficha-solo-ciudad.html) | #130 · #33 |
+| Mis libros con «De viaje» | [captura](v0.4.0/capturas/movil-mis-libros-de-viaje.png) · [html](v0.4.0/html/movil-mis-libros-de-viaje.html) | [captura](v0.4.0/capturas/escritorio-mis-libros-de-viaje.png) · [html](v0.4.0/html/escritorio-mis-libros-de-viaje.html) | #129 |
+| Email del aviso | [captura](v0.4.0/capturas/email-aviso.png) · [html](v0.4.0/html/email-aviso.html) | — | #133 |
 
 ### v0.3.0
 

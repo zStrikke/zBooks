@@ -51,6 +51,12 @@ La obra no cambia en todo el ciclo: liberar y capturar son del ejemplar.
    - Al capturar, **«¿Qué haces con él?»**: *me lo quedo* o *ya lo he dejado en otro sitio* (se guarda también «liberado», con su punto). Así un invitado también puede liberar.
    - Si nadie cuenta nada, no se inventan entradas: el mapa del viaje une los sitios conocidos por orden.
    - [Diagrama 03](../diagramas/03-estados-ejemplar.md) rehecho.
+6. **Al validar las maquetas:**
+   - «No decirlo» como tercera opción de dónde se encontró;
+   - cada ubicación lleva un asterisco: es la última registrada, alguien puede haberlo movido;
+   - si solo se sabe la ciudad, la ficha dibuja un círculo sobre ella, sin chincheta;
+   - el estado `caught` se lee en público «En manos de un lector»;
+   - el email del aviso lleva «Dejar de recibir estos avisos» (#133).
 
 **7. ADRs e issues afectados.**
 - ADR-0010 (privacidad) y #33: se aplican ahora; la API y el panel de administración salen de la #33.
