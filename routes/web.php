@@ -4,6 +4,7 @@ use App\Books\Zbid;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\IsbnLookupController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ZoneController;
@@ -65,6 +66,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
+    Route::get('/books/isbn', IsbnLookupController::class)->middleware('throttle:30,1')->name('books.isbn');
     Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
     Route::get('/b/{zbid}/label', [BookController::class, 'label'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.label');
     Route::get('/b/{zbid}/edit', [BookController::class, 'edit'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.edit');

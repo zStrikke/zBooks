@@ -37,12 +37,18 @@
                 @unless ($isHolder)
                     <x-zbid-ticket :zbid="$zbid" :label="__('You searched for the ZBID')" :stub="__('copy')" />
                 @endunless
-                <div aria-hidden="true" class="mx-auto hidden h-[290px] w-[200px] flex-col items-center justify-center rounded-l rounded-r-[10px] bg-tela px-6 text-center shadow-[inset_10px_0_0_#18302a,0_14px_28px_-16px_rgba(23,32,43,.6)] lg:flex">
-                    <div class="w-full border-y border-filete py-3.5">
-                        <div class="font-serif text-[1.375rem] font-semibold leading-tight text-[#f4ecd6]">{{ $obra->title }}</div>
-                        <div class="mt-2 font-serif text-[0.8125rem] italic text-filete-claro">{{ $obra->author }}</div>
+                @if ($obra->cover_url)
+                    {{-- Portada de Open Library (#111): se pide sin decirle desde qué página --}}
+                    <img src="{{ $obra->cover_url }}" alt="{{ __('Cover of :title', ['title' => $obra->title]) }}" referrerpolicy="no-referrer" loading="lazy"
+                         class="mx-auto hidden h-[290px] w-auto max-w-[220px] rounded-sm object-contain shadow-[0_14px_28px_-16px_rgba(23,32,43,.6)] lg:block">
+                @else
+                    <div aria-hidden="true" class="mx-auto hidden h-[290px] w-[200px] flex-col items-center justify-center rounded-l rounded-r-[10px] bg-tela px-6 text-center shadow-[inset_10px_0_0_#18302a,0_14px_28px_-16px_rgba(23,32,43,.6)] lg:flex">
+                        <div class="w-full border-y border-filete py-3.5">
+                            <div class="font-serif text-[1.375rem] font-semibold leading-tight text-[#f4ecd6]">{{ $obra->title }}</div>
+                            <div class="mt-2 font-serif text-[0.8125rem] italic text-filete-claro">{{ $obra->author }}</div>
+                        </div>
                     </div>
-                </div>
+                @endif
                 @if ($isHolder)
                     <section aria-labelledby="etiqueta" class="hidden flex-col gap-3.5 lg:flex">
                         <h2 id="etiqueta" class="text-lg font-extrabold">{{ __('Its label') }}</h2>

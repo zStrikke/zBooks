@@ -8,6 +8,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Los ejemplos de código de la portada, el registro y el login usan el formato nuevo (`7K3M-Q9TD` en lugar de `ZB-4K7Q-92XM`) (#107).
 
 ### Added
+- «Buscar datos» al registrar un libro: con el ISBN, rellena título, autor e idioma desde zBooks, si la obra ya existe, o desde Open Library (desde el servidor, con caché de 7 días, 4 s de espera y User-Agent propio), y los bloquea: el ISBN manda (ADR-0017), también en el servidor. Arregla las mayúsculas de lo que viene todo en minúsculas o en mayúsculas: el título, solo la primera letra; los autores, cada nombre. Es opcional: sin JavaScript, sin ISBN o si Open Library no lo tiene o no responde, se registra a mano (#111).
+- Portada de Open Library en la obra, visible en la ficha y en Mis libros; sin portada, la tapa de tela (#111).
+
+### Changed
+- Ningún test sale a internet: `Http::preventStrayRequests()` en la clase base de los tests (#111).
 - Corregir los datos de un libro (`/b/{ZBID}/edit`, solo el poseedor, desde «Corregir datos» en su ficha), con el mismo formulario que registrar. El ZBID no cambia, así que la etiqueta sigue valiendo. El ISBN manda (ADR-0017): con ISBN, título, autor e idioma son los de la obra y solo se corrigen el estado y la nota; sin ISBN se corrige todo (#110).
 - Etiqueta para imprimir (`/b/{ZBID}/label`, solo para el poseedor, enlazada desde su ficha): una hoja A4 con la etiqueta grande (ZBID, QR, qué hacer al encontrarlo y la nota), pegatinas para la contraportada, tiras para el lomo y cómo prepararlo. «Imprimir o guardar como PDF» usa el navegador (ADR-0016). El QR, en SVG con corrección de errores M, lleva a la URL corta `/c/{ZBID}`, que redirige a la ficha; también sale en la vista previa de la ficha del poseedor (#32).
 - `bacon/bacon-qr-code` como dependencia directa; antes llegaba con Fortify (#32).
