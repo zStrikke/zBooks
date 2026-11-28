@@ -2,7 +2,7 @@
 
 | Fichero | Qué es |
 |---|---|
-| [`analisis-funcional.md`](analisis-funcional.md) | **Fuente** de la versión vigente (v1.5). Se lee bien en GitHub |
+| [`analisis-funcional.md`](analisis-funcional.md) | **Fuente** de la versión vigente (v1.6). Se lee bien en GitHub |
 | `zBooks_Analisis_Funcional_vX.Y.pdf` | Cada versión publicada, generada desde la fuente. Las antiguas se conservan |
 | [`cambios-pendientes.md`](cambios-pendientes.md) | Lo que ha cambiado desde la versión vigente y aún no está en el documento |
 | `herramientas/` | Script y estilos para generar el PDF |
