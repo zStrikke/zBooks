@@ -56,12 +56,13 @@ Marcos, ya con el libro en su estantería, vuelve a introducir el ZBID por error
 
 `POST /api/v1/books/{zbid}/catches` sigue el mismo camino desde el paso de autorización: el *FormRequest* sustituye al formulario Livewire, el controlador llama a la **misma** `CatchBook` y responde `201` con la entrada de diario como *API Resource*.
 
-## Variante: visitante anónimo
+## Variante: sin cuenta (#131)
 
-Igual hasta el paso de captura, con estas diferencias:
-- No hay `user`; la entrada se guarda con `is_anonymous = true` y el estado pasa a `CAUGHT`.
-- No se otorgan puntos al visitante, **sí** al registrador (+5).
-- Se muestra una invitación a registrarse para reclamar el libro.
+Igual, con estas diferencias:
+- Antes de la Action, `GuestCaptureGuard`: campo trampa, tiempo mínimo de 3 s entre abrir y enviar, y como mucho 3 capturas de invitados por libro y hora (además del límite por IP de la ruta).
+- La entrada se guarda sin `user_id` y con `by_guest = true`: sale como «un invitado». Una cuenta borrada también deja `user_id` vacío, pero sigue siendo «un usuario».
+- Si se lo queda, el libro pasa a `caught`, sin poseedor. Si ya lo ha dejado, `released` con su punto.
+- La confirmación invita a crear una cuenta. El email para reclamar la captura llega con la #132.
 
 ## Puntos clave
 

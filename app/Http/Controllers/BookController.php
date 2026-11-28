@@ -6,7 +6,9 @@ use App\Actions\Books\CaptureBook;
 use App\Actions\Books\RegisterBook;
 use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\UpdateBook;
+use App\Books\GuestCaptureGuard;
 use App\Books\Zbid;
+use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Models\Book;
 use App\Models\User;
@@ -17,7 +19,7 @@ use Illuminate\View\View;
 
 /**
  * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109),
- * liberarlo (#129) y capturarlo (#130).
+ * liberarlo (#129) y capturarlo, con o sin cuenta (#130, #131).
  * La ficha es pública, pero nunca dice quién lo registró ni quién lo tiene
  * (ADR-0010); su poseedor ve además la etiqueta y lo que puede hacer con él.
  */
@@ -125,12 +127,12 @@ class BookController extends Controller
         return to_route('books.show', $book->code()->formatted())->with('status', self::RELEASED);
     }
 
-    /** Capturar (#130): cualquiera con sesión, menos quien ya lo tiene */
+    /** Capturar (#130, #131): cualquiera, con o sin cuenta, menos quien ya lo tiene */
     public function catchForm(Request $request, string $zbid): View|RedirectResponse
     {
         $book = $this->find($zbid);
 
-        if ($this->user($request)->can('manage', $book)) {
+        if ($request->user()?->can('manage', $book)) {
             return to_route('books.show', $book->code()->formatted());
         }
 
@@ -140,11 +142,20 @@ class BookController extends Controller
         ]);
     }
 
-    public function capture(Request $request, string $zbid, CaptureBook $capturer): RedirectResponse
-    {
+    public function capture(
+        Request $request,
+        string $zbid,
+        CaptureBook $capturer,
+        GuestCaptureGuard $guard,
+    ): RedirectResponse {
         $book = $this->find($zbid);
+        $user = $request->user();
 
-        $entry = $capturer->capture($this->user($request), $book, $request->only([
+        if (! $user instanceof User) {
+            $guard->check($request, $book);
+        }
+
+        $entry = $capturer->capture($user instanceof User ? $user : null, $book, $request->only([
             'comment', 'found', 'found_latitude', 'found_longitude', 'found_place',
             'outcome', 'left_latitude', 'left_longitude', 'left_place',
         ]));
@@ -152,14 +163,15 @@ class BookController extends Controller
         return to_route('books.caught', $book->code()->formatted())->with('captured', $entry->id);
     }
 
-    /** Libro capturado (#130): la confirmación, justo después de capturarlo */
+    /** Libro capturado (#130, #131): la confirmación, justo después de capturarlo */
     public function caught(Request $request, string $zbid): View|RedirectResponse
     {
         $book = $this->find($zbid);
+        $user = $request->user();
         $entry = $book->journalEntries()
             ->where('id', session('captured'))
             ->where('type', JournalEntryType::Caught)
-            ->where('user_id', $this->user($request)->id)
+            ->when($user, fn ($q) => $q->where('user_id', $user?->id), fn ($q) => $q->where('by_guest', true))
             ->first();
 
         if ($entry === null) {
@@ -170,7 +182,8 @@ class BookController extends Controller
             'book' => $book,
             'entry' => $entry,
             'entries' => $book->journalEntries()->oldest('id')->get(),
-            'kept' => $book->current_holder_id === $entry->user_id,
+            'kept' => $book->status !== BookStatus::Released,
+            'guest' => $entry->by_guest,
         ]);
     }
 
