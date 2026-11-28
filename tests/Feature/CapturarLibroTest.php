@@ -41,7 +41,8 @@ describe('acceso', function () {
             ->assertOk()
             ->assertSeeText(['¡Lo has encontrado!', 'Ciudad o pueblo', 'Un punto en el mapa', 'No decirlo', 'Me lo quedo para leerlo', 'Ya lo he dejado en otro sitio'])
             // Primero qué hace con él y después un solo «dónde» (#145)
-            ->assertSeeTextInOrder(['¿Qué haces con él?', '¿Dónde lo has dejado?', 'Marca el sitio exacto, o lo más aproximado que puedas', '¿Y dónde lo encontraste? (opcional)', '¿Dónde lo encontraste?']);
+            ->assertSeeTextInOrder(['¿Qué haces con él?', '¿Dónde lo has dejado?', 'Marca el sitio exacto, o lo más aproximado que puedas', '¿Dónde lo encontraste?'])
+            ->assertDontSeeText('¿Y dónde lo encontraste?');
     });
 
     it('nadie captura un libro que ya tiene: el formulario lleva a la ficha y el envío se rechaza', function () {
