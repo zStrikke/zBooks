@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- Plantilla de issue «Propuesta» y sección 8 de `CONTRIBUTING.md`: una vía corta para mejoras y refactors espontáneos, propios o de fuera, que se revisan antes de hacerlos (#193).
 - Demo de Barcelona: `php artisan zbooks:demo` (`make demo`) crea cuatro personas ficticias, nueve libros reales con viajes por la ciudad (uno hasta Perpiñán) y una zona en Gràcia con «Libros cerca» lleno. Nunca en producción; repetirlo rehace la demo sin tocar lo demás (#34).
 - «Libros cerca» (`/nearby`, en el menú): con Mi zona encendida, los libros liberados cuya última ubicación cae en el radio (`ST_DWithin`), del más cerca al más lejos, con distancia aproximada, fecha en franja y un mapa con el radio y marcadores numerados. Sin zona o apagada, invita a activarla; sin libros, estado vacío (#172).
 - Pestaña «Viaje» en la ficha (`/b/{zbid}/journey`, pública): mapa con paradas numeradas, línea recta, círculo para las de solo ciudad y «?» con curva punteada para las sin sitio; km totales, número de paradas y las paradas en orden. La ficha enlaza al viaje desde «Dónde está*» y cuenta las capturas (#171).

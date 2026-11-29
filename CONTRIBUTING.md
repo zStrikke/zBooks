@@ -18,6 +18,7 @@ flowchart LR
 - **Épicas:** agrupan el trabajo de una iteración futura. Llevan la etiqueta `necesita refinamiento`.
 - **Refinamiento:** antes de empezar una iteración, PO y Claude dividen su épica en historias con criterios de aceptación.
 - **Historias y tareas:** se crean con las plantillas de issue y cada una pertenece a un hito (versión).
+- **Propuestas:** una mejora o un refactor espontáneo entra por la plantilla «Propuesta» ([sección 8](#8-propuestas-y-aportaciones-de-fuera)).
 
 ### Alcance de una iteración
 
@@ -105,3 +106,13 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
 | Maquetas de pantallas | [`docs/diseno/`](docs/diseno/) | Antes de programar una pantalla nueva; se enlazan desde su issue |
 | Retrospectiva | En el diario | Al cerrar cada iteración |
 | Aprendizajes y preguntas para la retro | [`docs/APRENDIZAJES.md`](docs/APRENDIZAJES.md) | Se repasa al empezar cada retro; las acciones que funcionan pasan a lecciones |
+
+## 8. Propuestas y aportaciones de fuera
+
+Para una mejora o un refactor que surge sin planificar, sea del PO o de alguien de fuera, sin pasar por las plantillas de historia o técnica.
+
+1. **Abre una issue con la plantilla «💡 Propuesta»:** qué y por qué, dónde, si cambia el comportamiento y cómo se comprueba. Sale con la etiqueta `tipo: mejora` y sin hito.
+2. **Espera el visto bueno.** El PO (con Claude) la revisa con la misma pregunta filtro del MVP: ¿ayuda a que un libro llegue a su siguiente lector? Un refactor puro vale si deja el código más fácil de mantener sin cambiar lo que hace. Si encaja, le pone hito o la convierte en historia o técnica; si no, la deja en el backlog o la cierra explicando por qué.
+3. **Haz una PR pequeña.** Desde fuera, con un fork, y desde dentro, con una rama `tipo/<nº>-descripcion`. Lleva `Closes #nº`, la plantilla de PR y, si es un refactor, ningún test cambiado salvo nombres. La CI tiene que pasar entera.
+4. **Las normas de siempre:** código en inglés y comentarios en español (ADR-0011), una idea por PR y nada de cambios de alcance en la misma PR.
+
