@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-29
+
 ### Fixed
 - Capturar: el mapa pequeño de la ciudad elegida salía vacío; `$refs` no encontraba el contenedor desde la lista de resultados (#164).
 - La portada tenía «Registrar mi primer libro» desactivado: ahora lleva a crear la cuenta o, con sesión, a registrar el libro. Fuera «Mis capturas (v0.4.0)» del menú de usuario, porque lo capturado está en Mis libros, y el «(próximamente en la 0.4.0)» de registrar un libro (#137).
@@ -126,7 +128,8 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/zStrikke/zBooks/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/zStrikke/zBooks/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/zStrikke/zBooks/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/zStrikke/zBooks/releases/tag/v0.1.0

@@ -39,6 +39,8 @@ Entre paréntesis, la versión en la que salieron.
 - **En cada historia con datos, preguntar de quién es cada cosa** (en zBooks, qué es de la obra y qué del ejemplar) y qué pasa al crearla, cambiarla y compartirla. (v0.3.0)
 - **Cuando un ADR cambia el comportamiento, revisar los criterios de las issues abiertas** a las que afecta. (v0.3.0)
 - **Lo básico del objeto central primero:** en zBooks, la búsqueda por ISBN acabó siendo la fuente de la verdad y se había dejado para el final. (v0.3.0)
+- **Un estado responde a una sola pregunta.** El del libro es «¿quién lo tiene?»; el sitio y el tiempo van en el diario. Mezclarlos complicó el modelo hasta que se separó. (v0.4.0)
+- **Simplificar el caso raro antes de construirlo:** el invitado que reclama su captura solo puede hacerlo mientras tiene el libro. Cubrir todos los caminos costaba más de lo que aportaba. (v0.4.0)
 
 ### Proceso
 
@@ -48,6 +50,8 @@ Entre paréntesis, la versión en la que salieron.
 - **Cada rama sale de la rama principal recién actualizada.** (v0.1.0)
 - **Un ritmo que deje revisar:** cada PR dice dónde mirar con calma (privacidad, datos, decisiones); si no da tiempo a revisar eso, se baja el ritmo. Confiar sin revisar no es revisar. (v0.3.0)
 - **En cada cierre, comprobar que el diario, las issues y la documentación no se han quedado desfasados.** (v0.1.0)
+- **Las reglas que importan, escritas y comprobadas por una herramienta**, no en la memoria de un chat: `CLAUDE.md`, el hook de pre-push y la protección de rama. (v0.4.0)
+- **Probar en local lo que se toca y dejar la suite entera a la CI**, salvo en cambios transversales. (v0.4.0)
 
 ### Calidad
 
@@ -57,6 +61,7 @@ Entre paréntesis, la versión en la que salieron.
 - **Ningún test sale a internet:** las llamadas externas se simulan siempre. (v0.3.0)
 - **La CI se puede romper sin tocar código:** los avisos de seguridad de las dependencias llegan solos. Hay que vigilarlos (#104). (v0.2.0)
 - **Leer la salida entera de un comando:** un `npm run build` falló sin avisar y las capturas salieron con el CSS viejo. (v0.2.0)
+- **Un `return` silencioso esconde fallos.** Cuando algo «no hace nada» y no hay error, buscar los retornos tempranos. Y los tests de PHP no ven el JavaScript (#164). (v0.4.0)
 
 ### Entorno
 

@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.3.0](https://github.com/zStrikke/zBooks/releases/tag/v0.3.0)** publicada: registrar libros con su ZBID, Mis libros, ficha pública, etiqueta para imprimir con QR y datos por ISBN. Siguiente: **iteración 3** (v0.4.0, liberar y capturar), segundo tramo del MVP.
+🟢 **[v0.4.0](https://github.com/zStrikke/zBooks/releases/tag/v0.4.0)** publicada: el ciclo del libro. Liberar en un punto del mapa, capturar con o sin cuenta, reclamar la captura, aviso por email y diario con autores anónimos. Siguiente: **iteración 4** (v0.5.0, mapa del viaje y libros cerca), el MVP.
 
 ## Stack
 
