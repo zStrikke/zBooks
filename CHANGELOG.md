@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - El enlace «Avisos por email» volvía a Mi cuenta sin bajar a su sección: el ancla había cambiado en el renombrado de las vistas (#163).
 
 ### Changed
+- La demo de Barcelona, más completa: diez personas, 48 libros por barrios y fuera de la ciudad, todas las variantes del viaje (km cortos, Madrid, València, París, paradas sin sitio seguidas, al principio y al final, solo ciudad seguidas, uno que vuelve a casa) y de «Libros cerca» (zona normal, pequeña, grande, apagada y sin zona). `zbooks:demo` lista qué enseña cada persona (#191).
 - Tokens de Tailwind y clases propias en inglés (`ink`, `stamp`, `paper`, `route`, `cloth`, `gilt`, `catalog`…; `field`, `label-edge`): mismo CSS compilado, solo cambian los nombres (#163).
 - Vistas, componentes y JS en inglés: partials y componentes renombrados (`<x-mini-avatar>`, `<x-zone-toggle>`…), estado de Alpine, funciones de los mapas (`zone.js`, `maps.js`) y variables locales de las vistas (#163).
 - PHP en inglés: variables de Actions, controladores, notificaciones y clases de apoyo; ruta `zbid.search` con `?code=`; anclas de Mi cuenta (`#profile`, `#zone`, `#notices`…) y el panel del proyecto (#163).

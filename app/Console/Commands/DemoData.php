@@ -26,11 +26,11 @@ class DemoData extends Command
 
         DB::transaction(fn () => $this->call('db:seed', ['--class' => DemoSeeder::class, '--force' => true]));
 
-        $this->components->info('Demo lista. Entra como demo_ana (ana@'.DemoSeeder::DOMAIN.') con la contraseña «'.DemoSeeder::PASSWORD.'»: su zona está en Gràcia.');
-        $this->components->bulletList([
-            '«Libros cerca»: '.route('books.nearby'),
-            'El viaje más largo: «La sombra del viento», de Barcelona a Perpiñán.',
-        ]);
+        $this->components->info('Demo lista. Todas las personas entran con la contraseña «'.DemoSeeder::PASSWORD.'». Qué enseña cada una:');
+        $this->components->twoColumnDetail('<fg=gray>Persona</>', '<fg=gray>Caso</>');
+        foreach (DemoSeeder::GUIDE as $username => $case) {
+            $this->components->twoColumnDetail($username, $case);
+        }
 
         return self::SUCCESS;
     }
