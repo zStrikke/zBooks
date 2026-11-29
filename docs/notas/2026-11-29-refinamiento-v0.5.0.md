@@ -27,7 +27,7 @@ El aviso por email ya salió en la v0.4.0 (#133).
 **4. De quién es cada dato.** No hay datos nuevos: el viaje es una lectura de `journal_entries`, y «Libros cerca» lee la última ubicación de cada libro liberado y la zona del miembro. Nada que crear, cambiar ni borrar.
 
 **5. Público y privado.**
-- El viaje es público, como la ficha: sitios y fechas en franja; nunca quién ni la hora (ADR-0010).
+- El viaje es **público**, como el diario (CU-04): sitios y fechas en franja; nunca quién ni la hora (ADR-0010). Lo privado para quien registró serán las estadísticas y la tarjeta compartible, después del MVP.
 - Con el libro en una estantería, el viaje llega hasta el último sitio donde se dejó; no se dibuja el tramo hacia quien lo tiene (ADR-0018).
 - «Libros cerca» pide sesión y Mi zona encendida. La distancia es aproximada.
 
@@ -39,6 +39,11 @@ El aviso por email ya salió en la v0.4.0 (#133).
    - Cuentan como «tu zona» si el punto de la ciudad cae dentro del radio más un margen fijo (no guardamos el área de la ciudad). Se descartó comparar por nombre: «Barcelona» y «Barcelona, España» no coinciden.
    - En el viaje, las paradas de solo ciudad van con círculo, dentro de la línea y con km aproximados (≈).
 4. **El refactor #163 va al principio**, partido por áreas en PRs pequeñas, antes de las historias nuevas.
+5. **Al validar las maquetas (2026-11-29):**
+   - El viaje va en una **pestaña «Viaje»** de la ficha, con el mapa grande cargado solo al abrirla. La ficha conserva el mapa pequeño de «Dónde está*» y enlaza al viaje con un resumen. Se descartó la imagen fija: obliga a generarla en el servidor con teselas y encaja mejor en la tarjeta compartible (RF-18).
+   - Paradas y diario en **orden cronológico**.
+   - Una captura sin decir dónde es una **parada sin sitio**: sale en la lista y, en el mapa, como una curva que se difumina con una «?». No suma km: se miden entre las paradas con sitio. ADR-0018 revisado.
+   - El sitio donde se encontró un libro que alguien se queda cuenta como parada (Girona en el caso real), aunque no se sepa dónde lo tiene ahora.
 
 **7. ADRs e issues afectados.**
 - ADR-0018 y ADR-0010: se aplican; no cambian.
@@ -47,14 +52,16 @@ El aviso por email ya salió en la v0.4.0 (#133).
 - Diagramas 02 y 06: sin cambios (no hay tablas nuevas).
 
 **8. Pantallas y servicios externos.** Móvil y escritorio, antes de programar:
-- Mapa del viaje en la ficha (con estado vacío y una sola parada);
-- «Libros cerca»: lista y mapa, sin zona, sin libros, y la lista «sin especificar».
+- Ficha con pestañas y pestaña «Viaje» (con los estados: una parada, lo tiene un lector y sin viaje);
+- «Libros cerca»: lista y mapa, zona apagada, sin zona, sin libros, y la lista «sin especificar».
+
+Maquetas en [`docs/diseno/v0.5.0`](../diseno/README.md), aprobadas el 2026-11-29 tras recorrerlas con un caso real: Marta libera el libro en la Ciutadella; un lector sin cuenta lo encuentra en Girona (solo la ciudad) y se lo queda; otro lo captura sin decir dónde; acaba en la estación de Perpinyà; y un miembro de Gràcia ve en «Libros cerca» cuatro libros con punto y dos «sin especificar».
 
 Servicios: ninguno nuevo (OpenStreetMap y Leaflet; PostGIS: `ST_MakeLine`, `ST_Length`, `ST_DWithin`).
 
 **9. ¿Cabe con un ritmo que deje revisar?** En tres tandas, con autonomía entre PRs (una abierta a la vez):
 1. #163 por áreas → #167 prueba de los mapas;
-2. #170 recorrido → #171 mapa del viaje;
+2. #170 recorrido → #171 pestaña «Viaje»;
 3. #172 libros cerca → #173 «sin especificar» (should) → #34 demo.
 
 **10. ¿Qué pasa en el mundo real sin que la web se entere?** El libro se mueve sin que nadie lo cuente.

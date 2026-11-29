@@ -1640,3 +1640,23 @@ Etiqueta `v0.4.0` y release (PO) → cerrar la épica #21 y el hito, `0.5.0-dev`
 
 ### Siguiente paso
 El PO revisa la nota y las historias → maquetas del viaje y «Libros cerca» (móvil y escritorio) → recorrerlas con un caso real → con ellas aprobadas, Claude avanza por tandas: #163 por áreas y #167, luego #170 y #171, y al final #172, #173 y #34.
+
+---
+
+## [2026-11-29] #067 — Maquetas de la v0.5.0 (#175)
+**Iteración:** 4 (v0.5.0)  ·  **Maquetas**
+
+### Hecho
+- Diez maquetas (móvil y escritorio) en el lienzo y en `docs/diseno/v0.5.0`: ficha con pestañas, pestaña «Viaje», sus otros estados (una parada, lo tiene un lector, sin viaje) y «Libros cerca» con sus estados (zona apagada, sin zona, sin libros).
+- Recorridas con un caso real: Marta libera en la Ciutadella, un lector sin cuenta lo encuentra en Girona, otro lo captura sin decir dónde, acaba en Perpinyà; y un miembro de Gràcia ve «Libros cerca».
+- **Decisiones del PO al validarlas:**
+  - La ficha conserva el mapa pequeño de «Dónde está*». El viaje va en una pestaña «Viaje», pública como el diario; el mapa grande se carga solo al abrirla.
+  - Paradas y diario en orden cronológico.
+  - Una captura sin decir dónde es una parada sin sitio: «?» y una curva que se difumina, sin sumar km.
+- ADR-0018 revisado, #170 y #171 al día y `cambios-pendientes.md` con lo que cambia en el análisis.
+
+### Aprendido
+- Preguntar «¿quién lo ve?» al recorrer las maquetas destapó una duda de producto: la frase del MVP («yo veo su viaje») sugería que era privado, y el análisis decía «cualquiera». Mirar el documento antes de discutirlo la resolvió en un minuto.
+
+### Siguiente paso
+El PO revisa y fusiona esta PR → tanda 1: #163 (inglés y Form Requests) por áreas y #167 (prueba de los mapas), una PR por área.

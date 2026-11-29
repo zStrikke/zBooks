@@ -16,10 +16,23 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
+| [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
 | [v0.4.0](v0.4.0/) | Liberar, capturar con y sin cuenta, libro capturado, reclamar, ficha de un libro liberado o con solo la ciudad, Mis libros con «De viaje» y el email del aviso | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.4.0) | #129–#133 |
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
 | [v0.2.0](v0.2.0/) | Registro, iniciar sesión, verificar email, perfil público, Mi cuenta y Mi zona (móvil y escritorio) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (privado: hay que compartirlo para que otros lo vean) | #10, #11, #16, #17, #18 |
 
+
+### v0.5.0
+
+Decisiones al validarlas (2026-11-29): el viaje es **público**, como el diario, y vive en una **pestaña «Viaje»** de la ficha: la ficha conserva el mapa pequeño de «Dónde está*» y un enlace con el resumen, y el mapa grande solo se carga al abrir la pestaña; diario y paradas en **orden cronológico**; una captura sin decir dónde es una **parada sin sitio** («?» y una curva que se difumina) y no suma kilómetros; las paradas de solo la ciudad, con círculo y kilómetros aproximados (≈); en «Libros cerca», los libros dejados solo con la ciudad van en una lista aparte, «Sin especificar por tu zona».
+
+| Pantalla | Móvil | Escritorio | Issue |
+|---|---|---|---|
+| Ficha con pestañas (Ficha · Viaje) | [captura](v0.5.0/capturas/movil-ficha-viaje.png) · [html](v0.5.0/html/movil-ficha-viaje.html) | [captura](v0.5.0/capturas/escritorio-ficha-viaje.png) · [html](v0.5.0/html/escritorio-ficha-viaje.html) | #171 |
+| Pestaña Viaje | [captura](v0.5.0/capturas/movil-viaje.png) · [html](v0.5.0/html/movil-viaje.html) | [captura](v0.5.0/capturas/escritorio-viaje.png) · [html](v0.5.0/html/escritorio-viaje.html) | #170 · #171 |
+| Viaje: una parada, lo tiene un lector y sin viaje | [captura](v0.5.0/capturas/movil-viaje-estados.png) · [html](v0.5.0/html/movil-viaje-estados.html) | [captura](v0.5.0/capturas/escritorio-viaje-estados.png) · [html](v0.5.0/html/escritorio-viaje-estados.html) | #171 |
+| Libros cerca | [captura](v0.5.0/capturas/movil-libros-cerca.png) · [html](v0.5.0/html/movil-libros-cerca.html) | [captura](v0.5.0/capturas/escritorio-libros-cerca.png) · [html](v0.5.0/html/escritorio-libros-cerca.html) | #172 · #173 |
+| Libros cerca: zona apagada, sin zona y sin libros | [captura](v0.5.0/capturas/movil-libros-cerca-estados.png) · [html](v0.5.0/html/movil-libros-cerca-estados.html) | [captura](v0.5.0/capturas/escritorio-libros-cerca-estados.png) · [html](v0.5.0/html/escritorio-libros-cerca-estados.html) | #172 |
 
 ### v0.4.0
 
