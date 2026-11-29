@@ -3,7 +3,7 @@ DC = docker compose
 EXEC = $(DC) exec app
 
 .DEFAULT_GOAL := help
-.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test lint format analyse insights check post-pull migrate fresh front psql analisis descargar-docs panel
+.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test lint format analyse insights check post-pull migrate fresh front psql analisis descargar-docs panel demo
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -78,6 +78,9 @@ migrate: ## Ejecuta las migraciones
 
 fresh: ## Recrea la base de datos con datos de prueba
 	$(EXEC) php artisan migrate:fresh --seed
+
+demo: ## Crea (o rehace) la demo de Barcelona: usuarios ficticios, libros, viajes y «Libros cerca» (nunca en producción)
+	$(EXEC) php artisan zbooks:demo
 
 front: ## Arranca Vite en modo desarrollo
 	$(DC) --profile front up -d node
