@@ -17,20 +17,20 @@
         <span id="{{ $id }}">{{ $label }}</span>
         <button type="submit" role="switch" aria-checked="{{ $activa ? 'true' : 'false' }}"
                 aria-labelledby="{{ $id }}"
-                class="flex items-center gap-2 rounded-full text-sm text-tinta-suave focus:outline-2 focus:outline-offset-2 focus:outline-sello">
+                class="flex items-center gap-2 rounded-full text-sm text-ink-soft focus:outline-2 focus:outline-offset-2 focus:outline-stamp">
             {{ $activa ? __('active') : __('off') }}
-            <span aria-hidden="true" @class(['relative inline-flex h-4 w-8 items-center rounded-full transition-colors', 'bg-ruta/30' => $activa, 'bg-linea' => ! $activa])>
-                <span @class(['absolute size-5 rounded-full border-2 border-white shadow', 'right-[-2px] bg-ruta' => $activa, 'left-[-2px] bg-tinta-suave/50' => ! $activa])></span>
+            <span aria-hidden="true" @class(['relative inline-flex h-4 w-8 items-center rounded-full transition-colors', 'bg-route/30' => $activa, 'bg-line' => ! $activa])>
+                <span @class(['absolute size-5 rounded-full border-2 border-white shadow', 'right-[-2px] bg-route' => $activa, 'left-[-2px] bg-ink-soft/50' => ! $activa])></span>
             </span>
         </button>
     </form>
 @else
-    <a href="{{ route('account') }}#zona" {{ $attributes->class('flex items-center justify-between gap-3 hover:text-sello') }}>
+    <a href="{{ route('account') }}#zona" {{ $attributes->class('flex items-center justify-between gap-3 hover:text-stamp') }}>
         <span>{{ $label }}</span>
-        <span class="flex items-center gap-2 text-sm text-tinta-suave">
+        <span class="flex items-center gap-2 text-sm text-ink-soft">
             {{ __('choose it') }}
-            <span aria-hidden="true" class="relative inline-flex h-4 w-8 items-center rounded-full bg-linea opacity-60">
-                <span class="absolute left-[-2px] size-5 rounded-full border-2 border-white bg-tinta-suave/50 shadow"></span>
+            <span aria-hidden="true" class="relative inline-flex h-4 w-8 items-center rounded-full bg-line opacity-60">
+                <span class="absolute left-[-2px] size-5 rounded-full border-2 border-white bg-ink-soft/50 shadow"></span>
             </span>
         </span>
     </a>

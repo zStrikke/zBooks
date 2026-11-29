@@ -6,13 +6,13 @@
 @php
     use App\Enums\BookCondition;
 
-    $campo = 'h-12 w-full rounded-lg border-2 border-linea-fuerte bg-white px-3.5 font-display text-[1.0625rem] focus:border-sello focus:outline-none';
+    $campo = 'h-12 w-full rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] focus:border-stamp focus:outline-none';
 @endphp
 
 <x-layouts::app :title="__('Register a book')">
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
         <h1 class="text-[1.875rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{{ __('Register a book') }}</h1>
-        <p class="mt-1.5 max-w-[38rem] text-tinta-suave lg:text-lg">{{ __('Fill in its card and we will give you its ZBID, the code that will travel with it all the way.') }}</p>
+        <p class="mt-1.5 max-w-[38rem] text-ink-soft lg:text-lg">{{ __('Fill in its card and we will give you its ZBID, the code that will travel with it all the way.') }}</p>
 
         <div class="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row-reverse lg:items-start lg:gap-10"
              data-isbn-url="{{ route('books.isbn') }}"
@@ -58,9 +58,9 @@
                     this.$refs.language.classList.toggle('pointer-events-none', si);
                     this.$refs.language.setAttribute('aria-readonly', si);
                     [this.$refs.title, this.$refs.author, this.$refs.language].forEach((campo) => {
-                        campo.classList.toggle('bg-papel-hondo', si);
+                        campo.classList.toggle('bg-paper-deep', si);
                         campo.classList.toggle('bg-white', ! si);
-                        campo.classList.toggle('text-tinta-suave', si);
+                        campo.classList.toggle('text-ink-soft', si);
                     });
                 },
                 {{-- Si el ISBN cambia, lo que rellenó la búsqueda ya no vale: se vacía --}}
@@ -80,7 +80,7 @@
             <aside class="flex flex-col gap-5 lg:w-80 lg:shrink-0">
                 <h2 class="hidden text-xl font-extrabold lg:block">{{ __('How it will look') }}</h2>
                 <x-zbid-ticket :stub="__('zBooks · copy')">
-                    <span class="mt-1 self-end -rotate-3 rounded border-2 border-sello px-2 py-0.5 font-mono text-xs font-semibold text-sello">{{ __('Assigned on registering') }}</span>
+                    <span class="mt-1 self-end -rotate-3 rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ __('Assigned on registering') }}</span>
                 </x-zbid-ticket>
                 <template x-if="portada">
                     <img :src="portada" alt="{{ __('Cover from Open Library') }}" referrerpolicy="no-referrer" class="mx-auto h-44 w-auto rounded-sm shadow-[0_10px_20px_-12px_rgba(23,32,43,.6)] lg:h-56">
@@ -95,29 +95,29 @@
                 </div>
             </aside>
 
-            <form method="POST" action="{{ route('books.store') }}" class="min-w-0 flex-1 rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc]" novalidate>
+            <form method="POST" action="{{ route('books.store') }}" class="min-w-0 flex-1 rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]" novalidate>
                 @csrf
-                <div class="flex items-baseline justify-between gap-4 border-b-2 border-ficha-raya px-5 pb-3 pt-4 lg:px-7">
+                <div class="flex items-baseline justify-between gap-4 border-b-2 border-catalog-rule px-5 pb-3 pt-4 lg:px-7">
                     <span class="font-display text-[1.0625rem] font-bold">{{ __('Copy registration card') }}</span>
                 </div>
 
                 <div class="flex flex-col gap-5 px-5 py-5 lg:px-7 lg:py-6">
                     <div class="flex flex-col gap-1.5">
-                        <label for="isbn" class="text-[0.95rem] font-semibold">{{ __('ISBN') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></label>
+                        <label for="isbn" class="text-[0.95rem] font-semibold">{{ __('ISBN') }} <span class="font-normal text-ink-soft">({{ __('optional') }})</span></label>
                         <div class="flex gap-2.5 lg:max-w-md">
                             <input id="isbn" name="isbn" type="text" inputmode="numeric" autocomplete="off" value="{{ old('isbn') }}" placeholder="978-…" x-ref="isbn"
                                    @input="cambiaIsbn()" @keydown.enter.prevent="buscar()"
                                    aria-describedby="isbn-ayuda isbn-estado @error('isbn') isbn-error @enderror" @error('isbn') aria-invalid="true" @enderror
                                    class="{{ $campo }} min-w-0 flex-1 font-mono">
                             <button type="button" @click="buscar()" :disabled="estado === 'buscando'" x-cloak x-show="true"
-                                    class="min-h-12 shrink-0 whitespace-nowrap rounded-lg border-2 border-tinta px-4 font-display text-[0.95rem] font-bold hover:bg-white disabled:opacity-60">
+                                    class="min-h-12 shrink-0 whitespace-nowrap rounded-lg border-2 border-ink px-4 font-display text-[0.95rem] font-bold hover:bg-white disabled:opacity-60">
                                 <span x-show="estado !== 'buscando'">{{ __('Find details') }}</span>
                                 <span x-show="estado === 'buscando'" x-cloak>{{ __('Searching…') }}</span>
                             </button>
                         </div>
-                        <p id="isbn-ayuda" class="text-sm text-tinta-suave">{{ __('You will find it on the back cover, next to the barcode. With it we fill in the rest from Open Library.') }}</p>
+                        <p id="isbn-ayuda" class="text-sm text-ink-soft">{{ __('You will find it on the back cover, next to the barcode. With it we fill in the rest from Open Library.') }}</p>
                         <p id="isbn-estado" role="status" aria-live="polite" x-show="mensaje && estado !== 'buscando'" x-cloak x-text="mensaje"
-                           :class="{ 'text-ruta': estado === 'found' || estado === 'zbooks', 'text-tinta-suave': estado === 'not_found' || estado === 'unavailable', 'text-error': estado === 'invalid' }"
+                           :class="{ 'text-route': estado === 'found' || estado === 'zbooks', 'text-ink-soft': estado === 'not_found' || estado === 'unavailable', 'text-error': estado === 'invalid' }"
                            class="text-sm font-semibold"></p>
                         @error('isbn') <p id="isbn-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
@@ -125,12 +125,12 @@
                     @include('books.partials.campos', ['valores' => ['title' => '', 'author' => '', 'language' => 'es', 'condition' => BookCondition::Good->value, 'note' => '']])
 
                     <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
-                        <button type="submit" class="min-h-12 rounded-lg bg-sello px-6 font-display text-base font-bold text-white hover:bg-sello-oscuro">{{ __('Register and get its ZBID') }}</button>
-                        <a href="{{ route('home') }}" class="self-center font-display text-[0.95rem] font-semibold text-sello underline">{{ __('Cancel') }}</a>
+                        <button type="submit" class="min-h-12 rounded-lg bg-stamp px-6 font-display text-base font-bold text-white hover:bg-stamp-dark">{{ __('Register and get its ZBID') }}</button>
+                        <a href="{{ route('home') }}" class="self-center font-display text-[0.95rem] font-semibold text-stamp underline">{{ __('Cancel') }}</a>
                     </div>
                 </div>
             </form>
         </div>
-        <p class="mt-5 text-tinta-suave lg:hidden">{{ __('Next you will be able to download its label to stick it inside the cover.') }}</p>
+        <p class="mt-5 text-ink-soft lg:hidden">{{ __('Next you will be able to download its label to stick it inside the cover.') }}</p>
     </div>
 </x-layouts::app>

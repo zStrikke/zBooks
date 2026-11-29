@@ -83,7 +83,7 @@ it('la ficha lleva el sello de alta y la firma del miembro', function () {
     $this->actingAs($this->user)->get('/u/zStrikke')
         ->assertSee('SOCIO APROBADO', false)
         ->assertSeeInOrder(['>NOV<', '>2026<'], false)
-        ->assertSee('font-firma', false);
+        ->assertSee('font-signature', false);
 });
 
 it('no muestra el email', function () {

@@ -15,50 +15,50 @@
 
 /*
  * Tokens de diseño de zBooks
- * - papel:    fondo, papel frío ligeramente verdoso
- * - tinta:    texto principal
- * - sello:    violeta de los sellos de fecha de biblioteca (acción principal)
- * - etiqueta: amarillo de la etiqueta pegada en el libro
- * - ruta:     verde del recorrido en el mapa
- * - linea:    bordes y separadores (fuerte: campos de formulario)
- * - error:    mensajes de validación
- * - tela:     tapa de tela de la ficha de socio (perfil)
- * - filete:   dorado del filete y del sello de la ficha
- * - cartulina: ticket troquelado del ZBID (#108)
- * - ficha:    fichas de catálogo de biblioteca (formularios, diario), con su raya roja
+ * - paper:     fondo, papel frío ligeramente verdoso
+ * - ink:       texto principal
+ * - stamp:     violeta de los sellos de fecha de biblioteca (acción principal)
+ * - label:     amarillo de la etiqueta pegada en el libro
+ * - route:     verde del recorrido en el mapa
+ * - line:      bordes y separadores (strong: campos de formulario)
+ * - error:     mensajes de validación
+ * - cloth:     tapa de tela de la ficha de socio (perfil)
+ * - gilt:      dorado del filete y del sello de la ficha
+ * - cardstock: ticket troquelado del ZBID (#108)
+ * - catalog:   fichas de catálogo de biblioteca (formularios, diario), con su raya roja
  */
 @theme {
-    --color-papel: #f4f6f1;
-    --color-papel-hondo: #e9ede4;
-    --color-tinta: #17202b;
-    --color-tinta-suave: #4a5563;
-    --color-sello: #4c3ba0;
-    --color-sello-oscuro: #3a2c80;
-    --color-etiqueta: #f5c842;
-    --color-ruta: #1e7a6e;
-    --color-linea: #d3d9cf;
-    --color-linea-fuerte: #b9c1b4;
+    --color-paper: #f4f6f1;
+    --color-paper-deep: #e9ede4;
+    --color-ink: #17202b;
+    --color-ink-soft: #4a5563;
+    --color-stamp: #4c3ba0;
+    --color-stamp-dark: #3a2c80;
+    --color-label: #f5c842;
+    --color-route: #1e7a6e;
+    --color-line: #d3d9cf;
+    --color-line-strong: #b9c1b4;
     --color-error: #b3261e;
-    --color-tela: #1f3a33;
-    --color-filete: #c9a64a;
-    --color-filete-claro: #e6c66a;
-    --color-cartulina: #efe4c6;
-    --color-cartulina-borde: #b29d63;
-    --color-cartulina-tinta: #5c4f2a;
-    --color-ficha: #fffdf7;
-    --color-ficha-borde: #ddd5bf;
-    --color-ficha-raya: #c2554b;
+    --color-cloth: #1f3a33;
+    --color-gilt: #c9a64a;
+    --color-gilt-light: #e6c66a;
+    --color-cardstock: #efe4c6;
+    --color-cardstock-border: #b29d63;
+    --color-cardstock-ink: #5c4f2a;
+    --color-catalog: #fffdf7;
+    --color-catalog-border: #ddd5bf;
+    --color-catalog-rule: #c2554b;
 
     --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-    --font-firma: 'Herr Von Muellerhoff', cursive;
+    --font-signature: 'Herr Von Muellerhoff', cursive;
     --font-sans: var(--font-display);
 }
 
 @layer base {
     html {
-        @apply bg-papel text-tinta antialiased;
+        @apply bg-paper text-ink antialiased;
     }
 
     body {
@@ -74,27 +74,27 @@
     }
 
     :focus-visible {
-        @apply outline-2 outline-offset-2 outline-sello;
+        @apply outline-2 outline-offset-2 outline-stamp;
     }
 }
 
 /* Campos de formulario (#10): borde grueso que se oscurece al enfocar */
 @layer components {
-    .campo {
-        @apply h-12.5 rounded-lg border-2 border-linea-fuerte bg-white px-3.5 font-display text-[1.0625rem] text-tinta placeholder:text-[#8a93a0] focus:border-tinta focus:outline-none;
+    .field {
+        @apply h-12.5 rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] text-ink placeholder:text-[#8a93a0] focus:border-ink focus:outline-none;
     }
 
-    .campo-error {
+    .field-error {
         @apply border-error focus:border-error;
     }
 }
 
 /* Borde troquelado de la etiqueta del libro */
-.etiqueta {
-    --perforacion: radial-gradient(circle at 8px 0, transparent 5px, var(--color-etiqueta) 5.5px);
+.label-edge {
+    --punching: radial-gradient(circle at 8px 0, transparent 5px, var(--color-label) 5.5px);
     background:
-        var(--perforacion) top left / 16px 10px repeat-x,
-        linear-gradient(var(--color-etiqueta), var(--color-etiqueta)) 0 10px / 100% calc(100% - 10px) no-repeat;
+        var(--punching) top left / 16px 10px repeat-x,
+        linear-gradient(var(--color-label), var(--color-label)) 0 10px / 100% calc(100% - 10px) no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {

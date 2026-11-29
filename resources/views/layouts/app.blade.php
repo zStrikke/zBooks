@@ -15,7 +15,7 @@
 </head>
 <body class="flex min-h-screen flex-col">
     <a href="#contenido"
-       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-tinta focus:px-4 focus:py-2 focus:text-papel">
+       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
         {{ __('Skip to content') }}
     </a>
 
@@ -23,17 +23,17 @@
 
     {{-- Los avisos de Mi cuenta (#17) llegan como códigos y se muestran junto a su formulario --}}
     @if (session('status') && ! in_array(session('status'), ['profile-updated', 'avatar-removed', 'password-updated', 'zone-updated', 'zone-removed', 'zone-activated', 'zone-deactivated', 'book-registered', 'book-updated', 'book-released', 'notices-updated', 'capture-claimed'], true))
-        <div role="status" class="border-b border-ruta/30 bg-ruta/10">
-            <p class="mx-auto max-w-6xl px-4 py-3 font-display font-semibold text-ruta sm:px-6">{{ session('status') }}</p>
+        <div role="status" class="border-b border-route/30 bg-route/10">
+            <p class="mx-auto max-w-6xl px-4 py-3 font-display font-semibold text-route sm:px-6">{{ session('status') }}</p>
         </div>
     @endif
 
     @auth
         @unless (auth()->user()->hasVerifiedEmail() || request()->routeIs('verification.notice'))
-            <div class="border-b border-etiqueta/60 bg-etiqueta/25">
+            <div class="border-b border-label/60 bg-label/25">
                 <p class="mx-auto max-w-6xl px-4 py-3 text-[0.95rem] sm:px-6">
                     {{ __('Verify your email to register, release or catch books.') }}
-                    <a href="{{ route('verification.notice') }}" class="font-display font-bold text-sello hover:text-sello-oscuro">{{ __('Resend the email') }}</a>
+                    <a href="{{ route('verification.notice') }}" class="font-display font-bold text-stamp hover:text-stamp-dark">{{ __('Resend the email') }}</a>
                 </p>
             </div>
         @endunless

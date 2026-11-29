@@ -14,18 +14,18 @@
 
 <div x-data="{ avisos: false }" @keydown.escape.window="avisos = false" @click.outside="avisos = false" class="relative">
     <button type="button" @click="avisos = ! avisos" :aria-expanded="avisos" aria-controls="menu-notificaciones" aria-haspopup="true"
-            class="flex size-10 items-center justify-center rounded-full text-tinta-suave hover:bg-papel-hondo hover:text-tinta focus:outline-2 focus:outline-offset-2 focus:outline-sello">
+            class="flex size-10 items-center justify-center rounded-full text-ink-soft hover:bg-paper-deep hover:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-stamp">
         <span class="sr-only">{{ __('Your notifications') }}</span>
         <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a6 6 0 0 0-6 6v4.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V8a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0z"/></svg>
     </button>
 
     <div id="menu-notificaciones" x-show="avisos" x-cloak x-transition.origin.top.right
-         class="absolute right-0 z-[1100] mt-3 w-[min(19rem,calc(100vw-2rem))] rounded-2xl border border-linea bg-white p-2 font-display text-[0.95rem] shadow-[0_24px_48px_-24px_rgba(23,32,43,0.45)]">
-        <p class="px-3 pb-3 pt-2.5 text-lg font-semibold text-ruta">{{ __('Your notifications') }}</p>
-        <hr class="mx-3 border-linea">
+         class="absolute right-0 z-[1100] mt-3 w-[min(19rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 font-display text-[0.95rem] shadow-[0_24px_48px_-24px_rgba(23,32,43,0.45)]">
+        <p class="px-3 pb-3 pt-2.5 text-lg font-semibold text-route">{{ __('Your notifications') }}</p>
+        <hr class="mx-3 border-line">
         <ul class="flex flex-col py-2">
             @foreach ($tipos as [$texto, $version, $icono])
-                <li class="flex cursor-not-allowed items-center gap-3 rounded-md px-3 py-2.5 text-tinta-suave/60"
+                <li class="flex cursor-not-allowed items-center gap-3 rounded-md px-3 py-2.5 text-ink-soft/60"
                     title="{{ $version ? __('Available in version :version', ['version' => $version]) : __('Coming soon') }}">
                     <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icono }}"/></svg>
                     {{ $texto }}
@@ -33,7 +33,7 @@
                 </li>
             @endforeach
         </ul>
-        <hr class="mx-3 border-linea">
-        <p class="px-3 pb-2 pt-3 text-sm leading-snug text-tinta-suave">{{ __('Notifications arrive with the MVP (v0.5.0): you will know when someone catches one of your books.') }}</p>
+        <hr class="mx-3 border-line">
+        <p class="px-3 pb-2 pt-3 text-sm leading-snug text-ink-soft">{{ __('Notifications arrive with the MVP (v0.5.0): you will know when someone catches one of your books.') }}</p>
     </div>
 </div>
