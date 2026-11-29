@@ -58,6 +58,6 @@ Entrada en el diario con «Hecho» y «Siguiente paso». Si la PR abierta ya est
 | Qué | Cómo se comprueba | Si falta |
 |---|---|---|
 | Protección de `master` (sin commits directos ni force-push) | `gh api repos/zStrikke/zBooks/branches/master/protection` responde 200 | Avisa al PO: se activa en GitHub, Settings → Branches |
-| Hook de pre-push (`make lint analyse`) | `git config core.hooksPath` devuelve `.githooks` | `make hooks` |
+| Hook de pre-push (`make lint analyse`; con el entorno parado avisa y deja subir) | `git config core.hooksPath` devuelve `.githooks` | `make hooks` |
 
 Las reglas siguen valiendo aunque falte la herramienta.

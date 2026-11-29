@@ -59,7 +59,7 @@ La suite completa y PHP Insights los pasa la CI en cada push; si falla algo de o
 
 Tarda lo que los tests más Insights (un par de minutos). Las PRs las cuenta con la API de GitHub: sin conexión, la tarjeta lo dice.
 
-> **Para no olvidarlo:** el repo trae un *hook* de Git en `.githooks/pre-push` que ejecuta `make lint analyse` antes de cada push y lo cancela si falla. `make setup` lo activa; en una copia ya instalada, `make hooks` (una vez). Para saltártelo una vez (por ejemplo, para subir un trabajo a medias): `git push --no-verify`.
+> **Para no olvidarlo:** el repo trae un *hook* de Git en `.githooks/pre-push` que ejecuta `make lint analyse` antes de cada push y lo cancela si falla. Con el entorno parado no bloquea: avisa y deja subir, y lo comprobará la CI. `make setup` lo activa; en una copia ya instalada, `make hooks` (una vez). Para saltártelo una vez (por ejemplo, para subir un trabajo a medias): `git push --no-verify`.
 
 ## 2. Flujo de trabajo
 
