@@ -21,6 +21,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Privacidad del ciclo (ADR-0010): las fechas públicas del diario y de «Dónde está» van con la franja del día («28 nov. 2026 · tarde»), nunca la hora, y pasados 30 días solo la fecha. Quien escribió una entrada se ve como «Tú»; los demás, como «Un usuario». La regla vive en `PublicMoment` y `JournalEntryPolicy` (#33).
 
 ### Changed
+- Análisis funcional v1.6 (`docs/analisis/zBooks_Analisis_Funcional_v1.6.pdf`): MVP en una frase y alcance recortado, requisitos, casos de uso del ciclo, modelo de datos sin `releases`, stack, ADRs 0012–0018 y planificación con la API en la v0.11.0. `cambios-pendientes.md` vacío (#136).
 - Reclamar una captura: «Crear una cuenta» lleva al registro con el email ya puesto. Viaja cifrado en el enlace del mensaje, nunca en claro, y no se guarda en la base de datos ni en la sesión (#155).
 - Al capturar, elegir la ciudad enseña un mapa pequeño con su círculo, el mismo que en la ficha, para confirmar que es la buena (#153).
 - La cabecera ya no enlaza a «Cómo funciona», en escritorio ni en el menú del móvil: está en la portada y en el pie (#151).

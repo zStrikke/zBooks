@@ -1,7 +1,7 @@
 ---
 title: "zBooks – Análisis funcional y planificación"
-version: "1.5"
-fecha: "01/11/2026"
+version: "1.6"
+fecha: "28/11/2026"
 lang: es
 ---
 
@@ -14,10 +14,10 @@ Clon de BookCrossing con Laravel
 | | |
 |---|---|
 | Documento | Análisis funcional + Plan de entregas |
-| Versión | 1.5 |
+| Versión | 1.6 |
 | Repositorio | github.com/zStrikke/zBooks |
-| Fecha | 01/11/2026 |
-| Stack | Laravel 13 · PHP 8.4 · PostgreSQL 16 + PostGIS · Docker · Livewire 4 + Alpine.js · Tailwind 4 · Filament · API REST v1 (Sanctum) |
+| Fecha | 28/11/2026 |
+| Stack | Laravel 13 · PHP 8.4 · PostgreSQL 16 + PostGIS · Docker · Blade + Alpine.js · Tailwind 4 · Fortify · Leaflet + OpenStreetMap |
 
 ## Historial de versiones {.unnumbered .unlisted}
 
@@ -28,74 +28,79 @@ Clon de BookCrossing con Laravel
 | 1.2 | 30/10/2026 | Nombre definitivo del proyecto: zBooks. Repositorio público en GitHub. |
 | 1.3 | 30/10/2026 | PostgreSQL + PostGIS en lugar de MySQL; API REST versionada desde la It. 1 (preparación para app móvil); autenticación web por sesión + tokens Sanctum; verificación de email obligatoria; búsqueda con full-text de PostgreSQL; replanificación a ~22 semanas. |
 | 1.4 | 30/10/2026 | Nomenclatura propia: BCID pasa a ZBID y OBCZ pasa a ZBZ (Zona zBooks). |
-| **1.5** | **01/11/2026** | **Cierre de la v0.1.0: privacidad del ciclo, idiomas, amigos, QR en la ficha, RGPD mínimo, observabilidad, preproducción y stack actualizado. Detalle en la página siguiente.** |
+| 1.5 | 01/11/2026 | Cierre de la v0.1.0: privacidad del ciclo, idiomas, amigos, QR en la ficha, RGPD mínimo, observabilidad, preproducción y stack actualizado. |
+| **1.6** | **28/11/2026** | **Cierre de la v0.4.0: MVP en una frase y alcance recortado, zonas con precisión a elegir, obra y ejemplar, ZBID, etiqueta para imprimir, ciclo del libro (liberar, capturar con o sin cuenta, reclamar) sin tabla de liberaciones, API a su propio hito y stack con Fortify, Blade y Alpine. Detalle en la página siguiente.** |
 
-# Cambios en la versión 1.5 {.unnumbered .unlisted .cambios}
+# Cambios en la versión 1.6 {.unnumbered .unlisted .cambios}
 
-Cambios respecto a la v1.4, por sección. Cada número volado remite a la decisión (ADR) o a la issue que lo justifica, en las referencias del final.
+Cambios respecto a la v1.5, por sección. Cada número volado remite a la decisión (ADR), la issue o la nota que lo justifica, en las referencias del final.
+
+**1. Objetivos**
+
+- **Métrica principal:** libros capturados al mes<sup>15</sup>.
 
 **2. Alcance**
 
-- **Amigos:** solicitar, aceptar y deshacer la amistad, en la v0.10.0<sup>1</sup>. Más adelante, bloquear usuarios.
-- **Código QR también en la ficha del ejemplar** y URL corta `/c/{ZBID}`, en la v0.3.0. Hasta ahora el QR solo iba en la etiqueta<sup>2</sup>.
-- **Datos de demostración en Barcelona** para enseñar el mapa, en la v0.5.0<sup>3</sup>.
-- **Eventos oficiales** creados por moderadores y admins desde Filament, en la v0.9.0<sup>4</sup>.
-- **Idiomas:** español, inglés y catalán, adelantados a la v0.2.0<sup>5</sup>.
+- **El MVP en una frase:** «registro un libro, obtengo su ZBID, lo libero en un sitio, alguien lo captura con el código y yo veo su viaje». Lo que no ayude a que un libro llegue a su siguiente lector espera a después del MVP<sup>1</sup>.
+- **Fuera del MVP:** la API (pasa a la v0.11.0)<sup>6</sup>, filtros y archivar, liberación controlada y en ZBZ, reproducir el viaje, búsqueda, zonas ZBZ y notificaciones en la web. Zona de viaje, inglés y catalán y zona por barrio pasan al hito Post-MVP<sup>1</sup>.
+- **Dentro del MVP:** captura sin cuenta y un «Libros cerca» sencillo<sup>1</sup>; el email al capturar tu libro se adelanta a la v0.4.0<sup>13</sup>.
+
+**4. Glosario**
+
+- **ZBID:** 8 caracteres en Base32 de Crockford, `XXXX-XXXX`<sup>7</sup>.
+- **Nuevos:** ubicación registrada, invitado y reclamar<sup>11, 12</sup>.
 
 **5. Requisitos funcionales**
 
-- **RF-03 y RF-04 (perfil y privacidad):** quien registra, libera o captura es anónimo en público, salvo entre amigos. La hora se guarda exacta, pero en público solo se ve la fecha y la franja. El perfil público muestra cifras, nunca qué libros<sup>6</sup>.
-- **RF-09 (QR):** también en la ficha, con URL corta<sup>2</sup>.
-- **RF-45 (idiomas):** se amplía con el catalán y pasa de la iteración 9 a la 1. Una sola URL por recurso; el idioma es una preferencia<sup>5</sup>.
-- **RF-45** sube de prioridad: de S a M.
-- **Nuevos:** RF-52 (amigos)<sup>1</sup> y RF-53 (eventos oficiales)<sup>4</sup>.
+- **RF-01:** reglas del username y contraseña estándar de Laravel<sup>14</sup>.
+- **RF-03:** el perfil deja de ser público: solo lo ve su dueño (y sus amigos cuando lleguen)<sup>10</sup>.
+- **RF-05 (zona):** precisión a elegir (geolocalización, punto o buscador, redondeado a ~250 m, radio de 0,5 a 25 km); se puede apagar sin borrarla<sup>2</sup>.
+- **RF-06 a RF-10 (libros):** obra y ejemplar; con ISBN, los datos de la obra vienen de zBooks u Open Library y no se corrigen desde un ejemplar<sup>8</sup>. Etiqueta como página para imprimir<sup>9</sup>. Ficha pública que no dice quién lo registró ni quién lo tiene; sin filtros ni archivar en el MVP<sup>10</sup>.
+- **RF-11 a RF-14 (ciclo):** liberar en un punto con nombre y pista; capturar con o sin cuenta, desde cualquier estado salvo si ya lo tienes; el invitado puede reclamar su captura con un enlace mientras siga teniendo el libro<sup>11</sup>.
+- **RF-20:** «Libros cerca» entra en el MVP en versión sencilla. **RF-21 y RF-22:** ZBZ y notificaciones internas, fuera del MVP; el email al capturar sí entra<sup>1, 13</sup>.
+
+**9. Casos de uso**
+
+- **CU-02 y CU-03** se reescriben con el ciclo de la v0.4.0<sup>11</sup>.
 
 **10. Modelo de datos**
 
-- Se proponen `friendships`, `users.privacy_accepted_at` y `events.is_official`. Se concretan al refinar cada iteración y entonces se actualiza el diagrama ER.
+- Sin tabla `releases`: el diario guarda el sitio de cada entrada<sup>12</sup>.
+- `user_zones` con `kind`, `mode` y `source`<sup>2</sup>; `books.zbid` de 8 caracteres<sup>7</sup>; `users.notify_catches`<sup>13</sup>.
 
-**8. Requisitos no funcionales**
+**11 y 12. Stack y arquitectura**
 
-- **RNF-04 (RGPD):** el consentimiento y las páginas legales se adelantan a la v0.2.0, antes del registro<sup>7</sup>.
-- **RNF-06 (mantenibilidad):** se añade PHP Insights, con un mínimo de 90 en cada categoría<sup>8</sup>.
-- **RNF-10 (API):** la API responde siempre en inglés<sup>5</sup>.
-- **Nuevo, RNF-12 (observabilidad):** logs diarios de 7 días y errores a Slack<sup>9</sup>.
-
-**11 y 12. Stack y Docker**
-
-- Laravel 13 y PHP 8.4 (antes 12 y 8.3)<sup>10</sup>; Livewire 4 y Tailwind 4 (antes 3)<sup>11</sup>; Node 22 (antes 20).
-- PHP Insights en la calidad<sup>8</sup>; `chillerlan/php-qrcode` en lugar de `simple-qrcode`<sup>2</sup>.
-- El kit de autenticación (la v1.4 decía Breeze) se decide en el refinamiento de la v0.2.0.
+- Fortify con pantallas propias<sup>3</sup>; Blade y Alpine en lugar de Livewire<sup>4</sup>; Leaflet y Nominatim desde el servidor<sup>4</sup>.
+- `bacon/bacon-qr-code` y página para imprimir en lugar de dompdf y `chillerlan/php-qrcode`<sup>9</sup>; Open Library desde el servidor, con caché<sup>8</sup>.
+- Textos de la web en inglés, traducidos en `lang/es.json`<sup>5</sup>.
 
 **14. Proceso de trabajo**
 
-- **Preproducción:** se añade a la épica de producción, con copias anonimizadas. La v1.4 decía «sin staging»<sup>12</sup>.
-- `master` exige la CI para fusionar<sup>13</sup>. Los tests usan su propia base de datos, `zbooks_testing`<sup>8</sup>.
-- **Idioma del código:** inglés en clases, rutas y textos fuente; español en tests, comentarios y documentación<sup>5</sup>.
+- ADRs 0012 a 0018.
 
-**15. Planificación**
+**15 y 16. Planificación y calendario**
 
-- **It. 0:** se suman la API en inglés y el mantenimiento de la CI. Duró 2 días en lugar de 1 semana.
-- **It. 1:** se suman la web multiidioma y el RGPD mínimo.
-- **It. 9:** pierde la traducción.
-- **It. 10:** se suman la preproducción y la observabilidad.
-- **Calendario:** el hito H4 cae en la semana 19, no en la 18 (error de cálculo de la v1.4).
+- **It. 1 a 3** publicadas. #14 y #19 pasaron a la v0.3.0 y la #43 se dividió<sup>15</sup>; después, la #19 y la #53 al hito Post-MVP<sup>1</sup>.
+- **API v1:** su propio hito, v0.11.0, después de la v0.10.0<sup>6</sup>.
+- **It. 3:** suma el email al capturar (#133); los comentarios libres en el diario quedan fuera (#134)<sup>13</sup>.
 
 **Referencias**
 
-1. Issue #37 · ADR-0010.
-2. Issue #32 · Revisión de la planificación (2026-10-31).
-3. Issue #34.
-4. Issue #35.
-5. ADR-0011 · Issues #42 y #43.
-6. ADR-0010 · Issue #33.
-7. Issue #48.
-8. Issue #6 · Diario #011.
-9. Issue #49.
-10. ADR-0009.
-11. Issue #5 · Diario #009.
-12. Épica #28 · Diario #011.
-13. Issues #7 y #46.
+1. Nota «Alcance del MVP» (2026-11-28) · Diario #041 y #042.
+2. ADR-0013 · Issues #18, #54 y #99.
+3. ADR-0012.
+4. ADR-0014 · Issue #69.
+5. Issues #43 y #53.
+6. ADR-0007 · Issue #74.
+7. ADR-0015 · Issue #107.
+8. ADR-0017 · Issues #108, #110 y #111.
+9. ADR-0016 · Issue #32.
+10. ADR-0010 · Issues #93 y #109.
+11. Issues #129 a #132 · Nota «Refinamiento de la v0.4.0» (2026-11-28).
+12. ADR-0018 · Issue #129.
+13. Issues #133 y #134.
+14. Issue #10.
+15. Diario #018.
 
 # Índice {.unnumbered .unlisted .indice}
 
@@ -136,17 +141,27 @@ Es un proyecto personal y no comercial, con un doble objetivo: que funcione y qu
 - Aprovechar PostGIS para búsquedas por cercanía, rutas y distancias.
 - Buenas prácticas: tests, CI, Docker, documentación, ADRs, diario de desarrollo.
 
+**Métrica principal:** libros capturados al mes. Es la que dice si los libros circulan de verdad.
+
 # Alcance
 
 **MVP – versión 0.5.0 (iteraciones 0–4)**
 
-- Cada funcionalidad se entrega en web y en la API v1, con sus tests.
-- Usuarios con verificación de email, perfil y zona de referencia; tokens para la API.
-- Web en español, inglés y catalán; aviso legal y política de privacidad.
-- Estantería, registro por ISBN, ZBID, etiqueta PDF con QR y QR en la ficha del ejemplar.
-- Liberar, capturar (también anónimo) y diario, con autores anónimos y horas en franjas.
-- Visualización del recorrido, búsqueda, libros cerca, zonas ZBZ, notificaciones.
-- Datos de demostración en Barcelona.
+> *Registro un libro, obtengo su ZBID, lo libero en un sitio, alguien lo captura con el código y yo veo su viaje.*
+
+Pregunta filtro: ¿esto ayuda a que un libro llegue a su siguiente lector? Lo que no, espera a que la frase funcione de principio a fin.
+
+- Usuarios con verificación de email, Mi cuenta y Mi zona; aviso legal y política de privacidad. Web en español.
+- Registrar un libro (ISBN opcional), ZBID, Mis libros, ficha pública, etiqueta para imprimir con QR y URL corta.
+- Liberar en un punto del mapa, capturar con o sin cuenta, reclamar la captura de invitado y diario, con autores anónimos y horas en franjas.
+- Email cuando capturan tu libro.
+- Mapa del viaje con km, «Libros cerca» sencillo y datos de demostración en Barcelona.
+
+**Post-MVP (sin ordenar)**
+
+- Zona de viaje, inglés y catalán, zona por barrio o ciudad.
+- Filtros y archivar en Mis libros, liberación controlada y en ZBZ, marcar perdido, reproducir el viaje, búsqueda, zonas ZBZ, notificaciones en la web, comentarios libres en el diario.
+- Se ordenará y repartirá cuando el MVP esté completo.
 
 **Versión 1.0.0 (iteraciones 5–10)**
 
@@ -155,6 +170,7 @@ Es un proyecto personal y no comercial, con un doble objetivo: que funcione y qu
 - Blog personal y canales (incluye mensajes directos).
 - Eventos/quedadas, también oficiales desde el panel; importación desde Goodreads; wishlist y seguimiento; amigos; estadísticas.
 - Puesta en producción, con preproducción y observabilidad.
+- API REST v1 para la app móvil (v0.11.0).
 
 **Fuera de alcance**
 
@@ -177,16 +193,19 @@ Es un proyecto personal y no comercial, con un doble objetivo: que funcione y qu
 
 | Término | Definición |
 |---|---|
-| ZBID | zBooks ID. Código único que identifica un ejemplar físico. |
+| ZBID | zBooks ID. Código único, aleatorio e inmutable de un ejemplar físico: 8 caracteres en Base32 de Crockford, `XXXX-XXXX`. |
 | Obra / Ejemplar | Obra = el libro como título (ISBN). Ejemplar = una copia física concreta con su ZBID. |
-| Liberar (release) | Dejar un libro en un lugar público («wild») o entregarlo a alguien («controlada»). |
-| Capturar (catch) | Encontrar un libro e introducir su ZBID para registrar el hallazgo. |
-| Entrada de diario | Registro del viaje de un ejemplar: dónde se encontró, dónde se libera. |
+| Liberar (release) | Dejar un libro en un lugar público para que lo encuentre otra persona. La entrega a alguien concreto («controlada») queda para después del MVP. |
+| Capturar (catch) | Encontrar un libro e introducir su ZBID (o escanear el QR) para registrar el hallazgo. Quien captura se lo queda o lo deja en otro sitio. |
+| Invitado | Quien captura sin cuenta. En el diario aparece como «Un invitado». |
+| Reclamar | Pasar a tu cuenta una captura hecha como invitado, con el enlace que llega al email que dejaste. Solo mientras sigas teniendo el libro. |
+| Ubicación registrada | El último sitio que consta en el diario. En la ficha, «Dónde está*»: alguien puede haberlo movido sin contarlo. |
+| Entrada de diario | Registro del viaje de un ejemplar (registrado, liberado, capturado), con su sitio si lo hay. |
 | Franja | Parte del día que se muestra en público en lugar de la hora: madrugada (0–7 h), mañana (7–14 h), tarde (14–21 h) y noche (21–24 h). |
 | Amigo | Miembro con amistad aceptada por las dos partes; ve el nombre del autor en el diario. |
 | Reseña | Opinión y valoración (1–5) sobre una obra; se agrega entre todos sus ejemplares. |
 | ZBZ | Zona zBooks: lugar fijo y oficial (cafetería, biblioteca) donde se liberan libros. |
-| Zona de referencia | Área a la que está vinculado un usuario (donde vive o donde está de viaje). |
+| Zona de referencia (Mi zona) | Área aproximada del usuario (redondeada a ~250 m, con radio de 0,5 a 25 km) para «Libros cerca». Se puede apagar. |
 | Canal | Espacio de conversación tipo Slack, público o privado. |
 | Reputación | Puntos acumulados por el usuario mediante la gamificación. |
 | ADR | Architecture Decision Record: ficha que documenta una decisión técnica. |
@@ -197,32 +216,32 @@ Es un proyecto personal y no comercial, con un doble objetivo: que funcione y qu
 
 # Requisitos funcionales
 
-Prioridad MoSCoW: M = Must, S = Should, C = Could. «It.» = iteración prevista.
+Prioridad MoSCoW: M = Must, S = Should, C = Could. «It.» = iteración prevista; «Post» = hito Post-MVP, sin ordenar; «API» = hito v0.11.0.
 
 | ID | Módulo | Requisito | Prio. | It. |
 |---|---|---|---|---|
-| RF-01 | Usuarios | Registro con username, email y contraseña (web y API). Verificación de email obligatoria para cualquier acción que escriba datos. Aceptación de la política de privacidad. | M | 1 |
+| RF-01 | Usuarios | Registro con username, email y contraseña. Username único sin distinguir mayúsculas (se muestran como se escribió), con nombres reservados y no editable de momento; contraseña con las reglas estándar de Laravel. Verificación de email obligatoria para escribir datos. Aceptación de la política de privacidad. | M | 1 |
 | RF-02 | Usuarios | Login, logout y recuperación de contraseña. | M | 1 |
-| RF-03 | Usuarios | Perfil público: avatar, bio y estadísticas en cifras (nunca qué libros); su página principal es el blog personal. | M | 1 |
-| RF-04 | Usuarios | Privacidad y preferencias de notificación. Autores anónimos en el ciclo del libro salvo entre amigos; horas en franjas. | S | 3–4 |
-| RF-05 | Usuarios | Zona de referencia: vincularse a una zona; cambiarla de forma permanente (mudanza) o temporal con fecha de fin (viaje), volviendo sola a la habitual. | M | 1 |
-| RF-06 | Libros | Registrar un libro manualmente (título, autor, idioma, género, estado, portada). | M | 2 |
-| RF-07 | Libros | Autocompletar por ISBN (Open Library / Google Books). | S | 2 |
-| RF-08 | Libros | Generar ZBID único e inmutable. | M | 2 |
-| RF-09 | Libros | Etiqueta imprimible en PDF con ZBID y QR; QR también en la ficha, con URL corta `/c/{ZBID}`. | M | 2 |
-| RF-10 | Libros | Estantería con filtros; editar y archivar (el ZBID nunca se reutiliza). | M | 2 |
-| RF-11 | Ciclo | Liberar: tipo (wild / controlada / ZBZ), lugar en mapa, fecha y pistas. | M | 3 |
-| RF-12 | Ciclo | Capturar introduciendo el ZBID o escaneando el QR. | M | 3 |
-| RF-13 | Ciclo | Captura anónima para visitantes con invitación a registrarse. | S | 3 |
-| RF-14 | Ciclo | Diario cronológico del ejemplar y nuevas entradas por su poseedor. | M | 3 |
-| RF-15 | Recorrido | Mapa del recorrido con la ruta ordenada y botón «reproducir viaje». | M | 4 |
-| RF-16 | Recorrido | Línea temporal sincronizada con el mapa. | S | 4 |
+| RF-03 | Usuarios | Perfil con avatar, bio y estadísticas en cifras (nunca qué libros). Solo lo ve su dueño, y sus amigos cuando lleguen (RF-52). | M | 1 |
+| RF-04 | Usuarios | Privacidad y preferencias de notificación. Autores anónimos en el ciclo del libro salvo entre amigos («Tú», «Un usuario», «Un invitado»); horas en franjas y, pasados 30 días, solo la fecha. | M | 3 |
+| RF-05 | Usuarios | Mi zona: geolocalización, punto en el mapa o buscador de direcciones, redondeado a ~250 m y con radio de 0,5 a 25 km; o barrio/ciudad del catálogo (Post). Se puede apagar sin borrarla. Zona temporal de viaje: Post. | M | 1 |
+| RF-06 | Libros | Registrar un libro sin ISBN (título, autor, idioma, estado y nota pública de hasta 280 caracteres). Cada registro es un ejemplar de una obra. Género y portada propia: Post. | M | 2 |
+| RF-07 | Libros | ISBN opcional: con él, los datos de la obra vienen de zBooks o de Open Library y no se corrigen desde un ejemplar (el ISBN manda). | S | 2 |
+| RF-08 | Libros | Generar ZBID único, aleatorio e inmutable (`XXXX-XXXX`). | M | 2 |
+| RF-09 | Libros | Etiqueta como página para imprimir en A4 (el PDF lo hace el navegador), con ZBID y QR hacia la URL corta `/c/{ZBID}`; QR también en la ficha. | M | 2 |
+| RF-10 | Libros | Mis libros y ficha pública del ejemplar, que nunca dice quién lo registró ni quién lo tiene; buscador por ZBID y ficha con límite de intentos. Filtros y archivar (el ZBID nunca se reutiliza): Post. | M | 2 |
+| RF-11 | Ciclo | Liberar en un punto del mapa con el nombre del sitio y una pista opcional, con aviso de usar solo sitios públicos. Liberación controlada y en ZBZ: Post. | M | 3 |
+| RF-12 | Ciclo | Capturar introduciendo el ZBID o escaneando el QR, en cualquier estado salvo si ya lo tienes. «Me lo quedo», con dónde lo encontró opcional (ciudad autocompletada o punto), o «ya lo he dejado en otro sitio», con el punto obligatorio. | M | 3 |
+| RF-13 | Ciclo | Captura sin cuenta: comentario corto sin enlaces, con campo trampa, tiempo mínimo y límites por libro e IP. Email opcional que no se guarda: recibe un enlace para reclamar la captura mientras siga teniendo el libro, y el registro lo trae relleno. | M | 3 |
+| RF-14 | Ciclo | Diario cronológico del ejemplar (registrado, liberado, capturado) con el sitio de cada entrada. Comentarios libres del poseedor: Post. | M | 3 |
+| RF-15 | Recorrido | Mapa del recorrido con la ruta ordenada y los km. «Reproducir viaje»: Post. | M | 4 |
+| RF-16 | Recorrido | Línea temporal sincronizada con el mapa. | S | Post |
 | RF-17 | Recorrido | Estadísticas del viaje: km, países, lectores, días en libertad. | S | 4 |
 | RF-18 | Recorrido | Tarjeta compartible del viaje (imagen para redes). | C | 9 |
-| RF-19 | Búsqueda | Búsqueda por título, autor, ZBID, idioma, ciudad. | M | 4 |
-| RF-20 | Búsqueda | Libros liberados cerca de la zona de referencia o de mi ubicación. | S | 4 |
-| RF-21 | Zonas | Zonas ZBZ: alta por miembros, aprobación por moderadores, libros presentes. | S | 4 |
-| RF-22 | Notif. | Notificaciones email + internas (captura de mi libro, invitaciones, menciones). | M | 4 |
+| RF-19 | Búsqueda | Búsqueda por título, autor, ZBID, idioma, ciudad. | M | Post |
+| RF-20 | Búsqueda | Libros liberados en el radio de Mi zona, en lista por distancia y en un mapa. Versión completa (agrupar, filtros, buscar en otro sitio, avisos): Post. | S | 4 |
+| RF-21 | Zonas | Zonas ZBZ: alta por miembros, aprobación por moderadores, libros presentes. | S | Post |
+| RF-22 | Notif. | Email cuando capturan tu libro (al registrador, al último que lo liberó y al anterior poseedor), con baja en un clic. Resto de notificaciones email e internas: Post. | M | 3 |
 | RF-23 | Reseñas | Reseña con valoración 1–5 por obra (una por usuario y obra, longitud mínima). | M | 5 |
 | RF-24 | Reseñas | Ficha de obra con valoración media y reseñas de todos sus ejemplares. | S | 5 |
 | RF-25 | Admin | Panel Filament: usuarios, libros, zonas, canales, eventos, denuncias, roles. | M | 5 |
@@ -245,13 +264,13 @@ Prioridad MoSCoW: M = Must, S = Should, C = Could. «It.» = iteración prevista
 | RF-42 | Import. | Importar CSV de Goodreads: obras, valoraciones/reseñas y «to-read» a la wishlist. | S | 9 |
 | RF-43 | Social | Wishlist con aviso si un libro deseado se libera en mi zona. | S | 9 |
 | RF-44 | Social | Seguir libros y usuarios; feed de actividad. | C | 9 |
-| RF-45 | General | Interfaz en español, inglés y catalán según la preferencia del usuario, con una sola URL por recurso. | M | 1 |
+| RF-45 | General | Interfaz en el idioma del usuario con una sola URL por recurso. Español en el MVP; inglés y catalán: Post. | M | 1 |
 | RF-46 | General | Estadísticas globales. | C | 9 |
-| RF-47 | API | API REST /api/v1 con los mismos casos de uso que la web, construida junto a cada funcionalidad. | M | 1–9 |
-| RF-48 | API | Login por API con token Sanctum por dispositivo y abilities. | M | 1 |
-| RF-49 | API | Ver y revocar dispositivos conectados desde el perfil. | S | 1 |
-| RF-50 | API | Documentación OpenAPI 3.1 navegable (Scramble). | M | 1 |
-| RF-51 | API | Endpoints geográficos en GeoJSON: recorrido, libros cerca, zonas, eventos. | M | 4 |
+| RF-47 | API | API REST /api/v1 con los casos de uso ya hechos en la web. | M | API |
+| RF-48 | API | Login por API con token Sanctum por dispositivo y abilities. | M | API |
+| RF-49 | API | Ver y revocar dispositivos conectados desde el perfil. | S | API |
+| RF-50 | API | Documentación OpenAPI 3.1 navegable (Scramble). | M | API |
+| RF-51 | API | Endpoints geográficos en GeoJSON: recorrido, libros cerca, zonas, eventos. | M | API |
 | RF-52 | Social | Amigos: solicitar, aceptar y deshacer la amistad. Entre amigos se ve quién liberó o capturó. | S | 9 |
 | RF-53 | Eventos | Eventos oficiales creados por moderadores y admins desde el panel. | M | 8 |
 
@@ -302,7 +321,7 @@ Cada acción dispara un evento de dominio (BookReleased, BookCaught, ReviewPubli
 | Privado | Cualquier miembro (en el futuro, con reputación mínima) | Solo invitados |
 | Directo | Cualquier miembro | Las dos personas implicadas |
 
-Mensajes con Markdown, menciones (@usuario), edición y contador de no leídos. Tiempo real opcional con Laravel Reverb (websockets); en la primera versión basta con actualización periódica de Livewire.
+Mensajes con Markdown, menciones (@usuario), edición y contador de no leídos. Tiempo real opcional con Laravel Reverb (websockets); en la primera versión basta con actualización periódica.
 
 **Eventos / quedadas**
 
@@ -348,8 +367,8 @@ Mensajes con Markdown, menciones (@usuario), edición y contador de no leídos. 
 |---|---|
 | Actor | Miembro |
 | Precondición | Sesión iniciada. |
-| Flujo principal | 1. Pulsa «Registrar libro» e introduce el ISBN. 2. El sistema autocompleta los datos de la obra. 3. Indica estado y una nota; el sistema genera el ZBID y la entrada de diario. 4. Descarga la etiqueta PDF. 5. Recibe +1 punto. |
-| Alternativas | 2a. ISBN no encontrado: datos manuales. |
+| Flujo principal | 1. Pulsa «Registrar libro» e introduce el ISBN. 2. El sistema trae los datos de la obra (zBooks u Open Library). 3. Indica estado y una nota; el sistema genera el ZBID y la entrada de diario. 4. Imprime la etiqueta. 5. Recibe +1 punto (v0.7.0). |
+| Alternativas | 1a. Sin ISBN o no encontrado: datos a mano. |
 
 **CU-02 – Liberar un libro**
 
@@ -357,8 +376,8 @@ Mensajes con Markdown, menciones (@usuario), edición y contador de no leídos. 
 |---|---|
 | Actor | Poseedor actual |
 | Precondición | El libro está en su estantería. |
-| Flujo principal | 1. Pulsa «Liberar» y elige tipo (wild / controlada / ZBZ). 2. Marca la ubicación y añade pistas. 3. El libro pasa a «liberado» y aparece en el mapa al momento; se crea la entrada de diario; +3 puntos. 4. Los usuarios de la zona con esa obra en su wishlist reciben aviso. |
-| Alternativas | 1a. Controlada: indica el destinatario, que recibe una notificación. |
+| Flujo principal | 1. Pulsa «Liberar» y ve el aviso de usar solo sitios públicos. 2. Marca el punto en el mapa (tocando, con su ubicación o con el buscador), escribe el nombre del sitio y, si quiere, una pista. 3. El libro pasa a «liberado, esperando lector» y deja de estar en su estantería (sigue en «De viaje»); se crea la entrada de diario con el sitio. 4. La ficha muestra «Dónde está*» a cualquiera, sin decir quién lo dejó. |
+| Alternativas | Post-MVP: liberación controlada o en una ZBZ; +3 puntos (v0.7.0); aviso a quien tenga la obra en su wishlist. |
 
 **CU-03 – Capturar un libro**
 
@@ -366,8 +385,8 @@ Mensajes con Markdown, menciones (@usuario), edición y contador de no leídos. 
 |---|---|
 | Actor | Visitante o Miembro |
 | Precondición | Tiene el ZBID o el QR. |
-| Flujo principal | 1. Introduce el ZBID o escanea el QR y ve ficha y diario. 2. Pulsa «Lo he encontrado», indica dónde y comenta. 3. Se crea la entrada; se notifica al registrador y a los lectores anteriores, que ven «un usuario» o «un invitado» salvo que sean amigos. 4. Miembro: el libro pasa a su estantería; +2 puntos para él y +5 para el registrador. |
-| Alternativas | 1a. ZBID inexistente: error y límite de intentos. 2a. Visitante: entrada anónima. |
+| Flujo principal | 1. Introduce el ZBID o escanea el QR y ve la ficha y el diario. 2. Pulsa «Lo he encontrado» y elige qué hace con él: «Me lo quedo» (y, si quiere, en qué ciudad o punto lo encontró) o «Ya lo he dejado en otro sitio» (marca el punto). Puede dejar un comentario corto. 3. Se crea la entrada «capturado» (y «liberado» si ya lo dejó). 4. Reciben un email el registrador, el último que lo liberó y el anterior poseedor: dónde, nunca quién. 5. Miembro que se lo queda: el libro pasa a su estantería. |
+| Alternativas | 1a. ZBID inexistente: error y límite de intentos. 1b. Ya lo tiene él: no puede capturarlo. 2a. Invitado: aparece como «Un invitado»; si se lo queda puede dejar su email y recibe un enlace para reclamar la captura al crear su cuenta, mientras siga teniendo el libro. Post-MVP: +2 puntos para él y +5 para el registrador. |
 
 **CU-04 – Ver el recorrido de un libro**
 
@@ -402,15 +421,15 @@ Entidades principales (PostgreSQL + PostGIS). Las coordenadas son columnas locat
 
 | Entidad | Campos clave | Relaciones |
 |---|---|---|
-| users | username, email, password, avatar, bio, locale, points_total, level, privacy_accepted_at | 1:N books, posts, user_zones… |
-| user_zones | user_id, label, location, radius_km, zone_id?, type (home/temporary), ends_at | N:1 users, N:1 zones |
+| users | username, email, password, avatar, bio, locale, notify_catches, privacy_accepted_at · después: points_total, level | 1:N books, posts, user_zones… |
+| user_zones | user_id, kind (radio/área), mode, source, location (~250 m), radius_m, is_active | N:1 users |
+| areas | Catálogo de barrios y ciudades para la zona por área (propuesta, Post-MVP) | 1:N user_zones |
 | friendships | requester_id, addressee_id, status (pending/accepted), accepted_at | N:M users–users |
-| works | isbn, title, author, language, genre, cover_url | 1:N books, 1:N reviews |
-| books | zbid (único), work_id, registered_by, current_holder_id, status, condition | 1:N releases, journal_entries |
-| releases | book_id, user_id, type, zone_id?, location, place_text, released_at, hint, recipient_id? | N:1 books |
-| journal_entries | book_id, user_id?, type, body, location, city, is_anonymous | N:1 books |
+| works | isbn? (único), title, author, language, cover_url | 1:N books, 1:N reviews |
+| books | zbid (8 caracteres, único), work_id, registered_by, current_holder_id, status, condition, note | 1:N journal_entries |
+| journal_entries | book_id, user_id?, by_guest, type (registered/released/caught), body, place_name, location, location_kind (point/city), claim_token_hash, claim_expires_at | N:1 books |
 | reviews | work_id, user_id, rating, body (único: work_id+user_id) | N:1 works, users |
-| zones | name, address, city, location, hours, approved, created_by | 1:N releases, events |
+| zones | name, address, city, location, hours, approved, created_by | 1:N events |
 | point_transactions | user_id, action, points, subject_type/id, created_at | N:1 users (inmutable) |
 | badges / user_badges | code, name, icon, rule · user_id, badge_id, awarded_at | N:M users–badges |
 | posts | user_id, title, slug, body_md, status, published_at | N:1 users |
@@ -424,9 +443,9 @@ Entidades principales (PostgreSQL + PostGIS). Las coordenadas son columnas locat
 | reports | reporter_id, reportable (polimórfica), reason, status | — |
 | personal_access_tokens | tokenable, name (dispositivo), token (hash), abilities, expires_at | N:1 users (Sanctum) |
 
-Estados del ejemplar: en estantería → liberado → capturado → (liberado de nuevo…) / archivado / perdido.
+Estados del ejemplar, según quién lo tiene: **en estantería** (un miembro), **liberado** (nadie) y **capturado** (un invitado). Se puede capturar desde cualquier estado salvo si ya lo tienes. Archivado y perdido: Post-MVP.
 
-Las horas (`released_at` y similares) se guardan exactas en UTC; la web y la API solo exponen la fecha y la franja (ADR-0010).
+No hay tabla de liberaciones: cada entrada del diario guarda su sitio, y «Dónde está» es la última con sitio (ADR-0018). Las horas se guardan exactas en UTC; la web solo muestra la fecha y la franja (ADR-0010). El email del invitado no se guarda: solo el hash del token para reclamar.
 
 # Stack tecnológico
 
@@ -435,20 +454,20 @@ Las horas (`released_at` y similares) se guardan exactas en UTC; la web y la API
 | Backend | Laravel 13 (PHP 8.4) | Framework base. ADR-0009. |
 | Base de datos | PostgreSQL 16 + PostGIS 3 | Geodatos de primera clase: cercanía, rutas, distancias, GeoJSON. ADR-0006. |
 | Geo en Laravel | clickbar/laravel-magellan | Tipos Point/LineString y funciones PostGIS en Eloquent. |
-| Frontend | Livewire 4 + Alpine.js + Tailwind CSS 4 | Interactividad sin API ni SPA. |
+| Frontend | Blade + Alpine.js + Tailwind CSS 4 | Interactividad sin API ni SPA; Livewire solo si hace falta. |
 | Admin | Filament | Mismo stack (Tailwind/Livewire); CRUDs rápidos. ADR-0002. |
 | Contenedores | Docker Compose | Entorno idéntico en local y producción. |
-| Auth / permisos | Kit de autenticación de Laravel (por decidir en la v0.2.0) + Sanctum (tokens API) + spatie/laravel-permission | Una cuenta, dos accesos. ADR-0008. |
+| Auth / permisos | Fortify con pantallas propias + spatie/laravel-permission; Sanctum (tokens API) con la v0.11.0 | Una cuenta, dos accesos. ADR-0008 y ADR-0012. |
 | API | API Resources + spatie/laravel-query-builder | Respuestas consistentes, filtros y orden. ADR-0007. |
 | Docs API | Scramble (OpenAPI 3.1) | Documentación generada desde el código. |
-| Colas / caché | Redis + Laravel Horizon | Puntos, emails, importaciones en segundo plano. |
+| Colas / caché | Redis (+ Laravel Horizon más adelante) | Emails (aviso de captura), puntos, importaciones en segundo plano. |
 | Tiempo real | Laravel Reverb (opcional) | Canales y notificaciones en vivo. |
 | Búsqueda | Full-text de PostgreSQL (tsvector + unaccent) | Sin servicio extra; Meilisearch como opción futura. |
-| Mapas | Leaflet + OpenStreetMap (Nominatim) | Recorrido animado y libros cerca; sin coste en desarrollo. Proveedor de producción por decidir antes de la v1.0.0. |
-| Datos de libros | Open Library API (+ Google Books) | Autocompletado por ISBN. |
-| PDF / QR | laravel-dompdf + chillerlan/php-qrcode | Etiquetas imprimibles; QR en SVG. |
+| Mapas | Leaflet + teselas de OpenStreetMap; Nominatim desde el servidor (caché y límite) | Liberar, Mi zona, ciudad al capturar y libros cerca; sin coste en desarrollo. Proveedor de producción por decidir antes de la v1.0.0. ADR-0014. |
+| Datos de libros | Open Library API desde el servidor (caché, User-Agent) | Datos de la obra por ISBN; el ISBN manda (ADR-0017). |
+| Etiqueta / QR | Página para imprimir + bacon/bacon-qr-code | El PDF lo hace el navegador; QR en SVG. ADR-0016. |
 | Markdown | league/commonmark | Blog y mensajes. |
-| Idiomas | Traducciones JSON de Laravel (es, en, ca) | Código en inglés; web en el idioma del usuario. ADR-0011. |
+| Idiomas | Traducciones JSON de Laravel (`lang/es.json`; en y ca después) | Textos fuente en inglés; web en el idioma del usuario. ADR-0011. |
 | Calidad / CI | Pest, Larastan, Pint, PHP Insights, GitHub Actions | Tests, análisis estático, estilo y puntuación del código. |
 | Diagramas | Mermaid (en el repositorio) | Diagramas como código, versionados. |
 
@@ -468,12 +487,12 @@ Las horas (`released_at` y similares) se guardan exactas en UTC; la web y la API
 
 **Organización del código**
 
-- Dos entradas, un dominio: Livewire (web) y controladores /api/v1 (API) llaman a las mismas Actions.
-- Actions: RegisterBook, ReleaseBook, CatchBook, AwardPoints, ImportGoodreads…
-- Events/Listeners: BookCaught → NotifyReaders + AwardPoints + CheckBadges.
+- Dos entradas, un dominio: controladores web (Blade) y, con la v0.11.0, controladores /api/v1 llaman a las mismas Actions.
+- Actions: RegisterBook, ReleaseBook, CaptureBook, ClaimCapture… y después AwardPoints, ImportGoodreads.
+- Notificaciones en cola tras el commit: BookCaught (aviso de captura), ClaimYourCatch (enlace para reclamar).
 - Policies para autorización (quién libera, quién crea canales públicos, quién ve al autor de una entrada…).
-- Livewire por pantalla; Filament para /admin.
-- Enums PHP: BookStatus, ReleaseType, ChannelType, EventVisibility, AttendeeStatus.
+- Blade + Alpine por pantalla; Filament para /admin.
+- Enums PHP: BookStatus, JournalEntryType, LocationKind… y después ChannelType, EventVisibility, AttendeeStatus.
 - Clases, rutas y textos fuente en inglés; tests, comentarios y documentación en español.
 
 # Diagramas (fase de diseño)
@@ -524,6 +543,13 @@ Equipo: el autor (product owner y desarrollador) y Claude (desarrollador y arqui
 | 0009 | Laravel 13 y PHP 8.4 |
 | 0010 | Privacidad en el ciclo del libro: anonimato por defecto y horas en franjas |
 | 0011 | Idiomas: código y API en inglés, web en el idioma de cada usuario |
+| 0012 | Paquetes de la v0.2.0: Fortify, laravel-permission y laravel-magellan |
+| 0013 | Zonas de usuario: radio o área, con la precisión que elija cada persona |
+| 0014 | Mapas: Leaflet, teselas de OpenStreetMap y Nominatim desde el servidor |
+| 0015 | Formato del ZBID: 8 caracteres aleatorios en Base32 de Crockford |
+| 0016 | La etiqueta es una página para imprimir; el PDF lo hace el navegador |
+| 0017 | Obra y ejemplar: el ISBN manda sobre los datos de la obra |
+| 0018 | La ubicación vive en el diario, no en el libro ni en una tabla de liberaciones |
 
 # Planificación por iteraciones
 
@@ -547,51 +573,48 @@ Entregable: Diseño aprobado y backlog listo.
 
 Entregable: Proyecto arranca con un comando; CI en verde; /docs/api visible.
 
-**Iteración 1 – Usuarios, autenticación y zona** · 2 semanas · v0.2.0
+**Iteración 1 – Usuarios, autenticación y zona** · 2 semanas · v0.2.0 · ✅ publicada el 28/11/2026
 
-- Kit de autenticación (web) con verificación de email obligatoria.
-- API: registro, token por dispositivo, logout, /me; gestión de dispositivos.
-- Perfil público y zona de referencia (geography) habitual/temporal.
-- Web en español, inglés y catalán.
+- Fortify con pantallas propias y verificación de email obligatoria.
+- Mi cuenta, perfil privado y Mi zona con la precisión que elija cada persona.
+- Web en español (textos fuente en inglés).
 - Aviso legal, política de privacidad y consentimiento en el registro.
-- Tests de contrato de los endpoints de auth.
 
-Entregable: Cuentas verificadas, web y API funcionando con la misma cuenta.
+Entregable: Cuentas verificadas y Mi zona. La API pasó a la v0.11.0.
 
-**Iteración 2 – Libros, ZBID y etiquetas** · 2 semanas · v0.3.0
+**Iteración 2 – Libros, ZBID y etiquetas** · 2 semanas · v0.3.0 · ✅ publicada el 28/11/2026
 
-- Obras y ejemplares; ISBN con Open Library.
-- Generador de ZBID con tests.
-- Estantería, etiqueta PDF con QR y QR en la ficha (`/c/{ZBID}`).
-- API: /books, /me/shelf, /works/lookup?isbn=
+- Obras y ejemplares; ISBN opcional con Open Library.
+- ZBID aleatorio en Base32 de Crockford, con tests.
+- Mis libros, ficha pública, etiqueta para imprimir con QR y URL corta `/c/{ZBID}`.
 
-Entregable: Registrar libros y descargar etiquetas (web y API).
+Entregable: Registrar libros e imprimir etiquetas.
 
-**Iteración 3 – Liberar, capturar y diario** · 2 semanas · v0.4.0
+**Iteración 3 – Liberar, capturar y diario** · 2 semanas · v0.4.0 · ✅ completada
 
-- Liberación con mapa (location geography).
-- Captura por ZBID/QR, anónima o con cuenta.
+- Liberar en un punto del mapa, con el sitio en el diario (sin tabla de liberaciones).
+- Capturar por ZBID o QR, con o sin cuenta; reclamar la captura de invitado.
+- Email cuando capturan tu libro, con baja en un clic.
 - Diario y policies; autores anónimos y horas en franjas.
-- API: /releases, /catches, /journal.
 
-Entregable: Ciclo completo del libro.
+Entregable: Ciclo completo del libro, probado de principio a fin por un test.
 
-**Iteración 4 – Recorrido, búsqueda, zonas, notificaciones** · 3 semanas · v0.5.0 (MVP)
+**Iteración 4 – Viaje y libros cerca** · 3 semanas · v0.5.0 (MVP)
 
-- Recorrido con ST_MakeLine, km con ST_Length, «reproducir viaje» y línea temporal.
-- Libros cerca con ST_DWithin; búsqueda full-text.
-- Zonas ZBZ.
-- Notificaciones email e internas.
+- Mapa del viaje con ST_MakeLine y km con ST_Length.
+- «Libros cerca» sencillo con ST_DWithin en el radio de Mi zona.
 - Datos de demostración en Barcelona.
-- API GeoJSON: /books/{zbid}/journey, /releases/nearby, /zones.
 
-Entregable: MVP público con API documentada.
+Entregable: MVP público: la frase funciona de principio a fin.
+
+**Después del MVP**
+
+Los hitos v0.6.0 a v0.10.0 se mantienen, pero no se tocan ni se reordenan hasta completar el MVP. Entonces se revisan con lo aprendido, junto con el hito Post-MVP y el de la API.
 
 **Iteración 5 – Admin y reseñas** · 2 semanas · v0.6.0
 
 - Filament: recursos, roles y denuncias.
 - Reseñas y valoración media por obra.
-- API: /works/{id}/reviews, /reports.
 
 Entregable: Plataforma moderable y con reseñas.
 
@@ -600,7 +623,6 @@ Entregable: Plataforma moderable y con reseñas.
 - Transacciones de puntos y límites.
 - Insignias, niveles y rankings por zona.
 - Configuración en Filament.
-- API: /me/points, /me/badges, /rankings.
 
 Entregable: Sistema de puntos e insignias visible en perfiles.
 
@@ -608,7 +630,6 @@ Entregable: Sistema de puntos e insignias visible en perfiles.
 
 - Blog personal en Markdown como portada del perfil.
 - Canales públicos, privados y directos; menciones y no leídos.
-- API: /users/{u}/posts, /channels, /channels/{id}/messages.
 
 Entregable: Espacio personal y conversación.
 
@@ -617,7 +638,6 @@ Entregable: Espacio personal y conversación.
 - Eventos abiertos/por invitación, plazas y lista de espera.
 - Eventos oficiales desde el panel.
 - Vinculación a zona, .ics y recordatorios.
-- API: /events (GeoJSON), /events/{id}/attendees.
 
 Entregable: Quedadas de liberación.
 
@@ -627,9 +647,16 @@ Entregable: Quedadas de liberación.
 - Wishlist con avisos, seguir, feed.
 - Amigos: solicitar, aceptar y deshacer.
 - Estadísticas.
-- API: /imports, /me/wishlist, /feed, /me/friends.
 
 Entregable: Producto completo.
+
+**Iteración API – API v1** · v0.11.0
+
+- Registro, tokens Sanctum por dispositivo y gestión de dispositivos.
+- Endpoints de cada funcionalidad ya hecha en la web, en inglés, con errores RFC 9457 y tests de contrato.
+- GeoJSON: recorrido, libros cerca, zonas, eventos. Documentación con Scramble.
+
+Entregable: API lista para la app móvil.
 
 **Iteración 10 – Producción** · 1 semana · v1.0.0
 
@@ -649,29 +676,30 @@ Entregable: Versión 1.0 en producción.
 | It. 1 – Usuarios/Auth | 3–4 | 0.2.0 |
 | It. 2 – Libros/ZBID | 5–6 | 0.3.0 |
 | It. 3 – Ciclo | 7–8 | 0.4.0 |
-| It. 4 – Recorrido/MVP | 9–11 | 0.5.0 |
+| It. 4 – Viaje/MVP | 9–11 | 0.5.0 |
 | It. 5 – Admin/Reseñas | 12–13 | 0.6.0 |
 | It. 6 – Gamificación | 14–15 | 0.7.0 |
 | It. 7 – Blog/Canales | 16–17 | 0.8.0 |
 | It. 8 – Eventos | 18–19 | 0.9.0 |
 | It. 9 – Import./Social | 20–21 | 0.10.0 |
+| It. API – API v1 | por decidir | 0.11.0 |
 | It. 10 – Producción | 22 | 1.0.0 |
 
-Duración total estimada: ~22 semanas (≈ 5 meses a tiempo parcial). La fase D y la iteración 0 han durado menos de lo previsto; el calendario no se recorta hasta ver cómo va la iteración 1, la primera con funcionalidades.
+Duración total estimada: ~22 semanas (≈ 5 meses a tiempo parcial), sin contar la API ni el hito Post-MVP. Las iteraciones 0 a 3 han ido bastante más rápido de lo previsto; el calendario se revisa al completar el MVP.
 
 | Hito | Semana | Versión | Contenido |
 |---|---|---|---|
 | H0 – Diseño | 1 | — | Diagramas, ADRs, backlog |
-| H1 – Base técnica | 4 | 0.2.0 | Entorno, autenticación web + API, zona, idiomas |
+| H1 – Base técnica | 4 | 0.2.0 | Entorno, autenticación, Mi zona |
 | H2 – Ciclo del libro | 8 | 0.4.0 | Registrar, liberar, capturar, diario |
-| H3 – MVP público | 11 | 0.5.0 | Recorrido PostGIS, búsqueda, zonas, notificaciones, API documentada |
+| H3 – MVP público | 11 | 0.5.0 | Mapa del viaje, libros cerca, email de captura, datos de demo |
 | H4 – Comunidad | 19 | 0.9.0 | Admin, reseñas, gamificación, blog, canales, eventos |
 | H5 – v1.0 | 22 | 1.0.0 | Importación, social, producción |
 
 # Definición de terminado (DoD)
 
-- Cumple los criterios de aceptación de la historia, en web y en API.
-- Endpoint documentado en OpenAPI y con tests de contrato.
+- Cumple los criterios de aceptación de la historia (en web; en la API desde la v0.11.0, documentada en OpenAPI y con tests de contrato).
+- Maquetas en móvil y escritorio antes de programar cada pantalla.
 - Tests de feature (Pest) para el flujo principal y los errores.
 - Pint, Larastan, PHP Insights y CI en verde.
 - Funciona en móvil y escritorio; textos traducibles.
@@ -682,14 +710,14 @@ Duración total estimada: ~22 semanas (≈ 5 meses a tiempo parcial). La fase D 
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| Alcance que crece | Alto | MoSCoW, backlog futuro y nada post-MVP antes de la 0.5.0. |
+| Alcance que crece | Alto | La frase del MVP y su pregunta filtro; nada post-MVP antes de la 0.5.0. |
 | La iteración 1 es la más grande (auth, tokens, roles, perfil, zonas, idiomas, RGPD) | Alto | Refinamiento antes de empezar; mover a la iteración 2 lo que no sea imprescindible. |
 | Trampas en la gamificación | Medio | Puntos ligados a acciones de terceros, límites diarios, transacciones auditables. |
 | Abuso de captura de ZBID | Medio | Rate limiting, ZBID no predecible. |
 | Spam en canales y blog | Medio | Verificación de email, rate limiting, denuncias, futura reputación mínima. |
 | Privacidad de ubicaciones y rutinas | Alto | Zonas de usuario aproximadas; autores anónimos salvo entre amigos; horas en franjas (ADR-0010). |
 | Curva de aprendizaje de PostGIS | Medio | Encapsular consultas en scopes/servicios; tests con datos geográficos reales. |
-| La API duplica el trabajo de cada funcionalidad | Medio | Lógica solo en Actions; controladores y componentes finos. |
+| La API llega tarde y obliga a reescribir | Medio | Lógica solo en Actions; controladores finos (ADR-0007). |
 | Formato del CSV de Goodreads | Bajo | Importación tolerante, informe de errores, en cola. |
 | Límites de APIs externas | Medio | Caché, colas y entrada manual. |
 | Uso de la marca «BookCrossing» | Medio | Nombre propio del proyecto: zBooks. |
@@ -706,5 +734,6 @@ Duración total estimada: ~22 semanas (≈ 5 meses a tiempo parcial). La fase D 
 - Resumen semanal por email.
 - Meilisearch si el full-text de PostgreSQL se queda corto.
 - Difuminar la ubicación de liberación en zonas sensibles (cerca de casa).
+- Capturar y liberar a la vez dejando también dónde se encontró (#147).
 - Estimación por puntos de historia.
 - Seguimiento de errores (Sentry o Flare), monitor de disponibilidad y métricas.
