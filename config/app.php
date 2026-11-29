@@ -16,7 +16,7 @@ return [
     'name' => env('APP_NAME', 'zBooks'),
 
     // Versión de la aplicación (SemVer). Se actualiza al cerrar cada iteración.
-    'version' => '0.4.0',
+    'version' => '0.5.0-dev',
 
     /*
     |--------------------------------------------------------------------------

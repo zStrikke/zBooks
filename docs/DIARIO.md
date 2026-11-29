@@ -1622,3 +1622,21 @@ Con las preguntas de [Aprendizajes](APRENDIZAJES.md#preguntas-para-una-retro). P
 
 ### Siguiente paso
 Etiqueta `v0.4.0` y release (PO) → cerrar la épica #21 y el hito, `0.5.0-dev` → refinamiento de la v0.5.0 en un chat nuevo.
+
+---
+
+## [2026-11-29] #066 — Refinamiento de la v0.5.0 (#169)
+**Iteración:** 4 (v0.5.0)  ·  **Inicio**
+
+### Hecho
+- Cerrados la épica #21 y el hito v0.4.0. Versión `0.5.0-dev`.
+- Nota del refinamiento con las diez preguntas: [`2026-11-29-refinamiento-v0.5.0.md`](notas/2026-11-29-refinamiento-v0.5.0.md).
+- Historias nuevas: #170 (recorrido y km), #171 (mapa del viaje), #172 («Libros cerca») y #173 (lista «sin especificar por tu zona»). Épica #22 al día, sin el email (ya salió en #133).
+- **Decisiones del PO:**
+  - El viaje público llega hasta el último sitio donde se dejó el libro.
+  - Sin Mi zona, «Libros cerca» invita a activarla.
+  - Las paradas de solo ciudad van aparte en «Libros cerca» (lista «sin especificar», radio más un margen) y en el viaje, con círculo y km aproximados (≈).
+  - El refactor #163 va al principio, partido por áreas.
+
+### Siguiente paso
+El PO revisa la nota y las historias → maquetas del viaje y «Libros cerca» (móvil y escritorio) → recorrerlas con un caso real → con ellas aprobadas, Claude avanza por tandas: #163 por áreas y #167, luego #170 y #171, y al final #172, #173 y #34.
