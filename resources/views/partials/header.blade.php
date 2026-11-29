@@ -26,7 +26,7 @@
             <span class="cursor-not-allowed text-ink-soft/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Zones') }}</span>
         </nav>
 
-        <form action="{{ route('zbid.search') }}" method="GET" role="search" class="ml-auto hidden md:block">
+        <form action="{{ route('zbid.buscar') }}" method="GET" role="search" class="ml-auto hidden md:block">
             <label for="zbid-cabecera" class="sr-only">{{ __('Book ZBID code') }}</label>
             <div class="flex items-center rounded-md border border-line bg-white focus-within:border-stamp">
                 <input id="zbid-cabecera" name="codigo" type="text" required autocomplete="off" spellcheck="false"
@@ -92,7 +92,7 @@
                 <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
             </nav>
 
-            <form action="{{ route('zbid.search') }}" method="GET" role="search" class="px-5 pb-4 md:hidden">
+            <form action="{{ route('zbid.buscar') }}" method="GET" role="search" class="px-5 pb-4 md:hidden">
                 <label for="zbid-movil" class="mb-1 block text-sm font-medium">{{ __('Book code') }}</label>
                 <div class="flex rounded-md border border-line bg-white focus-within:border-stamp">
                     <input id="zbid-movil" name="codigo" type="text" required autocomplete="off" spellcheck="false"

@@ -32,7 +32,7 @@
                     {{ __('Did you find it? Type the code on its label to see where it comes from and tell where it was.') }}
                 </p>
 
-                <form action="{{ route('zbid.search') }}" method="GET" class="mt-6">
+                <form action="{{ route('zbid.buscar') }}" method="GET" class="mt-6">
                     <label for="zbid-portada" class="block font-display text-sm font-semibold">{{ __('Book code') }}</label>
                     <div class="mt-2 flex flex-col gap-3 sm:flex-row">
                         <input id="zbid-portada" name="codigo" type="text" required autocomplete="off" spellcheck="false"
