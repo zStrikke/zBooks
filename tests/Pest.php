@@ -21,7 +21,7 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(LazilyRefreshDatabase::class)
-    ->in('Feature');
+    ->in('Feature', 'Browser');
 
 /**
  * Los campos que no pasan unas reglas de validación (tests de los Form Requests, #180).

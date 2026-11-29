@@ -5,9 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- Tests de navegador con Pest Browser y Playwright (grupo `navegador`, job propio en la CI): liberar, capturar con «Ciudad o pueblo» y la ficha comprueban que el mapa arranca y pinta su chincheta o su círculo (#167).
 - Maquetas de la v0.5.0 (móvil y escritorio): ficha con pestañas, pestaña «Viaje» con sus estados y «Libros cerca» con la lista «sin especificar por tu zona» (#175).
 
 ### Fixed
+- Los mapas de liberar, capturar y la ficha no arrancaban: el renombrado a inglés dejó una variable sin cambiar en `maps.js` (`...opciones`). Mi zona sí funcionaba. Lo detectó el test de navegador nuevo (#167).
 - El enlace «Avisos por email» volvía a Mi cuenta sin bajar a su sección: el ancla había cambiado en el renombrado de las vistas (#163).
 
 ### Changed

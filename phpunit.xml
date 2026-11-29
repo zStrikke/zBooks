@@ -14,7 +14,16 @@
         <testsuite name="Arch">
             <directory>tests/Arch</directory>
         </testsuite>
+        <testsuite name="Browser">
+            <directory>tests/Browser</directory>
+        </testsuite>
     </testsuites>
+    <!-- Los tests de navegador (#167) abren Chromium: van aparte, con make test-browser -->
+    <groups>
+        <exclude>
+            <group>navegador</group>
+        </exclude>
+    </groups>
     <source>
         <include>
             <directory>app</directory>
