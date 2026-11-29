@@ -2,6 +2,8 @@
 
 namespace App\Books;
 
+use Illuminate\Support\Number;
+
 /**
  * El viaje de un libro (#170, ADR-0018): sus paradas en orden, la línea que une
  * las que tienen sitio y los km en línea recta. Si el libro está en una
@@ -22,6 +24,20 @@ readonly class Journey
         /** Ahora lo tiene alguien en su estantería */
         public bool $withReader,
     ) {}
+
+    /** «≈ 173 km», «2,4 km»: sin decimales a partir de 10 km */
+    public static function kmLabel(float $km, bool $approximate): string
+    {
+        $value = Number::format($km, maxPrecision: $km < 10 ? 1 : 0, locale: app()->getLocale());
+
+        return ($approximate ? '≈ ' : '').$value.' km';
+    }
+
+    /** El total, o null si aún no hay km */
+    public function totalLabel(): ?string
+    {
+        return $this->km === null ? null : self::kmLabel($this->km, $this->approximate);
+    }
 
     public function hasStarted(): bool
     {

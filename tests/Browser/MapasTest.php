@@ -3,9 +3,11 @@
 use App\Actions\Books\CaptureBook;
 use App\Actions\Books\ReleaseBook;
 use App\Enums\JournalEntryType;
+use App\Enums\LocationKind;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
+use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Support\Facades\Http;
 
 /*
@@ -94,3 +96,23 @@ it('la ficha enseña dónde está: chincheta si se liberó en un punto, círculo
     'liberado en un punto' => ['point', '.leaflet-marker-icon'],
     'capturado por un invitado, solo la ciudad' => ['city', 'path.leaflet-interactive'],
 ]);
+
+it('el viaje dibuja sus paradas numeradas, la línea y la «?» de la parada sin sitio', function () {
+    $stops = [
+        [JournalEntryType::Released, 'Parc de la Ciutadella', [41.3881, 2.1873], LocationKind::Point],
+        [JournalEntryType::Caught, 'Girona', [41.9794, 2.8214], LocationKind::City],
+        [JournalEntryType::Caught, null, null, null],
+        [JournalEntryType::Released, 'Gare de Perpignan', [42.6965, 2.8796], LocationKind::Point],
+    ];
+    foreach ($stops as [$type, $place, $at, $kind]) {
+        $this->book->journalEntries()->create(['by_guest' => true, 'type' => $type, 'place_name' => $place, 'location_kind' => $kind,
+            'location' => $at === null ? null : Point::makeGeodetic(...$at)]);
+    }
+
+    $page = visit(route('books.journey', $this->zbid));
+
+    waitUntil($page, "document.querySelectorAll('.journey-stop').length === 4");
+    expect($page->script("[...document.querySelectorAll('.journey-stop')].map((s) => s.textContent).sort().join(',')"))->toBe('1,2,4,?')
+        ->and($page->script("document.querySelectorAll('path.leaflet-interactive').length"))->toBeGreaterThanOrEqual(3);
+    $page->assertNoJavaScriptErrors();
+});

@@ -239,3 +239,102 @@ export function cityPicker(config) {
         },
     };
 }
+
+// Viaje (#171): paradas numeradas, línea recta entre las que tienen sitio y, para
+// las que no lo tienen, una «?» sobre una curva punteada entre sus vecinas.
+const ROUTE_COLOR = '#1e7a6e';
+const STAMP_COLOR = '#4c3ba0';
+
+function stopIcon(L, stop) {
+    const ring = stop.last ? ' box-shadow:0 0 0 3px #f5c842;' : '';
+    const look = {
+        point: `background:${STAMP_COLOR};color:#fff;`,
+        city: `background:#ece9f8;color:${STAMP_COLOR};border:2px dashed ${STAMP_COLOR};`,
+        unknown: 'background:#fff;color:#4a5563;border:2px dashed #4a5563;',
+    }[stop.kind ?? 'unknown'];
+    const html = `<span class="journey-stop" style="display:flex;width:28px;height:28px;align-items:center;justify-content:center;`
+        + `border-radius:9999px;font:700 13px/1 sans-serif;${look}${ring}">${stop.kind ? stop.number : '?'}</span>`;
+
+    return L.divIcon({ className: '', html, iconSize: [28, 28], iconAnchor: [14, 14] });
+}
+
+// Punto de una curva cuadrática de a a b, abombada hacia un lado (en píxeles del mapa)
+function bend(map, a, b, t) {
+    const pa = map.latLngToLayerPoint(a);
+    const pb = map.latLngToLayerPoint(b);
+    const mid = pa.add(pb).divideBy(2);
+    const normal = { x: -(pb.y - pa.y) * 0.35, y: (pb.x - pa.x) * 0.35 };
+    const control = mid.add([normal.x, normal.y]);
+    const x = (1 - t) ** 2 * pa.x + 2 * (1 - t) * t * control.x + t ** 2 * pb.x;
+    const y = (1 - t) ** 2 * pa.y + 2 * (1 - t) * t * control.y + t ** 2 * pb.y;
+
+    return map.layerPointToLatLng([x, y]);
+}
+
+// Tramos del viaje: [desde, hasta, paradas sin sitio entre medias]
+function legs(stops) {
+    const result = [];
+    let from = null;
+    let unknown = [];
+    for (const stop of stops) {
+        if (!stop.kind) {
+            unknown.push(stop);
+            continue;
+        }
+        if (from || unknown.length) result.push([from, stop, unknown]);
+        from = stop;
+        unknown = [];
+    }
+    if (unknown.length) result.push([from, null, unknown]);
+
+    return result;
+}
+
+function drawLeg(L, map, [from, to, unknown]) {
+    const a = from && [from.lat, from.lon];
+    const b = to && [to.lat, to.lon];
+    if (a && b && !unknown.length) {
+        L.polyline([a, b], { color: ROUTE_COLOR, weight: 3.5 }).addTo(map);
+        return;
+    }
+    // Sin una de las dos puntas, la «?» se queda cerca de la que hay
+    const start = a ?? map.layerPointToLatLng(map.latLngToLayerPoint(b).subtract([70, 50]));
+    const end = b ?? map.layerPointToLatLng(map.latLngToLayerPoint(a).add([70, -50]));
+    const curve = Array.from({ length: 25 }, (_, i) => bend(map, start, end, i / 24));
+    L.polyline(curve, { color: ROUTE_COLOR, weight: 3, opacity: 0.55, dashArray: '2 7', lineCap: 'round' }).addTo(map);
+    unknown.forEach((stop, i) => {
+        const at = b && a ? bend(map, a, b, (i + 1) / (unknown.length + 1)) : (b ? start : end);
+        L.marker(at, { icon: stopIcon(L, stop), keyboard: false }).addTo(map);
+    });
+}
+
+export function journeyMap(config) {
+    return {
+        async init() {
+            const { L, map } = await createMap(this.$refs.map, config, { dragging: !isTouch() });
+            const located = config.stops.filter((s) => s.kind);
+            if (located.length === 1 && config.stops.length === 1) {
+                drawSingle(L, map, located[0], config);
+                return;
+            }
+            map.fitBounds(L.latLngBounds(located.map((s) => [s.lat, s.lon])), { padding: [48, 48], maxZoom: 13, animate: false });
+            located.filter((s) => s.kind === 'city').forEach((s) => {
+                L.circle([s.lat, s.lon], { radius: config.cityRadius, color: STAMP_COLOR, weight: 2, dashArray: '6 5', fillOpacity: 0.1 }).addTo(map);
+            });
+            legs(config.stops).forEach((leg) => drawLeg(L, map, leg));
+            located.forEach((s) => L.marker([s.lat, s.lon], { icon: stopIcon(L, s), keyboard: false }).addTo(map));
+        },
+    };
+}
+
+// Una sola parada: la chincheta (o el círculo de la ciudad), como en «Dónde está»
+function drawSingle(L, map, stop, config) {
+    const point = [stop.lat, stop.lon];
+    if (stop.kind === 'city') {
+        L.circle(point, { radius: config.cityRadius, color: STAMP_COLOR, weight: 2.5, dashArray: '8 6', fillOpacity: 0.12 }).addTo(map);
+        map.setView(point, 12);
+    } else {
+        L.marker(point, { icon: icon(L), keyboard: false }).addTo(map);
+        map.setView(point, 15);
+    }
+}

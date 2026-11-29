@@ -3,6 +3,7 @@
     y v0.4.0 (ficha de un libro liberado). Pública: nunca dice quién lo registró ni quién lo
     tiene (ADR-0010). Su poseedor ve además la etiqueta y qué puede hacer con el libro.
     «Dónde está» es la última ubicación registrada (ADR-0018), solo si nadie lo tiene en su estantería.
+    Dos pestañas (#171): la ficha y su viaje ($tab), cada una en su URL.
 --}}
 @php
     use App\Http\Controllers\BookController;
@@ -12,6 +13,7 @@
     $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
     $justCorrected = $isHolder && session('status') === BookController::UPDATED;
     $justReleased = session('status') === BookController::RELEASED;
+    $catches = $entries->where('type', App\Enums\JournalEntryType::Caught)->count();
     $status = $isHolder ? $book->status->label() : $book->status->publicLabel();
     $dt = 'font-display text-[0.8125rem] font-semibold text-ink-soft';
     $stampClasses = '-rotate-3 whitespace-nowrap rounded border-2 px-2 py-0.5 font-mono text-xs font-semibold '
@@ -96,6 +98,9 @@
                         @if ($work->isbn)
                             <div><dt class="{{ $dt }}">ISBN</dt><dd class="font-mono text-[0.95rem]">{{ $work->isbn }}</dd></div>
                         @endif
+                        @if ($catches > 0)
+                            <div><dt class="{{ $dt }}">{{ __('Catches') }}</dt><dd>{{ $catches }}</dd></div>
+                        @endif
                         <div>
                             <dt class="{{ $dt }}">{{ $isHolder ? __('Registered') : __('On zBooks since') }}</dt>
                             <dd>{{ $isHolder ? $book->created_at?->translatedFormat('j M Y') : $book->created_at?->translatedFormat('F \d\e Y') }}</dd>
@@ -103,6 +108,11 @@
                     </dl>
                 </div>
 
+                @include('books.partials.tabs')
+
+                @if ($tab === 'journey')
+                    @include('books.partials.journey')
+                @else
                 @if ($book->note)
                     <figure class="rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
                         <blockquote class="px-5 pb-1.5 pt-4 font-serif text-lg italic leading-normal lg:text-[1.1875rem]">«{{ $book->note }}»</blockquote>
@@ -111,7 +121,7 @@
                 @endif
 
                 @if ($whereabouts)
-                    @include('books.partials.whereabouts', ['entry' => $whereabouts])
+                    @include('books.partials.whereabouts', ['entry' => $whereabouts, 'journey' => $journey, 'zbid' => $zbid])
                 @endif
 
                 @if ($isHolder)
@@ -142,6 +152,7 @@
                         @endforeach
                     </ol>
                 </section>
+                @endif
 
                 @if ($isHolder)
                     <div class="flex flex-wrap items-center gap-4">
