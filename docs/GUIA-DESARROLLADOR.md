@@ -2,7 +2,7 @@
 
 Lo práctico para trabajar en zBooks cada día. Las normas completas están en [`CONTRIBUTING.md`](../CONTRIBUTING.md); para instalar el proyecto, en el [README](../README.md#cómo-arrancarlo).
 
-**Índice:** [Comandos](#1-comandos) · [Flujo de trabajo](#2-flujo-de-trabajo) · [Qué archivo consultar](#3-qué-archivo-consultar) · [Casos frecuentes](#4-casos-frecuentes)
+**Índice:** [Comandos](#1-comandos) · [Flujo de trabajo](#2-flujo-de-trabajo) · [Qué archivo consultar](#3-qué-archivo-consultar) · [Casos frecuentes](#4-casos-frecuentes) · [Trabajar con Claude](#5-trabajar-con-claude)
 
 ## 1. Comandos
 
@@ -293,3 +293,29 @@ Si un enum de PHP refleja datos de referencia (como `App\Enums\Role`), un test c
 - **CHANGELOG:** una línea en `Unreleased` por cada cambio visible.
 - **Diario:** una entrada por sesión de trabajo, con la plantilla del principio de `docs/DIARIO.md`.
 - **Análisis funcional:** si cambia el alcance, un requisito o el plan, una línea en `docs/analisis/cambios-pendientes.md`.
+
+## 5. Trabajar con Claude
+
+Claude lee [`CLAUDE.md`](../CLAUDE.md) al empezar cada chat: ahí están las reglas de trabajo. Si una regla cambia, se cambia ahí.
+
+**Cuándo abrir un chat nuevo**
+
+| Situación | Chat |
+|---|---|
+| Una iteración (refinamiento, historias, cierre y release) | Uno nuevo por iteración |
+| Algo grande o distinto (un refactor, el despliegue, una duda para aprender) | Uno aparte |
+| Una corrección en una PR, una duda rápida | El mismo |
+| Claude repite preguntas u olvida decisiones | Señal de que toca uno nuevo |
+
+Un chat muy largo se resume para seguir, y en el resumen se pierden detalles.
+
+**Cómo se mantiene el contexto:** vive en el repo, no en el chat. `CLAUDE.md` (reglas), el diario (dónde lo dejamos), ADRs, notas y el análisis. Cada sesión termina con el «Siguiente paso» del diario; el chat nuevo empieza con «lee el diario y sigue».
+
+**Buenas prácticas**
+
+- **Comentar en la PR**, en las líneas concretas, mejor que en el chat: Claude los lee desde GitHub y quedan junto al código.
+- **Revisar la PR entera y mandar todo junto:** un commit de correcciones en lugar de varios.
+- **Decir «actualizado» tras hacer pull**, para no perseguir fallos que solo están en la copia local.
+- **Lo nuevo, a una issue**, no a la PR abierta: las PRs se quedan cortas.
+- **Autonomía con puntos de control:** «haz la iteración entera y para en cada PR».
+- **Aprender aparte:** para entender a fondo una clase, mejor un chat de dudas que mezclarlo con una entrega.

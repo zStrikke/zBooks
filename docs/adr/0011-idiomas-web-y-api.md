@@ -43,6 +43,8 @@ Hasta ahora todo estaba en español, también los mensajes de error de la API.
 
 **Código:** sigue la convención actual: clases, rutas y textos fuente en inglés; tests y comentarios en español.
 
+> **Revisión (29/11/2026, #159):** todo el código en inglés (clases, métodos, variables, vistas y componentes Blade, funciones JS, claves de configuración y también el código de los tests). En español solo los comentarios y las descripciones de los tests (`it('...')`). Lo que hoy está en español se traduce en un refactor aparte.
+
 ## Consecuencias
 
 **Positivas**
