@@ -10,7 +10,7 @@
     $esCiudad = $entrada->location_kind === LocationKind::City;
     $liberado = $entrada->type === JournalEntryType::Released;
 @endphp
-<section aria-labelledby="donde-esta" class="overflow-hidden rounded-md border border-ficha-borde bg-ficha shadow-[0_1px_0_#e9e2cc] lg:flex">
+<section aria-labelledby="donde-esta" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:flex">
     <div x-data="fichaMapa(@js([
             'lat' => $entrada->location?->getLatitude(),
             'lon' => $entrada->location?->getLongitude(),
@@ -27,12 +27,12 @@
     <div class="flex flex-col gap-1.5 px-4 py-3.5 lg:w-72 lg:shrink-0 lg:px-5 lg:py-5">
         <h2 id="donde-esta" class="text-lg font-extrabold lg:text-xl">{{ __('Where it is') }}*</h2>
         <p class="font-serif text-[1.0625rem] font-semibold">{{ $esCiudad ? __('Somewhere in :place', ['place' => $entrada->place_name]) : $entrada->place_name }}</p>
-        <p class="text-[0.95rem] text-tinta-suave">
+        <p class="text-[0.95rem] text-ink-soft">
             {{ $liberado ? __('Released') : __('Caught') }} · {{ $entrada->moment()->label() }}@if ($esCiudad) · {{ __('we only know the city') }}@endif
         </p>
         @if ($liberado && $entrada->body)
             <p class="mt-1.5 font-serif italic leading-normal">{{ __('Hint') }}: «{{ $entrada->body }}»</p>
         @endif
-        <p class="mt-auto border-t border-[#e3dcc6] pt-2.5 text-[0.8125rem] leading-normal text-tinta-suave">* {{ __('It is the last recorded location: someone may have moved it without telling.') }}</p>
+        <p class="mt-auto border-t border-[#e3dcc6] pt-2.5 text-[0.8125rem] leading-normal text-ink-soft">* {{ __('It is the last recorded location: someone may have moved it without telling.') }}</p>
     </div>
 </section>

@@ -9,9 +9,9 @@
 
         @if ($zbid)
             <p class="mt-6">
-                {{ __('You searched for') }} <span class="rounded bg-etiqueta px-2 py-0.5 font-mono font-medium tracking-wider">{{ $zbid->formatted() }}</span>.
+                {{ __('You searched for') }} <span class="rounded bg-label px-2 py-0.5 font-mono font-medium tracking-wider">{{ $zbid->formatted() }}</span>.
             </p>
-            <p class="mt-4 text-tinta-suave">
+            <p class="mt-4 text-ink-soft">
                 {{ __('There is no book with that code. Check that it is written exactly as on the label.') }}
             </p>
         @elseif ($escrito)
@@ -19,12 +19,12 @@
                 {{ __('That does not look like a zBooks code. It has 8 letters and numbers, like :example.', ['example' => '7K3M-Q9TD']) }}
             </p>
         @else
-            <p class="mt-6 text-tinta-suave">
+            <p class="mt-6 text-ink-soft">
                 {{ __('Write the code on the book label, like :example.', ['example' => '7K3M-Q9TD']) }}
             </p>
         @endif
 
-        <a href="{{ route('home') }}" class="mt-8 inline-block font-display font-semibold text-sello underline underline-offset-4">
+        <a href="{{ route('home') }}" class="mt-8 inline-block font-display font-semibold text-stamp underline underline-offset-4">
             {{ __('Back to the home page') }}
         </a>
     </section>

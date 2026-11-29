@@ -8,11 +8,11 @@
             <div>
                 <h1 class="text-[1.875rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{{ __('My books') }}</h1>
                 @unless ($vacia)
-                    <p class="mt-1 text-tinta-suave lg:text-lg">{{ trans_choice(':count copy on your shelf|:count copies on your shelf', $books->count()) }}@if ($travelling->isNotEmpty()) · {{ trans_choice(':count travelling|:count travelling', $travelling->count()) }}@endif</p>
+                    <p class="mt-1 text-ink-soft lg:text-lg">{{ trans_choice(':count copy on your shelf|:count copies on your shelf', $books->count()) }}@if ($travelling->isNotEmpty()) · {{ trans_choice(':count travelling|:count travelling', $travelling->count()) }}@endif</p>
                 @endunless
             </div>
             @unless ($vacia)
-                <a href="{{ route('books.create') }}" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-sello px-6 font-display font-bold text-white hover:bg-sello-oscuro">{{ __('Register a book') }}</a>
+                <a href="{{ route('books.create') }}" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-stamp px-6 font-display font-bold text-white hover:bg-stamp-dark">{{ __('Register a book') }}</a>
             @endunless
         </div>
 
@@ -29,12 +29,12 @@
                     <path d="M96 132h28" stroke="#3d2e1d" stroke-width="5" stroke-linecap="round"/>
                 </svg>
                 <h2 class="text-[1.375rem] font-extrabold lg:text-[1.625rem]">{{ __('Your shelf is empty') }}</h2>
-                <p class="text-tinta-suave lg:text-lg">{{ __('Register your first book and we will give you its ZBID for the label.') }}</p>
-                <a href="{{ route('books.create') }}" class="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-lg bg-sello px-7 font-display text-[1.0625rem] font-bold text-white hover:bg-sello-oscuro sm:w-auto">{{ __('Register my first book') }}</a>
+                <p class="text-ink-soft lg:text-lg">{{ __('Register your first book and we will give you its ZBID for the label.') }}</p>
+                <a href="{{ route('books.create') }}" class="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-lg bg-stamp px-7 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark sm:w-auto">{{ __('Register my first book') }}</a>
             </div>
         @else
             @if ($books->isNotEmpty())
-                <h2 class="mt-7 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('On your shelf') }} <span class="font-mono text-sm font-medium text-tinta-suave">{{ $books->count() }}</span></h2>
+                <h2 class="mt-7 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('On your shelf') }} <span class="font-mono text-sm font-medium text-ink-soft">{{ $books->count() }}</span></h2>
                 <ul class="mt-3 flex flex-col gap-2.5 lg:gap-3">
                     @foreach ($books as $book)
                         @include('books.partials.fila', ['book' => $book])
@@ -42,7 +42,7 @@
                 </ul>
             @endif
             @if ($travelling->isNotEmpty())
-                <h2 class="mt-8 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('Travelling') }} <span class="font-mono text-sm font-medium text-tinta-suave">{{ $travelling->count() }}</span></h2>
+                <h2 class="mt-8 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('Travelling') }} <span class="font-mono text-sm font-medium text-ink-soft">{{ $travelling->count() }}</span></h2>
                 <ul class="mt-3 flex flex-col gap-2.5 lg:gap-3">
                     @foreach ($travelling as $book)
                         @include('books.partials.fila', ['book' => $book, 'deViaje' => true])
@@ -50,10 +50,10 @@
                 </ul>
             @endif
             @if ($travelling->isEmpty())
-                <p class="mt-5 max-w-[40rem] text-tinta-suave">{{ __('When you release one, it will leave your shelf and start its journey.') }}</p>
+                <p class="mt-5 max-w-[40rem] text-ink-soft">{{ __('When you release one, it will leave your shelf and start its journey.') }}</p>
             @else
-                <p class="mt-5 max-w-[40rem] text-tinta-suave">{{ __('Here you keep following the books you registered or released.') }}</p>
-                <p class="mt-1.5 text-sm text-tinta-suave">* {{ __('Last recorded location.') }}</p>
+                <p class="mt-5 max-w-[40rem] text-ink-soft">{{ __('Here you keep following the books you registered or released.') }}</p>
+                <p class="mt-1.5 text-sm text-ink-soft">* {{ __('Last recorded location.') }}</p>
             @endif
         @endif
     </div>

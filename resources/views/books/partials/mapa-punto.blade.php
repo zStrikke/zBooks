@@ -27,35 +27,35 @@
     <input type="hidden" name="{{ $prefijo }}longitude" :value="lon" value="{{ $lon }}">
     <div class="flex flex-wrap items-start gap-3">
         <button type="button" @click="miUbicacion()" :disabled="localizando" :aria-busy="localizando"
-                class="inline-flex h-12 items-center gap-2 rounded-lg border-2 border-tinta px-4 font-display text-[0.95rem] font-bold hover:bg-white disabled:cursor-wait">
+                class="inline-flex h-12 items-center gap-2 rounded-lg border-2 border-ink px-4 font-display text-[0.95rem] font-bold hover:bg-white disabled:cursor-wait">
             <svg x-show="! localizando" class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-            <x-radar x-show="localizando" x-cloak class="text-sello" />
+            <x-radar x-show="localizando" x-cloak class="text-stamp" />
             <span x-text="localizando ? @js(__('Locating you…')) : @js(__('Use my location'))">{{ __('Use my location') }}</span>
         </button>
         <div role="search" class="relative min-w-0 flex-1 basis-60">
             <label for="{{ $id }}-buscar" class="sr-only">{{ __('Search the place') }}</label>
-            <div class="flex rounded-lg border-2 border-linea-fuerte bg-white focus-within:border-tinta">
+            <div class="flex rounded-lg border-2 border-line-strong bg-white focus-within:border-ink">
                 <input id="{{ $id }}-buscar" type="search" x-model="consulta" autocomplete="off" @keydown.enter.prevent
                        placeholder="{{ __('Search a library, park, station…') }}"
                        class="h-11 min-w-0 flex-1 bg-transparent px-3.5 font-display focus:outline-none">
-                <span class="flex w-11 items-center justify-center text-sello">
+                <span class="flex w-11 items-center justify-center text-stamp">
                     <x-radar x-show="buscando" x-cloak />
-                    <svg x-show="! buscando" class="size-4.5 text-tinta-suave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+                    <svg x-show="! buscando" class="size-4.5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
                 </span>
             </div>
-            <ul x-show="resultados.length" x-cloak class="absolute inset-x-0 top-full z-[1000] mt-1 overflow-hidden rounded-lg border border-linea bg-white shadow-lg">
+            <ul x-show="resultados.length" x-cloak class="absolute inset-x-0 top-full z-[1000] mt-1 overflow-hidden rounded-lg border border-line bg-white shadow-lg">
                 <template x-for="lugar in resultados" :key="lugar.name">
                     <li>
                         <button type="button" @click="elegir(lugar.latitude, lugar.longitude)" x-text="lugar.name"
-                                class="block w-full px-3.5 py-2.5 text-left text-[0.95rem] leading-snug hover:bg-papel focus:bg-papel"></button>
+                                class="block w-full px-3.5 py-2.5 text-left text-[0.95rem] leading-snug hover:bg-paper focus:bg-paper"></button>
                     </li>
                 </template>
             </ul>
         </div>
     </div>
     <p x-show="aviso" x-text="aviso" x-cloak role="status" class="text-sm font-semibold text-error"></p>
-    <div x-ref="mapa" class="{{ $alto ?? 'h-60' }} overflow-hidden rounded-lg border-2 border-linea-fuerte" aria-label="{{ $etiquetaMapa }}"></div>
-    <p class="text-sm text-tinta-suave">{{ __('Tap the map or drag the pin to the exact spot.') }}</p>
+    <div x-ref="mapa" class="{{ $alto ?? 'h-60' }} overflow-hidden rounded-lg border-2 border-line-strong" aria-label="{{ $etiquetaMapa }}"></div>
+    <p class="text-sm text-ink-soft">{{ __('Tap the map or drag the pin to the exact spot.') }}</p>
     <noscript><p class="text-sm font-semibold text-error">{{ __('You need JavaScript to mark the spot on the map.') }}</p></noscript>
     @error($prefijo.'latitude') <p class="text-sm font-semibold text-error">{{ __('Mark the spot on the map.') }}</p> @enderror
 </div>

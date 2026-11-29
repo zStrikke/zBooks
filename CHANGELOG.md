@@ -8,6 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Maquetas de la v0.5.0 (móvil y escritorio): ficha con pestañas, pestaña «Viaje» con sus estados y «Libros cerca» con la lista «sin especificar por tu zona» (#175).
 
 ### Changed
+- Tokens de Tailwind y clases propias en inglés (`ink`, `stamp`, `paper`, `route`, `cloth`, `gilt`, `catalog`…; `field`, `label-edge`): mismo CSS compilado, solo cambian los nombres (#163).
 - ADR-0018 revisado: una captura sin decir dónde es una parada sin sitio, que no suma km (#175).
 - Versión `0.5.0-dev` y refinamiento de la v0.5.0: el viaje del libro y «Libros cerca» (#169).
 

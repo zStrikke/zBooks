@@ -156,6 +156,6 @@ describe('registrar con ISBN', function () {
         Book::factory()->for(Work::factory()->state(['title' => 'Sin portada']))->create(['current_holder_id' => $this->user->id]);
 
         $this->get('/b/'.$con->code()->formatted())->assertSee('src="https://covers.openlibrary.org/b/id/1-M.jpg"', false)->assertSee('referrerpolicy="no-referrer"', false);
-        $this->actingAs($this->user)->get('/books')->assertSee('https://covers.openlibrary.org/b/id/1-M.jpg', false)->assertSee('bg-tela', false);
+        $this->actingAs($this->user)->get('/books')->assertSee('https://covers.openlibrary.org/b/id/1-M.jpg', false)->assertSee('bg-cloth', false);
     });
 });

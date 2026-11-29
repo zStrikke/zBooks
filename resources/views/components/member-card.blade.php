@@ -18,26 +18,26 @@
     $avatarUrl = $user->avatar ? Storage::url($user->avatar) : null;
 @endphp
 
-<div {{ $attributes->class('rounded-xl bg-tela p-2 shadow-[0_30px_60px_-32px_rgba(23,32,43,0.6)]') }}>
-    <div class="relative flex flex-col gap-4 overflow-hidden rounded-lg border-[1.5px] border-filete bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.025)_0_2px,transparent_2px_5px)] px-5 pb-4.5 pt-5 text-papel">
-        <div class="-mt-1 flex items-baseline justify-center gap-2.5 border-b border-filete/60 pb-2">
-            <p class="font-display text-xs font-bold uppercase tracking-[3px] text-filete">{{ __('Member file') }}</p>
-            <p class="font-display text-lg font-extrabold text-filete-claro">zBooks</p>
+<div {{ $attributes->class('rounded-xl bg-cloth p-2 shadow-[0_30px_60px_-32px_rgba(23,32,43,0.6)]') }}>
+    <div class="relative flex flex-col gap-4 overflow-hidden rounded-lg border-[1.5px] border-gilt bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.025)_0_2px,transparent_2px_5px)] px-5 pb-4.5 pt-5 text-paper">
+        <div class="-mt-1 flex items-baseline justify-center gap-2.5 border-b border-gilt/60 pb-2">
+            <p class="font-display text-xs font-bold uppercase tracking-[3px] text-gilt">{{ __('Member file') }}</p>
+            <p class="font-display text-lg font-extrabold text-gilt-light">zBooks</p>
         </div>
 
         <div class="flex items-center gap-4.5">
             @if ($live)
                 <img x-show="avatarUrl" :src="avatarUrl" src="{{ $avatarUrl }}" @style(['display: none' => ! $avatarUrl])
                      alt="{{ __('Avatar of :username', ['username' => $user->username]) }}"
-                     class="{{ $avatar }} shrink-0 rounded-full object-cover outline-2 outline-offset-3 outline-filete">
+                     class="{{ $avatar }} shrink-0 rounded-full object-cover outline-2 outline-offset-3 outline-gilt">
             @elseif ($avatarUrl)
                 <img src="{{ $avatarUrl }}" alt="{{ __('Avatar of :username', ['username' => $user->username]) }}"
-                     class="{{ $avatar }} shrink-0 rounded-full object-cover outline-2 outline-offset-3 outline-filete">
+                     class="{{ $avatar }} shrink-0 rounded-full object-cover outline-2 outline-offset-3 outline-gilt">
             @endif
             @if ($live || ! $avatarUrl)
                 <div role="img" aria-label="{{ __('Avatar of :username', ['username' => $user->username]) }}"
                      @if ($live) x-show="! avatarUrl" @style(['display: none' => (bool) $avatarUrl]) @endif
-                     class="{{ $avatar }} flex shrink-0 items-center justify-center rounded-full bg-etiqueta font-display text-3xl font-extrabold text-tinta outline-2 outline-offset-3 outline-filete">
+                     class="{{ $avatar }} flex shrink-0 items-center justify-center rounded-full bg-label font-display text-3xl font-extrabold text-ink outline-2 outline-offset-3 outline-gilt">
                     {{ $user->initials() }}
                 </div>
             @endif
@@ -59,8 +59,8 @@
         @endif
 
         {{-- Sello de alta puesto deprisa en la esquina (lo corta el filete, con la tinta gastada) y el username firmado --}}
-        <div class="flex min-h-14.5 items-end justify-end border-t border-filete/60 pt-2.5">
-            <svg aria-hidden="true" viewBox="0 0 100 100" class="absolute -bottom-9 -left-6 size-28 -rotate-24 text-filete-claro opacity-80">
+        <div class="flex min-h-14.5 items-end justify-end border-t border-gilt/60 pt-2.5">
+            <svg aria-hidden="true" viewBox="0 0 100 100" class="absolute -bottom-9 -left-6 size-28 -rotate-24 text-gilt-light opacity-80">
                 <defs>
                     <path id="{{ $id }}-aro" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/>
                     {{-- Desgaste: ruido que se come la tinta a parches, más un poco de temblor en los bordes --}}
@@ -81,7 +81,7 @@
                     <text x="50" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="currentColor">{{ $user->created_at->year }}</text>
                 </g>
             </svg>
-            <p aria-hidden="true" class="-mb-1.5 max-w-[60%] -rotate-4 truncate font-firma text-[2.75rem] leading-none">{{ $user->username }}</p>
+            <p aria-hidden="true" class="-mb-1.5 max-w-[60%] -rotate-4 truncate font-signature text-[2.75rem] leading-none">{{ $user->username }}</p>
         </div>
     </div>
 </div>

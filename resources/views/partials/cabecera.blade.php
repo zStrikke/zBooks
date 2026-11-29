@@ -5,12 +5,12 @@
     la navegación y el buscador; sin sesión, la hamburguesa abre el mismo panel.
 --}}
 <header x-data="{ abierto: false }" x-effect="document.body.classList.toggle('overflow-hidden', abierto)"
-        @keydown.escape.window="abierto = false" class="border-b border-linea bg-papel">
+        @keydown.escape.window="abierto = false" class="border-b border-line bg-paper">
     <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 lg:gap-6 lg:py-4">
         @auth
             {{-- Móvil: el avatar abre el panel lateral --}}
             <button type="button" @click="abierto = true" :aria-expanded="abierto" aria-controls="panel-movil"
-                    class="flex shrink-0 rounded-full focus:outline-2 focus:outline-offset-2 focus:outline-sello lg:hidden">
+                    class="flex shrink-0 rounded-full focus:outline-2 focus:outline-offset-2 focus:outline-stamp lg:hidden">
                 <span class="sr-only">{{ __('Open the menu of :username', ['username' => auth()->user()->username]) }}</span>
                 <x-avatar-mini :user="auth()->user()" />
             </button>
@@ -22,17 +22,17 @@
         </a>
 
         <nav aria-label="{{ __('Main') }}" class="hidden items-center gap-6 text-[0.95rem] font-medium lg:flex">
-            <span class="cursor-not-allowed text-tinta-suave/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Books nearby') }}</span>
-            <span class="cursor-not-allowed text-tinta-suave/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Zones') }}</span>
+            <span class="cursor-not-allowed text-ink-soft/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Books nearby') }}</span>
+            <span class="cursor-not-allowed text-ink-soft/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Zones') }}</span>
         </nav>
 
         <form action="{{ route('zbid.buscar') }}" method="GET" role="search" class="ml-auto hidden md:block">
             <label for="zbid-cabecera" class="sr-only">{{ __('Book ZBID code') }}</label>
-            <div class="flex items-center rounded-md border border-linea bg-white focus-within:border-sello">
+            <div class="flex items-center rounded-md border border-line bg-white focus-within:border-stamp">
                 <input id="zbid-cabecera" name="codigo" type="text" required autocomplete="off" spellcheck="false"
                        placeholder="{{ __('Book code') }}"
-                       class="w-44 bg-transparent px-3 py-1.5 font-mono text-sm uppercase placeholder:font-display placeholder:normal-case placeholder:text-tinta-suave focus:outline-none">
-                <button type="submit" class="px-3 py-1.5 text-sm font-semibold text-sello hover:text-sello-oscuro">
+                       class="w-44 bg-transparent px-3 py-1.5 font-mono text-sm uppercase placeholder:font-display placeholder:normal-case placeholder:text-ink-soft focus:outline-none">
+                <button type="submit" class="px-3 py-1.5 text-sm font-semibold text-stamp hover:text-stamp-dark">
                     {{ __('Search') }}
                 </button>
             </div>
@@ -47,8 +47,8 @@
             </div>
         @else
             <div class="hidden items-center gap-4 font-display text-[0.95rem] font-medium lg:flex">
-                <a href="{{ route('login') }}" class="hover:text-sello">{{ __('Sign in') }}</a>
-                <a href="{{ route('register') }}" class="rounded-md bg-sello px-4 py-2 text-white hover:bg-sello-oscuro">{{ __('Create account') }}</a>
+                <a href="{{ route('login') }}" class="hover:text-stamp">{{ __('Sign in') }}</a>
+                <a href="{{ route('register') }}" class="rounded-md bg-stamp px-4 py-2 text-white hover:bg-stamp-dark">{{ __('Create account') }}</a>
             </div>
             <button type="button" @click="abierto = true" :aria-expanded="abierto" aria-controls="panel-movil"
                     class="ml-auto rounded-md p-2 md:ml-0 lg:hidden">
@@ -60,7 +60,7 @@
 
     {{-- Panel lateral de móvil (#95): se cierra con Escape, la ✕ o tocando fuera --}}
     <div x-show="abierto" x-cloak class="fixed inset-0 z-[1200] lg:hidden">
-        <div x-show="abierto" x-transition.opacity @click="abierto = false" class="absolute inset-0 bg-tinta/40" aria-hidden="true"></div>
+        <div x-show="abierto" x-transition.opacity @click="abierto = false" class="absolute inset-0 bg-ink/40" aria-hidden="true"></div>
 
         <div id="panel-movil" x-show="abierto" role="dialog" aria-modal="true" aria-label="{{ __('Menu') }}"
              x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
@@ -68,7 +68,7 @@
              x-trap.noscroll="abierto"
              class="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col overflow-y-auto bg-white font-display text-[0.95rem] shadow-xl">
 
-            <button type="button" @click="abierto = false" class="absolute right-2 top-2 rounded-md p-2 text-tinta-suave hover:text-tinta">
+            <button type="button" @click="abierto = false" class="absolute right-2 top-2 rounded-md p-2 text-ink-soft hover:text-ink">
                 <span class="sr-only">{{ __('Close the menu') }}</span>
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
@@ -80,34 +80,34 @@
                 <div class="px-2 text-center [&_.justify-between]:text-left">
                     @include('partials.usuario.resumen')
                 </div>
-                <hr class="mx-5 border-linea">
+                <hr class="mx-5 border-line">
                 <div class="px-2">
                     @include('partials.usuario.enlaces')
                 </div>
-                <hr class="mx-5 border-linea">
+                <hr class="mx-5 border-line">
             @endauth
 
             <nav aria-label="{{ __('Main (mobile)') }}" class="flex flex-col px-2 py-2">
-                <span class="flex items-center rounded-md px-3 py-2.5 text-tinta-suave/60">{{ __('Books nearby') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
-                <span class="flex items-center rounded-md px-3 py-2.5 text-tinta-suave/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
+                <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Books nearby') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
+                <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
             </nav>
 
             <form action="{{ route('zbid.buscar') }}" method="GET" role="search" class="px-5 pb-4 md:hidden">
                 <label for="zbid-movil" class="mb-1 block text-sm font-medium">{{ __('Book code') }}</label>
-                <div class="flex rounded-md border border-linea bg-white focus-within:border-sello">
+                <div class="flex rounded-md border border-line bg-white focus-within:border-stamp">
                     <input id="zbid-movil" name="codigo" type="text" required autocomplete="off" spellcheck="false"
                            class="min-w-0 flex-1 bg-transparent px-3 py-2 font-mono uppercase focus:outline-none">
-                    <button type="submit" class="px-4 font-semibold text-sello">{{ __('Search') }}</button>
+                    <button type="submit" class="px-4 font-semibold text-stamp">{{ __('Search') }}</button>
                 </div>
             </form>
 
-            <div class="mt-auto border-t border-linea px-2 py-2">
+            <div class="mt-auto border-t border-line px-2 py-2">
                 @auth
                     @include('partials.usuario.salida')
                 @else
                     <div class="flex flex-col gap-2 p-3">
-                        <a href="{{ route('login') }}" class="rounded-md border-2 border-tinta px-4 py-2.5 text-center font-semibold">{{ __('Sign in') }}</a>
-                        <a href="{{ route('register') }}" class="rounded-md bg-sello px-4 py-2.5 text-center font-semibold text-white">{{ __('Create account') }}</a>
+                        <a href="{{ route('login') }}" class="rounded-md border-2 border-ink px-4 py-2.5 text-center font-semibold">{{ __('Sign in') }}</a>
+                        <a href="{{ route('register') }}" class="rounded-md bg-stamp px-4 py-2.5 text-center font-semibold text-white">{{ __('Create account') }}</a>
                     </div>
                 @endauth
             </div>

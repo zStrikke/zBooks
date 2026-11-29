@@ -7,7 +7,7 @@
     use App\Enums\BookCondition;
     use App\Models\Book;
 
-    $campo = 'h-12 w-full rounded-lg border-2 border-linea-fuerte bg-white px-3.5 font-display text-[1.0625rem] focus:border-sello focus:outline-none';
+    $campo = 'h-12 w-full rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] focus:border-stamp focus:outline-none';
 @endphp
 @if ($conObra ?? true)
 <div class="flex flex-col gap-1.5">
@@ -40,8 +40,8 @@
     <legend class="mb-2 font-display text-[0.95rem] font-semibold">{{ __('Condition') }}</legend>
     <div class="flex flex-wrap gap-2.5">
         @foreach (BookCondition::cases() as $caso)
-            <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-linea-fuerte bg-white px-4 text-[0.95rem] font-semibold has-checked:border-sello has-checked:bg-[#ece9f8] has-checked:text-sello-oscuro has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sello">
-                <input type="radio" name="condition" value="{{ $caso->value }}" @checked(old('condition', $valores['condition']) === $caso->value) class="accent-sello">
+            <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-line-strong bg-white px-4 text-[0.95rem] font-semibold has-checked:border-stamp has-checked:bg-[#ece9f8] has-checked:text-stamp-dark has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-stamp">
+                <input type="radio" name="condition" value="{{ $caso->value }}" @checked(old('condition', $valores['condition']) === $caso->value) class="accent-stamp">
                 {{ $caso->label() }}
             </label>
         @endforeach
@@ -50,12 +50,12 @@
 </fieldset>
 
 <div x-data="{ nota: @js((string) old('note', $valores['note'])) }" class="flex flex-col gap-1.5">
-    <label for="note" class="text-[0.95rem] font-semibold">{{ __('Note') }} <span class="font-normal text-tinta-suave">({{ __('optional') }})</span></label>
+    <label for="note" class="text-[0.95rem] font-semibold">{{ __('Note') }} <span class="font-normal text-ink-soft">({{ __('optional') }})</span></label>
     <textarea id="note" name="note" rows="2" maxlength="{{ Book::NOTE_MAX }}" x-model="nota"
               placeholder="{{ __('Why you liked it, who you would recommend it to…') }}"
               aria-describedby="note-ayuda @error('note') note-error @enderror"
-              class="w-full resize-none rounded-lg border-2 border-linea-fuerte bg-white px-3.5 py-3 font-serif leading-normal focus:border-sello focus:outline-none">{{ old('note', $valores['note']) }}</textarea>
-    <p id="note-ayuda" class="flex justify-between gap-3 text-sm text-tinta-suave">
+              class="w-full resize-none rounded-lg border-2 border-line-strong bg-white px-3.5 py-3 font-serif leading-normal focus:border-stamp focus:outline-none">{{ old('note', $valores['note']) }}</textarea>
+    <p id="note-ayuda" class="flex justify-between gap-3 text-sm text-ink-soft">
         <span>{{ __('Whoever finds it will see it. Do not include personal details.') }}</span>
         <span class="font-mono text-[0.8125rem]" aria-hidden="true"><span x-text="nota.length">{{ mb_strlen((string) old('note', $valores['note'])) }}</span>/{{ Book::NOTE_MAX }}</span>
     </p>
