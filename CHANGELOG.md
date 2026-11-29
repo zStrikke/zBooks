@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Changed
+- Versión `0.5.0-dev` y refinamiento de la v0.5.0: el viaje del libro y «Libros cerca» (#169).
+
 ## [0.4.0] - 2026-11-29
 
 ### Fixed

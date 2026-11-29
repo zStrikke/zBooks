@@ -99,7 +99,7 @@ Los tests usan su propia base, `zbooks_testing`: nunca tocan los datos de desarr
 | 0.2.0 | Usuarios, autenticación (web + API) y zona de referencia |
 | 0.3.0 | Libros, ZBID y etiquetas |
 | 0.4.0 | Liberar, capturar y diario |
-| **0.5.0** | **MVP:** recorrido con PostGIS, búsqueda, zonas, notificaciones, API documentada |
+| **0.5.0** | **MVP:** mapa del viaje con km, «Libros cerca» y datos de demo |
 | 0.6.0 – 0.10.0 | Admin, reseñas, gamificación, blog, canales, eventos, importación Goodreads |
 | **1.0.0** | Producción |
 
