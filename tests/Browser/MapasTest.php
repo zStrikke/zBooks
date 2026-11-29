@@ -4,6 +4,9 @@ use App\Actions\Books\CaptureBook;
 use App\Actions\Books\ReleaseBook;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Enums\ZoneKind;
+use App\Enums\ZoneMode;
+use App\Enums\ZoneSource;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
@@ -114,5 +117,20 @@ it('el viaje dibuja sus paradas numeradas, la línea y la «?» de la parada sin
     waitUntil($page, "document.querySelectorAll('.journey-stop').length === 4");
     expect($page->script("[...document.querySelectorAll('.journey-stop')].map((s) => s.textContent).sort().join(',')"))->toBe('1,2,4,?')
         ->and($page->script("document.querySelectorAll('path.leaflet-interactive').length"))->toBeGreaterThanOrEqual(3);
+    $page->assertNoJavaScriptErrors();
+});
+
+it('libros cerca: el mapa pinta el radio de la zona y un marcador numerado por libro', function () {
+    $ana = User::factory()->create();
+    $ana->homeZone()->create(['kind' => ZoneKind::Home, 'mode' => ZoneMode::Radius, 'source' => ZoneSource::Map,
+        'location' => Point::makeGeodetic(41.4036, 2.1744), 'radius_m' => 2500, 'is_active' => true]);
+    app(ReleaseBook::class)->release($this->lucia, $this->book, ['latitude' => 41.4117, 'longitude' => 2.1744, 'place_name' => 'Jardinets de Gràcia']);
+
+    $this->actingAs($ana);
+    $page = visit(route('books.nearby'));
+
+    waitUntil($page, "document.querySelectorAll('.journey-stop').length === 1");
+    expect($page->script("document.querySelector('.journey-stop').textContent"))->toBe('1')
+        ->and($page->script("document.querySelectorAll('path.leaflet-interactive').length"))->toBe(1);
     $page->assertNoJavaScriptErrors();
 });

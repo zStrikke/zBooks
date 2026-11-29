@@ -472,5 +472,22 @@
     "Stops, in order": "Paradas, en orden",
     "Stop :number": "Parada :number",
     "only the city": "solo la ciudad",
-    "See its journey: :km:count stop|See its journey: :km:count stops": "Ver su viaje: :km:count parada|Ver su viaje: :km:count paradas"
+    "See its journey: :km:count stop|See its journey: :km:count stops": "Ver su viaje: :km:count parada|Ver su viaje: :km:count paradas",
+    "Choose where you move around": "Elige por dónde te mueves",
+    "Tell us your zone and we will show you the books released nearby. Nobody else sees your zone.": "Cuéntanos tu zona y te enseñamos los libros liberados cerca. Nadie más ve tu zona.",
+    "Choose my zone": "Elegir mi zona",
+    "Your zone is off": "Tu zona está apagada",
+    "You have it saved (:radius), but «Books nearby» only looks at your zone when it is on. Only you can see it.": "La tienes guardada (:radius), pero «Libros cerca» solo mira tu zona si está encendida. Solo tú la ves.",
+    "Turn on My zone": "Encender Mi zona",
+    "Change zone": "Cambiar zona",
+    "Map of your zone with :count book|Map of your zone with :count books": "Mapa de tu zona con :count libro|Mapa de tu zona con :count libros",
+    "Books released in your zone": "Libros liberados en tu zona",
+    ":count book, nearest first|:count books, nearest first": ":count libro|:count libros, del más cerca al más lejos",
+    "No book released around your zone": "Ningún libro liberado por tu zona",
+    "Nobody has left one less than :radius away yet. You can be the first, or widen your zone.": "Todavía nadie ha dejado uno a menos de :radius. Puedes ser el primero o ampliar tu zona.",
+    "Release a book": "Liberar un libro",
+    "Widen my zone": "Ampliar mi zona",
+    "Distances are approximate, from the centre of your zone.": "Las distancias son aproximadas, desde el centro de tu zona.",
+    "Each location is the last one recorded: someone may have moved it without telling.": "Cada ubicación es la última registrada: alguien puede haberlo movido sin contarlo.",
+    "On zBooks nobody sees who left a book or where you live: only you see your zone.": "En zBooks nadie ve quién dejó un libro ni dónde vives: tu zona solo la ves tú."
 }

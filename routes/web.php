@@ -8,6 +8,7 @@ use App\Http\Controllers\CatchNoticeController;
 use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\IsbnLookupController;
 use App\Http\Controllers\LegalController;
+use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ZoneController;
@@ -70,6 +71,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
 
 // Libros (#108, #109) y liberar (#129)
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/nearby', NearbyController::class)->name('books.nearby');
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
     Route::get('/books/isbn', IsbnLookupController::class)->middleware('throttle:30,1')->name('books.isbn');

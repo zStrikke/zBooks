@@ -22,7 +22,8 @@
         </a>
 
         <nav aria-label="{{ __('Main') }}" class="hidden items-center gap-6 text-[0.95rem] font-medium lg:flex">
-            <span class="cursor-not-allowed text-ink-soft/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Books nearby') }}</span>
+            <a href="{{ route('books.nearby') }}" @if (request()->routeIs('books.nearby')) aria-current="page" @endif
+               @class(['hover:text-stamp', 'border-b-2 border-stamp text-ink' => request()->routeIs('books.nearby')])>{{ __('Books nearby') }}</a>
             <span class="cursor-not-allowed text-ink-soft/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Zones') }}</span>
         </nav>
 
@@ -88,7 +89,7 @@
             @endauth
 
             <nav aria-label="{{ __('Main (mobile)') }}" class="flex flex-col px-2 py-2">
-                <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Books nearby') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
+                <a href="{{ route('books.nearby') }}" @if (request()->routeIs('books.nearby')) aria-current="page" @endif class="flex items-center rounded-md px-3 py-2.5 hover:bg-paper-deep">{{ __('Books nearby') }}</a>
                 <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
             </nav>
 

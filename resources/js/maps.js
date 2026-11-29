@@ -338,3 +338,19 @@ function drawSingle(L, map, stop, config) {
         map.setView(point, 15);
     }
 }
+
+// Libros cerca (#172): el radio de Mi zona, su centro y los libros numerados como en la lista
+export function nearbyMap(config) {
+    return {
+        async init() {
+            const { L, map } = await createMap(this.$refs.map, config, { dragging: !isTouch() });
+            const zone = L.circle(config.center, { radius: config.radius, color: STAMP_COLOR, weight: 2.5, fillOpacity: 0.1 }).addTo(map);
+            const dot = '<span style="display:block;width:16px;height:16px;border-radius:9999px;border:2px dashed #4c3ba0;background:#ece9f8"></span>';
+            L.marker(config.center, { icon: L.divIcon({ className: '', html: dot, iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false }).addTo(map);
+            config.books.forEach((book) => {
+                L.marker([book.lat, book.lon], { icon: stopIcon(L, { ...book, kind: 'point' }), keyboard: false }).addTo(map);
+            });
+            map.fitBounds(zone.getBounds(), { padding: [16, 16], animate: false });
+        },
+    };
+}
