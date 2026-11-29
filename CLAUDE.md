@@ -2,33 +2,62 @@
 
 Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteraciones como un proyecto real. El autor es el **PO**; Claude es desarrollador y arquitecto. Responde en español, breve y conciso.
 
+## Stack y comandos
+
+- PHP 8.4, Laravel 13, PostgreSQL 16 + PostGIS, Redis y Mailpit, todo con Docker Compose y el `Makefile`.
+- Levantar el proyecto: `make up` (la primera vez, `make setup`). Tras un pull: `make post-pull`.
+- Tests de un fichero o nombre: `make test c="--filter=CapturarLibro"`. Grupo crítico: `make test c="--group=critico"`.
+- Más comandos y el día a día: [`docs/GUIA-DESARROLLADOR.md`](docs/GUIA-DESARROLLADOR.md) (`make help`).
+
 ## Antes de empezar
 
 1. Lee el final de [`docs/DIARIO.md`](docs/DIARIO.md): la última entrada dice dónde lo dejamos y el siguiente paso.
-2. Normas completas: [`CONTRIBUTING.md`](CONTRIBUTING.md). Día a día y comandos: [`docs/GUIA-DESARROLLADOR.md`](docs/GUIA-DESARROLLADOR.md).
+2. Normas completas: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 3. Alcance: [nota del MVP](docs/notas/2026-11-28-alcance-mvp.md) y [análisis funcional](docs/analisis/analisis-funcional.md). Pregunta filtro: *¿esto ayuda a que un libro llegue a su siguiente lector?*
+
+## Idioma
+
+- **Código en inglés:** clases, métodos, variables, rutas, vistas y componentes Blade, funciones JS, claves de configuración y textos fuente (`__('...')`, traducidos en `lang/es.json`).
+- **En español:** comentarios, descripciones de los tests (`it('...')`), diario, issues y PRs. ADR-0011.
+- **Commits:** convencionales, con el tipo y el ámbito en inglés y la descripción en español: `feat(books): capturar sin cuenta`.
 
 ## Flujo con el PO
 
-- **Una issue por trabajo** (con su plantilla, hito y etiqueta `tipo: …`). Rama `tipo/<nº>-descripcion` desde `master` actualizado. Commits convencionales.
+- **Una issue por trabajo** (plantilla, hito y etiqueta `tipo: …`). Rama `tipo/<nº>-descripcion` desde `master` actualizado.
+- **Nunca** commits directos a `master` ni force-push sobre `master`.
 - **Una sola PR abierta a la vez.** El PO fusiona desde GitHub.
 - **Cada PR lleva:** la plantilla, la sección «Dónde mirar con calma» y, nada más abrirla, un comentario «## Orden recomendado de revisión» (también en las PRs de seguimiento).
-- **CHANGELOG** (`Unreleased`), **diario** y **ADR** si se toma una decisión, en la misma PR.
+- **En la misma PR:** CHANGELOG (`Unreleased`), entrada de diario y ADR si hay decisión.
 - **No esperes al CI:** avisa al PO al hacer push; él dice si pasó.
-- **Nunca subas commits a una PR ya fusionada.** Comprueba su estado antes de cada push; si está fusionada, issue y PR nuevas. A una PR abierta solo se sube cuando el PO lo pide.
-- **Nunca** commits directos a `master` ni force-push sobre `master`.
+- **Antes de cada push, comprueba el estado de la PR.** Si está fusionada, nunca subas commits: issue y PR nuevas. A una PR abierta solo se sube cuando el PO lo pide.
 - **Maquetas antes de programar** cada pantalla nueva, en móvil y escritorio, en el lienzo de diseño ([`docs/diseno/`](docs/diseno/README.md)).
 - Una idea nueva durante una revisión va a una issue, no a la PR abierta.
 - Si una decisión cuesta deshacer y es ambigua, pregunta antes; si no, empieza y pregunta con los primeros resultados.
 
+## Tests
+
+- **Primero el test:** escríbelo, míralo fallar y programa, ejecutando solo ese (`--filter`).
+- **Antes del push:** `make format`, `make lint`, `make analyse`, los tests del área tocada y el grupo `critico`.
+- **La suite completa y PHP Insights los pasa la CI.** Si falla algo de otra parte, se corrige en la misma PR mientras siga abierta.
+- **Cambios transversales** (migraciones, modelos compartidos, middleware, refactors amplios): `make check` completo en local antes del push.
+- Un test nuevo que proteja el ciclo del libro de principio a fin va al grupo `critico`.
+
 ## Código
 
-- **Todo en inglés:** clases, métodos, variables, rutas, vistas y componentes Blade, funciones JS, claves de configuración y textos fuente (`__('...')`, traducidos en `lang/es.json`). **En español solo los comentarios y las descripciones de los tests** (`it('...')`). ADR-0011.
 - **Validación:** una Form Request por formulario para la forma de los datos; la Action se queda con las reglas de dominio (quién tiene el libro, bloqueos, transacciones). Las Actions de Fortify siguen con `Validator`.
-- Lógica en Actions (`app/Actions`), controladores finos, autorización en Policies. La API llegará en la v0.11.0 y reutilizará las Actions.
-- Antes del push: `make format && make check` (Pint, Larastan nivel 6, PHP Insights ≥ 90, Pest contra PostgreSQL + PostGIS). Funciones de 20 líneas como máximo; sin `empty()`.
-- Privacidad del ciclo (ADR-0010): en público nunca quién registró, liberó o capturó, ni la hora exacta.
+- **Estructura:** lógica en Actions (`app/Actions`), controladores finos, autorización en Policies. La API llegará en la v0.11.0 y reutilizará las Actions.
+- **Calidad:** Pint, Larastan nivel 6, PHP Insights ≥ 90, Pest contra PostgreSQL + PostGIS (nunca SQLite). Funciones de 20 líneas como máximo; sin `empty()`.
+- **Privacidad del ciclo (ADR-0010):** en público nunca quién registró, liberó o capturó, ni la hora exacta.
 
 ## Al terminar una sesión
 
-Entrada en el diario con «Hecho» y «Siguiente paso», para que el próximo chat sepa por dónde seguir.
+Entrada en el diario con «Hecho» y «Siguiente paso». Si la PR abierta ya está fusionada, la entrada va en la PR siguiente (o en una PR de cierre si el PO la pide); nunca en commits sobre una PR fusionada.
+
+## Se aplica por herramienta, no por memoria
+
+| Qué | Cómo se comprueba | Si falta |
+|---|---|---|
+| Protección de `master` (sin commits directos ni force-push) | `gh api repos/zStrikke/zBooks/branches/master/protection` responde 200 | Avisa al PO: se activa en GitHub, Settings → Branches |
+| Hook de pre-push (`make lint analyse`) | `git config core.hooksPath` devuelve `.githooks` | `make hooks` |
+
+Las reglas siguen valiendo aunque falte la herramienta.

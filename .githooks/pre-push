@@ -1,0 +1,5 @@
+#!/bin/sh
+# Antes de cada push: estilo y análisis estático, que son rápidos.
+# Los tests completos y PHP Insights los pasa la CI.
+# Para saltarlo una vez: git push --no-verify
+make lint analyse
