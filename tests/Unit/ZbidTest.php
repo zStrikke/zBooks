@@ -9,58 +9,58 @@ use App\Books\ZbidGenerator;
 
 describe('generar', function () {
     it('da 8 caracteres del alfabeto de Crockford, sin I, L, O ni U', function () {
-        $libre = fn (): bool => false;
+        $isFree = fn (): bool => false;
 
         foreach (range(1, 200) as $_) {
-            expect((new ZbidGenerator)->generate($libre)->value)
+            expect((new ZbidGenerator)->generate($isFree)->value)
                 ->toHaveLength(8)
                 ->toMatch('/^[0-9ABCDEFGHJKMNPQRSTVWXYZ]{8}$/');
         }
     });
 
     it('es aleatorio: no repite en 500 códigos', function () {
-        $generador = new ZbidGenerator;
-        $codigos = array_map(fn () => $generador->generate(fn (): bool => false)->value, range(1, 500));
+        $generator = new ZbidGenerator;
+        $codes = array_map(fn () => $generator->generate(fn (): bool => false)->value, range(1, 500));
 
-        expect(array_unique($codigos))->toHaveCount(500);
+        expect(array_unique($codes))->toHaveCount(500);
     })->group('critico');
 
     it('si el código ya existe, genera otro', function () {
-        $secuencia = [...array_fill(0, 8, 0), ...array_fill(0, 8, 31)];
-        $consultados = [];
+        $sequence = [...array_fill(0, 8, 0), ...array_fill(0, 8, 31)];
+        $checked = [];
 
-        $generador = new ZbidGenerator(random: function () use (&$secuencia) {
-            return array_shift($secuencia);
+        $generator = new ZbidGenerator(random: function () use (&$sequence) {
+            return array_shift($sequence);
         });
 
-        $zbid = $generador->generate(function (string $codigo) use (&$consultados) {
-            $consultados[] = $codigo;
+        $zbid = $generator->generate(function (string $code) use (&$checked) {
+            $checked[] = $code;
 
-            return $codigo === '00000000';
+            return $code === '00000000';
         });
 
         expect($zbid->value)->toBe('ZZZZZZZZ')
-            ->and($consultados)->toBe(['00000000', 'ZZZZZZZZ']);
+            ->and($checked)->toBe(['00000000', 'ZZZZZZZZ']);
     });
 
     it('tras cinco colisiones seguidas, falla en lugar de seguir probando', function () {
-        $intentos = 0;
+        $attempts = 0;
 
-        $ocupado = function () use (&$intentos) {
-            $intentos++;
+        $taken = function () use (&$attempts) {
+            $attempts++;
 
             return true;
         };
 
-        expect(fn () => (new ZbidGenerator)->generate($ocupado))->toThrow(RuntimeException::class);
+        expect(fn () => (new ZbidGenerator)->generate($taken))->toThrow(RuntimeException::class);
 
-        expect($intentos)->toBe(ZbidGenerator::MAX_ATTEMPTS);
+        expect($attempts)->toBe(ZbidGenerator::MAX_ATTEMPTS);
     });
 });
 
 describe('leer lo que escribe una persona', function () {
-    it('acepta mayúsculas, minúsculas, guiones y espacios', function (string $escrito) {
-        expect(Zbid::fromInput($escrito)?->value)->toBe('7K3MQ9TD');
+    it('acepta mayúsculas, minúsculas, guiones y espacios', function (string $typed) {
+        expect(Zbid::fromInput($typed)?->value)->toBe('7K3MQ9TD');
     })->with([
         'como en la etiqueta' => '7K3M-Q9TD',
         'en minúsculas' => '7k3m-q9td',
@@ -73,8 +73,8 @@ describe('leer lo que escribe una persona', function () {
         expect(Zbid::fromInput('oilo-1234')?->value)->toBe('01101234');
     });
 
-    it('rechaza lo que no es un ZBID', function (string $escrito) {
-        expect(Zbid::fromInput($escrito))->toBeNull();
+    it('rechaza lo que no es un ZBID', function (string $typed) {
+        expect(Zbid::fromInput($typed))->toBeNull();
     })->with([
         'vacío' => '',
         'corto' => '7K3M-Q9T',

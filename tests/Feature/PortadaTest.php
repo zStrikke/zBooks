@@ -36,9 +36,9 @@ describe('buscador de ZBID (#107)', function () {
 
 it('la cabecera ya no enlaza a «Cómo funciona»: está en la portada y en el pie', function () {
     $html = $this->get('/')->getContent();
-    preg_match('~<header\b.*?</header>~s', $html, $cabecera);
+    preg_match('~<header\b.*?</header>~s', $html, $header);
 
-    expect($cabecera[0] ?? '')->not->toContain('#how-it-works')
+    expect($header[0] ?? '')->not->toContain('#how-it-works')
         ->and($html)->toContain('id="how-it-works"');
 });
 

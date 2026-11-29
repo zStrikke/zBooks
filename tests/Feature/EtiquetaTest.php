@@ -55,8 +55,8 @@ describe('URL corta del QR', function () {
         expect(LabelQr::url($this->book))->toBe(url('/c/'.$this->book->zbid));
     });
 
-    it('lleva a la ficha, escriba como se escriba el código', function (string $forma) {
-        $this->get('/c/'.$forma)->assertRedirect(route('books.show', $this->zbid));
+    it('lleva a la ficha, escriba como se escriba el código', function (string $shape) {
+        $this->get('/c/'.$shape)->assertRedirect(route('books.show', $this->zbid));
     })->with([
         'sin guion' => fn () => $this->book->zbid,
         'en minúsculas' => fn () => strtolower($this->book->zbid),

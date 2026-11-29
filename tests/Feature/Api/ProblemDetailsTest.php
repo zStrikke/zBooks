@@ -50,12 +50,12 @@ it('devuelve los errores de validación por campo', function () {
         ->assertJsonValidationErrors(['title', 'isbn']);
 });
 
-it('responde 401, 403 y 405 con su código y título estándar', function (string $metodo, string $ruta, int $status, string $titulo) {
-    $this->json($metodo, $ruta)
+it('responde 401, 403 y 405 con su código y título estándar', function (string $method, string $path, int $status, string $title) {
+    $this->json($method, $path)
         ->assertStatus($status)
         ->assertHeader('Content-Type', 'application/problem+json')
         ->assertJsonPath('status', $status)
-        ->assertJsonPath('title', $titulo)
+        ->assertJsonPath('title', $title)
         ->assertJsonStructure(['type', 'title', 'status', 'detail', 'instance']);
 })->with([
     '401 sin sesión' => ['GET', '/api/v1/_test/unauthenticated', 401, 'Unauthorized'],

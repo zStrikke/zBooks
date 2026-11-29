@@ -14,9 +14,9 @@ beforeEach(function () {
     Notification::fake();
 });
 
-function enlaceDeVerificacion(User $user, int $minutos = 60): string
+function verificationLink(User $user, int $minutes = 60): string
 {
-    return URL::temporarySignedRoute('verification.verify', now()->addMinutes($minutos), [
+    return URL::temporarySignedRoute('verification.verify', now()->addMinutes($minutes), [
         'id' => $user->getKey(),
         'hash' => sha1($user->getEmailForVerification()),
     ]);
@@ -95,7 +95,7 @@ it('justo después de registrarse hay que esperar un minuto para reenviar', func
 it('el enlace verifica la cuenta y muestra la confirmación', function () {
     $user = User::factory()->unverified()->create();
 
-    $this->actingAs($user)->get(enlaceDeVerificacion($user))
+    $this->actingAs($user)->get(verificationLink($user))
         ->assertRedirect(route('home'))
         ->assertSessionHas('status');
 
@@ -106,18 +106,18 @@ it('el enlace verifica la cuenta y muestra la confirmación', function () {
 
 it('un enlace caducado no verifica', function () {
     $user = User::factory()->unverified()->create();
-    $enlace = enlaceDeVerificacion($user);
+    $link = verificationLink($user);
 
     $this->travel(61)->minutes();
 
-    $this->actingAs($user)->get($enlace)->assertForbidden();
+    $this->actingAs($user)->get($link)->assertForbidden();
     expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
 })->group('critico');
 
 it('un enlace manipulado no verifica', function () {
     $user = User::factory()->unverified()->create();
 
-    $this->actingAs($user)->get(enlaceDeVerificacion($user).'x')->assertForbidden();
+    $this->actingAs($user)->get(verificationLink($user).'x')->assertForbidden();
     expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
 })->group('critico');
 

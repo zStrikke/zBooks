@@ -23,7 +23,7 @@ it('registrar, liberar, capturar sin cuenta, reclamar, liberar y capturar deján
     Notification::fake();
     $lucia = User::factory()->create(['username' => 'lucia_registra', 'email' => 'lucia@ejemplo.test']);
     $marcos = User::factory()->create(['username' => 'marcos_lee', 'email' => 'marcos@ejemplo.test']);
-    $sinHoras = fn (string $html) => expect(html_entity_decode(strip_tags($html)))->not->toMatch('/\b([01]?\d|2[0-3]):[0-5]\d\b/');
+    $withoutTimes = fn (string $html) => expect(html_entity_decode(strip_tags($html)))->not->toMatch('/\b([01]?\d|2[0-3]):[0-5]\d\b/');
 
     // 1. Lucía registra un libro y obtiene su ZBID
     $this->actingAs($lucia)->post('/books', ['title' => 'Rayuela', 'author' => 'Julio Cortázar', 'language' => 'es', 'condition' => 'good'])
@@ -41,24 +41,24 @@ it('registrar, liberar, capturar sin cuenta, reclamar, liberar y capturar deján
 
     // Cualquiera ve dónde está, pero no quién lo dejó
     $this->app['auth']->forgetGuards();
-    $ficha = $this->get('/b/'.$zbid)->assertSeeText(['Liberado, esperando lector', 'Dónde está*', 'Debajo del banco verde'])->assertDontSee('lucia_registra');
-    $sinHoras($ficha->getContent());
+    $page = $this->get('/b/'.$zbid)->assertSeeText(['Liberado, esperando lector', 'Dónde está*', 'Debajo del banco verde'])->assertDontSee('lucia_registra');
+    $withoutTimes($page->getContent());
 
     // 3. Un invitado lo encuentra, se lo queda y deja su email para reclamarlo
     $this->travel(-10)->seconds();
-    $abierto = GuestCaptureGuard::startedToken();
+    $startedToken = GuestCaptureGuard::startedToken();
     $this->travelBack();
     $this->post(route('books.catch.store', $zbid), [
         'comment' => '¡En el tren camino a Girona!', 'found' => 'city', 'found_place' => 'Girona', 'found_latitude' => '41.98', 'found_longitude' => '2.82',
-        'outcome' => 'keep', 'email' => 'ana.invitada@ejemplo.test', 'started' => $abierto, 'website' => '',
+        'outcome' => 'keep', 'email' => 'ana.invitada@ejemplo.test', 'started' => $startedToken, 'website' => '',
     ])->assertRedirect(route('books.caught', $zbid));
     $this->get('/b/'.$zbid)->assertSeeText(['Un invitado', 'En manos de un lector', 'Girona']);
 
     // Lucía recibe el aviso (dónde, nunca quién) y el invitado, su enlace
     Notification::assertSentTo($lucia, BookCaught::class, fn (BookCaught $a) => str_contains((string) $a->toMail($lucia)->render(), 'Girona'));
     $token = null;
-    Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $aviso, array $c, AnonymousNotifiable $a) use (&$token) {
-        $token = $aviso->token;
+    Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $notice, array $c, AnonymousNotifiable $a) use (&$token) {
+        $token = $notice->token;
 
         return $a->routes['mail'] === 'ana.invitada@ejemplo.test';
     });
@@ -89,11 +89,11 @@ it('registrar, liberar, capturar sin cuenta, reclamar, liberar y capturar deján
 
     // Y en público nadie sabe quién, ni a qué hora
     $this->app['auth']->forgetGuards();
-    $ficha = $this->get('/b/'.$zbid)->assertSeeText(['Biblioteca Carles Rahola', 'Dónde está*']);
-    foreach ([$lucia, $ana, $marcos] as $persona) {
-        $ficha->assertDontSee($persona->username)->assertDontSee($persona->email);
+    $page = $this->get('/b/'.$zbid)->assertSeeText(['Biblioteca Carles Rahola', 'Dónde está*']);
+    foreach ([$lucia, $ana, $marcos] as $person) {
+        $page->assertDontSee($person->username)->assertDontSee($person->email);
     }
-    $sinHoras($ficha->getContent());
+    $withoutTimes($page->getContent());
 
     // Cada perfil cuenta lo suyo
     $this->actingAs($ana)->get('/u/ana_ya_socia')->assertSeeInOrder(['1', 'liberados', '1', 'capturados']);

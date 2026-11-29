@@ -23,24 +23,24 @@ beforeEach(function () {
 });
 
 /** Abierto hace 10 s: una persona, no un bot */
-function abierto(int $segundos = 10): string
+function startedSecondsAgo(int $seconds = 10): string
 {
-    test()->travel(-$segundos)->seconds();
+    test()->travel(-$seconds)->seconds();
     $token = GuestCaptureGuard::startedToken();
     test()->travelBack();
 
     return $token;
 }
 
-function capturarSinCuenta(array $datos = []): TestResponse
+function captureAsGuest(array $data = []): TestResponse
 {
     return test()->post(route('books.catch.store', test()->zbid), [
         'comment' => '¡Lo encontré en el tren camino a Girona!',
         'found' => 'none',
         'outcome' => 'keep',
-        GuestCaptureGuard::STARTED => abierto(),
+        GuestCaptureGuard::STARTED => startedSecondsAgo(),
         GuestCaptureGuard::HONEYPOT => '',
-        ...$datos,
+        ...$data,
     ]);
 }
 
@@ -59,36 +59,36 @@ it('la ficha y el formulario no piden cuenta', function () {
 
 describe('capturar', function () {
     it('si se lo queda, el libro queda en manos de un lector, sin poseedor', function () {
-        capturarSinCuenta()->assertRedirect(route('books.caught', $this->zbid));
+        captureAsGuest()->assertRedirect(route('books.caught', $this->zbid));
 
         $book = $this->book->fresh();
-        $entrada = $book->journalEntries()->where('type', JournalEntryType::Caught)->first();
+        $entry = $book->journalEntries()->where('type', JournalEntryType::Caught)->first();
 
         expect($book->status)->toBe(BookStatus::Caught)
             ->and($book->current_holder_id)->toBeNull()
-            ->and($entrada->user_id)->toBeNull()
-            ->and($entrada->by_guest)->toBeTrue()
-            ->and($entrada->body)->toBe('¡Lo encontré en el tren camino a Girona!');
+            ->and($entry->user_id)->toBeNull()
+            ->and($entry->by_guest)->toBeTrue()
+            ->and($entry->body)->toBe('¡Lo encontré en el tren camino a Girona!');
     })->group('critico');
 
     it('si ya lo ha dejado, el libro queda liberado con su punto, también como invitado', function () {
-        capturarSinCuenta(['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82']);
+        captureAsGuest(['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82']);
 
-        $liberacion = $this->book->journalEntries()->latest('id')->first();
+        $release = $this->book->journalEntries()->latest('id')->first();
         expect($this->book->fresh()->status)->toBe(BookStatus::Released)
-            ->and($liberacion->type)->toBe(JournalEntryType::Released)
-            ->and($liberacion->by_guest)->toBeTrue();
+            ->and($release->type)->toBe(JournalEntryType::Released)
+            ->and($release->by_guest)->toBeTrue();
     });
 
     it('se puede capturar en cualquier estado, también uno en la estantería de alguien', function () {
         $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->lucia->id]);
 
-        capturarSinCuenta()->assertRedirect();
+        captureAsGuest()->assertRedirect();
         expect($this->book->fresh()->status)->toBe(BookStatus::Caught);
     });
 
     it('la confirmación invita a crear una cuenta', function () {
-        capturarSinCuenta();
+        captureAsGuest();
         $id = JournalEntry::where('by_guest', true)->value('id');
 
         $this->withSession(['captured' => $id])->get(route('books.caught', $this->zbid))
@@ -98,42 +98,42 @@ describe('capturar', function () {
     });
 
     it('en el diario público sale como «un invitado»', function () {
-        capturarSinCuenta();
+        captureAsGuest();
 
         $this->get('/b/'.$this->zbid)->assertSeeText(['Capturado', 'Un invitado', 'En manos de un lector']);
     })->group('critico');
 
     it('una cuenta borrada sigue siendo «un usuario», no «un invitado»', function () {
         app()->setLocale('es');
-        $entrada = new JournalEntry(['user_id' => null, 'by_guest' => false]);
+        $entry = new JournalEntry(['user_id' => null, 'by_guest' => false]);
 
-        expect($entrada->authorFor(null))->toBe('Un usuario');
+        expect($entry->authorFor(null))->toBe('Un usuario');
     })->group('critico');
 });
 
 describe('antispam', function () {
     it('el campo trampa relleno no guarda nada', function () {
-        capturarSinCuenta([GuestCaptureGuard::HONEYPOT => 'https://spam.example'])->assertSessionHasErrors('book');
+        captureAsGuest([GuestCaptureGuard::HONEYPOT => 'https://spam.example'])->assertSessionHasErrors('book');
 
         expect(JournalEntry::where('type', JournalEntryType::Caught)->count())->toBe(0);
     })->group('critico');
 
     it('enviar demasiado rápido, o sin la marca de tiempo, no guarda nada', function (?string $token) {
-        capturarSinCuenta([GuestCaptureGuard::STARTED => $token])->assertSessionHasErrors('book');
+        captureAsGuest([GuestCaptureGuard::STARTED => $token])->assertSessionHasErrors('book');
 
         expect(JournalEntry::where('type', JournalEntryType::Caught)->count())->toBe(0);
     })->with([
-        'en 1 segundo' => fn () => abierto(1),
+        'en 1 segundo' => fn () => startedSecondsAgo(1),
         'sin marca' => [null],
         'marca falsa' => ['no-es-cifrado'],
     ])->group('critico');
 
     it('limita las capturas de invitados por libro y hora', function () {
         foreach (range(1, GuestCaptureGuard::PER_BOOK_PER_HOUR) as $_) {
-            capturarSinCuenta()->assertRedirect();
+            captureAsGuest()->assertRedirect();
         }
 
-        capturarSinCuenta()->assertTooManyRequests();
+        captureAsGuest()->assertTooManyRequests();
         expect(JournalEntry::where('type', JournalEntryType::Caught)->count())->toBe(GuestCaptureGuard::PER_BOOK_PER_HOUR);
     })->group('critico');
 

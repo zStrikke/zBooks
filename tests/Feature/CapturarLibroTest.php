@@ -23,13 +23,13 @@ beforeEach(function () {
     $this->zbid = $this->book->code()->formatted();
 });
 
-function capturar(User $user, array $datos = []): TestResponse
+function captureBook(User $user, array $data = []): TestResponse
 {
     return test()->actingAs($user)->post(route('books.catch.store', test()->zbid), [
         'comment' => 'Estaba en un banco de la estación de Sants.',
         'found' => 'none',
         'outcome' => 'keep',
-        ...$datos,
+        ...$data,
     ]);
 }
 
@@ -48,16 +48,16 @@ describe('acceso', function () {
     it('nadie captura un libro que ya tiene: el formulario lleva a la ficha y el envío se rechaza', function () {
         $this->actingAs($this->lucia)->get(route('books.catch', $this->zbid))->assertRedirect(route('books.show', $this->zbid));
 
-        capturar($this->lucia)->assertSessionHasErrors('book');
+        captureBook($this->lucia)->assertSessionHasErrors('book');
         expect($this->book->journalEntries()->where('type', JournalEntryType::Caught)->count())->toBe(0);
     })->group('critico');
 });
 
 describe('me lo quedo', function () {
-    it('desde cualquier estado: pasa a mi estantería con una sola entrada «capturado»', function (BookStatus $estado, bool $conPoseedor) {
-        $this->book->update(['status' => $estado, 'current_holder_id' => $conPoseedor ? $this->lucia->id : null]);
+    it('desde cualquier estado: pasa a mi estantería con una sola entrada «capturado»', function (BookStatus $status, bool $withHolder) {
+        $this->book->update(['status' => $status, 'current_holder_id' => $withHolder ? $this->lucia->id : null]);
 
-        capturar($this->marcos)->assertRedirect(route('books.caught', $this->zbid))->assertSessionHas('captured');
+        captureBook($this->marcos)->assertRedirect(route('books.caught', $this->zbid))->assertSessionHas('captured');
 
         $book = $this->book->fresh();
         expect($book->status)->toBe(BookStatus::OnShelf)
@@ -71,30 +71,30 @@ describe('me lo quedo', function () {
     ])->group('critico');
 
     it('guarda el comentario y, si lo cuenta, la ciudad con su punto aproximado', function () {
-        capturar($this->marcos, ['found' => 'city', 'found_place' => 'Barcelona', 'found_latitude' => '41.3825', 'found_longitude' => '2.1769']);
+        captureBook($this->marcos, ['found' => 'city', 'found_place' => 'Barcelona', 'found_latitude' => '41.3825', 'found_longitude' => '2.1769']);
 
-        $entrada = $this->book->journalEntries()->where('type', JournalEntryType::Caught)->first();
-        expect($entrada->body)->toBe('Estaba en un banco de la estación de Sants.')
-            ->and($entrada->place_name)->toBe('Barcelona')
-            ->and($entrada->location_kind)->toBe(LocationKind::City)
-            ->and($entrada->user_id)->toBe($this->marcos->id);
+        $entry = $this->book->journalEntries()->where('type', JournalEntryType::Caught)->first();
+        expect($entry->body)->toBe('Estaba en un banco de la estación de Sants.')
+            ->and($entry->place_name)->toBe('Barcelona')
+            ->and($entry->location_kind)->toBe(LocationKind::City)
+            ->and($entry->user_id)->toBe($this->marcos->id);
     });
 
     it('o un punto concreto con el nombre del sitio', function () {
-        capturar($this->marcos, ['found' => 'point', 'found_place' => 'Estación de Sants', 'found_latitude' => '41.379', 'found_longitude' => '2.140']);
+        captureBook($this->marcos, ['found' => 'point', 'found_place' => 'Estación de Sants', 'found_latitude' => '41.379', 'found_longitude' => '2.140']);
 
         expect($this->book->journalEntries()->where('type', JournalEntryType::Caught)->first()->location_kind)->toBe(LocationKind::Point);
     });
 
     it('sin decir dónde no guarda ningún sitio', function () {
-        capturar($this->marcos, ['found_place' => 'ignorado', 'found_latitude' => '1', 'found_longitude' => '1']);
+        captureBook($this->marcos, ['found_place' => 'ignorado', 'found_latitude' => '1', 'found_longitude' => '1']);
 
-        $entrada = $this->book->journalEntries()->where('type', JournalEntryType::Caught)->first();
-        expect($entrada->place_name)->toBeNull()->and($entrada->location)->toBeNull();
+        $entry = $this->book->journalEntries()->where('type', JournalEntryType::Caught)->first();
+        expect($entry->place_name)->toBeNull()->and($entry->location)->toBeNull();
     });
 
     it('la confirmación enseña el matasellos, su viaje y qué hacer ahora', function () {
-        capturar($this->marcos, ['found' => 'city', 'found_place' => 'Barcelona', 'found_latitude' => '41.38', 'found_longitude' => '2.17']);
+        captureBook($this->marcos, ['found' => 'city', 'found_place' => 'Barcelona', 'found_latitude' => '41.38', 'found_longitude' => '2.17']);
 
         $this->actingAs($this->marcos)->withSession(['captured' => $this->book->journalEntries()->latest('id')->value('id')])
             ->get(route('books.caught', $this->zbid))
@@ -110,54 +110,54 @@ describe('me lo quedo', function () {
 
 describe('ya lo he dejado en otro sitio', function () {
     it('deja «capturado» y «liberado» con el punto, y el libro queda liberado sin poseedor', function () {
-        capturar($this->marcos, ['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.983', 'left_longitude' => '2.824']);
+        captureBook($this->marcos, ['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.983', 'left_longitude' => '2.824']);
 
         $book = $this->book->fresh();
-        $tipos = $book->journalEntries()->oldest('id')->pluck('type')->all();
-        $liberacion = $book->journalEntries()->latest('id')->first();
+        $types = $book->journalEntries()->oldest('id')->pluck('type')->all();
+        $release = $book->journalEntries()->latest('id')->first();
 
-        expect($tipos)->toBe([JournalEntryType::Registered, JournalEntryType::Caught, JournalEntryType::Released])
+        expect($types)->toBe([JournalEntryType::Registered, JournalEntryType::Caught, JournalEntryType::Released])
             ->and($book->status)->toBe(BookStatus::Released)
             ->and($book->current_holder_id)->toBeNull()
-            ->and($liberacion->place_name)->toBe('Biblioteca Carles Rahola')
-            ->and($liberacion->location_kind)->toBe(LocationKind::Point);
+            ->and($release->place_name)->toBe('Biblioteca Carles Rahola')
+            ->and($release->location_kind)->toBe(LocationKind::Point);
     })->group('critico');
 
     it('pide el punto y el nombre de donde lo dejó', function () {
-        capturar($this->marcos, ['outcome' => 'left'])->assertSessionHasErrors(['left_latitude', 'left_longitude', 'left_place']);
+        captureBook($this->marcos, ['outcome' => 'left'])->assertSessionHasErrors(['left_latitude', 'left_longitude', 'left_place']);
         expect($this->book->fresh()->status)->toBe(BookStatus::OnShelf);
     });
 });
 
 describe('reglas', function () {
-    it('el comentario no lleva enlaces ni pasa de 280 caracteres', function (string $comentario) {
-        capturar($this->marcos, ['comment' => $comentario])->assertSessionHasErrors('comment');
+    it('el comentario no lleva enlaces ni pasa de 280 caracteres', function (string $comment) {
+        captureBook($this->marcos, ['comment' => $comment])->assertSessionHasErrors('comment');
     })->with([
         'enlace' => ['Mira www.spam.example'],
         'largo' => [str_repeat('a', 281)],
     ]);
 
-    it('con ciudad o punto, pide elegir el sitio', function (string $donde) {
-        capturar($this->marcos, ['found' => $donde])->assertSessionHasErrors(['found_place', 'found_latitude']);
+    it('con ciudad o punto, pide elegir el sitio', function (string $foundKind) {
+        captureBook($this->marcos, ['found' => $foundKind])->assertSessionHasErrors(['found_place', 'found_latitude']);
     })->with(['city', 'point']);
 });
 
 describe('después de capturarlo', function () {
     it('si lo tenía otro usuario, a él le sigue en «De viaje» y no se inventa una liberación', function () {
-        capturar($this->marcos);
+        captureBook($this->marcos);
 
         $this->actingAs($this->lucia)->get('/books')->assertSeeText(['De viaje', 'La sombra del viento']);
         expect($this->book->journalEntries()->where('type', JournalEntryType::Released)->count())->toBe(0);
     });
 
     it('el perfil cuenta los capturados', function () {
-        capturar($this->marcos);
+        captureBook($this->marcos);
 
         $this->actingAs($this->marcos)->get('/u/marcos_lee')->assertSeeInOrder(['1', 'capturados']);
     });
 
     it('el diario público enseña la captura y su comentario, sin decir quién', function () {
-        capturar($this->marcos, ['found' => 'city', 'found_place' => 'Barcelona', 'found_latitude' => '41.38', 'found_longitude' => '2.17']);
+        captureBook($this->marcos, ['found' => 'city', 'found_place' => 'Barcelona', 'found_latitude' => '41.38', 'found_longitude' => '2.17']);
         $this->app['auth']->forgetGuards();
 
         $this->get('/b/'.$this->zbid)
@@ -175,5 +175,5 @@ it('el autocompletado de ciudades pide a Nominatim solo poblaciones y devuelve e
         ->assertJsonPath('results.0.name', 'Girona')
         ->assertJsonPath('results.0.label', 'Girona, Gironès, Cataluña, España');
 
-    Http::assertSent(fn ($peticion) => str_contains($peticion->url(), 'featureType=settlement'));
+    Http::assertSent(fn ($request) => str_contains($request->url(), 'featureType=settlement'));
 });

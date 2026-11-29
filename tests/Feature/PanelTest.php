@@ -17,8 +17,8 @@ use Illuminate\Support\Facades\Http;
 */
 
 describe('tests', function () {
-    it('limpia los nombres de Pest', function (string $junit, string $limpio) {
-        expect(TestReport::cleanName($junit))->toBe($limpio);
+    it('limpia los nombres de Pest', function (string $junit, string $clean) {
+        expect(TestReport::cleanName($junit))->toBe($clean);
     })->with([
         'it' => ['it pide iniciar sesión', 'pide iniciar sesión'],
         'describe' => ['`acceso` → it pide iniciar sesión', 'acceso · pide iniciar sesión'],
@@ -34,61 +34,61 @@ describe('tests', function () {
             </testsuite></testsuites>
             XML;
 
-        $ficheros = TestReport::fromJunit($junit, ['tests/Unit/ZbidTest.php::lee']);
+        $files = TestReport::fromJunit($junit, ['tests/Unit/ZbidTest.php::lee']);
 
-        expect($ficheros)->toHaveCount(1)
-            ->and($ficheros[0]['title'])->toStartWith('ZBID (#107')
-            ->and($ficheros[0]['folder'])->toBe('Unit')
-            ->and($ficheros[0]['tests'][0])->toMatchArray(['name' => 'lee', 'count' => 2, 'time' => 0.75, 'critical' => true, 'failed' => false])
-            ->and($ficheros[0]['tests'][1])->toMatchArray(['name' => 'falla', 'critical' => false, 'failed' => true]);
+        expect($files)->toHaveCount(1)
+            ->and($files[0]['title'])->toStartWith('ZBID (#107')
+            ->and($files[0]['folder'])->toBe('Unit')
+            ->and($files[0]['tests'][0])->toMatchArray(['name' => 'lee', 'count' => 2, 'time' => 0.75, 'critical' => true, 'failed' => false])
+            ->and($files[0]['tests'][1])->toMatchArray(['name' => 'falla', 'critical' => false, 'failed' => true]);
     });
 });
 
 describe('fuentes', function () {
     it('resume PHP Insights: notas y avisos agrupados', function () {
-        $informe = InsightsReport::fromJson(json_encode([
+        $report = InsightsReport::fromJson(json_encode([
             'summary' => ['code' => 98.8, 'complexity' => 99.3, 'architecture' => 100, 'style' => 100],
             'Code' => [['title' => 'Forbidden setter', 'file' => 'app/X.php', 'line' => 49, 'message' => 'No']],
             'Style' => [],
         ]));
 
-        expect($informe['scores'])->toBe(['Code' => 98.8, 'Complexity' => 99.3, 'Architecture' => 100.0, 'Style' => 100.0])
-            ->and($informe['groups']['Code'])->toBe(['Forbidden setter' => ['app/X.php:49 — No']])
+        expect($report['scores'])->toBe(['Code' => 98.8, 'Complexity' => 99.3, 'Architecture' => 100.0, 'Style' => 100.0])
+            ->and($report['groups']['Code'])->toBe(['Forbidden setter' => ['app/X.php:49 — No']])
             ->and(InsightsReport::fromJson('no es json'))->toBeNull();
     });
 
     it('lee el esquema real de la base de datos y dibuja sus claves foráneas', function () {
-        $tablas = collect(DatabaseSchema::tables())->keyBy('name');
+        $tables = collect(DatabaseSchema::tables())->keyBy('name');
 
-        expect($tablas['user_zones']['app'])->toBeTrue()
-            ->and($tablas['migrations']['app'])->toBeFalse()
-            ->and(collect($tablas['user_zones']['columns'])->firstWhere('name', 'location')['type'])->toBe('geography(Point,4326)')
-            ->and(collect($tablas['user_zones']['constraints'])->pluck('kind'))->toContain('FK', 'CHECK')
-            ->and(DatabaseSchema::mermaid($tablas->values()->all()))->toContain('users ||--o{ user_zones : "user_id"')->not->toContain('migrations {');
+        expect($tables['user_zones']['app'])->toBeTrue()
+            ->and($tables['migrations']['app'])->toBeFalse()
+            ->and(collect($tables['user_zones']['columns'])->firstWhere('name', 'location')['type'])->toBe('geography(Point,4326)')
+            ->and(collect($tables['user_zones']['constraints'])->pluck('kind'))->toContain('FK', 'CHECK')
+            ->and(DatabaseSchema::mermaid($tables->values()->all()))->toContain('users ||--o{ user_zones : "user_id"')->not->toContain('migrations {');
     });
 
     it('describe las Actions: comentario, reglas y quién las usa', function () {
-        $zona = collect(ActionsCatalog::all())->firstWhere('class', 'SetHomeZone');
+        $zone = collect(ActionsCatalog::all())->firstWhere('class', 'SetHomeZone');
 
-        expect($zona['domain'])->toBe('Zones')
-            ->and($zona['summary'])->toStartWith('Fija la zona habitual')
-            ->and($zona['rules'])->toHaveKey('radius_m')
-            ->and($zona['usedBy'])->toContain('app/Http/Controllers/ZoneController.php');
+        expect($zone['domain'])->toBe('Zones')
+            ->and($zone['summary'])->toStartWith('Fija la zona habitual')
+            ->and($zone['rules'])->toHaveKey('radius_m')
+            ->and($zone['usedBy'])->toContain('app/Http/Controllers/ZoneController.php');
     });
 
     it('sabe qué rutas piden sesión y email verificado', function () {
-        $cuenta = collect(RoutesCatalog::all())->firstWhere('name', 'account');
+        $accountRoute = collect(RoutesCatalog::all())->firstWhere('name', 'account');
 
-        expect($cuenta)->toMatchArray(['uri' => '/account', 'auth' => true, 'verified' => true, 'source' => 'zBooks']);
+        expect($accountRoute)->toMatchArray(['uri' => '/account', 'auth' => true, 'verified' => true, 'source' => 'zBooks']);
     });
 
     it('lee los contenedores de docker-compose.yml', function () {
-        $servicios = collect(ComposeMap::services(File::get(base_path('docker-compose.yml'))))->keyBy('name');
+        $services = collect(ComposeMap::services(File::get(base_path('docker-compose.yml'))))->keyBy('name');
 
-        expect($servicios->keys()->all())->toContain('app', 'web', 'db', 'queue')->not->toContain('pgdata')
-            ->and($servicios['web']['ports'])->toBe(['80'])
-            ->and($servicios['app']['depends'])->toBe(['db', 'redis'])
-            ->and(ComposeMap::mermaid($servicios->values()->all()))->toContain('navegador -- "80" --> web');
+        expect($services->keys()->all())->toContain('app', 'web', 'db', 'queue')->not->toContain('pgdata')
+            ->and($services['web']['ports'])->toBe(['80'])
+            ->and($services['app']['depends'])->toBe(['db', 'redis'])
+            ->and(ComposeMap::mermaid($services->values()->all()))->toContain('navegador -- "80" --> web');
     });
 
     it('empareja las pantallas validadas en móvil y escritorio', function () {
@@ -101,13 +101,13 @@ describe('fuentes', function () {
     });
 
     it('cuenta los commits por semana y no inventa si no hay registro de git', function () {
-        $hoy = CarbonImmutable::parse('2026-11-28');
-        $git = GitStats::commits("2026-11-27\n2026-11-24\n2026-11-02\n2025-01-01", $hoy);
+        $today = CarbonImmutable::parse('2026-11-28');
+        $git = GitStats::commits("2026-11-27\n2026-11-24\n2026-11-02\n2025-01-01", $today);
 
         expect($git['commits'])->toBe(4)
             ->and($git['weeks'])->toHaveCount(GitStats::WEEKS)
             ->and($git['weeks']['2026-11-23'])->toBe(2)
-            ->and(GitStats::commits(null, $hoy))->toBe(['commits' => null, 'weeks' => []]);
+            ->and(GitStats::commits(null, $today))->toBe(['commits' => null, 'weeks' => []]);
     });
 
     it('cuenta las PRs con la API de GitHub', function () {

@@ -28,9 +28,9 @@ beforeEach(function () {
     ];
 });
 
-function liberar(array $datos = []): TestResponse
+function releaseBook(array $data = []): TestResponse
 {
-    return test()->actingAs(test()->user)->post(route('books.release.store', test()->zbid), [...test()->datos, ...$datos]);
+    return test()->actingAs(test()->user)->post(route('books.release.store', test()->zbid), [...test()->datos, ...$data]);
 }
 
 describe('acceso', function () {
@@ -40,19 +40,19 @@ describe('acceso', function () {
     })->group('critico');
 
     it('solo lo libera su poseedor: a los demás, 404 y el libro no se mueve', function () {
-        $otra = User::factory()->create();
+        $another = User::factory()->create();
 
-        $this->actingAs($otra)->get(route('books.release', $this->zbid))->assertNotFound();
-        $this->actingAs($otra)->post(route('books.release.store', $this->zbid), $this->datos)->assertNotFound();
+        $this->actingAs($another)->get(route('books.release', $this->zbid))->assertNotFound();
+        $this->actingAs($another)->post(route('books.release.store', $this->zbid), $this->datos)->assertNotFound();
 
         expect($this->book->fresh()->status)->toBe(BookStatus::OnShelf)
             ->and(JournalEntry::where('type', JournalEntryType::Released)->count())->toBe(0);
     })->group('critico');
 
     it('un libro ya liberado no se puede volver a liberar', function () {
-        liberar()->assertRedirect();
+        releaseBook()->assertRedirect();
 
-        liberar()->assertNotFound();
+        releaseBook()->assertNotFound();
         expect(JournalEntry::where('type', JournalEntryType::Released)->count())->toBe(1);
     })->group('critico');
 
@@ -67,32 +67,32 @@ describe('acceso', function () {
 
 describe('liberar', function () {
     it('deja la entrada «liberado» con el punto exacto y el libro sin poseedor', function () {
-        liberar()->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'book-released');
+        releaseBook()->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'book-released');
 
         $book = $this->book->fresh();
-        $entrada = $book->journalEntries()->latest('id')->first();
+        $entry = $book->journalEntries()->latest('id')->first();
 
         expect($book->status)->toBe(BookStatus::Released)
             ->and($book->current_holder_id)->toBeNull()
-            ->and($entrada->type)->toBe(JournalEntryType::Released)
-            ->and($entrada->user_id)->toBe($this->user->id)
-            ->and($entrada->place_name)->toBe('Banco junto a la Cascada')
-            ->and($entrada->body)->toBe('Debajo del banco verde, dentro de una bolsa.')
-            ->and($entrada->location_kind)->toBe(LocationKind::Point)
-            ->and($entrada->location->getLatitude())->toEqualWithDelta(41.387917, 0.000001)
-            ->and($entrada->location->getLongitude())->toEqualWithDelta(2.185167, 0.000001);
+            ->and($entry->type)->toBe(JournalEntryType::Released)
+            ->and($entry->user_id)->toBe($this->user->id)
+            ->and($entry->place_name)->toBe('Banco junto a la Cascada')
+            ->and($entry->body)->toBe('Debajo del banco verde, dentro de una bolsa.')
+            ->and($entry->location_kind)->toBe(LocationKind::Point)
+            ->and($entry->location->getLatitude())->toEqualWithDelta(41.387917, 0.000001)
+            ->and($entry->location->getLongitude())->toEqualWithDelta(2.185167, 0.000001);
     })->group('critico');
 
     it('pide el punto y el nombre del sitio; la pista es opcional', function () {
-        liberar(['latitude' => '', 'longitude' => '', 'place_name' => ''])->assertSessionHasErrors(['latitude', 'longitude', 'place_name']);
+        releaseBook(['latitude' => '', 'longitude' => '', 'place_name' => ''])->assertSessionHasErrors(['latitude', 'longitude', 'place_name']);
         expect($this->book->fresh()->status)->toBe(BookStatus::OnShelf);
 
-        liberar(['hint' => ''])->assertSessionHasNoErrors();
+        releaseBook(['hint' => ''])->assertSessionHasNoErrors();
         expect($this->book->fresh()->journalEntries()->latest('id')->first()->body)->toBeNull();
     });
 
-    it('ni el sitio ni la pista pueden llevar enlaces, y la pista tiene un máximo', function (string $campo, string $valor) {
-        liberar([$campo => $valor])->assertSessionHasErrors($campo);
+    it('ni el sitio ni la pista pueden llevar enlaces, y la pista tiene un máximo', function (string $field, string $value) {
+        releaseBook([$field => $value])->assertSessionHasErrors($field);
     })->with([
         'enlace en la pista' => ['hint', 'Míralo en https://spam.example'],
         'web en el sitio' => ['place_name', 'Visita compra-barato.com'],
@@ -100,12 +100,12 @@ describe('liberar', function () {
     ]);
 
     it('rechaza coordenadas fuera del mundo', function () {
-        liberar(['latitude' => '91', 'longitude' => '181'])->assertSessionHasErrors(['latitude', 'longitude']);
+        releaseBook(['latitude' => '91', 'longitude' => '181'])->assertSessionHasErrors(['latitude', 'longitude']);
     });
 });
 
 describe('después de liberarlo', function () {
-    beforeEach(fn () => liberar());
+    beforeEach(fn () => releaseBook());
 
     it('la ficha pública dice dónde está, con su pista y el asterisco, sin decir quién', function () {
         $this->app['auth']->forgetGuards();
@@ -131,10 +131,10 @@ describe('después de liberarlo', function () {
     });
 
     it('«De viaje» no enseña libros de otros', function () {
-        $ajeno = Book::factory()->for(Work::factory()->state(['title' => 'Libro ajeno']))->create(['current_holder_id' => null, 'status' => BookStatus::Released]);
+        $otherBook = Book::factory()->for(Work::factory()->state(['title' => 'Libro ajeno']))->create(['current_holder_id' => null, 'status' => BookStatus::Released]);
 
         $this->actingAs($this->user)->get('/books')->assertDontSeeText('Libro ajeno');
-        expect($this->user->travellingBooks()->pluck('id')->all())->toBe([$this->book->id])->not->toContain($ajeno->id);
+        expect($this->user->travellingBooks()->pluck('id')->all())->toBe([$this->book->id])->not->toContain($otherBook->id);
     });
 
     it('el perfil cuenta los libros liberados', function () {
@@ -143,7 +143,7 @@ describe('después de liberarlo', function () {
 });
 
 it('un libro en la estantería de alguien no dice dónde estuvo', function () {
-    liberar();
+    releaseBook();
     // Lo vuelve a tener un usuario (la captura llega con la #130)
     $this->book->fresh()->update(['status' => BookStatus::OnShelf, 'current_holder_id' => User::factory()->create()->id]);
 

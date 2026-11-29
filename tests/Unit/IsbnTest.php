@@ -6,8 +6,8 @@ use App\Books\Isbn;
 | ISBN (#108): se guarda como ISBN-13 sin guiones, venga como venga
 */
 
-it('acepta un ISBN-13 con o sin guiones y espacios', function (string $escrito) {
-    expect(Isbn::normalize($escrito))->toBe('9780306406157');
+it('acepta un ISBN-13 con o sin guiones y espacios', function (string $typed) {
+    expect(Isbn::normalize($typed))->toBe('9780306406157');
 })->with([
     'sin guiones' => '9780306406157',
     'con guiones' => '978-0-306-40615-7',
@@ -22,8 +22,8 @@ it('convierte un ISBN-10 a ISBN-13, también con X de control', function (string
     'con x minúscula' => ['843760494x', '9788437604947'],
 ]);
 
-it('rechaza lo que no es un ISBN válido', function (string $escrito) {
-    expect(Isbn::normalize($escrito))->toBeNull();
+it('rechaza lo que no es un ISBN válido', function (string $typed) {
+    expect(Isbn::normalize($typed))->toBeNull();
 })->with([
     'dígito de control mal (13)' => '9780306406158',
     'dígito de control mal (10)' => '0306406153',

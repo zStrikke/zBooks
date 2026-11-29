@@ -14,11 +14,11 @@ beforeEach(function () {
 });
 
 /** Un libro de $user con su entrada «registrado» en el diario, como lo deja RegisterBook */
-function libroDe(User $user, array $obra = [], array $libro = []): Book
+function bookOf(User $user, array $workAttributes = [], array $bookAttributes = []): Book
 {
     $book = Book::factory()
-        ->for(Work::factory()->state($obra))
-        ->create(['registered_by' => $user->id, 'current_holder_id' => $user->id, ...$libro]);
+        ->for(Work::factory()->state($workAttributes))
+        ->create(['registered_by' => $user->id, 'current_holder_id' => $user->id, ...$bookAttributes]);
     $book->journalEntries()->create(['user_id' => $user->id, 'type' => JournalEntryType::Registered]);
 
     return $book;
@@ -31,9 +31,9 @@ describe('Mis libros', function () {
     })->group('critico');
 
     it('lista solo mis libros, del más reciente al más antiguo', function () {
-        libroDe($this->user, ['title' => 'Rayuela']);
-        libroDe($this->user, ['title' => 'La sombra del viento']);
-        libroDe(User::factory()->create(), ['title' => 'Libro de otra persona']);
+        bookOf($this->user, ['title' => 'Rayuela']);
+        bookOf($this->user, ['title' => 'La sombra del viento']);
+        bookOf(User::factory()->create(), ['title' => 'Libro de otra persona']);
 
         $this->actingAs($this->user)->get('/books')
             ->assertOk()
@@ -43,7 +43,7 @@ describe('Mis libros', function () {
     })->group('critico');
 
     it('enseña título, autor, ZBID y estado, y enlaza a la ficha', function () {
-        $book = libroDe($this->user, ['title' => 'Rayuela', 'author' => 'Julio Cortázar']);
+        $book = bookOf($this->user, ['title' => 'Rayuela', 'author' => 'Julio Cortázar']);
 
         $this->actingAs($this->user)->get('/books')
             ->assertSeeText(['Rayuela', 'Julio Cortázar', $book->code()->formatted(), 'En tu estantería'])
@@ -61,8 +61,8 @@ describe('Mis libros', function () {
     });
 
     it('el perfil cuenta los libros registrados', function () {
-        libroDe($this->user);
-        libroDe($this->user);
+        bookOf($this->user);
+        bookOf($this->user);
 
         $this->actingAs($this->user)->get('/u/lectora_secreta')->assertSeeInOrder(['2', 'registrados']);
     });
@@ -70,7 +70,7 @@ describe('Mis libros', function () {
 
 describe('ficha pública', function () {
     beforeEach(function () {
-        $this->book = libroDe($this->user, ['title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón'], ['note' => 'Que llegue lejos.']);
+        $this->book = bookOf($this->user, ['title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón'], ['note' => 'Que llegue lejos.']);
         $this->url = '/b/'.$this->book->code()->formatted();
     });
 
@@ -110,7 +110,7 @@ describe('ficha pública', function () {
 
 describe('buscador de ZBID', function () {
     it('si el libro existe, lleva a su ficha', function () {
-        $book = libroDe($this->user);
+        $book = bookOf($this->user);
 
         $this->get(route('zbid.search', ['code' => strtolower($book->zbid)]))
             ->assertRedirect(route('books.show', $book->code()->formatted()));

@@ -33,19 +33,19 @@ beforeEach(function () {
     $this->zbid = $this->book->code()->formatted();
 });
 
-function capturaDe(?User $user, array $datos = []): void
+function captureBy(?User $user, array $data = []): void
 {
-    $peticion = $user ? test()->actingAs($user) : test();
-    $peticion->post(route('books.catch.store', test()->zbid), [
+    $request = $user ? test()->actingAs($user) : test();
+    $request->post(route('books.catch.store', test()->zbid), [
         'comment' => '¡Gracias por dejarlo!',
         'found' => 'city', 'found_place' => 'Girona', 'found_latitude' => '41.98', 'found_longitude' => '2.82',
         'outcome' => 'keep',
-        ...$datos,
+        ...$data,
     ])->assertRedirect();
 }
 
 it('avisa a quien lo registró y a quien lo liberó por última vez, nunca a quien lo captura', function () {
-    capturaDe($this->marcos);
+    captureBy($this->marcos);
 
     Notification::assertSentTo([$this->lucia, $this->ana], BookCaught::class);
     Notification::assertNotSentTo($this->marcos, BookCaught::class);
@@ -55,14 +55,14 @@ it('avisa a quien lo registró y a quien lo liberó por última vez, nunca a qui
 it('también avisa a quien lo tenía en su estantería, sin repetir a nadie', function () {
     $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->lucia->id]);
 
-    capturaDe($this->marcos);
+    captureBy($this->marcos);
 
     Notification::assertSentToTimes($this->lucia, BookCaught::class, 1);
     Notification::assertCount(2);
 });
 
 it('si quien lo captura es quien lo registró, no se avisa a sí mismo', function () {
-    capturaDe($this->lucia);
+    captureBy($this->lucia);
 
     Notification::assertNotSentTo($this->lucia, BookCaught::class);
     Notification::assertSentTo($this->ana, BookCaught::class);
@@ -73,7 +73,7 @@ it('las capturas sin cuenta también avisan', function () {
     $token = GuestCaptureGuard::startedToken();
     $this->travelBack();
 
-    capturaDe(null, ['started' => $token, 'website' => '']);
+    captureBy(null, ['started' => $token, 'website' => '']);
 
     Notification::assertSentTo([$this->lucia, $this->ana], BookCaught::class);
 });
@@ -81,23 +81,23 @@ it('las capturas sin cuenta también avisan', function () {
 it('quien apagó los avisos no recibe nada', function () {
     $this->ana->forceFill(['notify_catches' => false])->save();
 
-    capturaDe($this->marcos);
+    captureBy($this->marcos);
 
     Notification::assertNotSentTo($this->ana, BookCaught::class);
     Notification::assertSentTo($this->lucia, BookCaught::class);
 })->group('critico');
 
 it('el email dice dónde y el comentario, en su idioma, pero nunca quién', function () {
-    capturaDe($this->marcos, ['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82']);
+    captureBy($this->marcos, ['outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82']);
 
-    Notification::assertSentTo($this->lucia, BookCaught::class, function (BookCaught $aviso) {
+    Notification::assertSentTo($this->lucia, BookCaught::class, function (BookCaught $notice) {
         app()->setLocale($this->lucia->preferredLocale());
-        $mail = $aviso->toMail($this->lucia);
-        $texto = $mail->subject."\n".html_entity_decode(strip_tags((string) $mail->render()));
+        $mail = $notice->toMail($this->lucia);
+        $text = $mail->subject."\n".html_entity_decode(strip_tags((string) $mail->render()));
 
-        expect($texto)->toContain('Han encontrado «Rayuela»', 'en Girona', '«¡Gracias por dejarlo!»', 'Biblioteca Carles Rahola', 'Nunca te diremos quién')
-            ->and($texto)->not->toContain('marcos_captura')
-            ->and($texto)->not->toContain($this->marcos->email)
+        expect($text)->toContain('Han encontrado «Rayuela»', 'en Girona', '«¡Gracias por dejarlo!»', 'Biblioteca Carles Rahola', 'Nunca te diremos quién')
+            ->and($text)->not->toContain('marcos_captura')
+            ->and($text)->not->toContain($this->marcos->email)
             ->and($mail->actionUrl)->toBe(route('books.show', $this->zbid));
 
         return true;
@@ -105,10 +105,10 @@ it('el email dice dónde y el comentario, en su idioma, pero nunca quién', func
 })->group('critico');
 
 it('va en cola y después de guardar la captura', function () {
-    $aviso = new BookCaught($this->book->journalEntries()->first());
+    $notice = new BookCaught($this->book->journalEntries()->first());
 
-    expect($aviso)->toBeInstanceOf(ShouldQueue::class)
-        ->and($aviso->afterCommit)->toBeTrue();
+    expect($notice)->toBeInstanceOf(ShouldQueue::class)
+        ->and($notice->afterCommit)->toBeTrue();
 });
 
 describe('dejar de recibirlos', function () {
@@ -147,10 +147,10 @@ describe('dejar de recibirlos', function () {
 });
 
 it('lo que escribe quien captura no se convierte en enlaces dentro del email', function () {
-    capturaDe($this->marcos, ['comment' => '[pulsa aquí](javascript:alert(1))']);
+    captureBy($this->marcos, ['comment' => '[pulsa aquí](javascript:alert(1))']);
 
-    Notification::assertSentTo($this->lucia, BookCaught::class, function (BookCaught $aviso) {
-        $html = (string) $aviso->toMail($this->lucia)->render();
+    Notification::assertSentTo($this->lucia, BookCaught::class, function (BookCaught $notice) {
+        $html = (string) $notice->toMail($this->lucia)->render();
 
         expect($html)->not->toContain('href="javascript')->and($html)->toContain('pulsa aquí');
 
