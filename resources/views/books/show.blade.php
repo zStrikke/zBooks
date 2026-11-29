@@ -7,24 +7,24 @@
 @php
     use App\Http\Controllers\BookController;
 
-    $obra = $book->work;
+    $work = $book->work;
     $zbid = $book->code()->formatted();
-    $recienRegistrado = $isHolder && session('status') === BookController::REGISTERED;
-    $recienCorregido = $isHolder && session('status') === BookController::UPDATED;
-    $recienLiberado = session('status') === BookController::RELEASED;
-    $estado = $isHolder ? $book->status->label() : $book->status->publicLabel();
+    $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
+    $justCorrected = $isHolder && session('status') === BookController::UPDATED;
+    $justReleased = session('status') === BookController::RELEASED;
+    $status = $isHolder ? $book->status->label() : $book->status->publicLabel();
     $dt = 'font-display text-[0.8125rem] font-semibold text-ink-soft';
-    $sello = '-rotate-3 whitespace-nowrap rounded border-2 px-2 py-0.5 font-mono text-xs font-semibold '
+    $stampClasses = '-rotate-3 whitespace-nowrap rounded border-2 px-2 py-0.5 font-mono text-xs font-semibold '
         .($book->status === App\Enums\BookStatus::Released ? 'border-route text-route' : 'border-stamp text-stamp');
 @endphp
 
-<x-layouts::app :title="$obra->title">
+<x-layouts::app :title="$work->title">
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
         @if ($isHolder)
-            <p class="mb-4 font-display text-[0.95rem] text-ink-soft"><a href="{{ route('books.index') }}" class="text-stamp underline">{{ __('My books') }}</a> <span aria-hidden="true">›</span> {{ $obra->title }}</p>
+            <p class="mb-4 font-display text-[0.95rem] text-ink-soft"><a href="{{ route('books.index') }}" class="text-stamp underline">{{ __('My books') }}</a> <span aria-hidden="true">›</span> {{ $work->title }}</p>
         @endif
 
-        @if ($recienCorregido)
+        @if ($justCorrected)
             <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">✓ {{ __('Details corrected.') }}</p>
         @endif
 
@@ -34,13 +34,13 @@
             </p>
         @endif
 
-        @if ($recienLiberado)
+        @if ($justReleased)
             <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
                 ✓ {{ __('Released! Its journey starts now: you will follow it in «Travelling», in My books.') }}
             </p>
         @endif
 
-        @if ($recienRegistrado)
+        @if ($justRegistered)
             <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
                 {{ __('Registered! This is its ZBID: write it down or keep its label.') }}
             </p>
@@ -52,22 +52,22 @@
                 @unless ($isHolder)
                     <x-zbid-ticket :zbid="$zbid" :label="__('You searched for the ZBID')" :stub="__('copy')" />
                 @endunless
-                @if ($obra->cover_url)
+                @if ($work->cover_url)
                     {{-- Portada de Open Library (#111): se pide sin decirle desde qué página --}}
-                    <img src="{{ $obra->cover_url }}" alt="{{ __('Cover of :title', ['title' => $obra->title]) }}" referrerpolicy="no-referrer" loading="lazy"
+                    <img src="{{ $work->cover_url }}" alt="{{ __('Cover of :title', ['title' => $work->title]) }}" referrerpolicy="no-referrer" loading="lazy"
                          class="mx-auto hidden h-[290px] w-auto max-w-[220px] rounded-sm object-contain shadow-[0_14px_28px_-16px_rgba(23,32,43,.6)] lg:block">
                 @else
                     <div aria-hidden="true" class="mx-auto hidden h-[290px] w-[200px] flex-col items-center justify-center rounded-l rounded-r-[10px] bg-cloth px-6 text-center shadow-[inset_10px_0_0_#18302a,0_14px_28px_-16px_rgba(23,32,43,.6)] lg:flex">
                         <div class="w-full border-y border-gilt py-3.5">
-                            <div class="font-serif text-[1.375rem] font-semibold leading-tight text-[#f4ecd6]">{{ $obra->title }}</div>
-                            <div class="mt-2 font-serif text-[0.8125rem] italic text-gilt-light">{{ $obra->author }}</div>
+                            <div class="font-serif text-[1.375rem] font-semibold leading-tight text-[#f4ecd6]">{{ $work->title }}</div>
+                            <div class="mt-2 font-serif text-[0.8125rem] italic text-gilt-light">{{ $work->author }}</div>
                         </div>
                     </div>
                 @endif
                 @if ($isHolder)
                     <section aria-labelledby="etiqueta" class="hidden flex-col gap-3.5 lg:flex">
                         <h2 id="etiqueta" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
-                        <x-etiqueta-mini :book="$book" />
+                        <x-mini-label :book="$book" />
                         <a href="{{ route('books.label', $zbid) }}" class="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-stamp px-5 font-display font-bold text-white hover:bg-stamp-dark">
                             <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
                             {{ __('Print label (PDF)') }}
@@ -79,22 +79,22 @@
             <div class="flex min-w-0 flex-1 flex-col gap-7">
                 <div>
                     <div class="flex flex-wrap items-center gap-3.5">
-                        <h1 class="font-serif text-[1.75rem] font-semibold leading-tight lg:text-[2.625rem]">{{ $obra->title }}</h1>
-                        <span class="{{ $sello }}">{{ $estado }}</span>
+                        <h1 class="font-serif text-[1.75rem] font-semibold leading-tight lg:text-[2.625rem]">{{ $work->title }}</h1>
+                        <span class="{{ $stampClasses }}">{{ $status }}</span>
                     </div>
-                    <p class="mt-1.5 text-lg italic text-ink-soft lg:text-xl">{{ $obra->author }}</p>
+                    <p class="mt-1.5 text-lg italic text-ink-soft lg:text-xl">{{ $work->author }}</p>
                     <dl class="mt-5 flex flex-wrap gap-x-10 gap-y-3">
                         @if ($isHolder)
                             <div><dt class="{{ $dt }}">ZBID</dt><dd class="font-mono font-semibold tracking-wider">{{ $zbid }}</dd></div>
                         @endif
-                        @if ($obra->languageName())
-                            <div><dt class="{{ $dt }}">{{ __('Language') }}</dt><dd>{{ $obra->languageName() }}</dd></div>
+                        @if ($work->languageName())
+                            <div><dt class="{{ $dt }}">{{ __('Language') }}</dt><dd>{{ $work->languageName() }}</dd></div>
                         @endif
                         @if ($book->condition)
                             <div><dt class="{{ $dt }}">{{ __('Condition') }}</dt><dd>{{ $book->condition->label() }}</dd></div>
                         @endif
-                        @if ($obra->isbn)
-                            <div><dt class="{{ $dt }}">ISBN</dt><dd class="font-mono text-[0.95rem]">{{ $obra->isbn }}</dd></div>
+                        @if ($work->isbn)
+                            <div><dt class="{{ $dt }}">ISBN</dt><dd class="font-mono text-[0.95rem]">{{ $work->isbn }}</dd></div>
                         @endif
                         <div>
                             <dt class="{{ $dt }}">{{ $isHolder ? __('Registered') : __('On zBooks since') }}</dt>
@@ -111,14 +111,14 @@
                 @endif
 
                 @if ($whereabouts)
-                    @include('books.partials.donde-esta', ['entrada' => $whereabouts])
+                    @include('books.partials.whereabouts', ['entry' => $whereabouts])
                 @endif
 
                 @if ($isHolder)
                     {{-- En móvil, la etiqueta va aquí, después de la nota --}}
                     <section aria-labelledby="etiqueta-movil" class="flex flex-col gap-3.5 lg:hidden">
                         <h2 id="etiqueta-movil" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
-                        <x-etiqueta-mini :book="$book" />
+                        <x-mini-label :book="$book" />
                         <a href="{{ route('books.label', $zbid) }}" class="flex min-h-[3.25rem] items-center justify-center gap-2 rounded-lg bg-stamp px-5 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Print label (PDF)') }}</a>
                     </section>
                 @endif
@@ -129,15 +129,15 @@
                         <span class="font-mono text-xs text-cardstock-ink">{{ $zbid }}</span>
                     </div>
                     <ol>
-                        @foreach ($entries as $entrada)
+                        @foreach ($entries as $journalEntry)
                             <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
-                                <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $entrada->moment()->label() }}</span>
-                                <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-ink-soft">· {{ $entrada->place_name }}</span>@endif
-                                    @if ($entrada->type === App\Enums\JournalEntryType::Caught && $entrada->body)
-                                        <em class="block text-ink-soft">«{{ $entrada->body }}»</em>
+                                <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
+                                <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
+                                    @if ($journalEntry->type === App\Enums\JournalEntryType::Caught && $journalEntry->body)
+                                        <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
                                     @endif
                                 </span>
-                                <span class="ml-auto text-ink-soft sm:ml-0">{{ $entrada->authorFor(auth()->user()) }}</span>
+                                <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
                             </li>
                         @endforeach
                     </ol>
@@ -150,9 +150,9 @@
                         <p class="text-ink-soft">{{ __('When you release it, its journey will start here.') }}</p>
                     </div>
                 @else
-                    <section aria-labelledby="encontrado" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cardstock-border bg-[#fbf6e8] p-5 lg:flex-row lg:items-center lg:justify-between">
+                    <section aria-labelledby="found-it" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cardstock-border bg-[#fbf6e8] p-5 lg:flex-row lg:items-center lg:justify-between">
                         <div>
-                            <h2 id="encontrado" class="text-xl font-extrabold">{{ __('Have you got it in your hands?') }}</h2>
+                            <h2 id="found-it" class="text-xl font-extrabold">{{ __('Have you got it in your hands?') }}</h2>
                             <p class="mt-1.5">{{ __('Tell where you found it so its journey goes on.') }}</p>
                         </div>
                         <a href="{{ route('books.catch', $zbid) }}" class="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center rounded-lg bg-stamp px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('I have found it') }}</a>

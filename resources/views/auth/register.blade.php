@@ -1,7 +1,7 @@
 {{-- Registro (#10, #69). Diseño: docs/diseno/v0.2.0. El formulario va al POST /register de Fortify.
      Si llega desde el enlace para reclamar una captura (#155), sale con el email de ese enlace (cifrado en la URL) --}}
 @php
-    $emailDelEnlace = App\Books\ClaimLinks::emailFromLink(request()->query('e'));
+    $linkEmail = App\Books\ClaimLinks::emailFromLink(request()->query('e'));
 @endphp
 <x-layouts::app :title="__('Create your account')">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-18 gap-y-10 px-4 py-10 sm:px-6 lg:py-16">
@@ -11,29 +11,29 @@
                 <p class="text-lg text-ink-soft">{{ __('Register your books, set them free and follow every stop of their journey.') }}</p>
             </div>
 
-            <form method="POST" action="{{ route('register.store') }}" x-data="{ enviando: false }" @submit="enviando = true" class="flex flex-col gap-5" novalidate>
+            <form method="POST" action="{{ route('register.store') }}" x-data="{ submitting: false }" @submit="submitting = true" class="flex flex-col gap-5" novalidate>
                 @csrf
 
                 <div class="flex flex-col gap-1.5">
                     <label for="username" class="text-[0.95rem] font-semibold">{{ __('Username') }}</label>
                     <input id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="username"
                            required minlength="{{ \App\Rules\Username::MIN }}" maxlength="{{ \App\Rules\Username::MAX }}" pattern="[A-Za-z0-9_]+" autocapitalize="off" spellcheck="false"
-                           aria-describedby="username-ayuda @error('username') username-error @enderror"
+                           aria-describedby="username-help @error('username') username-error @enderror"
                            @error('username') aria-invalid="true" @enderror
                            class="field @error('username') field-error @enderror">
-                    <p id="username-ayuda" class="text-sm text-ink-soft">{{ __('This is how others will see you. :min to :max letters, numbers or _.', ['min' => \App\Rules\Username::MIN, 'max' => \App\Rules\Username::MAX]) }}</p>
+                    <p id="username-help" class="text-sm text-ink-soft">{{ __('This is how others will see you. :min to :max letters, numbers or _.', ['min' => \App\Rules\Username::MIN, 'max' => \App\Rules\Username::MAX]) }}</p>
                     @error('username') <p id="username-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="flex flex-wrap gap-5">
                     <div class="flex min-w-50 flex-1 flex-col gap-1.5">
                         <label for="email" class="text-[0.95rem] font-semibold">{{ __('Email') }}</label>
-                        <input id="email" name="email" type="email" value="{{ old('email', $emailDelEnlace) }}" autocomplete="email" required
+                        <input id="email" name="email" type="email" value="{{ old('email', $linkEmail) }}" autocomplete="email" required
                                placeholder="{{ __('you@email.com') }}"
-                               aria-describedby="email-ayuda @error('email') email-error @enderror"
+                               aria-describedby="email-help @error('email') email-error @enderror"
                                @error('email') aria-invalid="true" @enderror
                                class="field @error('email') field-error @enderror">
-                        <p id="email-ayuda" class="text-sm text-ink-soft">{{ $emailDelEnlace ? __('We took it from the link we sent you; we do not keep it. Never shown to anyone.') : __('Never shown to anyone.') }}</p>
+                        <p id="email-help" class="text-sm text-ink-soft">{{ $linkEmail ? __('We took it from the link we sent you; we do not keep it. Never shown to anyone.') : __('Never shown to anyone.') }}</p>
                         @error('email') <p id="email-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 
@@ -42,7 +42,7 @@
                         <div class="relative">
                             <input id="password" name="password" :type="visible ? 'text' : 'password'" type="password"
                                    autocomplete="new-password" required minlength="8"
-                                   aria-describedby="password-ayuda @error('password') password-error @enderror"
+                                   aria-describedby="password-help @error('password') password-error @enderror"
                                    @error('password') aria-invalid="true" @enderror
                                    class="field w-full pr-12 @error('password') field-error @enderror">
                             <button type="button" @click="visible = !visible" :aria-pressed="visible"
@@ -51,7 +51,7 @@
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path x-show="visible" x-cloak d="M4 4l16 16"/></svg>
                             </button>
                         </div>
-                        <p id="password-ayuda" class="text-sm text-ink-soft">{{ __('At least 8 characters.') }}</p>
+                        <p id="password-help" class="text-sm text-ink-soft">{{ __('At least 8 characters.') }}</p>
                         @error('password') <p id="password-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
                 </div>
@@ -67,10 +67,10 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <button type="submit" :disabled="enviando"
+                    <button type="submit" :disabled="submitting"
                             class="h-13 w-full rounded-lg bg-stamp px-7 text-[1.0625rem] font-bold text-white hover:bg-stamp-dark disabled:opacity-70 sm:w-auto">
-                        <span x-show="!enviando">{{ __('Create account') }}</span>
-                        <span x-show="enviando" x-cloak>{{ __('Creating your account…') }}</span>
+                        <span x-show="!submitting">{{ __('Create account') }}</span>
+                        <span x-show="submitting" x-cloak>{{ __('Creating your account…') }}</span>
                     </button>
                     <p class="text-[0.95rem]">{{ __('Already have an account?') }}
                         <a href="{{ route('login') }}" class="font-display font-bold text-stamp hover:text-stamp-dark">{{ __('Log in') }}</a>
@@ -96,11 +96,11 @@
                         ['date' => __('3 Sep'), 'place' => 'Gràcia, Barcelona', 'stamp' => __('REGISTERED'), 'color' => 'border-stamp text-stamp', 'tilt' => '-rotate-3'],
                         ['date' => __('5 Sep · afternoon'), 'place' => __('Plaça del Sol · by a user'), 'stamp' => __('RELEASED'), 'color' => 'border-route text-route', 'tilt' => 'rotate-2'],
                         ['date' => __('19 Sep · night'), 'place' => __('Estació de Sants · by a guest'), 'stamp' => __('CAUGHT'), 'color' => 'border-stamp text-stamp', 'tilt' => '-rotate-2'],
-                    ] as $parada)
+                    ] as $stop)
                         <div class="grid grid-cols-[8.5rem_minmax(0,1fr)_8.25rem] items-center gap-3 border-b border-line py-3">
-                            <p class="font-mono text-sm">{{ $parada['date'] }}</p>
-                            <p class="text-[0.95rem]">{{ $parada['place'] }}</p>
-                            <p class="justify-self-start rounded border-2 px-2.5 py-0.5 font-mono text-[0.8rem] font-semibold {{ $parada['color'] }} {{ $parada['tilt'] }}">{{ $parada['stamp'] }}</p>
+                            <p class="font-mono text-sm">{{ $stop['date'] }}</p>
+                            <p class="text-[0.95rem]">{{ $stop['place'] }}</p>
+                            <p class="justify-self-start rounded border-2 px-2.5 py-0.5 font-mono text-[0.8rem] font-semibold {{ $stop['color'] }} {{ $stop['tilt'] }}">{{ $stop['stamp'] }}</p>
                         </div>
                     @endforeach
                     <div class="grid grid-cols-[8.5rem_minmax(0,1fr)_8.25rem] items-center gap-3 py-3">

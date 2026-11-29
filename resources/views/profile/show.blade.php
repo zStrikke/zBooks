@@ -9,10 +9,10 @@
                     ['value' => $stats->registered, 'label' => __('books registered'), 'color' => 'text-stamp'],
                     ['value' => $stats->released, 'label' => __('released'), 'color' => 'text-stamp'],
                     ['value' => $stats->caught, 'label' => __('caught'), 'color' => 'text-route'],
-                ] as $cifra)
+                ] as $figure)
                     <div class="flex flex-col gap-0.5 rounded-[10px] border border-line bg-white px-3 py-3.5 lg:px-3.5 lg:py-4">
-                        <p class="font-display text-3xl font-extrabold lg:text-[2rem] {{ $cifra['color'] }}">{{ $cifra['value'] }}</p>
-                        <p class="text-sm leading-tight text-ink-soft">{{ $cifra['label'] }}</p>
+                        <p class="font-display text-3xl font-extrabold lg:text-[2rem] {{ $figure['color'] }}">{{ $figure['value'] }}</p>
+                        <p class="text-sm leading-tight text-ink-soft">{{ $figure['label'] }}</p>
                     </div>
                 @endforeach
             </section>

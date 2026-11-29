@@ -7,11 +7,11 @@
 @php
     use App\Books\LabelQr;
 
-    $obra = $book->work;
+    $work = $book->work;
     $zbid = $book->code()->formatted();
     $url = LabelQr::url($book);
     $qr = LabelQr::svg($url);
-    $urlVisible = preg_replace('#^https?://#', '', $url);
+    $visibleUrl = preg_replace('#^https?://#', '', $url);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -19,7 +19,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ __('Label') }} {{ $zbid }} · {{ $obra->title }}</title>
+    <title>{{ __('Label') }} {{ $zbid }} · {{ $work->title }}</title>
     @vite(['resources/css/app.css'])
     <style>
         @page { size: A4; margin: 0; }
@@ -43,7 +43,7 @@
 
     <main class="hoja mx-auto mb-10 flex flex-col gap-7 bg-white p-[12mm] shadow-[0_12px_40px_-20px_rgba(23,32,43,.5)]">
         <div class="flex items-baseline justify-between gap-4 border-b border-ink pb-2.5">
-            <span class="font-display text-lg font-extrabold">{{ $obra->title }} · {{ $obra->author }}</span>
+            <span class="font-display text-lg font-extrabold">{{ $work->title }} · {{ $work->author }}</span>
             <span class="font-mono text-sm font-semibold">{{ $zbid }}</span>
         </div>
 
@@ -62,7 +62,7 @@
                 </div>
                 <div class="flex items-center gap-4">
                     <div class="qr w-32 shrink-0" role="img" aria-label="{{ __('QR code of :zbid', ['zbid' => $zbid]) }}">{!! $qr !!}</div>
-                    <p class="font-serif text-[0.9375rem] leading-snug">{{ __('Scan the code or go to') }} <span class="break-all font-mono text-sm">{{ $urlVisible }}</span> {{ __('and tell where you found me. No need to sign up.') }}</p>
+                    <p class="font-serif text-[0.9375rem] leading-snug">{{ __('Scan the code or go to') }} <span class="break-all font-mono text-sm">{{ $visibleUrl }}</span> {{ __('and tell where you found me. No need to sign up.') }}</p>
                 </div>
                 @if ($book->note)
                     <p class="mt-auto font-serif text-[0.9375rem] italic leading-snug">«{{ $book->note }}»</p>

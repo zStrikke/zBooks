@@ -32,7 +32,7 @@
                     {{ __('Did you find it? Type the code on its label to see where it comes from and tell where it was.') }}
                 </p>
 
-                <form action="{{ route('zbid.buscar') }}" method="GET" class="mt-6">
+                <form action="{{ route('zbid.search') }}" method="GET" class="mt-6">
                     <label for="zbid-portada" class="block font-display text-sm font-semibold">{{ __('Book code') }}</label>
                     <div class="mt-2 flex flex-col gap-3 sm:flex-row">
                         <input id="zbid-portada" name="codigo" type="text" required autocomplete="off" spellcheck="false"
@@ -72,13 +72,13 @@
                     [__('Register the book'), __('Look the book up by its ISBN and zBooks gives it a unique code. Print the label and stick it inside the cover.')],
                     [__('Set it free'), __('Pick a visible spot: a bench, a station, a neighbourhood library. Mark it on the map so others can look for it.')],
                     [__('Someone finds it'), __('Whoever picks it up types the code, tells where they found it and, when they finish it, sets it free again.')],
-                ] as $i => [$titulo, $texto])
+                ] as $i => [$title, $text])
                     <li class="relative">
                         <span class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-route bg-paper font-display text-lg font-bold text-route">
                             {{ $i + 1 }}
                         </span>
-                        <h3 class="mt-5 font-display text-xl font-bold">{{ $titulo }}</h3>
-                        <p class="mt-2 max-w-sm text-ink-soft">{{ $texto }}</p>
+                        <h3 class="mt-5 font-display text-xl font-bold">{{ $title }}</h3>
+                        <p class="mt-2 max-w-sm text-ink-soft">{{ $text }}</p>
                     </li>
                 @endforeach
             </ol>

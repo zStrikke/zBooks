@@ -23,7 +23,7 @@
                 <div class="relative">
                     <input id="password" name="password" :type="visible ? 'text' : 'password'" type="password" required autofocus
                            minlength="8" autocomplete="new-password"
-                           aria-describedby="password-ayuda @error('password') password-error @enderror"
+                           aria-describedby="password-help @error('password') password-error @enderror"
                            @error('password') aria-invalid="true" @enderror
                            class="field w-full pr-12 @error('password') field-error @enderror">
                     <button type="button" @click="visible = !visible" :aria-pressed="visible"
@@ -32,7 +32,7 @@
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path x-show="visible" x-cloak d="M4 4l16 16"/></svg>
                     </button>
                 </div>
-                <p id="password-ayuda" class="text-sm text-ink-soft">{{ __('At least 8 characters.') }}</p>
+                <p id="password-help" class="text-sm text-ink-soft">{{ __('At least 8 characters.') }}</p>
                 @error('password') <p id="password-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
             </div>
 

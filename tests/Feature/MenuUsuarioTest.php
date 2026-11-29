@@ -16,13 +16,13 @@ it('sin sesión, la cabecera sigue con Entrar y Crear cuenta', function () {
     $this->get('/')
         ->assertOk()
         ->assertSeeText(['Entrar', 'Crear cuenta'])
-        ->assertDontSee('id="menu-usuario"', false);
+        ->assertDontSee('id="user-menu"', false);
 });
 
 it('con sesión, el avatar abre el menú con saludo, cifras, zona y enlaces', function () {
     $this->actingAs($this->user)->get('/')
         ->assertOk()
-        ->assertSee('aria-controls="menu-usuario"', false)
+        ->assertSee('aria-controls="user-menu"', false)
         ->assertSeeText('Hola, zStrikke')
         ->assertSeeInOrder(['0', 'liberados', '0', 'capturados'])
         ->assertSee(route('profile.show', 'zStrikke'), false)
@@ -62,7 +62,7 @@ it('el interruptor de la zona: sin zona lleva a elegirla; con zona, enseña si e
 
 it('la campana abre las notificaciones, todas desactivadas hasta que lleguen', function () {
     $this->actingAs($this->user)->get('/')
-        ->assertSee('aria-controls="menu-notificaciones"', false)
+        ->assertSee('aria-controls="notifications-menu"', false)
         ->assertSeeInOrder([
             'Tus notificaciones',
             'Mensajes privados', 'pronto',
@@ -74,18 +74,18 @@ it('la campana abre las notificaciones, todas desactivadas hasta que lleguen', f
 });
 
 it('sin sesión no hay campana', function () {
-    $this->get('/')->assertDontSee('menu-notificaciones', false);
+    $this->get('/')->assertDontSee('notifications-menu', false);
 });
 
 it('en móvil, el panel lateral lleva el menú de usuario, la navegación y el buscador', function () {
     $this->actingAs($this->user)->get('/')
-        ->assertSee('aria-controls="panel-movil"', false)
-        ->assertSee('id="panel-movil"', false)
+        ->assertSee('aria-controls="mobile-panel"', false)
+        ->assertSee('id="mobile-panel"', false)
         ->assertSee('id="zbid-movil"', false);
 });
 
 it('sin sesión, el panel lateral lleva Entrar y Crear cuenta', function () {
     $this->get('/')
-        ->assertSee('id="panel-movil"', false)
+        ->assertSee('id="mobile-panel"', false)
         ->assertDontSee('Hola,', false);
 });

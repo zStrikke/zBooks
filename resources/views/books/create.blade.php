@@ -6,7 +6,7 @@
 @php
     use App\Enums\BookCondition;
 
-    $campo = 'h-12 w-full rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] focus:border-stamp focus:outline-none';
+    $inputClass = 'h-12 w-full rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] focus:border-stamp focus:outline-none';
 @endphp
 
 <x-layouts::app :title="__('Register a book')">
@@ -17,63 +17,63 @@
         <div class="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row-reverse lg:items-start lg:gap-10"
              data-isbn-url="{{ route('books.isbn') }}"
              x-data="{
-                estado: '',
-                portada: null,
-                bloqueado: false,
-                rellenado: false,
-                mensajes: @js([
+                status: '',
+                cover: null,
+                isLocked: false,
+                isFilled: false,
+                messages: @js([
                     'zbooks' => __('This book is already on zBooks: we will use its details, which are the same for every copy.'),
                     'found' => __('Found on Open Library: we will use its details.'),
                     'not_found' => __('Open Library does not have this ISBN: fill in the details by hand.'),
                     'unavailable' => __('Open Library is not answering right now: fill in the details by hand.'),
                 ]),
-                mensaje: '',
-                async buscar() {
+                message: '',
+                async search() {
                     const isbn = this.$refs.isbn.value.trim();
                     if (! isbn) { return; }
-                    this.estado = 'buscando';
+                    this.status = 'searching';
                     try {
                         const r = await fetch(this.$root.dataset.isbnUrl + '?isbn=' + encodeURIComponent(isbn), { headers: { Accept: 'application/json' } });
-                        const datos = await r.json();
-                        this.estado = datos.status;
-                        this.mensaje = datos.message ?? this.mensajes[datos.status] ?? '';
-                        if (datos.work) { this.rellenar(datos.work, true); }
+                        const data = await r.json();
+                        this.status = data.status;
+                        this.message = data.message ?? this.messages[data.status] ?? '';
+                        if (data.work) { this.fill(data.work, true); }
                     } catch (e) {
-                        this.estado = 'unavailable';
-                        this.mensaje = this.mensajes.unavailable;
+                        this.status = 'unavailable';
+                        this.message = this.messages.unavailable;
                     }
                 },
-                rellenar(obra, bloquear) {
-                    this.$refs.title.value = obra.title ?? '';
-                    this.$refs.author.value = obra.author ?? '';
-                    this.$refs.language.value = obra.language ?? '';
-                    this.portada = obra.cover_url;
-                    this.rellenado = true;
-                    this.bloquear(bloquear);
+                fill(work, shouldLock) {
+                    this.$refs.title.value = work.title ?? '';
+                    this.$refs.author.value = work.author ?? '';
+                    this.$refs.language.value = work.language ?? '';
+                    this.cover = work.cover_url;
+                    this.isFilled = true;
+                    this.lock(shouldLock);
                 },
-                bloquear(si) {
-                    this.bloqueado = si;
-                    this.$refs.title.readOnly = si;
-                    this.$refs.author.readOnly = si;
-                    this.$refs.language.classList.toggle('pointer-events-none', si);
-                    this.$refs.language.setAttribute('aria-readonly', si);
-                    [this.$refs.title, this.$refs.author, this.$refs.language].forEach((campo) => {
-                        campo.classList.toggle('bg-paper-deep', si);
-                        campo.classList.toggle('bg-white', ! si);
-                        campo.classList.toggle('text-ink-soft', si);
+                lock(locked) {
+                    this.isLocked = locked;
+                    this.$refs.title.readOnly = locked;
+                    this.$refs.author.readOnly = locked;
+                    this.$refs.language.classList.toggle('pointer-events-none', locked);
+                    this.$refs.language.setAttribute('aria-readonly', locked);
+                    [this.$refs.title, this.$refs.author, this.$refs.language].forEach((field) => {
+                        field.classList.toggle('bg-paper-deep', locked);
+                        field.classList.toggle('bg-white', ! locked);
+                        field.classList.toggle('text-ink-soft', locked);
                     });
                 },
                 {{-- Si el ISBN cambia, lo que rellenó la búsqueda ya no vale: se vacía --}}
-                cambiaIsbn() {
-                    if (this.bloqueado) { this.bloquear(false); }
-                    if (this.rellenado) {
+                isbnChanged() {
+                    if (this.isLocked) { this.lock(false); }
+                    if (this.isFilled) {
                         this.$refs.title.value = '';
                         this.$refs.author.value = '';
-                        this.rellenado = false;
+                        this.isFilled = false;
                     }
-                    this.estado = '';
-                    this.mensaje = '';
-                    this.portada = null;
+                    this.status = '';
+                    this.message = '';
+                    this.cover = null;
                 },
              }">
             {{-- Así quedará: arriba en móvil, a la derecha en escritorio --}}
@@ -82,8 +82,8 @@
                 <x-zbid-ticket :stub="__('zBooks · copy')">
                     <span class="mt-1 self-end -rotate-3 rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ __('Assigned on registering') }}</span>
                 </x-zbid-ticket>
-                <template x-if="portada">
-                    <img :src="portada" alt="{{ __('Cover from Open Library') }}" referrerpolicy="no-referrer" class="mx-auto h-44 w-auto rounded-sm shadow-[0_10px_20px_-12px_rgba(23,32,43,.6)] lg:h-56">
+                <template x-if="cover">
+                    <img :src="cover" alt="{{ __('Cover from Open Library') }}" referrerpolicy="no-referrer" class="mx-auto h-44 w-auto rounded-sm shadow-[0_10px_20px_-12px_rgba(23,32,43,.6)] lg:h-56">
                 </template>
                 <div class="hidden lg:block">
                     <h3 class="mb-2 text-[1.0625rem] font-bold">{{ __('Next') }}</h3>
@@ -106,23 +106,23 @@
                         <label for="isbn" class="text-[0.95rem] font-semibold">{{ __('ISBN') }} <span class="font-normal text-ink-soft">({{ __('optional') }})</span></label>
                         <div class="flex gap-2.5 lg:max-w-md">
                             <input id="isbn" name="isbn" type="text" inputmode="numeric" autocomplete="off" value="{{ old('isbn') }}" placeholder="978-…" x-ref="isbn"
-                                   @input="cambiaIsbn()" @keydown.enter.prevent="buscar()"
-                                   aria-describedby="isbn-ayuda isbn-estado @error('isbn') isbn-error @enderror" @error('isbn') aria-invalid="true" @enderror
-                                   class="{{ $campo }} min-w-0 flex-1 font-mono">
-                            <button type="button" @click="buscar()" :disabled="estado === 'buscando'" x-cloak x-show="true"
+                                   @input="isbnChanged()" @keydown.enter.prevent="search()"
+                                   aria-describedby="isbn-help isbn-status @error('isbn') isbn-error @enderror" @error('isbn') aria-invalid="true" @enderror
+                                   class="{{ $inputClass }} min-w-0 flex-1 font-mono">
+                            <button type="button" @click="search()" :disabled="status === 'searching'" x-cloak x-show="true"
                                     class="min-h-12 shrink-0 whitespace-nowrap rounded-lg border-2 border-ink px-4 font-display text-[0.95rem] font-bold hover:bg-white disabled:opacity-60">
-                                <span x-show="estado !== 'buscando'">{{ __('Find details') }}</span>
-                                <span x-show="estado === 'buscando'" x-cloak>{{ __('Searching…') }}</span>
+                                <span x-show="status !== 'searching'">{{ __('Find details') }}</span>
+                                <span x-show="status === 'searching'" x-cloak>{{ __('Searching…') }}</span>
                             </button>
                         </div>
-                        <p id="isbn-ayuda" class="text-sm text-ink-soft">{{ __('You will find it on the back cover, next to the barcode. With it we fill in the rest from Open Library.') }}</p>
-                        <p id="isbn-estado" role="status" aria-live="polite" x-show="mensaje && estado !== 'buscando'" x-cloak x-text="mensaje"
-                           :class="{ 'text-route': estado === 'found' || estado === 'zbooks', 'text-ink-soft': estado === 'not_found' || estado === 'unavailable', 'text-error': estado === 'invalid' }"
+                        <p id="isbn-help" class="text-sm text-ink-soft">{{ __('You will find it on the back cover, next to the barcode. With it we fill in the rest from Open Library.') }}</p>
+                        <p id="isbn-status" role="status" aria-live="polite" x-show="message && status !== 'searching'" x-cloak x-text="message"
+                           :class="{ 'text-route': status === 'found' || status === 'zbooks', 'text-ink-soft': status === 'not_found' || status === 'unavailable', 'text-error': status === 'invalid' }"
                            class="text-sm font-semibold"></p>
                         @error('isbn') <p id="isbn-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 
-                    @include('books.partials.campos', ['valores' => ['title' => '', 'author' => '', 'language' => 'es', 'condition' => BookCondition::Good->value, 'note' => '']])
+                    @include('books.partials.fields', ['values' => ['title' => '', 'author' => '', 'language' => 'es', 'condition' => BookCondition::Good->value, 'note' => '']])
 
                     <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
                         <button type="submit" class="min-h-12 rounded-lg bg-stamp px-6 font-display text-base font-bold text-white hover:bg-stamp-dark">{{ __('Register and get its ZBID') }}</button>

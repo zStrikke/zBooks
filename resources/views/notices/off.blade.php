@@ -4,7 +4,7 @@
         @if ($done)
             <h1 class="text-[1.875rem] font-extrabold leading-tight">{{ __('Done: you will not receive these notices any more') }}</h1>
             <p class="text-ink-soft lg:text-lg">{{ __('You can switch them on again in My account, whenever you want.') }}</p>
-            <a href="{{ route('account') }}#avisos" class="self-start font-display font-semibold text-stamp underline">{{ __('Go to My account') }}</a>
+            <a href="{{ route('account') }}#open" class="self-start font-display font-semibold text-stamp underline">{{ __('Go to My account') }}</a>
         @else
             <h1 class="text-[1.875rem] font-extrabold leading-tight">{{ __('Stop receiving catch notices?') }}</h1>
             <p class="text-ink-soft lg:text-lg">{{ __('We will stop emailing :username when someone finds one of their books.', ['username' => $user->username]) }}</p>
