@@ -5,7 +5,7 @@ FROM php:8.4-fpm-bookworm AS base
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN install-php-extensions \
-        pdo_pgsql pgsql redis intl gd zip bcmath opcache pcntl exif \
+        pdo_pgsql pgsql redis intl gd zip bcmath opcache pcntl exif sockets \
     && apt-get update && apt-get install -y --no-install-recommends git unzip postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 

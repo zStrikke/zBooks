@@ -13,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Maquetas de la v0.5.0 (móvil y escritorio): ficha con pestañas, pestaña «Viaje» con sus estados y «Libros cerca» con la lista «sin especificar por tu zona» (#175).
 
 ### Fixed
+- `composer install` fallaba en Docker tras la #184: la imagen no tenía `ext-sockets`, que pide el plugin de tests de navegador. Añadida a la imagen y a la CI, con un test que compara las extensiones que piden las dependencias con las instaladas (#189).
 - Los mapas de liberar, capturar y la ficha no arrancaban: el renombrado a inglés dejó una variable sin cambiar en `maps.js` (`...opciones`). Mi zona sí funcionaba. Lo detectó el test de navegador nuevo (#167).
 - El enlace «Avisos por email» volvía a Mi cuenta sin bajar a su sección: el ancla había cambiado en el renombrado de las vistas (#163).
 
