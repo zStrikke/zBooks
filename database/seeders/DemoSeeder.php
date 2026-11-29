@@ -20,9 +20,10 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Demo en Barcelona (#34): personas ficticias, libros reales (título y autor) y
- * viajes por la ciudad, con alguno que sale de ella. La usa `zbooks:demo`, nunca
- * `db:seed`. Lo de la demo se reconoce por el dominio del email y se rehace entero.
+ * Demo en Barcelona (#34, #191): personas ficticias, libros reales (título y autor)
+ * y viajes por la ciudad y fuera de ella, con todas las variantes del mapa. La usa
+ * `zbooks:demo`, nunca `db:seed`. Lo de la demo se reconoce por el dominio del
+ * email y se rehace entero. Sin azar: sale igual cada vez.
  */
 class DemoSeeder extends Seeder
 {
@@ -31,21 +32,18 @@ class DemoSeeder extends Seeder
 
     public const PASSWORD = 'demo-zbooks';
 
-    /** Sitios reales: [nombre, latitud, longitud] */
-    private const PLACES = [
-        'sol' => ['Plaça del Sol, Gràcia', 41.40196, 2.15675],
-        'fuster' => ['Biblioteca Jaume Fuster, Barcelona', 41.40690, 2.15080],
-        'jardinets' => ['Jardinets de Gràcia, Barcelona', 41.39730, 2.15940],
-        'llibertat' => ['Mercat de la Llibertat, Barcelona', 41.39900, 2.15300],
-        'guell' => ['Parc Güell, Baixada de la Glòria', 41.41000, 2.15550],
-        'sagrada' => ['Biblioteca Sagrada Família, Barcelona', 41.40470, 2.17710],
-        'ciutadella' => ['Parc de la Ciutadella, Barcelona', 41.38810, 2.18730],
-        'sants' => ['Estació de Sants, Barcelona', 41.37920, 2.14000],
-        'franca' => ['Estació de França, Barcelona', 41.38420, 2.18440],
-        'girona' => ['Girona', 41.97940, 2.82140],
-        'tarragona' => ['Tarragona', 41.11890, 1.24450],
-        'barcelona' => ['Barcelona', 41.38740, 2.16860],
-        'perpignan' => ['Gare de Perpignan, Perpinyà', 42.69650, 2.87960],
+    /** Quién enseña cada caso: lo lista `zbooks:demo` */
+    public const GUIDE = [
+        'demo_ana' => '«Libros cerca» con zona normal (Gràcia, 2,5 km): muchos libros, unos justo dentro y otros justo fuera. En su estantería, uno que acaba en una ciudad y dos sin liberar.',
+        'demo_carla' => '«Libros cerca» con zona pequeña (500 m, plaça de la Virreina): cinco libros, entre ellos «La isla del tesoro», que volvió a donde salió. Tiene «Rayuela», que acaba en una parada sin sitio.',
+        'demo_jordi' => '«Libros cerca» con zona grande (10 km, plaça de Catalunya): casi toda la ciudad.',
+        'demo_pau' => '«Libros cerca» en Poblenou (2 km).',
+        'demo_marcos' => '«Libros cerca» con la zona apagada.',
+        'demo_lucia' => '«Libros cerca» sin zona. En «De viaje», «La sombra del viento»: el viaje de la maqueta, hasta Perpiñán.',
+        'demo_laia' => 'En «De viaje», «La vuelta al mundo en 80 días»: hasta París.',
+        'demo_sergi' => 'En «De viaje», «El nombre de la rosa»: tres paradas sin sitio seguidas.',
+        'demo_nuria' => 'En «De viaje», «Los pilares de la Tierra»: paradas de solo la ciudad seguidas, ahora en manos de un lector.',
+        'demo_oriol' => 'En «De viaje», «Demian»: empieza por una parada sin sitio.',
     ];
 
     /** @var array<string, User> */
@@ -56,12 +54,14 @@ class DemoSeeder extends Seeder
     public function run(): void
     {
         $this->clear();
-        foreach (['ana', 'marcos', 'lucia', 'jordi'] as $name) {
-            $this->users[$name] = $this->user($name);
+        foreach (array_keys(self::GUIDE) as $username) {
+            $this->users[substr($username, 5)] = $this->user($username);
         }
-        $this->zone($this->users['ana'], 'sol');
-        foreach (DemoBooks::all() as $book) {
-            $this->book(...$book);
+        foreach (DemoPlaces::ZONES as $name => [$place, $radius, $active]) {
+            $this->zone($this->users[$name], $place, $radius, $active);
+        }
+        foreach (DemoBooks::all() as [$title, $author, $owner, $daysAgo, $steps]) {
+            $this->book($title, $author, $owner, $daysAgo, $steps);
         }
     }
 
@@ -78,41 +78,39 @@ class DemoSeeder extends Seeder
         User::whereIn('id', $users)->delete();
     }
 
-    private function user(string $name): User
+    private function user(string $username): User
     {
         return User::forceCreate([
-            'username' => 'demo_'.$name,
-            'email' => $name.'@'.self::DOMAIN,
+            'username' => $username,
+            'email' => substr($username, 5).'@'.self::DOMAIN,
             'email_verified_at' => now(),
             'password' => Hash::make(self::PASSWORD),
             'bio' => 'Miembro de la demo: una persona inventada.',
-            'created_at' => now()->subMonths(4),
+            'created_at' => now()->subMonths(5),
         ]);
     }
 
-    private function zone(User $user, string $place): void
+    private function zone(User $user, string $place, int $radius, bool $active): void
     {
         $user->homeZone()->create([
             'kind' => ZoneKind::Home, 'mode' => ZoneMode::Radius, 'source' => ZoneSource::Map,
-            'location' => $this->point($place), 'radius_m' => 2500, 'is_active' => true,
+            'location' => $this->point($place), 'radius_m' => $radius, 'is_active' => $active,
         ]);
     }
 
     /**
-     * @param  array{0: string, 1: string, 2: string}  $work  [título, autor, idioma]
      * @param  list<array<string, mixed>>  $steps  lo que le pasó, en orden (DemoBooks)
      */
-    private function book(array $work, string $owner, int $registeredDaysAgo, array $steps, BookStatus $status, ?string $holder): void
+    private function book(string $title, string $author, string $owner, int $daysAgo, array $steps): void
     {
-        $registered = $this->at($registeredDaysAgo, 11);
+        $registered = $this->at($daysAgo, 11);
         $book = Book::forceCreate([
             'zbid' => $this->zbids->generate(Book::zbidTaken(...))->value,
-            'work_id' => Work::firstOrCreate(['title' => $work[0], 'author' => $work[1], 'isbn' => null], ['language' => $work[2]])->id,
+            'work_id' => Work::firstOrCreate(['title' => $title, 'author' => $author, 'isbn' => null], ['language' => 'es'])->id,
             'registered_by' => $this->users[$owner]->id,
-            'current_holder_id' => $holder === null ? null : $this->users[$holder]->id,
-            'status' => $status,
             'condition' => BookCondition::Good,
             'created_at' => $registered,
+            ...$this->state($owner, $steps),
         ]);
         $book->journalEntries()->create(['user_id' => $this->users[$owner]->id, 'type' => JournalEntryType::Registered, 'created_at' => $registered]);
         foreach ($steps as $step) {
@@ -121,7 +119,25 @@ class DemoSeeder extends Seeder
     }
 
     /**
-     * @param  array<string, mixed>  $step  type, by (usuario o null si es invitado), days, hour, place, kind, body
+     * El estado sale del último paso: liberado, en la estantería de quien lo capturó
+     * o, si fue un invitado, en manos de un lector. Sin pasos, en la de quien lo registró.
+     *
+     * @param  list<array<string, mixed>>  $steps
+     * @return array{status: BookStatus, current_holder_id: int|null}
+     */
+    private function state(string $owner, array $steps): array
+    {
+        $last = $steps === [] ? ['type' => JournalEntryType::Caught, 'by' => $owner] : $steps[array_key_last($steps)];
+
+        return match (true) {
+            $last['type'] === JournalEntryType::Released => ['status' => BookStatus::Released, 'current_holder_id' => null],
+            $last['by'] === null => ['status' => BookStatus::Caught, 'current_holder_id' => null],
+            default => ['status' => BookStatus::OnShelf, 'current_holder_id' => $this->users[$last['by']]->id],
+        };
+    }
+
+    /**
+     * @param  array<string, mixed>  $step  type, by (null si es un invitado), days, hour, place, kind, body
      * @return array<string, mixed>
      */
     private function entry(array $step): array
@@ -130,10 +146,10 @@ class DemoSeeder extends Seeder
 
         return [
             'type' => $step['type'],
-            'user_id' => isset($step['by']) ? $this->users[$step['by']]->id : null,
-            'by_guest' => ! isset($step['by']),
+            'user_id' => $step['by'] === null ? null : $this->users[$step['by']]->id,
+            'by_guest' => $step['by'] === null,
             'body' => $step['body'] ?? null,
-            'place_name' => $place === null ? null : self::PLACES[$place][0],
+            'place_name' => $place === null ? null : DemoPlaces::ALL[$place][0],
             'location' => $place === null ? null : $this->point($place),
             'location_kind' => $place === null ? null : ($step['kind'] ?? LocationKind::Point),
             'created_at' => $this->at($step['days'], $step['hour']),
@@ -142,7 +158,7 @@ class DemoSeeder extends Seeder
 
     private function point(string $place): Point
     {
-        return Point::makeGeodetic(self::PLACES[$place][1], self::PLACES[$place][2]);
+        return Point::makeGeodetic(DemoPlaces::ALL[$place][1], DemoPlaces::ALL[$place][2]);
     }
 
     private function at(int $daysAgo, int $hour): Carbon
