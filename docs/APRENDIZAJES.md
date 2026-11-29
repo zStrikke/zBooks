@@ -25,6 +25,7 @@ Y para cerrar: como mucho **tres acciones**, concretas y con responsable. Las qu
 8. **¿Qué pantallas hay que diseñar (en móvil y en escritorio) y qué servicios externos intervienen?**
 9. **¿Cabe en una iteración con un ritmo que deje revisar bien?**
 10. **¿Qué pasa en el mundo real sin que la web se entere?** Un libro se mueve aunque nadie lo marque: el modelo tiene que aguantarlo (refinamiento de la v0.4.0).
+11. **¿De dónde sale hoy cada dato que va a enseñar una pantalla?** Si ningún formulario lo guarda, la historia no tiene con qué funcionar (retro de la v0.5.0, #173).
 
 ## Lecciones
 
@@ -40,6 +41,7 @@ Entre paréntesis, la versión en la que salieron.
 - **Cuando un ADR cambia el comportamiento, revisar los criterios de las issues abiertas** a las que afecta. (v0.3.0)
 - **Lo básico del objeto central primero:** en zBooks, la búsqueda por ISBN acabó siendo la fuente de la verdad y se había dejado para el final. (v0.3.0)
 - **Un estado responde a una sola pregunta.** El del libro es «¿quién lo tiene?»; el sitio y el tiempo van en el diario. Mezclarlos complicó el modelo hasta que se separó. (v0.4.0)
+- **Una historia sin datos de dónde salir no es una historia:** «sin especificar por tu zona» (#173) salió del MVP al llegar a ella, porque ningún libro liberado tiene solo la ciudad. (v0.5.0)
 - **Simplificar el caso raro antes de construirlo:** el invitado que reclama su captura solo puede hacerlo mientras tiene el libro. Cubrir todos los caminos costaba más de lo que aportaba. (v0.4.0)
 
 ### Proceso
@@ -52,6 +54,8 @@ Entre paréntesis, la versión en la que salieron.
 - **En cada cierre, comprobar que el diario, las issues y la documentación no se han quedado desfasados.** (v0.1.0)
 - **Las reglas que importan, escritas y comprobadas por una herramienta**, no en la memoria de un chat: `CLAUDE.md`, el hook de pre-push y la protección de rama. (v0.4.0)
 - **Probar en local lo que se toca y dejar la suite entera a la CI**, salvo en cambios transversales. (v0.4.0)
+- **Autonomía después de un buen refinamiento:** con las maquetas recorridas con un caso real, una PR por historia y parando en cada una, la iteración avanzó sin trabajo tirado. Solo hubo que parar para una decisión (#173). (v0.5.0)
+- **Una vía corta para las ideas espontáneas** (plantilla «Propuesta»): se proponen, se revisan y, si encajan, entran en un hito. No se cuelan en la iteración en curso. (v0.5.0)
 
 ### Calidad
 
@@ -61,9 +65,13 @@ Entre paréntesis, la versión en la que salieron.
 - **Ningún test sale a internet:** las llamadas externas se simulan siempre. (v0.3.0)
 - **La CI se puede romper sin tocar código:** los avisos de seguridad de las dependencias llegan solos. Hay que vigilarlos (#104). (v0.2.0)
 - **Leer la salida entera de un comando:** un `npm run build` falló sin avisar y las capturas salieron con el CSS viejo. (v0.2.0)
+- **Un renombrado automático se comprueba ejecutando el código, no compilándolo:** el script de la #163 rompió una ruta, un ancla y los mapas, y ni `vite build` ni `node --check` lo vieron. Lo vieron la CI, el PO y el primer test de navegador. (v0.5.0)
+- **Un test de navegador para lo que pinta JavaScript:** cazó a la primera un mapa roto que ningún test de PHP podía ver (#167). (v0.5.0)
 - **Un `return` silencioso esconde fallos.** Cuando algo «no hace nada» y no hay error, buscar los retornos tempranos. Y los tests de PHP no ven el JavaScript (#164). (v0.4.0)
 
 ### Entorno
 
 - **Un comando que pone el entorno al día después de un pull** y dice qué ha hecho (`make post-pull`), en vez de una lista de pasos para recordar. (v0.2.0)
 - **Los mismos checks en local que en la CI** (`make check`), para que «en local pasa» signifique algo. (v0.1.0)
+- **El entorno de quien programa tiene que poder pasar los tests**, aunque haya que compilar PHP: sin él, la CI se convierte en el único test y los fallos llegan tarde (v0.5.0).
+- **Las extensiones que pide una dependencia, comprobadas por un test:** la CI y el entorno de Claude traían `ext-sockets` sin pedirla y solo Docker falló (#189). (v0.5.0)

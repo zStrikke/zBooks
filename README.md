@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.4.0](https://github.com/zStrikke/zBooks/releases/tag/v0.4.0)** publicada: el ciclo del libro. Liberar en un punto del mapa, capturar con o sin cuenta, reclamar la captura, aviso por email y diario con autores anónimos. Siguiente: **iteración 4** (v0.5.0, mapa del viaje y libros cerca), el MVP.
+🟢 **[v0.5.0](https://github.com/zStrikke/zBooks/releases/tag/v0.5.0)** publicada: **el MVP**. El viaje de cada libro en un mapa con sus km, «Libros cerca» de tu zona y una demo de Barcelona (`make demo`). Siguiente: **iteración 5** (v0.6.0), que empieza ordenando la arquitectura (#195).
 
 ## Stack
 

@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
+**El MVP:** el viaje del libro en un mapa, con sus km, y «Libros cerca» de tu zona. La frase *registro un libro, obtengo su ZBID, lo libero en un sitio, alguien lo captura con el código y yo veo su viaje* funciona de principio a fin.
+
 ### Added
 - Plantilla de issue «Propuesta» y sección 8 de `CONTRIBUTING.md`: una vía corta para mejoras y refactors espontáneos, propios o de fuera, que se revisan antes de hacerlos (#193).
 - Demo de Barcelona: `php artisan zbooks:demo` (`make demo`) crea cuatro personas ficticias, nueve libros reales con viajes por la ciudad (uno hasta Perpiñán) y una zona en Gràcia con «Libros cerca» lleno. Nunca en producción; repetirlo rehace la demo sin tocar lo demás (#34).
@@ -152,7 +156,8 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/zStrikke/zBooks/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/zStrikke/zBooks/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/zStrikke/zBooks/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/zStrikke/zBooks/compare/v0.1.0...v0.2.0

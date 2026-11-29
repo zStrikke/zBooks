@@ -43,6 +43,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 - **La suite completa y PHP Insights los pasa la CI.** Si falla algo de otra parte, se corrige en la misma PR mientras siga abierta.
 - **Cambios transversales** (migraciones, modelos compartidos, middleware, refactors amplios): `make check` completo en local antes del push.
 - Un test nuevo que proteja el ciclo del libro de principio a fin va al grupo `critico`.
+- **JavaScript y mapas:** si se toca, el grupo `navegador` (Chromium) antes del push. Un renombrado o cambio automático se comprueba ejecutando el código, nunca solo compilándolo.
 
 ## Código
 
