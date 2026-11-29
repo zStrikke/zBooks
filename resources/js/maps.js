@@ -2,19 +2,19 @@
 // Leaflet viven fuera del estado de Alpine y Leaflet se carga solo donde hace falta.
 import { iconHtml } from './zone';
 
-const ESPERA_BUSQUEDA_MS = 500;
-const MINIMO_LETRAS = 3;
-const ZOOM_PUNTO = 17;
+const SEARCH_DELAY_MS = 500;
+const MIN_LETTERS = 3;
+const POINT_ZOOM = 17;
 
-async function createMap(elemento, config, opciones = {}) {
+async function createMap(element, config, options = {}) {
     const L = (await import('leaflet')).default;
-    const map = L.map(elemento, { scrollWheelZoom: false, ...opciones }).setView(config.center, config.zoom);
+    const map = L.map(element, { scrollWheelZoom: false, ...opciones }).setView(config.center, config.zoom);
     L.tileLayer(config.tiles, { maxZoom: 19, attribution: config.attribution }).addTo(map);
 
     return { L, map };
 }
 
-function icono(L) {
+function icon(L) {
     return L.divIcon({ className: '', html: iconHtml, iconSize: [28, 38], iconAnchor: [14, 38] });
 }
 
@@ -59,14 +59,14 @@ export function releaseMap(config) {
             if (!this.hasPoint || !map) return;
             const point = [this.lat, this.lon];
             if (!marker) {
-                marker = L.marker(point, { icon: icono(L), draggable: true, keyboard: false }).addTo(map);
+                marker = L.marker(point, { icon: icon(L), draggable: true, keyboard: false }).addTo(map);
                 marker.on('dragend', () => {
                     const p = marker.getLatLng();
                     this.choose(p.lat, p.lng, false);
                 });
             }
             marker.setLatLng(point);
-            if (recenter) map.setView(point, ZOOM_PUNTO);
+            if (recenter) map.setView(point, POINT_ZOOM);
         },
 
         useMyLocation() {
@@ -91,14 +91,14 @@ export function releaseMap(config) {
 
         scheduleSearch() {
             clearTimeout(timer);
-            if (this.query.trim().length < MINIMO_LETRAS) {
+            if (this.query.trim().length < MIN_LETTERS) {
                 request?.abort();
                 this.results = [];
                 this.searching = false;
                 return;
             }
             this.searching = true;
-            timer = setTimeout(() => this.search(), ESPERA_BUSQUEDA_MS);
+            timer = setTimeout(() => this.search(), SEARCH_DELAY_MS);
         },
 
         async search() {
@@ -135,7 +135,7 @@ export function whereaboutsMap(config) {
                 L.circle(point, { radius: config.cityRadius, color: '#4c3ba0', weight: 2.5, dashArray: '8 6', fillOpacity: 0.12 }).addTo(map);
                 map.setView(point, 12);
             } else {
-                L.marker(point, { icon: icono(L), keyboard: false }).addTo(map);
+                L.marker(point, { icon: icon(L), keyboard: false }).addTo(map);
                 map.setView(point, 16);
             }
         },
@@ -170,9 +170,9 @@ export function cityPicker(config) {
             // $refs no sirve aquí: elegir() se llama desde un botón dentro de x-for y
             // ahí $refs no encuentra el mapa. Se guarda la raíz del componente.
             root = this.$el;
-            this.$watch('query', (valor) => {
+            this.$watch('query', (value) => {
                 // Escribir de nuevo deshace la elección: hay que elegir de la lista
-                if (valor !== this.name) {
+                if (value !== this.name) {
                     this.name = '';
                     this.lat = null;
                     this.lon = null;
@@ -184,11 +184,11 @@ export function cityPicker(config) {
 
         // Mapa pequeño con la ciudad elegida (#153): el mismo círculo que en la ficha
         async paint() {
-            const elemento = root?.querySelector('[x-ref="map"]');
-            if (this.lat === null || !elemento) return;
+            const element = root?.querySelector('[x-ref="map"]');
+            if (this.lat === null || !element) return;
             const point = [this.lat, this.lon];
             if (!map) {
-                ({ L, map } = await createMap(elemento, { ...config, center: point, zoom: 11 }, { dragging: !isTouch() }));
+                ({ L, map } = await createMap(element, { ...config, center: point, zoom: 11 }, { dragging: !isTouch() }));
             }
             circle ??= L.circle(point, { radius: config.cityRadius, color: '#4c3ba0', weight: 2.5, dashArray: '8 6', fillOpacity: 0.12 }).addTo(map);
             circle.setLatLng(point);
@@ -207,14 +207,14 @@ export function cityPicker(config) {
 
         schedule() {
             clearTimeout(timer);
-            if (this.name !== '' || this.query.trim().length < MINIMO_LETRAS) {
+            if (this.name !== '' || this.query.trim().length < MIN_LETTERS) {
                 request?.abort();
                 this.results = [];
                 this.searching = false;
                 return;
             }
             this.searching = true;
-            timer = setTimeout(() => this.search(), ESPERA_BUSQUEDA_MS);
+            timer = setTimeout(() => this.search(), SEARCH_DELAY_MS);
         },
 
         async search() {

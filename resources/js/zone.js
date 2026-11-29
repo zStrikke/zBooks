@@ -3,21 +3,21 @@
 // Leaflet se carga solo en la página que tiene el mapa (import dinámico).
 
 // Mismo redondeo que App\Geo\ApproximateLocation: el mapa enseña el point que se guardará
-const METROS_REJILLA = 250;
-const METROS_POR_GRADO = 111320;
+const GRID_METERS = 250;
+const METERS_PER_DEGREE = 111320;
 
 // El buscador espera a que se deje de escribir: Nominatim admite una petición por segundo
-const ESPERA_BUSQUEDA_MS = 500;
-const MINIMO_LETRAS = 3;
+const SEARCH_DELAY_MS = 500;
+const MIN_LETTERS = 3;
 
 export function roundToGrid(lat, lon) {
-    const pasoLat = METROS_REJILLA / METROS_POR_GRADO;
-    const latR = Math.round(lat / pasoLat) * pasoLat;
-    const pasoLon = pasoLat / Math.max(Math.cos((latR * Math.PI) / 180), 0.01);
-    let lonR = Math.round(lon / pasoLon) * pasoLon;
-    if (lonR > 180) lonR -= 360;
+    const latStep = GRID_METERS / METERS_PER_DEGREE;
+    const roundedLat = Math.round(lat / latStep) * latStep;
+    const lonStep = latStep / Math.max(Math.cos((roundedLat * Math.PI) / 180), 0.01);
+    let roundedLon = Math.round(lon / lonStep) * lonStep;
+    if (roundedLon > 180) roundedLon -= 360;
 
-    return [Number(latR.toFixed(6)), Number(Math.max(lonR, -180).toFixed(6))];
+    return [Number(roundedLat.toFixed(6)), Number(Math.max(roundedLon, -180).toFixed(6))];
 }
 
 export const iconHtml = '<svg width="28" height="38" viewBox="0 0 28 38" aria-hidden="true"><path d="M14 0C6.3 0 0 6.1 0 13.7 0 24 14 38 14 38s14-14 14-24.3C28 6.1 21.7 0 14 0z" fill="#4c3ba0"/><circle cx="14" cy="13.5" r="5.5" fill="#f5c842"/></svg>';
@@ -66,9 +66,9 @@ export function zoneMap(config) {
             this.paint();
         },
 
-        choose(lat, lon, origen) {
+        choose(lat, lon, origin) {
             [this.lat, this.lon] = roundToGrid(lat, lon);
-            this.source = origen;
+            this.source = origin;
             this.results = [];
             this.notice = '';
             this.paint();
@@ -78,8 +78,8 @@ export function zoneMap(config) {
             if (!this.hasPoint || !map) return;
             const point = [this.lat, this.lon];
 
-            const icono = L.divIcon({ className: '', html: iconHtml, iconSize: [28, 38], iconAnchor: [14, 38] });
-            marker ??= L.marker(point, { icon: icono, keyboard: false }).addTo(map);
+            const icon = L.divIcon({ className: '', html: iconHtml, iconSize: [28, 38], iconAnchor: [14, 38] });
+            marker ??= L.marker(point, { icon: icon, keyboard: false }).addTo(map);
             circle ??= L.circle(point, { color: '#4c3ba0', weight: 2.5, fillOpacity: 0.12 }).addTo(map);
             marker.setLatLng(point);
             circle.setLatLng(point).setRadius(this.radiusMeters);
@@ -108,14 +108,14 @@ export function zoneMap(config) {
 
         scheduleSearch() {
             clearTimeout(timer);
-            if (this.query.trim().length < MINIMO_LETRAS) {
+            if (this.query.trim().length < MIN_LETTERS) {
                 request?.abort();
                 this.results = [];
                 this.searching = false;
                 return;
             }
             this.searching = true;
-            timer = setTimeout(() => this.search(), ESPERA_BUSQUEDA_MS);
+            timer = setTimeout(() => this.search(), SEARCH_DELAY_MS);
         },
 
         async search() {
