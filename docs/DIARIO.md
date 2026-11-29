@@ -1726,3 +1726,23 @@ El PO fusiona → PR 4 (nombres en los tests; cierra la #163) → #180 (Form Req
 
 ### Siguiente paso
 El PO fusiona → #180: Form Requests con sus tests.
+
+---
+
+## [2026-11-29] #072 — Form Requests (#180)
+**Iteración:** 4 (v0.5.0)  ·  **Tanda 1**
+
+### Hecho
+- Seis Form Requests: `StoreBookRequest`, `UpdateBookRequest`, `ReleaseBookRequest` y `CaptureBookRequest` (sobre una base común, `BookRequest`), además de `UpdateProfileRequest` y `UpdateZoneRequest`, cada uno con su bolsa de errores.
+- Las Actions ya no validan: reciben el array validado y se quedan con el dominio (poseedor, bloqueos, transacciones, avisos). Los controladores son más finos: `$request->book()` sustituye a buscar el libro y comprobar el poseedor a mano.
+- `BookRequest` busca el libro y comprueba el poseedor **antes** de validar, así que un ZBID inexistente o un libro ajeno siguen dando 404 y no errores de validación.
+- Reglas con contexto en `rulesFor()` (obra con ISBN, invitado), que se prueban sin petición. El email para reclamar entra en `CaptureBookRequest` (solo invitado que se lo queda).
+- Tests nuevos, primero en rojo: reglas de cada Form Request, bolsas de errores, 404 antes de validar y dos reglas de arquitectura (sin `Validator` en las Actions, salvo Fortify). Suite: 475 tests.
+- El panel lee las reglas de cada Action desde su Form Request (el PHPDoc dice «validado (XRequest)»).
+- ADR-0019.
+
+### Aprendido
+- Al mover la validación delante del controlador, cambia el orden de todo lo que había en medio: el 404 por libro ajeno y el antispam de invitados. El primero había que conservarlo (va en `authorize()`). El segundo puede ir después sin perder nada.
+
+### Siguiente paso
+El PO fusiona → #167: prueba de los mapas en el navegador. Después, tanda 2 (#170, #171).

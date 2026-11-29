@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Validator;
 
 // Todas son críticas: nada de depuración ni funciones peligrosas en producción (#115)
 pest()->group('critico');
@@ -24,3 +26,12 @@ arch('los modelos extienden de Eloquent')
 
 arch()->preset()->php();
 arch()->preset()->security();
+
+arch('los formularios propios se validan con Form Requests, no en las Actions (#180)')
+    ->expect('App\Actions')
+    ->not->toUse(Validator::class)
+    ->ignoring('App\Actions\Fortify');
+
+arch('los Form Requests extienden de FormRequest')
+    ->expect('App\Http\Requests')
+    ->toExtend(FormRequest::class);

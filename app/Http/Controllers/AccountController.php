@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Users\UpdateProfile;
+use App\Http\Requests\Account\UpdateProfileRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\View\View;
 
 /**
@@ -23,9 +25,11 @@ class AccountController extends Controller
         return view('account.show', ['user' => $this->user($request)]);
     }
 
-    public function updateProfile(Request $request, UpdateProfile $updater): RedirectResponse
+    public function updateProfile(UpdateProfileRequest $request, UpdateProfile $updater): RedirectResponse
     {
-        $updater->update($this->user($request), $request->only(['bio', 'avatar']));
+        /** @var array{bio?: string|null, avatar?: UploadedFile|null} $data */
+        $data = $request->validated();
+        $updater->update($this->user($request), $data);
 
         return to_route('account')->with('status', self::PROFILE_UPDATED);
     }

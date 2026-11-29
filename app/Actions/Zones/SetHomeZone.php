@@ -9,8 +9,6 @@ use App\Geo\ApproximateLocation;
 use App\Models\User;
 use App\Models\UserZone;
 use Clickbar\Magellan\Data\Geometries\Point;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 /**
  * Fija la zona habitual de un miembro (#18): un punto con radio. El punto se
@@ -20,13 +18,10 @@ use Illuminate\Validation\Rule;
 class SetHomeZone
 {
     /**
-     * @param  array<string, mixed>  $input
+     * @param  array{latitude: numeric, longitude: numeric, radius_m: numeric, source: string}  $data  validado (UpdateZoneRequest)
      */
-    public function set(User $user, array $input): UserZone
+    public function set(User $user, array $data): UserZone
     {
-        /** @var array{latitude: numeric, longitude: numeric, radius_m: numeric, source: string} $data */
-        $data = Validator::make($input, self::rules())->validateWithBag('updateZone');
-
         [$lat, $lon] = ApproximateLocation::round((float) $data['latitude'], (float) $data['longitude']);
 
         return UserZone::updateOrCreate(
@@ -54,21 +49,5 @@ class SetHomeZone
     public function remove(User $user): void
     {
         $user->homeZone()->delete();
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function rules(): array
-    {
-        return [
-            'latitude' => ['required', 'numeric', 'between:-90,90'],
-            'longitude' => ['required', 'numeric', 'between:-180,180'],
-            'radius_m' => [
-                'required', 'integer', 'between:'.UserZone::MIN_RADIUS_M.','.UserZone::MAX_RADIUS_M,
-                'multiple_of:'.UserZone::RADIUS_STEP_M,
-            ],
-            'source' => ['required', Rule::in([ZoneSource::Geolocation->value, ZoneSource::Map->value])],
-        ];
     }
 }

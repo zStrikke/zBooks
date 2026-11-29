@@ -10,12 +10,9 @@ use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
 use App\Notifications\BookCaught;
-use App\Rules\NoLinks;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -41,15 +38,12 @@ class CaptureBook
     public const OUTCOMES = ['keep', 'left'];
 
     /**
-     * @param  array<string, mixed>  $input
+     * @param  array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string}  $data  validado (CaptureBookRequest)
      *
      * @throws ValidationException si ya es su poseedor
      */
-    public function capture(?User $user, Book $book, array $input): JournalEntry
+    public function capture(?User $user, Book $book, array $data): JournalEntry
     {
-        /** @var array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string} $data */
-        $data = Validator::make($input, self::rules())->validate();
-
         return DB::transaction(function () use ($user, $book, $data): JournalEntry {
             // Como al liberar: una captura y una liberación a la vez no se pisan
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
@@ -75,26 +69,6 @@ class CaptureBook
 
             return $caught;
         });
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function rules(): array
-    {
-        $place = ['string', 'max:'.ReleaseBook::PLACE_MAX, new NoLinks];
-
-        return [
-            'comment' => ['nullable', 'string', 'max:'.self::COMMENT_MAX, new NoLinks],
-            'found' => ['required', Rule::in(self::FOUND)],
-            'found_latitude' => ['exclude_if:found,none', 'required', 'numeric', 'between:-90,90'],
-            'found_longitude' => ['exclude_if:found,none', 'required', 'numeric', 'between:-180,180'],
-            'found_place' => ['exclude_if:found,none', 'required', ...$place],
-            'outcome' => ['required', Rule::in(self::OUTCOMES)],
-            'left_latitude' => ['exclude_unless:outcome,left', 'required', 'numeric', 'between:-90,90'],
-            'left_longitude' => ['exclude_unless:outcome,left', 'required', 'numeric', 'between:-180,180'],
-            'left_place' => ['exclude_unless:outcome,left', 'required', ...$place],
-        ];
     }
 
     /**

@@ -11,6 +11,10 @@ use App\Books\GuestCaptureGuard;
 use App\Books\Zbid;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
+use App\Http\Requests\Books\CaptureBookRequest;
+use App\Http\Requests\Books\ReleaseBookRequest;
+use App\Http\Requests\Books\StoreBookRequest;
+use App\Http\Requests\Books\UpdateBookRequest;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
@@ -47,12 +51,11 @@ class BookController extends Controller
         return view('books.create', ['languages' => Work::languageNames()]);
     }
 
-    public function store(Request $request, RegisterBook $registerBook): RedirectResponse
+    public function store(StoreBookRequest $request, RegisterBook $registerBook): RedirectResponse
     {
-        $book = $registerBook->register(
-            $this->user($request),
-            $request->only(['isbn', 'title', 'author', 'language', 'condition', 'note']),
-        );
+        /** @var array{isbn?: string|null, title: string, author: string, language?: string|null, condition?: string|null, note?: string|null} $data */
+        $data = $request->validated();
+        $book = $registerBook->register($this->user($request), $data);
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::REGISTERED);
     }
@@ -98,12 +101,12 @@ class BookController extends Controller
         return view('books.edit', ['book' => $book, 'languages' => Work::languageNames()]);
     }
 
-    public function update(Request $request, string $zbid, UpdateBook $updater): RedirectResponse
+    public function update(UpdateBookRequest $request, UpdateBook $updater): RedirectResponse
     {
-        $book = $this->find($zbid);
-        abort_unless($this->user($request)->can('manage', $book), 404);
-
-        $updater->update($book, $request->only(['title', 'author', 'language', 'condition', 'note']));
+        $book = $request->book();
+        /** @var array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null} $data */
+        $data = $request->validated();
+        $updater->update($book, $data);
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::UPDATED);
     }
@@ -117,13 +120,12 @@ class BookController extends Controller
         return view('books.release', ['book' => $book]);
     }
 
-    public function release(Request $request, string $zbid, ReleaseBook $releaser): RedirectResponse
+    public function release(ReleaseBookRequest $request, ReleaseBook $releaser): RedirectResponse
     {
-        $book = $this->find($zbid);
-        $user = $this->user($request);
-        abort_unless($user->can('manage', $book), 404);
-
-        $releaser->release($user, $book, $request->only(['latitude', 'longitude', 'place_name', 'hint']));
+        $book = $request->book();
+        /** @var array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null} $data */
+        $data = $request->validated();
+        $releaser->release($this->user($request), $book, $data);
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::RELEASED);
     }
@@ -143,30 +145,21 @@ class BookController extends Controller
         ]);
     }
 
-    public function capture(
-        Request $request,
-        string $zbid,
-        CaptureBook $capturer,
-        GuestCaptureGuard $guard,
-    ): RedirectResponse {
-        $book = $this->find($zbid);
+    public function capture(CaptureBookRequest $request, CaptureBook $capturer, GuestCaptureGuard $guard): RedirectResponse
+    {
+        $book = $request->book();
         $user = $request->user();
 
         if (! $user instanceof User) {
             $guard->check($request, $book);
-            // El email para reclamarla (#132): se valida, se usa para enviar el enlace y no se guarda.
-            // Solo si se lo queda: si ya lo ha dejado, no hay nada que reclamar.
-            $email = $request->input('outcome') === 'keep'
-                ? $request->validate(['email' => ['nullable', 'string', 'email', 'max:254']])['email'] ?? null
-                : null;
         }
 
-        $entry = $capturer->capture($user instanceof User ? $user : null, $book, $request->only([
-            'comment', 'found', 'found_latitude', 'found_longitude', 'found_place',
-            'outcome', 'left_latitude', 'left_longitude', 'left_place',
-        ]));
+        /** @var array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string, email?: string|null} $data */
+        $data = $request->validated();
+        $entry = $capturer->capture($user instanceof User ? $user : null, $book, $data);
 
-        $email = (string) ($email ?? '');
+        // El email para reclamarla (#132): solo de un invitado que se lo queda; se usa y no se guarda
+        $email = (string) ($data['email'] ?? '');
         if ($email !== '') {
             ClaimLinks::send($entry, $email);
         }
