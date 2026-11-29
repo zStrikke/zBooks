@@ -23,13 +23,13 @@ it('el enum tiene los roles que pide la issue', function () {
 });
 
 it('la migración de roles se puede deshacer y rehacer sin duplicar', function () {
-    $migracion = require database_path('migrations/2026_11_05_100000_create_base_roles.php');
+    $migration = require database_path('migrations/2026_11_05_100000_create_base_roles.php');
 
-    $migracion->down();
+    $migration->down();
     expect(Role::count())->toBe(0);
 
-    $migracion->up();
-    $migracion->up();
+    $migration->up();
+    $migration->up();
     expect(Role::count())->toBe(3);
 });
 

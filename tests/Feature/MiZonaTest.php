@@ -21,39 +21,39 @@ beforeEach(function () {
     $this->casa = ['latitude' => 41.40312, 'longitude' => 2.15667];
 });
 
-function guardarZona(array $datos): TestResponse
+function saveZone(array $data): TestResponse
 {
     return test()->actingAs(test()->user)
         ->from('/account')
-        ->put('/account/zone', [...test()->casa, 'radius_m' => 2500, 'source' => 'map', ...$datos]);
+        ->put('/account/zone', [...test()->casa, 'radius_m' => 2500, 'source' => 'map', ...$data]);
 }
 
 describe('guardar', function () {
     it('guarda el punto redondeado a ~250 m, nunca el exacto', function () {
-        guardarZona([])->assertRedirect(route('account').'#zone')->assertSessionHasNoErrors();
+        saveZone([])->assertRedirect(route('account').'#zone')->assertSessionHasNoErrors();
 
-        $zona = $this->user->homeZone;
-        expect($zona->kind)->toBe(ZoneKind::Home)
-            ->and($zona->source)->toBe(ZoneSource::Map)
-            ->and($zona->radius_m)->toBe(2500)
-            ->and([$zona->location->getLatitude(), $zona->location->getLongitude()])->not->toBe([41.40312, 2.15667]);
+        $zone = $this->user->homeZone;
+        expect($zone->kind)->toBe(ZoneKind::Home)
+            ->and($zone->source)->toBe(ZoneSource::Map)
+            ->and($zone->radius_m)->toBe(2500)
+            ->and([$zone->location->getLatitude(), $zone->location->getLongitude()])->not->toBe([41.40312, 2.15667]);
 
         // Distancia real en PostGIS entre lo guardado y la casa: más de 0 y menos de media celda
-        $metros = DB::scalar('SELECT ST_Distance(location, ST_MakePoint(?, ?)::geography) FROM user_zones', [2.15667, 41.40312]);
-        expect($metros)->toBeGreaterThan(0)->toBeLessThan(180);
+        $meters = DB::scalar('SELECT ST_Distance(location, ST_MakePoint(?, ?)::geography) FROM user_zones', [2.15667, 41.40312]);
+        expect($meters)->toBeGreaterThan(0)->toBeLessThan(180);
     })->group('critico');
 
     it('al mudarse, la zona nueva sustituye a la anterior', function () {
-        guardarZona([]);
-        guardarZona(['latitude' => 40.41678, 'longitude' => -3.70379, 'radius_m' => 12000, 'source' => 'geolocation']);
+        saveZone([]);
+        saveZone(['latitude' => 40.41678, 'longitude' => -3.70379, 'radius_m' => 12000, 'source' => 'geolocation']);
 
         expect(UserZone::count())->toBe(1)
             ->and($this->user->fresh()->homeZone->radius_m)->toBe(12000)
             ->and(round($this->user->fresh()->homeZone->location->getLatitude()))->toBe(40.0);
     });
 
-    it('rechaza radios fuera de 0,5–25 km o fuera de los pasos de 500 m, coordenadas imposibles y orígenes desconocidos', function (array $datos, string $campo) {
-        guardarZona($datos)->assertSessionHasErrorsIn('updateZone', $campo);
+    it('rechaza radios fuera de 0,5–25 km o fuera de los pasos de 500 m, coordenadas imposibles y orígenes desconocidos', function (array $data, string $field) {
+        saveZone($data)->assertSessionHasErrorsIn('updateZone', $field);
 
         expect(UserZone::count())->toBe(0);
     })->with([
@@ -67,7 +67,7 @@ describe('guardar', function () {
     ]);
 
     it('quitar la zona la borra', function () {
-        guardarZona([]);
+        saveZone([]);
 
         $this->actingAs($this->user)->delete('/account/zone')->assertRedirect(route('account').'#zone');
 
@@ -84,14 +84,14 @@ describe('guardar', function () {
 
 describe('interruptor', function () {
     it('apagarla la desactiva sin borrarla, y encenderla la reactiva tal como estaba', function () {
-        guardarZona([]);
-        $antes = $this->user->homeZone;
+        saveZone([]);
+        $before = $this->user->homeZone;
 
         $this->actingAs($this->user)->from('/')->patch('/account/zone/active', ['active' => 0])->assertRedirect('/');
-        $apagada = $this->user->fresh()->homeZone;
-        expect($apagada->is_active)->toBeFalse()
-            ->and($apagada->radius_m)->toBe($antes->radius_m)
-            ->and($apagada->location->getLatitude())->toBe($antes->location->getLatitude());
+        $turnedOff = $this->user->fresh()->homeZone;
+        expect($turnedOff->is_active)->toBeFalse()
+            ->and($turnedOff->radius_m)->toBe($before->radius_m)
+            ->and($turnedOff->location->getLatitude())->toBe($before->location->getLatitude());
 
         $this->actingAs($this->user)->from('/account')->patch('/account/zone/active', ['active' => 1])->assertRedirect('/account');
         expect($this->user->fresh()->homeZone->is_active)->toBeTrue();
@@ -105,19 +105,19 @@ describe('interruptor', function () {
     });
 
     it('guardar una zona la vuelve a encender', function () {
-        guardarZona([]);
+        saveZone([]);
         $this->user->homeZone->update(['is_active' => false]);
 
-        guardarZona(['radius_m' => 5000]);
+        saveZone(['radius_m' => 5000]);
 
         expect($this->user->fresh()->homeZone->is_active)->toBeTrue();
     });
 
     it('solo toca la zona del propio miembro y pide sesión', function () {
-        guardarZona([]);
-        $otro = User::factory()->create();
+        saveZone([]);
+        $other = User::factory()->create();
 
-        $this->actingAs($otro)->patch('/account/zone/active', ['active' => 0]);
+        $this->actingAs($other)->patch('/account/zone/active', ['active' => 0]);
         expect($this->user->fresh()->homeZone->is_active)->toBeTrue();
 
         auth()->logout();
@@ -127,19 +127,19 @@ describe('interruptor', function () {
 
 describe('base de datos', function () {
     it('no admite dos zonas habituales para el mismo miembro', function () {
-        $fila = fn () => DB::table('user_zones')->insert([
+        $row = fn () => DB::table('user_zones')->insert([
             'user_id' => $this->user->id, 'kind' => 'home', 'mode' => 'radius', 'source' => 'map',
             'location' => DB::raw('ST_MakePoint(2.15, 41.4)::geography'), 'radius_m' => 2500,
         ]);
-        $fila();
+        $row();
 
-        expect($fila)->toThrow(QueryException::class);
+        expect($row)->toThrow(QueryException::class);
     })->group('critico');
 
-    it('no admite un radio fuera de 0,5–25 km o de los pasos de 500 m, ni una zona de radio sin punto', function (array $columnas) {
+    it('no admite un radio fuera de 0,5–25 km o de los pasos de 500 m, ni una zona de radio sin punto', function (array $columns) {
         expect(fn () => DB::table('user_zones')->insert([
             'user_id' => $this->user->id, 'kind' => 'home', 'mode' => 'radius', 'source' => 'map',
-            'location' => DB::raw('ST_MakePoint(2.15, 41.4)::geography'), 'radius_m' => 2500, ...$columnas,
+            'location' => DB::raw('ST_MakePoint(2.15, 41.4)::geography'), 'radius_m' => 2500, ...$columns,
         ]))->toThrow(QueryException::class);
     })->with([
         'radio 30 km' => [['radius_m' => 30000]],
@@ -150,18 +150,18 @@ describe('base de datos', function () {
 
 describe('privacidad', function () {
     it('la zona no aparece en el perfil, ni siquiera para el propio miembro', function () {
-        guardarZona([]);
-        $zona = $this->user->homeZone;
+        saveZone([]);
+        $zone = $this->user->homeZone;
 
         $this->actingAs($this->user)->get('/u/zStrikke')
             ->assertOk()
-            ->assertDontSee((string) $zona->location->getLatitude())
-            ->assertDontSee((string) $zona->location->getLongitude())
+            ->assertDontSee((string) $zone->location->getLatitude())
+            ->assertDontSee((string) $zone->location->getLongitude())
             ->assertDontSee('41.40312');
     })->group('critico');
 
     it('Mi cuenta solo enseña el punto redondeado', function () {
-        guardarZona([]);
+        saveZone([]);
 
         $this->actingAs($this->user)->get('/account')
             ->assertOk()
@@ -182,9 +182,9 @@ describe('buscador de direcciones', function () {
             ->assertOk()
             ->assertExactJson(['results' => [['name' => 'Plaça del Sol, Gràcia, Barcelona', 'label' => 'Plaça del Sol, Gràcia, Barcelona', 'latitude' => 41.4031, 'longitude' => 2.1567]]]);
 
-        Http::assertSent(fn (Request $peticion) => str_starts_with($peticion->header('User-Agent')[0], 'zBooks/')
-            && $peticion['q'] === 'plaça del sol'
-            && $peticion['format'] === 'jsonv2');
+        Http::assertSent(fn (Request $request) => str_starts_with($request->header('User-Agent')[0], 'zBooks/')
+            && $request['q'] === 'plaça del sol'
+            && $request['format'] === 'jsonv2');
     });
 
     it('guarda las respuestas en caché: la misma búsqueda no vuelve a Nominatim', function () {

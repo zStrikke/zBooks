@@ -6,7 +6,7 @@ use App\Geo\ApproximateLocation;
 | Redondeo de la zona a ~250 m (#18, RNF-04)
 */
 
-function metrosEntre(float $lat1, float $lon1, float $lat2, float $lon2): float
+function metersBetween(float $lat1, float $lon1, float $lat2, float $lon2): float
 {
     $r = 6_371_000;
     $dLat = deg2rad($lat2 - $lat1);
@@ -19,7 +19,7 @@ function metrosEntre(float $lat1, float $lon1, float $lat2, float $lon2): float
 it('mueve el punto, pero nunca más de media celda de la rejilla (~177 m)', function (float $lat, float $lon) {
     [$rLat, $rLon] = ApproximateLocation::round($lat, $lon);
 
-    expect(metrosEntre($lat, $lon, $rLat, $rLon))->toBeLessThan(180);
+    expect(metersBetween($lat, $lon, $rLat, $rLon))->toBeLessThan(180);
 })->group('critico')->with([
     'Gràcia' => [41.40312, 2.15667],
     'Madrid' => [40.41678, -3.70379],
@@ -34,9 +34,9 @@ it('dos casas de la misma calle caen en el mismo punto', function () {
 })->group('critico');
 
 it('redondear un punto ya redondeado no lo cambia', function () {
-    $una = ApproximateLocation::round(41.40312, 2.15667);
+    $one = ApproximateLocation::round(41.40312, 2.15667);
 
-    expect(ApproximateLocation::round(...$una))->toBe($una);
+    expect(ApproximateLocation::round(...$one))->toBe($one);
 });
 
 it('la rejilla mide ~250 m también en longitud, no en grados', function () {
@@ -44,5 +44,5 @@ it('la rejilla mide ~250 m también en longitud, no en grados', function () {
     [, $a] = ApproximateLocation::round(41.4, 2.150);
     [, $b] = ApproximateLocation::round(41.4, 2.150 + 0.003);
 
-    expect(metrosEntre(41.4, $a, 41.4, $b))->toBeGreaterThan(225)->toBeLessThan(275);
+    expect(metersBetween(41.4, $a, 41.4, $b))->toBeGreaterThan(225)->toBeLessThan(275);
 });

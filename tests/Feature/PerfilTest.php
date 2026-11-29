@@ -27,12 +27,12 @@ describe('quién lo ve', function () {
     })->group('critico')->with(['/u/zStrikke', '/u/zstrikke']);
 
     it('un 404 igual que el de un username que no existe: no sirve para averiguarlos', function () {
-        $otro = User::factory()->create();
+        $other = User::factory()->create();
 
-        $existe = $this->actingAs($otro)->get('/u/zStrikke');
-        $noExiste = $this->actingAs($otro)->get('/u/nadie');
+        $exists = $this->actingAs($other)->get('/u/zStrikke');
+        $missing = $this->actingAs($other)->get('/u/nadie');
 
-        expect($existe->status())->toBe($noExiste->status())->toBe(404);
+        expect($exists->status())->toBe($missing->status())->toBe(404);
     })->group('critico');
 
     it('pide el email verificado', function () {
@@ -62,10 +62,10 @@ it('responde 404 si el miembro no existe o el username no es válido', function 
     $this->actingAs($this->user)->get($url)->assertNotFound();
 })->with(['/u/nadie', '/u/con-guion', '/u/'.str_repeat('a', 21)]);
 
-it('muestra las iniciales si no hay avatar', function (string $username, string $iniciales) {
+it('muestra las iniciales si no hay avatar', function (string $username, string $initials) {
     $user = User::factory()->create(['username' => $username]);
 
-    expect($user->initials())->toBe($iniciales);
+    expect($user->initials())->toBe($initials);
     $this->actingAs($user)->get('/u/'.$username)->assertSee('aria-label="Avatar de '.$username.'"', false);
 })->with([
     ['lectora', 'LE'],

@@ -16,7 +16,7 @@ use Illuminate\Testing\TestResponse;
 | ni a qué hora exacta. Recorre las páginas que enseñan el diario.
 */
 
-const HORA_EXACTA = '/\b([01]?\d|2[0-3]):[0-5]\d\b/';
+const EXACT_TIME = '/\b([01]?\d|2[0-3]):[0-5]\d\b/';
 
 beforeEach(function () {
     $this->ana = User::factory()->create(['username' => 'ana_libera', 'email' => 'ana@ejemplo.test']);
@@ -37,61 +37,61 @@ beforeEach(function () {
 });
 
 /** Texto visible de la página, sin etiquetas: lo que de verdad lee una persona */
-function textoDe(TestResponse $respuesta): string
+function visibleText(TestResponse $response): string
 {
-    return html_entity_decode(strip_tags((string) preg_replace('~<(script|style)\b.*?</\1>~s', '', $respuesta->getContent())));
+    return html_entity_decode(strip_tags((string) preg_replace('~<(script|style)\b.*?</\1>~s', '', $response->getContent())));
 }
 
-function sinHorasNiAutores(TestResponse $respuesta, User ...$ajenos): void
+function assertNoTimesOrAuthors(TestResponse $response, User ...$others): void
 {
-    $respuesta->assertOk();
-    $texto = textoDe($respuesta);
+    $response->assertOk();
+    $text = visibleText($response);
 
-    expect($texto)->not->toMatch(HORA_EXACTA);
-    foreach ($ajenos as $ajeno) {
-        $respuesta->assertDontSee($ajeno->username)->assertDontSee($ajeno->email);
+    expect($text)->not->toMatch(EXACT_TIME);
+    foreach ($others as $otherBook) {
+        $response->assertDontSee($otherBook->username)->assertDontSee($otherBook->email);
     }
 }
 
 it('la ficha, sin sesión, no dice quién ni a qué hora', function () {
-    sinHorasNiAutores($this->get('/b/'.$this->zbid), $this->ana);
+    assertNoTimesOrAuthors($this->get('/b/'.$this->zbid), $this->ana);
     $this->get('/b/'.$this->zbid)->assertSeeText(['Un usuario', 'Liberado'])->assertSeeText(' · ');
 })->group('critico');
 
 it('la ficha, para otro usuario, tampoco', function () {
-    sinHorasNiAutores($this->actingAs($this->marcos)->get('/b/'.$this->zbid), $this->ana);
+    assertNoTimesOrAuthors($this->actingAs($this->marcos)->get('/b/'.$this->zbid), $this->ana);
 })->group('critico');
 
 it('quien escribió una entrada se ve a sí mismo como «Tú», y a nadie más', function () {
     $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->marcos->id]);
     $this->book->journalEntries()->create(['user_id' => $this->marcos->id, 'type' => JournalEntryType::Registered]);
 
-    $respuesta = $this->actingAs($this->marcos)->get('/b/'.$this->zbid);
+    $response = $this->actingAs($this->marcos)->get('/b/'.$this->zbid);
 
-    sinHorasNiAutores($respuesta, $this->ana);
-    $respuesta->assertSeeText(['Tú', 'Un usuario']);
+    assertNoTimesOrAuthors($response, $this->ana);
+    $response->assertSeeText(['Tú', 'Un usuario']);
 })->group('critico');
 
 it('Mis libros, de quien lo liberó, no dice quién lo tiene ni a qué hora', function () {
     $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->marcos->id]);
 
-    sinHorasNiAutores($this->actingAs($this->ana)->get('/books'), $this->marcos);
+    assertNoTimesOrAuthors($this->actingAs($this->ana)->get('/books'), $this->marcos);
 })->group('critico');
 
 it('las fechas públicas van con franja: «28 nov. 2026 · tarde»', function () {
     app()->setLocale('es');
     $this->travelTo(now()->setTimezone('Europe/Madrid')->setTime(18, 0)->utc());
-    $entrada = $this->book->journalEntries()->create(['user_id' => $this->ana->id, 'type' => JournalEntryType::Registered]);
+    $entry = $this->book->journalEntries()->create(['user_id' => $this->ana->id, 'type' => JournalEntryType::Registered]);
 
-    expect($entrada->moment()->label())->toEndWith('· tarde');
+    expect($entry->moment()->label())->toEndWith('· tarde');
 });
 
 it('solo el autor puede verse en una entrada: ni los demás ni quien no tiene sesión', function () {
-    $entrada = JournalEntry::where('user_id', $this->ana->id)->first();
-    $sinAutor = new JournalEntry(['user_id' => null]);
+    $entry = JournalEntry::where('user_id', $this->ana->id)->first();
+    $withoutAuthor = new JournalEntry(['user_id' => null]);
 
-    expect(Gate::forUser($this->ana)->allows('viewAuthor', $entrada))->toBeTrue()
-        ->and(Gate::forUser($this->marcos)->allows('viewAuthor', $entrada))->toBeFalse()
-        ->and(Gate::forUser(null)->allows('viewAuthor', $entrada))->toBeFalse()
-        ->and(Gate::forUser($this->marcos)->allows('viewAuthor', $sinAutor))->toBeFalse();
+    expect(Gate::forUser($this->ana)->allows('viewAuthor', $entry))->toBeTrue()
+        ->and(Gate::forUser($this->marcos)->allows('viewAuthor', $entry))->toBeFalse()
+        ->and(Gate::forUser(null)->allows('viewAuthor', $entry))->toBeFalse()
+        ->and(Gate::forUser($this->marcos)->allows('viewAuthor', $withoutAuthor))->toBeFalse();
 })->group('critico');

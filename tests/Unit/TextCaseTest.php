@@ -7,8 +7,8 @@ use App\Books\TextCase;
 | autores con cada nombre en mayúscula, y lo que ya viene bien no se toca
 */
 
-it('arregla los títulos que vienen todo en minúsculas o todo en mayúsculas', function (string $entrada, string $salida) {
-    expect(TextCase::title($entrada))->toBe($salida);
+it('arregla los títulos que vienen todo en minúsculas o todo en mayúsculas', function (string $entry, string $output) {
+    expect(TextCase::title($entry))->toBe($output);
 })->with([
     'minúsculas' => ['la sombra del viento', 'La sombra del viento'],
     'mayúsculas' => ['CIEN AÑOS DE SOLEDAD', 'Cien años de soledad'],
@@ -18,8 +18,8 @@ it('arregla los títulos que vienen todo en minúsculas o todo en mayúsculas', 
     'solo números' => ['1984', '1984'],
 ]);
 
-it('arregla los autores, con las partículas en minúscula', function (string $entrada, string $salida) {
-    expect(TextCase::author($entrada))->toBe($salida);
+it('arregla los autores, con las partículas en minúscula', function (string $entry, string $output) {
+    expect(TextCase::author($entry))->toBe($output);
 })->with([
     'minúsculas' => ['gabriel garcía márquez', 'Gabriel García Márquez'],
     'mayúsculas' => ['CARLOS RUIZ ZAFÓN', 'Carlos Ruiz Zafón'],

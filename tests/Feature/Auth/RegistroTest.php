@@ -24,7 +24,7 @@ beforeEach(function () {
  *
  * @param  array<string, mixed>  $overrides
  */
-function registrar(array $overrides = []): TestResponse
+function registerUser(array $overrides = []): TestResponse
 {
     return test()->from('/register')->post('/register', array_merge([
         'username' => 'zStrikke',
@@ -46,7 +46,7 @@ it('muestra el formulario en español', function () {
 });
 
 it('crea la cuenta, inicia la sesión y lleva al aviso de verificación', function () {
-    registrar()->assertRedirect(route('verification.notice'));
+    registerUser()->assertRedirect(route('verification.notice'));
 
     $user = User::sole();
 
@@ -60,7 +60,7 @@ it('crea la cuenta, inicia la sesión y lleva al aviso de verificación', functi
 });
 
 it('envía el email de verificación en cola y en el idioma de la web', function () {
-    registrar();
+    registerUser();
 
     Notification::assertSentTo(User::sole(), VerifyEmail::class, function (VerifyEmail $notification) {
         return $notification->locale === 'es';
@@ -69,7 +69,7 @@ it('envía el email de verificación en cola y en el idioma de la web', function
 });
 
 it('el email lleva un enlace firmado que caduca en 60 minutos', function () {
-    registrar();
+    registerUser();
     $user = User::sole();
 
     $mail = (new VerifyEmail)->toMail($user);
@@ -80,13 +80,13 @@ it('el email lleva un enlace firmado que caduca en 60 minutos', function () {
 })->group('critico');
 
 it('guarda el email en minúsculas', function () {
-    registrar(['email' => 'ZStrikke@Example.COM']);
+    registerUser(['email' => 'ZStrikke@Example.COM']);
 
     expect(User::sole()->email)->toBe('zstrikke@example.com');
 });
 
 it('valida cada campo', function (array $input, string $field) {
-    registrar($input)->assertRedirect('/register')->assertSessionHasErrors($field);
+    registerUser($input)->assertRedirect('/register')->assertSessionHasErrors($field);
 
     expect(User::count())->toBe(0);
     $this->assertGuest();
@@ -103,13 +103,13 @@ it('valida cada campo', function (array $input, string $field) {
 ]);
 
 it('acepta usernames con letras, números y guion bajo', function (string $username) {
-    registrar(['username' => $username])->assertSessionHasNoErrors();
+    registerUser(['username' => $username])->assertSessionHasNoErrors();
 })->with(['abc', 'zStrikke', 'lector_1984', str_repeat('a', 20)]);
 
 it('el username es único sin distinguir mayúsculas', function () {
     User::factory()->create(['username' => 'zStrikke']);
 
-    registrar(['username' => 'ZSTRIKKE', 'email' => 'otro@example.com'])
+    registerUser(['username' => 'ZSTRIKKE', 'email' => 'otro@example.com'])
         ->assertSessionHasErrors(['username' => 'Ese nombre de usuario ya está en uso.']);
 })->group('critico');
 
@@ -123,17 +123,17 @@ it('la base de datos tampoco admite el mismo username con otras mayúsculas', fu
 it('el email es único', function () {
     User::factory()->create(['email' => 'zstrikke@example.com']);
 
-    registrar(['email' => 'ZStrikke@example.com'])->assertSessionHasErrors('email');
+    registerUser(['email' => 'ZStrikke@example.com'])->assertSessionHasErrors('email');
 })->group('critico');
 
 it('no admite nombres reservados', function (string $username) {
-    registrar(['username' => $username])
+    registerUser(['username' => $username])
         ->assertSessionHasErrors(['username' => 'Ese nombre de usuario está reservado. Elige otro.']);
 })->group('critico')->with(['admin', 'ADMIN', 'zBooks', 'api', 'soporte']);
 
 it('muestra los errores en español y conserva lo escrito, salvo la contraseña', function () {
     // assertSessionHasErrors() vacía la sesión: se comprueba al volver al formulario
-    registrar(['username' => 'admin', 'email' => 'lector@example.com', 'privacy_policy' => null]);
+    registerUser(['username' => 'admin', 'email' => 'lector@example.com', 'privacy_policy' => null]);
 
     $this->get('/register')
         ->assertSeeText('Ese nombre de usuario está reservado. Elige otro.')
@@ -152,7 +152,7 @@ it('en producción rechaza contraseñas filtradas', function () {
         strtoupper(substr(sha1('password1234'), 5)).':12345',
     )]);
 
-    registrar(['password' => 'password1234'])->assertSessionHasErrors('password');
+    registerUser(['password' => 'password1234'])->assertSessionHasErrors('password');
 })->group('critico');
 
 it('un usuario con sesión iniciada no ve el registro', function () {

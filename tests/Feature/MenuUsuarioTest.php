@@ -44,7 +44,7 @@ it('el interruptor de la zona: sin zona lleva a elegirla; con zona, enseña si e
         ->assertSeeText('elígela')
         ->assertDontSee('role="switch"', false);
 
-    $zona = UserZone::create([
+    $zone = UserZone::create([
         'user_id' => $this->user->id, 'kind' => 'home', 'mode' => 'radius', 'source' => 'map',
         'location' => Point::makeGeodetic(41.4, 2.15), 'radius_m' => 2500,
     ]);
@@ -53,7 +53,7 @@ it('el interruptor de la zona: sin zona lleva a elegirla; con zona, enseña si e
         ->assertSee('role="switch" aria-checked="true"', false)
         ->assertSeeText('activa');
 
-    $zona->update(['is_active' => false]);
+    $zone->update(['is_active' => false]);
 
     $this->actingAs($this->user)->get('/')
         ->assertSee('role="switch" aria-checked="false"', false)

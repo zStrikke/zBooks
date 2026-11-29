@@ -18,22 +18,22 @@ beforeEach(function () {
     $this->zbid = $this->book->code()->formatted();
 });
 
-function datosCorregidos(array $cambios = []): array
+function correctedData(array $changes = []): array
 {
-    return ['title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón', 'language' => 'es', 'condition' => 'used', 'note' => 'Nota nueva', ...$cambios];
+    return ['title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón', 'language' => 'es', 'condition' => 'used', 'note' => 'Nota nueva', ...$changes];
 }
 
 describe('acceso', function () {
     it('pide sesión', function () {
         $this->get("/b/{$this->zbid}/edit")->assertRedirect('/login');
-        $this->patch("/b/{$this->zbid}", datosCorregidos())->assertRedirect('/login');
+        $this->patch("/b/{$this->zbid}", correctedData())->assertRedirect('/login');
     })->group('critico');
 
     it('solo el poseedor: los demás reciben un 404 y no cambia nada', function () {
-        $otro = User::factory()->create();
+        $other = User::factory()->create();
 
-        $this->actingAs($otro)->get("/b/{$this->zbid}/edit")->assertNotFound();
-        $this->actingAs($otro)->patch("/b/{$this->zbid}", datosCorregidos())->assertNotFound();
+        $this->actingAs($other)->get("/b/{$this->zbid}/edit")->assertNotFound();
+        $this->actingAs($other)->patch("/b/{$this->zbid}", correctedData())->assertNotFound();
 
         expect($this->book->fresh()->work->title)->toBe('La sombra del vento');
     })->group('critico');
@@ -54,7 +54,7 @@ describe('acceso', function () {
 describe('corregir', function () {
     it('guarda los cambios y vuelve a la ficha con un aviso', function () {
         $this->actingAs($this->user)
-            ->patch("/b/{$this->zbid}", datosCorregidos())
+            ->patch("/b/{$this->zbid}", correctedData())
             ->assertRedirect("/b/{$this->zbid}");
 
         $book = $this->book->fresh();
@@ -63,34 +63,34 @@ describe('corregir', function () {
             ->and($book->condition)->toBe(BookCondition::Used)
             ->and($book->note)->toBe('Nota nueva');
 
-        $this->actingAs($this->user)->followingRedirects()->patch("/b/{$this->zbid}", datosCorregidos())
+        $this->actingAs($this->user)->followingRedirects()->patch("/b/{$this->zbid}", correctedData())
             ->assertSeeText('Datos corregidos.')
             ->assertDontSee('book-updated');
     });
 
     it('el ZBID no cambia aunque se intente', function () {
-        $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos(['zbid' => 'ZZZZZZZZ']));
+        $this->actingAs($this->user)->patch("/b/{$this->zbid}", correctedData(['zbid' => 'ZZZZZZZZ']));
 
         expect($this->book->fresh()->zbid)->toBe($this->book->zbid);
     })->group('critico');
 
     it('sin ISBN, corrige su obra, que es solo suya', function () {
-        $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos());
+        $this->actingAs($this->user)->patch("/b/{$this->zbid}", correctedData());
 
         expect(Work::count())->toBe(1)->and($this->book->fresh()->work_id)->toBe($this->book->work_id);
     });
 
     it('con ISBN, el título, el autor y el idioma no se tocan, aunque se envíen; el estado y la nota, sí', function () {
         $this->book->work->update(['isbn' => '9780306406157']);
-        $otro = Book::factory()->create(['work_id' => $this->book->work_id]);
+        $other = Book::factory()->create(['work_id' => $this->book->work_id]);
 
-        $this->actingAs($this->user)->patch("/b/{$this->zbid}", datosCorregidos(['language' => 'en']))->assertSessionHasNoErrors();
+        $this->actingAs($this->user)->patch("/b/{$this->zbid}", correctedData(['language' => 'en']))->assertSessionHasNoErrors();
 
-        $mio = $this->book->fresh();
-        expect($mio->work_id)->toBe($otro->work_id)
-            ->and($mio->work->only(['title', 'author', 'language', 'isbn']))->toBe(['title' => 'La sombra del vento', 'author' => 'Carlos Ruiz', 'language' => 'es', 'isbn' => '9780306406157'])
-            ->and($mio->condition)->toBe(BookCondition::Used)
-            ->and($mio->note)->toBe('Nota nueva')
+        $mine = $this->book->fresh();
+        expect($mine->work_id)->toBe($other->work_id)
+            ->and($mine->work->only(['title', 'author', 'language', 'isbn']))->toBe(['title' => 'La sombra del vento', 'author' => 'Carlos Ruiz', 'language' => 'es', 'isbn' => '9780306406157'])
+            ->and($mine->condition)->toBe(BookCondition::Used)
+            ->and($mine->note)->toBe('Nota nueva')
             ->and(Work::count())->toBe(1);
     })->group('critico');
 
@@ -104,12 +104,12 @@ describe('corregir', function () {
             ->assertSee('name="note"', false);
     });
 
-    it('valida como al registrar', function (array $cambios, string $campo) {
+    it('valida como al registrar', function (array $changes, string $field) {
         $this->actingAs($this->user)
             ->from("/b/{$this->zbid}/edit")
-            ->patch("/b/{$this->zbid}", datosCorregidos($cambios))
+            ->patch("/b/{$this->zbid}", correctedData($changes))
             ->assertRedirect("/b/{$this->zbid}/edit")
-            ->assertSessionHasErrors($campo);
+            ->assertSessionHasErrors($field);
 
         expect($this->book->fresh()->work->title)->toBe('La sombra del vento');
     })->with([

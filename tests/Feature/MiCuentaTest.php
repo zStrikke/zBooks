@@ -84,21 +84,21 @@ describe('avatar', function () {
             ->patch('/account/profile', ['avatar' => UploadedFile::fake()->image('foto.jpg', 800, 600)])
             ->assertSessionHasNoErrors();
 
-        $ruta = $this->user->fresh()->avatar;
-        expect($ruta)->toStartWith('avatars/')->toEndWith('.webp');
-        Storage::disk('public')->assertExists($ruta);
+        $path = $this->user->fresh()->avatar;
+        expect($path)->toStartWith('avatars/')->toEndWith('.webp');
+        Storage::disk('public')->assertExists($path);
 
-        $info = getimagesizefromstring(Storage::disk('public')->get($ruta));
+        $info = getimagesizefromstring(Storage::disk('public')->get($path));
         expect([$info[0], $info[1], $info['mime']])->toBe([256, 256, 'image/webp']);
     });
 
     it('al cambiarlo borra el anterior', function () {
         $this->actingAs($this->user)->patch('/account/profile', ['avatar' => UploadedFile::fake()->image('a.png', 300, 300)]);
-        $anterior = $this->user->fresh()->avatar;
+        $previous = $this->user->fresh()->avatar;
 
         $this->actingAs($this->user)->patch('/account/profile', ['avatar' => UploadedFile::fake()->image('b.png', 300, 300)]);
 
-        Storage::disk('public')->assertMissing($anterior);
+        Storage::disk('public')->assertMissing($previous);
         Storage::disk('public')->assertExists($this->user->fresh()->avatar);
     });
 
@@ -111,9 +111,9 @@ describe('avatar', function () {
         expect($this->user->fresh()->avatar)->toBe($avatar);
     });
 
-    it('rechaza lo que no es JPG, PNG o WebP y lo que pesa más de 2 MB', function (UploadedFile $fichero) {
+    it('rechaza lo que no es JPG, PNG o WebP y lo que pesa más de 2 MB', function (UploadedFile $file) {
         $this->actingAs($this->user)
-            ->patch('/account/profile', ['avatar' => $fichero])
+            ->patch('/account/profile', ['avatar' => $file])
             ->assertSessionHasErrorsIn('updateProfile', 'avatar');
 
         expect($this->user->fresh()->avatar)->toBeNull();
@@ -125,12 +125,12 @@ describe('avatar', function () {
 
     it('quitar la foto la borra y vuelven las iniciales', function () {
         $this->actingAs($this->user)->patch('/account/profile', ['avatar' => UploadedFile::fake()->image('a.png', 300, 300)]);
-        $ruta = $this->user->fresh()->avatar;
+        $path = $this->user->fresh()->avatar;
 
         $this->actingAs($this->user)->delete('/account/avatar')->assertRedirect('/account');
 
         expect($this->user->fresh()->avatar)->toBeNull();
-        Storage::disk('public')->assertMissing($ruta);
+        Storage::disk('public')->assertMissing($path);
         $this->actingAs($this->user)->get('/u/zStrikke')->assertSee('role="img" aria-label="Avatar de zStrikke"', false);
     });
 });
@@ -150,11 +150,11 @@ describe('contraseña', function () {
         expect(Hash::check('una-contraseña-nueva', $this->user->fresh()->password))->toBeTrue();
     });
 
-    it('no la cambia si la actual no es correcta o la nueva no se repite igual', function (array $datos, string $campo) {
+    it('no la cambia si la actual no es correcta o la nueva no se repite igual', function (array $data, string $field) {
         $this->actingAs($this->user)
             ->from('/account')
-            ->put('/user/password', $datos)
-            ->assertSessionHasErrorsIn('updatePassword', $campo);
+            ->put('/user/password', $data)
+            ->assertSessionHasErrorsIn('updatePassword', $field);
 
         expect(Hash::check('contraseña-vieja', $this->user->fresh()->password))->toBeTrue();
     })->group('critico')->with([

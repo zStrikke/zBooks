@@ -4,10 +4,10 @@ use App\Legal\PrivacyPolicy;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 
-it('exige aceptar la política en el formulario', function (mixed $valor, bool $pasa) {
-    $validator = Validator::make([PrivacyPolicy::FIELD => $valor], PrivacyPolicy::rules());
+it('exige aceptar la política en el formulario', function (mixed $value, bool $passes) {
+    $validator = Validator::make([PrivacyPolicy::FIELD => $value], PrivacyPolicy::rules());
 
-    expect($validator->passes())->toBe($pasa);
+    expect($validator->passes())->toBe($passes);
 })->group('critico')->with([
     'marcada' => [true, true],
     'marcada desde un formulario' => ['on', true],

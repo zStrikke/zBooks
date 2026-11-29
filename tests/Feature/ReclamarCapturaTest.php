@@ -29,21 +29,21 @@ beforeEach(function () {
 });
 
 /** Captura como invitado y devuelve el token que llegó por email */
-function capturaConEmail(array $datos = []): string
+function guestCaptureWithEmail(array $data = []): string
 {
     test()->travel(-10)->seconds();
-    $abierto = GuestCaptureGuard::startedToken();
+    $startedToken = GuestCaptureGuard::startedToken();
     test()->travelBack();
 
     test()->post(route('books.catch.store', test()->zbid), [
         'comment' => '¡En el tren!', 'found' => 'none', 'outcome' => 'keep',
-        'email' => 'ana.invitada@ejemplo.test', 'started' => $abierto, 'website' => '',
-        ...$datos,
+        'email' => 'ana.invitada@ejemplo.test', 'started' => $startedToken, 'website' => '',
+        ...$data,
     ])->assertRedirect()->assertSessionHas('claim_sent', true);
 
     $token = null;
-    Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $aviso, array $canales, AnonymousNotifiable $a) use (&$token) {
-        $token = $aviso->token;
+    Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $notice, array $channels, AnonymousNotifiable $a) use (&$token) {
+        $token = $notice->token;
 
         return $a->routes['mail'] === 'ana.invitada@ejemplo.test';
     });
@@ -51,25 +51,25 @@ function capturaConEmail(array $datos = []): string
     return $token;
 }
 
-function reclamar(User $user, string $token): TestResponse
+function claimCapture(User $user, string $token): TestResponse
 {
     return test()->actingAs($user)->post(route('claims.claim', $token));
 }
 
 describe('el email', function () {
     it('se usa para enviar el enlace y no se guarda en ningún sitio', function () {
-        capturaConEmail();
+        guestCaptureWithEmail();
 
-        $entrada = JournalEntry::where('by_guest', true)->first();
-        $enLaBase = collect(DB::select('select * from journal_entries'))->toJson().collect(DB::select('select email from users'))->toJson();
+        $entry = JournalEntry::where('by_guest', true)->first();
+        $inDatabase = collect(DB::select('select * from journal_entries'))->toJson().collect(DB::select('select email from users'))->toJson();
 
-        expect($enLaBase)->not->toContain('ana.invitada@ejemplo.test')
-            ->and($entrada->claim_token_hash)->toHaveLength(64)
-            ->and($entrada->claim_expires_at->isFuture())->toBeTrue();
+        expect($inDatabase)->not->toContain('ana.invitada@ejemplo.test')
+            ->and($entry->claim_token_hash)->toHaveLength(64)
+            ->and($entry->claim_expires_at->isFuture())->toBeTrue();
     })->group('critico');
 
     it('el token se guarda cifrado (hash), nunca tal cual', function () {
-        $token = capturaConEmail();
+        $token = guestCaptureWithEmail();
 
         expect(JournalEntry::where('claim_token_hash', $token)->exists())->toBeFalse()
             ->and(JournalEntry::where('claim_token_hash', hash('sha256', $token))->exists())->toBeTrue();
@@ -77,10 +77,10 @@ describe('el email', function () {
 
     it('sin email no se envía nada y la captura funciona igual', function () {
         test()->travel(-10)->seconds();
-        $abierto = GuestCaptureGuard::startedToken();
+        $startedToken = GuestCaptureGuard::startedToken();
         test()->travelBack();
 
-        $this->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep', 'started' => $abierto, 'website' => ''])
+        $this->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep', 'started' => $startedToken, 'website' => ''])
             ->assertRedirect()->assertSessionHas('claim_sent', false);
 
         Notification::assertNothingSentTo(new AnonymousNotifiable);
@@ -89,28 +89,28 @@ describe('el email', function () {
 
     it('un email mal escrito se rechaza', function () {
         test()->travel(-10)->seconds();
-        $abierto = GuestCaptureGuard::startedToken();
+        $startedToken = GuestCaptureGuard::startedToken();
         test()->travelBack();
 
-        $this->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep', 'email' => 'no-es-email', 'started' => $abierto, 'website' => ''])
+        $this->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep', 'email' => 'no-es-email', 'started' => $startedToken, 'website' => ''])
             ->assertSessionHasErrors('email');
     });
 
     it('el mensaje dice cómo quedársela y que el email no se ha guardado', function () {
-        capturaConEmail();
+        guestCaptureWithEmail();
 
-        Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $aviso) {
+        Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $notice) {
             app()->setLocale('es');
-            $texto = html_entity_decode(strip_tags((string) $aviso->toMail()->render()));
+            $text = html_entity_decode(strip_tags((string) $notice->toMail()->render()));
 
-            return str_contains($texto, 'Quedarme la captura') && str_contains($texto, 'No hemos guardado tu email');
+            return str_contains($text, 'Quedarme la captura') && str_contains($text, 'No hemos guardado tu email');
         });
     });
 });
 
 describe('el enlace', function () {
     it('sin sesión pide entrar o crear una cuenta, y recuerda volver aquí', function () {
-        $token = capturaConEmail();
+        $token = guestCaptureWithEmail();
 
         $this->get(route('claims.show', $token))
             ->assertOk()
@@ -119,46 +119,46 @@ describe('el enlace', function () {
     });
 
     it('al reclamarla, la entrada pasa al miembro y el libro a su estantería', function () {
-        $token = capturaConEmail();
+        $token = guestCaptureWithEmail();
         $ana = User::factory()->create(['username' => 'ana_ya_socia']);
 
-        reclamar($ana, $token)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'capture-claimed');
+        claimCapture($ana, $token)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'capture-claimed');
 
-        $entrada = JournalEntry::where('type', JournalEntryType::Caught)->first();
-        expect($entrada->user_id)->toBe($ana->id)
-            ->and($entrada->by_guest)->toBeFalse()
-            ->and($entrada->claim_token_hash)->toBeNull()
+        $entry = JournalEntry::where('type', JournalEntryType::Caught)->first();
+        expect($entry->user_id)->toBe($ana->id)
+            ->and($entry->by_guest)->toBeFalse()
+            ->and($entry->claim_token_hash)->toBeNull()
             ->and($this->book->fresh()->status)->toBe(BookStatus::OnShelf)
             ->and($this->book->fresh()->current_holder_id)->toBe($ana->id);
     })->group('critico');
 
     it('sirve una sola vez', function () {
-        $token = capturaConEmail();
-        reclamar(User::factory()->create(), $token);
+        $token = guestCaptureWithEmail();
+        claimCapture(User::factory()->create(), $token);
 
-        reclamar(User::factory()->create(), $token)->assertNotFound();
+        claimCapture(User::factory()->create(), $token)->assertNotFound();
         $this->get(route('claims.show', $token))->assertNotFound();
     })->group('critico');
 
     it('caduca a los 30 días', function () {
-        $token = capturaConEmail();
+        $token = guestCaptureWithEmail();
         $this->travel(31)->days();
 
         $this->get(route('claims.show', $token))->assertOk()->assertSeeText('Este enlace ha caducado');
-        reclamar(User::factory()->create(), $token)->assertNotFound();
+        claimCapture(User::factory()->create(), $token)->assertNotFound();
         expect(JournalEntry::where('type', JournalEntryType::Caught)->value('by_guest'))->toBeTrue();
     })->group('critico');
 
     it('un token falso no lleva a nada', function () {
-        capturaConEmail();
-        $falso = str_repeat('a', 48);
+        guestCaptureWithEmail();
+        $fakeToken = str_repeat('a', 48);
 
-        $this->get(route('claims.show', $falso))->assertNotFound();
-        reclamar(User::factory()->create(), $falso)->assertNotFound();
+        $this->get(route('claims.show', $fakeToken))->assertNotFound();
+        claimCapture(User::factory()->create(), $fakeToken)->assertNotFound();
     })->group('critico');
 
     it('reclamarla pide sesión', function () {
-        $token = capturaConEmail();
+        $token = guestCaptureWithEmail();
 
         $this->post(route('claims.claim', $token))->assertRedirect('/login');
     });
@@ -166,27 +166,27 @@ describe('el enlace', function () {
 
 describe('el registro con el email puesto (#155)', function () {
     it('el enlace lleva el email cifrado, nunca en claro', function () {
-        capturaConEmail();
+        guestCaptureWithEmail();
 
-        Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $aviso) {
-            $url = $aviso->toMail()->actionUrl;
+        Notification::assertSentOnDemand(ClaimYourCatch::class, function (ClaimYourCatch $notice) {
+            $url = $notice->toMail()->actionUrl;
 
             expect($url)->not->toContain('ana.invitada')->not->toContain(urlencode('ana.invitada@ejemplo.test'))
                 ->and($url)->toContain('e=')
-                ->and(ClaimLinks::emailFromLink($aviso->sealedEmail))->toBe('ana.invitada@ejemplo.test');
+                ->and(ClaimLinks::emailFromLink($notice->sealedEmail))->toBe('ana.invitada@ejemplo.test');
 
             return true;
         });
     })->group('critico');
 
     it('«Crear una cuenta» pasa el email cifrado y el registro sale con él puesto, avisando de que no se guarda', function () {
-        $token = capturaConEmail();
-        $sellado = ClaimLinks::sealEmail('ana.invitada@ejemplo.test');
+        $token = guestCaptureWithEmail();
+        $sealed = ClaimLinks::sealEmail('ana.invitada@ejemplo.test');
 
-        $this->get(route('claims.show', ['token' => $token, 'e' => $sellado]))
-            ->assertSee(e(route('register', ['e' => $sellado])), false);
+        $this->get(route('claims.show', ['token' => $token, 'e' => $sealed]))
+            ->assertSee(e(route('register', ['e' => $sealed])), false);
 
-        $this->get(route('register', ['e' => $sellado]))
+        $this->get(route('register', ['e' => $sealed]))
             ->assertSee('value="ana.invitada@ejemplo.test"', false)
             ->assertSeeText('Lo hemos sacado del enlace que te enviamos; no lo guardamos');
 
@@ -201,7 +201,7 @@ describe('el registro con el email puesto (#155)', function () {
 
 describe('solo mientras el libro siga en sus manos (decisión del PO)', function () {
     it('si alguien lo captura después, el enlace ya no sirve y nada cambia', function () {
-        $token = capturaConEmail();
+        $token = guestCaptureWithEmail();
         $marcos = User::factory()->create();
         $this->actingAs($marcos)->post(route('books.catch.store', $this->zbid), ['found' => 'none', 'outcome' => 'keep']);
         $this->app['auth']->forgetGuards();
@@ -209,7 +209,7 @@ describe('solo mientras el libro siga en sus manos (decisión del PO)', function
         $this->get(route('claims.show', $token))->assertOk()->assertSeeText(['El libro ya ha seguido su viaje', 'como «un invitado»'])->assertDontSeeText('Quedarme la captura');
 
         $ana = User::factory()->create();
-        reclamar($ana, $token)->assertRedirect(route('claims.show', $token));
+        claimCapture($ana, $token)->assertRedirect(route('claims.show', $token));
 
         expect(JournalEntry::where('type', JournalEntryType::Caught)->oldest('id')->first()->by_guest)->toBeTrue()
             ->and($this->book->fresh()->current_holder_id)->toBe($marcos->id);
@@ -217,12 +217,12 @@ describe('solo mientras el libro siga en sus manos (decisión del PO)', function
 
     it('si ya lo ha dejado en otro sitio, no se pide ni se usa el email', function () {
         test()->travel(-10)->seconds();
-        $abierto = GuestCaptureGuard::startedToken();
+        $startedToken = GuestCaptureGuard::startedToken();
         test()->travelBack();
 
         $this->post(route('books.catch.store', $this->zbid), [
             'found' => 'none', 'outcome' => 'left', 'left_place' => 'Biblioteca Carles Rahola', 'left_latitude' => '41.98', 'left_longitude' => '2.82',
-            'email' => 'ana.invitada@ejemplo.test', 'started' => $abierto, 'website' => '',
+            'email' => 'ana.invitada@ejemplo.test', 'started' => $startedToken, 'website' => '',
         ])->assertRedirect()->assertSessionHas('claim_sent', false);
 
         Notification::assertSentOnDemandTimes(ClaimYourCatch::class, 0);

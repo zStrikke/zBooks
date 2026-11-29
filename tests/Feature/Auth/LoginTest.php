@@ -57,7 +57,7 @@ it('rechaza credenciales incorrectas con un mensaje en español', function (stri
 ]);
 
 it('bloquea tras 5 intentos fallidos en un minuto', function () {
-    foreach (range(1, 5) as $intento) {
+    foreach (range(1, 5) as $attempt) {
         $this->post('/login', ['login' => 'zStrikke', 'password' => 'mal']);
     }
 

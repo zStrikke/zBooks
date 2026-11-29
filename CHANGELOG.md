@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Tokens de Tailwind y clases propias en inglés (`ink`, `stamp`, `paper`, `route`, `cloth`, `gilt`, `catalog`…; `field`, `label-edge`): mismo CSS compilado, solo cambian los nombres (#163).
 - Vistas, componentes y JS en inglés: partials y componentes renombrados (`<x-mini-avatar>`, `<x-zone-toggle>`…), estado de Alpine, funciones de los mapas (`zone.js`, `maps.js`) y variables locales de las vistas (#163).
 - PHP en inglés: variables de Actions, controladores, notificaciones y clases de apoyo; ruta `zbid.search` con `?code=`; anclas de Mi cuenta (`#profile`, `#zone`, `#notices`…) y el panel del proyecto (#163).
+- Tests en inglés: variables, funciones auxiliares y constantes; las descripciones `it('...')` siguen en español (#163).
 - ADR-0018 revisado: una captura sin decir dónde es una parada sin sitio, que no suma km (#175).
 - Versión `0.5.0-dev` y refinamiento de la v0.5.0: el viaje del libro y «Libros cerca» (#169).
 
