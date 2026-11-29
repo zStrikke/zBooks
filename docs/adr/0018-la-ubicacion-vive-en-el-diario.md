@@ -39,3 +39,12 @@ Unas restricciones `CHECK` aseguran que el sitio va entero (punto, tipo y nombre
 ## Referencias
 
 - #129 · #130 · diagramas 03 y 06 · [Refinamiento de la v0.4.0](../notas/2026-11-28-refinamiento-v0.4.0.md)
+
+## Revisión 2026-11-29
+
+**Refinamiento de la v0.5.0 (#169, #175).** Al diseñar el viaje, el PO decidió que una captura sin decir dónde **también es una parada**: sale en la lista y el mapa la dibuja como una curva que se difumina, con una interrogación, entre las paradas vecinas. Ya no «se salta».
+
+- Sigue sin tener coordenadas: no suma kilómetros. Los km se calculan entre las paradas con sitio, saltándola (`ST_Length` sobre las paradas con `location`).
+- Las paradas de solo la ciudad (`location_kind = city`) entran en la línea con el punto de la ciudad y sus km se muestran como aproximados (≈).
+- El viaje es público, como el diario (CU-04), y va en una pestaña «Viaje» de la ficha. Con el libro en una estantería llega hasta la última parada conocida, sin dibujar el tramo hacia quien lo tiene.
+- El modelo de datos no cambia.

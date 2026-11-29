@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El viaje de un libro, estados (móvil) · diseño v0.5.0</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+.catalog{background:#fffdf7;border:1px solid #ddd5bf;border-radius:6px;box-shadow:0 1px 0 #e9e2cc}
+.ticket{position:relative;display:flex;background:#efe4c6;border-radius:8px;color:#17202b}
+.stub{box-sizing:border-box;width:34px;display:flex;align-items:center;justify-content:center;border-right:2px dashed #b29d63;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(180deg);color:#5c4f2a}
+.notch{position:absolute;left:25px;width:16px;height:16px;border-radius:50%;background:#f4f6f1}
+.zbid{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em}
+.stamp{display:inline-block;border:2px solid #4c3ba0;border-radius:4px;padding:2px 8px;color:#4c3ba0;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;transform:rotate(-3deg);white-space:nowrap}
+.go{border-color:#1e7a6e;color:#1e7a6e}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid #e3dcc6;font-size:15px;line-height:1.45}
+.btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:0 22px;border:0;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;text-decoration:none}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid #4c3ba0;border-radius:8px;background:#fff;color:#4c3ba0;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;text-decoration:none}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.numc{background:#e5e1f3;border:2px dashed #4c3ba0;color:#3a2d80;box-sizing:border-box}
+.numhere{box-shadow:0 0 0 3px #f5c842}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#5c4f2a;background:#efe4c6;border-radius:4px;padding:3px 8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;border:1px solid #b9c1b4;border-radius:999px;padding:6px 14px;background:#fff;color:#17202b}
+.sr{position:absolute;left:-9999px}
+th{text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;color:#4a5563;padding:10px 14px;border-bottom:2px solid #c2554b}
+td{padding:12px 14px;border-bottom:1px solid #e3dcc6;font-size:15px;vertical-align:top}
+dt{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;color:#4a5563}
+dd{margin:2px 0 0;font-size:17px}
+h2.sec{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800}
+</style>
+</head>
+<body>
+<div style="width:390px;min-height:1680px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif">
+<header style="border-bottom:1px solid #d3d9cf"><div style="padding:12px 16px;display:flex;align-items:center;gap:12px"><a href="#" style="display:flex;align-items:center;gap:6px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:#17202b;text-decoration:none"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a><button type="button" aria-label="Abrir el menú" style="margin-left:auto;width:44px;height:44px;border:0;background:none;color:#17202b"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div></header>
+<main style="padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">Su viaje: otros estados</p>
+<span class="tag">Estado · una sola parada</span>
+<section aria-labelledby="una-m" class="catalog" style="overflow:hidden"><div style="padding:14px 16px 10px;border-bottom:2px solid #c2554b"><h2 id="una-m" class="sec">Su viaje*</h2></div><svg width="100%" height="260" viewBox="0 0 356 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa: el libro está en el Parc de la Ciutadella, Barcelona, su única parada" style="display:block;background:#ece8dc"><rect width="356" height="260" fill="#ece8dc"></rect><path d="M18 26 L107 16 L121 73 L36 86 Z" fill="#cfe3c4"></path><path d="M356 130 C306 161 278 208 221 260 L356 260 Z" fill="#c9dde6"></path><path d="M-10 234 L366 203" stroke="#fff" stroke-width="7"></path><path d="M-10 161 L366 130" stroke="#fff" stroke-width="7"></path><path d="M-10 94 L366 62" stroke="#fff" stroke-width="7"></path><path d="M57 -10 L78 270" stroke="#fff" stroke-width="6"></path><path d="M153 -10 L174 270" stroke="#fff" stroke-width="6"></path><path d="M249 -10 L271 270" stroke="#fff" stroke-width="6"></path><g transform="translate(158,108) scale(1.4)"><path d="M14 0C6.3 0 0 6.1 0 13.7 0 24 14 38 14 38s14-14 14-24.3C28 6.1 21.7 0 14 0z" fill="#4c3ba0"></path><circle cx="14" cy="13.5" r="5.5" fill="#f5c842"></circle></g></svg>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<dl style="margin:0;display:flex;gap:28px;flex-wrap:wrap"><div><dt>Recorrido</dt><dd style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px">—</dd></div><div><dt>Paradas</dt><dd style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px">1</dd></div></dl>
+<p style="margin:0;font-size:16px;line-height:1.55">Su viaje acaba de empezar. Cuando alguien lo encuentre y lo deje en otro sitio, aquí verás la línea y los kilómetros.</p>
+<p style="margin:0;padding-top:10px;border-top:1px solid #e3dcc6;font-size:13px;line-height:1.5;color:#4a5563">* Es la última ubicación registrada: alguien puede haberlo movido sin contarlo.</p>
+</div></section>
+<div style="height:14px"></div>
+<span class="tag">Estado · lo tiene un lector (en una estantería)</span>
+<section aria-labelledby="est-m" class="catalog" style="overflow:hidden"><div style="padding:14px 16px 10px;border-bottom:2px solid #c2554b"><h2 id="est-m" class="sec">Su viaje*</h2></div><svg width="100%" height="300" viewBox="0 0 356 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa del viaje: de Barcelona a Girona, dos paradas" style="display:block;background:#ece8dc"><rect width="356" height="300" fill="#ece8dc"></rect><path d="M18 30 L107 18 L121 84 L36 99 Z" fill="#cfe3c4"></path><path d="M356 150 C306 186 278 240 221 300 L356 300 Z" fill="#c9dde6"></path><path d="M-10 270 L366 234" stroke="#fff" stroke-width="7"></path><path d="M-10 186 L366 150" stroke="#fff" stroke-width="7"></path><path d="M-10 108 L366 72" stroke="#fff" stroke-width="7"></path><path d="M57 -10 L78 310" stroke="#fff" stroke-width="6"></path><path d="M153 -10 L174 310" stroke="#fff" stroke-width="6"></path><path d="M249 -10 L271 310" stroke="#fff" stroke-width="6"></path><path d="M78 252 L178 138" fill="none" stroke="#1e7a6e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="78" cy="252" r="13" fill="#4c3ba0" stroke="#4c3ba0" stroke-width="2"></circle><text x="78" y="257" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="#fff">1</text><circle cx="178" cy="138" r="27" fill="rgba(76,59,160,0.13)" stroke="#4c3ba0" stroke-width="2" stroke-dasharray="5 4"></circle><circle cx="178" cy="138" r="13" fill="#e5e1f3" stroke="#4c3ba0" stroke-width="2"></circle><text x="178" y="143" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="#3a2d80">2</text></svg>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<dl style="margin:0;display:flex;gap:28px;flex-wrap:wrap"><div><dt>Recorrido</dt><dd style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px">≈ 82 km</dd></div><div><dt>Paradas</dt><dd style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px">2</dd></div></dl>
+<p style="margin:0;display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.55"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17202b" stroke-width="2" aria-hidden="true" style="flex:0 0 20px;margin-top:3px"><path d="M4 5h5v14H4zM11 5h5v14h-5zM18 7l3 1-3 11-3-1z"></path></svg><span><strong style="font-family:'Bricolage Grotesque',sans-serif">Ahora está en manos de un lector.</strong> El viaje llega hasta la última parada conocida; no enseñamos dónde está ahora ni quién lo tiene.</span></p>
+<p style="margin:0;padding-top:10px;border-top:1px solid #e3dcc6;font-size:13px;line-height:1.5;color:#4a5563">Los kilómetros son en línea recta entre sitios; con una parada de solo la ciudad, aproximados (≈).</p>
+</div></section>
+<div style="height:14px"></div>
+<span class="tag">Estado · aún sin viaje (solo registrado)</span>
+<section aria-labelledby="vac-m" class="catalog" style="overflow:hidden"><div style="padding:14px 16px 10px;border-bottom:2px solid #c2554b"><h2 id="vac-m" class="sec">Su viaje</h2></div>
+<div style="padding:22px 16px;display:flex;gap:16px;align-items:flex-start">
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#b29d63" stroke-width="2.5" stroke-dasharray="5 4" aria-hidden="true" style="flex:0 0 56px"><rect x="4" y="8" width="48" height="40" rx="5"></rect><path d="M14 38 L26 24 L34 32 L42 20" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800">Todavía no ha salido de casa</span><p style="margin:0;font-size:16px;line-height:1.55">Cuando alguien lo libere en un sitio, aquí aparecerá su viaje.</p></div>
+</div></section>
+</main>
+</div>
+</body>
+</html>
