@@ -63,6 +63,7 @@ class TraceJourney
 
         return new JourneyStop(
             number: $number,
+            entryId: $entry->id,
             type: $entry->type,
             placeName: $kind === null ? null : $entry->place_name,
             kind: $kind,

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Books\CaptureBook;
 use App\Actions\Books\RegisterBook;
 use App\Actions\Books\ReleaseBook;
+use App\Actions\Books\TraceJourney;
 use App\Actions\Books\UpdateBook;
 use App\Books\ClaimLinks;
 use App\Books\GuestCaptureGuard;
@@ -64,20 +65,15 @@ class BookController extends Controller
      * /b/{zbid} acepta el código como lo escriba una persona y redirige a su forma
      * con guion (ADR-0015).
      */
-    public function show(Request $request, string $zbid): View|RedirectResponse
+    public function show(Request $request, string $zbid, TraceJourney $tracer): View|RedirectResponse
     {
-        $book = $this->find($zbid);
+        return $this->page($request, $zbid, 'books.show', $tracer);
+    }
 
-        if ($zbid !== $book->code()->formatted()) {
-            return redirect()->route('books.show', $book->code()->formatted(), 301);
-        }
-
-        return view('books.show', [
-            'book' => $book,
-            'entries' => $book->journalEntries()->oldest('id')->get(),
-            'whereabouts' => $book->whereabouts(),
-            'isHolder' => $request->user()?->can('manage', $book) ?? false,
-        ]);
+    /** Pestaña «Viaje» de la ficha (#171): pública, como el diario (CU-04) */
+    public function journey(Request $request, string $zbid, TraceJourney $tracer): View|RedirectResponse
+    {
+        return $this->page($request, $zbid, 'books.journey', $tracer);
     }
 
     /**
@@ -200,6 +196,25 @@ class BookController extends Controller
         abort_unless($this->user($request)->can('manage', $book), 404);
 
         return view('books.label', ['book' => $book]);
+    }
+
+    /** La ficha y su pestaña «Viaje» comparten página; $route dice cuál se enseña */
+    private function page(Request $request, string $zbid, string $route, TraceJourney $tracer): View|RedirectResponse
+    {
+        $book = $this->find($zbid);
+
+        if ($zbid !== $book->code()->formatted()) {
+            return redirect()->route($route, $book->code()->formatted(), 301);
+        }
+
+        return view('books.show', [
+            'book' => $book,
+            'tab' => $route === 'books.journey' ? 'journey' : 'details',
+            'entries' => $book->journalEntries()->oldest('id')->get(),
+            'whereabouts' => $book->whereabouts(),
+            'journey' => $tracer->trace($book),
+            'isHolder' => $request->user()?->can('manage', $book) ?? false,
+        ]);
     }
 
     /** El ejemplar de un ZBID escrito como sea, o 404 */

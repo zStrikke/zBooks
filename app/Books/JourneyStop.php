@@ -16,6 +16,8 @@ readonly class JourneyStop
     public function __construct(
         /** Su posición en el viaje, contando también las paradas sin sitio */
         public int $number,
+        /** La entrada del diario, para la columna «Quién» del diario (authorFor, ADR-0010) */
+        public int $entryId,
         public JournalEntryType $type,
         public ?string $placeName,
         public ?LocationKind $kind,

@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- Pestaña «Viaje» en la ficha (`/b/{zbid}/journey`, pública): mapa con paradas numeradas, línea recta, círculo para las de solo ciudad y «?» con curva punteada para las sin sitio; km totales, número de paradas y las paradas en orden. La ficha enlaza al viaje desde «Dónde está*» y cuenta las capturas (#171).
 - Recorrido y kilómetros de un libro (`TraceJourney`): paradas en orden desde el diario, línea entre las paradas con sitio y km en línea recta con PostGIS (`ST_MakeLine`, `ST_Length`); las de solo ciudad, aproximadas, y las capturas sin sitio, sin sumar (#170).
 - Tests de navegador con Pest Browser y Playwright (grupo `navegador`, job propio en la CI): liberar, capturar con «Ciudad o pueblo» y la ficha comprueban que el mapa arranca y pinta su chincheta o su círculo (#167).
 - Maquetas de la v0.5.0 (móvil y escritorio): ficha con pestañas, pestaña «Viaje» con sus estados y «Libros cerca» con la lista «sin especificar por tu zona» (#175).
