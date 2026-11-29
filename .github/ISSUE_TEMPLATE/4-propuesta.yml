@@ -1,0 +1,34 @@
+name: 💡 Propuesta
+description: Una mejora o un refactor que se te ha ocurrido, tuyo o de alguien de fuera. Corto; se revisa antes de hacerlo.
+labels: ["tipo: mejora"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por proponer. Antes de programar nada, espera el visto bueno en esta issue: así nadie trabaja en algo que luego no entra. Detalles en [CONTRIBUTING.md](https://github.com/zStrikke/zBooks/blob/master/CONTRIBUTING.md#8-propuestas-y-aportaciones-de-fuera).
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué cambiarías y por qué
+      description: Una o dos frases bastan. Si arregla un problema, cuál.
+    validations: { required: true }
+  - type: input
+    id: donde
+    attributes:
+      label: Dónde
+      description: Ficheros, clases o pantalla, más o menos.
+      placeholder: app/Actions/Books/CaptureBook.php, la ficha del libro…
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: ¿Cambia lo que ve o hace el usuario?
+      options:
+        - No, es solo un refactor (mismo comportamiento)
+        - Sí, cambia el comportamiento
+        - No lo sé
+    validations: { required: true }
+  - type: textarea
+    id: comprobar
+    attributes:
+      label: Cómo se comprueba
+      description: Qué tests, qué pantalla o qué comando demuestran que funciona y que no se rompe nada.
