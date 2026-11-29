@@ -155,6 +155,7 @@ export function ciudadBuscador(config) {
     let L = null;
     let mapa = null;
     let circulo = null;
+    let raiz = null;
 
     return {
         consulta: config.nombre ?? '',
@@ -166,6 +167,9 @@ export function ciudadBuscador(config) {
         aviso: '',
 
         init() {
+            // $refs no sirve aquí: elegir() se llama desde un botón dentro de x-for y
+            // ahí $refs no encuentra el mapa. Se guarda la raíz del componente.
+            raiz = this.$el;
             this.$watch('consulta', (valor) => {
                 // Escribir de nuevo deshace la elección: hay que elegir de la lista
                 if (valor !== this.nombre) {
@@ -180,10 +184,11 @@ export function ciudadBuscador(config) {
 
         // Mapa pequeño con la ciudad elegida (#153): el mismo círculo que en la ficha
         async pintar() {
-            if (this.lat === null || !this.$refs.mapa) return;
+            const elemento = raiz?.querySelector('[x-ref="mapa"]');
+            if (this.lat === null || !elemento) return;
             const punto = [this.lat, this.lon];
             if (!mapa) {
-                ({ L, mapa } = await crearMapa(this.$refs.mapa, { ...config, centro: punto, zoom: 11 }, { dragging: !esTactil() }));
+                ({ L, mapa } = await crearMapa(elemento, { ...config, centro: punto, zoom: 11 }, { dragging: !esTactil() }));
             }
             circulo ??= L.circle(punto, { radius: config.radioCiudad, color: '#4c3ba0', weight: 2.5, dashArray: '8 6', fillOpacity: 0.12 }).addTo(mapa);
             circulo.setLatLng(punto);
