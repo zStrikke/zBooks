@@ -4,15 +4,15 @@
     Móvil: con sesión, el avatar a la izquierda abre un panel lateral con el menú de usuario,
     la navegación y el buscador; sin sesión, la hamburguesa abre el mismo panel.
 --}}
-<header x-data="{ abierto: false }" x-effect="document.body.classList.toggle('overflow-hidden', abierto)"
-        @keydown.escape.window="abierto = false" class="border-b border-line bg-paper">
+<header x-data="{ open: false }" x-effect="document.body.classList.toggle('overflow-hidden', open)"
+        @keydown.escape.window="open = false" class="border-b border-line bg-paper">
     <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 lg:gap-6 lg:py-4">
         @auth
             {{-- Móvil: el avatar abre el panel lateral --}}
-            <button type="button" @click="abierto = true" :aria-expanded="abierto" aria-controls="panel-movil"
+            <button type="button" @click="open = true" :aria-expanded="open" aria-controls="mobile-panel"
                     class="flex shrink-0 rounded-full focus:outline-2 focus:outline-offset-2 focus:outline-stamp lg:hidden">
                 <span class="sr-only">{{ __('Open the menu of :username', ['username' => auth()->user()->username]) }}</span>
-                <x-avatar-mini :user="auth()->user()" />
+                <x-mini-avatar :user="auth()->user()" />
             </button>
         @endauth
 
@@ -40,9 +40,9 @@
 
         @auth
             <div class="ml-auto flex items-center gap-1 md:ml-0">
-                @include('partials.notificaciones')
+                @include('partials.notifications')
                 <div class="hidden lg:block">
-                    @include('partials.menu-usuario')
+                    @include('partials.user-menu')
                 </div>
             </div>
         @else
@@ -50,7 +50,7 @@
                 <a href="{{ route('login') }}" class="hover:text-stamp">{{ __('Sign in') }}</a>
                 <a href="{{ route('register') }}" class="rounded-md bg-stamp px-4 py-2 text-white hover:bg-stamp-dark">{{ __('Create account') }}</a>
             </div>
-            <button type="button" @click="abierto = true" :aria-expanded="abierto" aria-controls="panel-movil"
+            <button type="button" @click="open = true" :aria-expanded="open" aria-controls="mobile-panel"
                     class="ml-auto rounded-md p-2 md:ml-0 lg:hidden">
                 <span class="sr-only">{{ __('Open the menu') }}</span>
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -59,30 +59,30 @@
     </div>
 
     {{-- Panel lateral de móvil (#95): se cierra con Escape, la ✕ o tocando fuera --}}
-    <div x-show="abierto" x-cloak class="fixed inset-0 z-[1200] lg:hidden">
-        <div x-show="abierto" x-transition.opacity @click="abierto = false" class="absolute inset-0 bg-ink/40" aria-hidden="true"></div>
+    <div x-show="open" x-cloak class="fixed inset-0 z-[1200] lg:hidden">
+        <div x-show="open" x-transition.opacity @click="open = false" class="absolute inset-0 bg-ink/40" aria-hidden="true"></div>
 
-        <div id="panel-movil" x-show="abierto" role="dialog" aria-modal="true" aria-label="{{ __('Menu') }}"
+        <div id="mobile-panel" x-show="open" role="dialog" aria-modal="true" aria-label="{{ __('Menu') }}"
              x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
              x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
-             x-trap.noscroll="abierto"
+             x-trap.noscroll="open"
              class="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col overflow-y-auto bg-white font-display text-[0.95rem] shadow-xl">
 
-            <button type="button" @click="abierto = false" class="absolute right-2 top-2 rounded-md p-2 text-ink-soft hover:text-ink">
+            <button type="button" @click="open = false" class="absolute right-2 top-2 rounded-md p-2 text-ink-soft hover:text-ink">
                 <span class="sr-only">{{ __('Close the menu') }}</span>
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
 
             @auth
                 <div class="flex flex-col items-center gap-1 px-4 pt-6">
-                    <x-avatar-mini :user="auth()->user()" class="size-16 text-xl" />
+                    <x-mini-avatar :user="auth()->user()" class="size-16 text-xl" />
                 </div>
                 <div class="px-2 text-center [&_.justify-between]:text-left">
-                    @include('partials.usuario.resumen')
+                    @include('partials.user.summary')
                 </div>
                 <hr class="mx-5 border-line">
                 <div class="px-2">
-                    @include('partials.usuario.enlaces')
+                    @include('partials.user.links')
                 </div>
                 <hr class="mx-5 border-line">
             @endauth
@@ -103,7 +103,7 @@
 
             <div class="mt-auto border-t border-line px-2 py-2">
                 @auth
-                    @include('partials.usuario.salida')
+                    @include('partials.user.logout')
                 @else
                     <div class="flex flex-col gap-2 p-3">
                         <a href="{{ route('login') }}" class="rounded-md border-2 border-ink px-4 py-2.5 text-center font-semibold">{{ __('Sign in') }}</a>

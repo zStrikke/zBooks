@@ -1,6 +1,6 @@
 {{--
     Ficha de socio (#16): tapa de tela con filete dorado, sello de alta y firma.
-    - size: «auto» se adapta a la pantalla (perfil público); «movil» y «escritorio»
+    - size: «auto» se adapta a la pantalla (perfil público); «mobile» y «desktop»
       fijan uno de los dos tamaños (vista previa de Mi cuenta, #17).
     - live: la bio y el avatar salen de las variables Alpine «bio» y «avatarUrl»
       del formulario que la contiene, para verla cambiar mientras se escribe.
@@ -8,9 +8,9 @@
 @props(['user', 'size' => 'auto', 'live' => false])
 
 @php
-    [$avatar, $nombre] = match ($size) {
-        'movil' => ['h-19 w-19', 'text-[1.75rem]'],
-        'escritorio' => ['h-21 w-21', 'text-[1.875rem]'],
+    [$avatar, $name] = match ($size) {
+        'mobile' => ['h-19 w-19', 'text-[1.75rem]'],
+        'desktop' => ['h-21 w-21', 'text-[1.875rem]'],
         default => ['h-19 w-19 lg:h-21 lg:w-21', 'text-[1.75rem] lg:text-[1.875rem]'],
     };
     // Ids propios: la misma página puede tener varias fichas y el filtro de una oculta no se aplicaría
@@ -43,7 +43,7 @@
             @endif
             <div class="flex min-w-0 flex-col gap-1.5">
                 {{-- En el perfil es el título de la página; en la vista previa, un texto más --}}
-                <{{ $live ? 'p' : 'h1' }} class="break-all font-display {{ $nombre }} font-extrabold leading-tight">{{ $user->username }}</{{ $live ? 'p' : 'h1' }}>
+                <{{ $live ? 'p' : 'h1' }} class="break-all font-display {{ $name }} font-extrabold leading-tight">{{ $user->username }}</{{ $live ? 'p' : 'h1' }}>
                 <p class="font-mono text-[0.8125rem] text-[#d8cfae]">
                     <span class="whitespace-nowrap">{{ __('No. :number', ['number' => $user->memberNumber()]) }}</span> ·
                     <span class="whitespace-nowrap">{{ __('since :date', ['date' => $user->created_at->isoFormat('MMM YYYY')]) }}</span>
@@ -65,12 +65,12 @@
                     <path id="{{ $id }}-aro" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/>
                     {{-- Desgaste: ruido que se come la tinta a parches, más un poco de temblor en los bordes --}}
                     <filter id="{{ $id }}-gastado" x="-10%" y="-10%" width="120%" height="120%">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grano"/>
-                        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="manchas"/>
-                        <feComposite in="grano" in2="manchas" operator="arithmetic" k2="0.6" k3="0.9" k4="-0.35" result="ruido"/>
-                        <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.6" result="mascara"/>
-                        <feComposite in="SourceGraphic" in2="mascara" operator="in" result="tinta"/>
-                        <feDisplacementMap in="tinta" in2="grano" scale="1.6"/>
+                        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grain"/>
+                        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="blotches"/>
+                        <feComposite in="grain" in2="blotches" operator="arithmetic" k2="0.6" k3="0.9" k4="-0.35" result="noise"/>
+                        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.6" result="mask"/>
+                        <feComposite in="SourceGraphic" in2="mask" operator="in" result="ink"/>
+                        <feDisplacementMap in="ink" in2="grain" scale="1.6"/>
                     </filter>
                 </defs>
                 <g filter="url(#{{ $id }}-gastado)">

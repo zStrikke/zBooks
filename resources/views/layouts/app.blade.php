@@ -14,12 +14,12 @@
     @livewireStyles
 </head>
 <body class="flex min-h-screen flex-col">
-    <a href="#contenido"
+    <a href="#content"
        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
         {{ __('Skip to content') }}
     </a>
 
-    @include('partials.cabecera')
+    @include('partials.header')
 
     {{-- Los avisos de Mi cuenta (#17) llegan como códigos y se muestran junto a su formulario --}}
     @if (session('status') && ! in_array(session('status'), ['profile-updated', 'avatar-removed', 'password-updated', 'zone-updated', 'zone-removed', 'zone-activated', 'zone-deactivated', 'book-registered', 'book-updated', 'book-released', 'notices-updated', 'capture-claimed'], true))
@@ -39,11 +39,11 @@
         @endunless
     @endauth
 
-    <main id="contenido" class="flex-1">
+    <main id="content" class="flex-1">
         {{ $slot }}
     </main>
 
-    @include('partials.pie')
+    @include('partials.footer')
 
     @livewireScripts
 </body>

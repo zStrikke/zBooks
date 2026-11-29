@@ -1,33 +1,33 @@
 {{--
     Libro capturado (#130). Diseño: docs/diseno/v0.4.0 (libro capturado).
-    Solo justo después de capturarlo: el matasellos, su viaje hasta ahora y qué hacer.
+    Solo justo después de capturarlo: el matasellos, su viaje hasta now y qué hacer.
     Si ya lo ha dejado en otro sitio, no hay «léelo»: su viaje ya sigue. Un invitado (#131)
-    ve además la invitación a crear una cuenta.
+    ve además la invitación a crear una account-invite.
 --}}
 @php
     use App\Enums\LocationKind;
 
-    $obra = $book->work;
+    $work = $book->work;
     $zbid = $book->code()->formatted();
-    $ciudad = $entry->location_kind === LocationKind::City ? $entry->place_name : null;
-    $matasellos = mb_strtoupper(mb_substr($ciudad ?? '', 0, 14));
+    $city = $entry->location_kind === LocationKind::City ? $entry->place_name : null;
+    $postmark = mb_strtoupper(mb_substr($city ?? '', 0, 14));
 @endphp
 
 <x-layouts::app :title="__('Book caught')">
     <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-7 sm:px-6 lg:py-12">
         <div class="flex items-center gap-5 lg:gap-7">
-            <svg class="size-28 shrink-0 -rotate-[8deg] lg:size-36" viewBox="0 0 120 120" role="img" aria-label="{{ $ciudad ? __('Postmark: caught in :place', ['place' => $ciudad]) : __('Postmark: caught') }}">
+            <svg class="size-28 shrink-0 -rotate-[8deg] lg:size-36" viewBox="0 0 120 120" role="img" aria-label="{{ $city ? __('Postmark: caught in :place', ['place' => $city]) : __('Postmark: caught') }}">
                 <circle cx="60" cy="60" r="54" fill="none" stroke="#4c3ba0" stroke-width="3"/>
                 <circle cx="60" cy="60" r="44" fill="none" stroke="#4c3ba0" stroke-width="1.5"/>
-                <text x="60" y="{{ $matasellos !== '' ? 54 : 64 }}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4c3ba0">{{ mb_strtoupper(__('Caught')) }}</text>
-                @if ($matasellos !== '')
+                <text x="60" y="{{ $postmark !== '' ? 54 : 64 }}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4c3ba0">{{ mb_strtoupper(__('Caught')) }}</text>
+                @if ($postmark !== '')
                     <line x1="22" y1="62" x2="98" y2="62" stroke="#4c3ba0" stroke-width="1.5"/>
-                    <text x="60" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4c3ba0">{{ $matasellos }}</text>
+                    <text x="60" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4c3ba0">{{ $postmark }}</text>
                 @endif
             </svg>
             <div>
                 <h1 class="text-[1.75rem] font-extrabold leading-tight lg:text-[2.625rem]">{{ $kept && ! $guest ? __('It is on your shelf now') : __('Thank you: its journey goes on') }}</h1>
-                <p class="mt-1.5 text-ink-soft lg:text-lg"><em>{{ $obra->title }}</em> · <span class="font-mono font-semibold">{{ $zbid }}</span></p>
+                <p class="mt-1.5 text-ink-soft lg:text-lg"><em>{{ $work->title }}</em> · <span class="font-mono font-semibold">{{ $zbid }}</span></p>
             </div>
         </div>
 
@@ -35,23 +35,23 @@
             <section aria-labelledby="viaje" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:min-w-0 lg:flex-1">
                 <h2 id="viaje" class="border-b-2 border-catalog-rule px-4 pb-2.5 pt-3.5 text-lg font-extrabold lg:px-5 lg:text-xl">{{ __('Its journey so far') }}</h2>
                 <ol>
-                    @foreach ($entries as $entrada)
-                        <li @class(['flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5', 'bg-[#f6f4fd]' => $entrada->id >= $entry->id])>
-                            <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $entrada->moment()->label() }}</span>
+                    @foreach ($entries as $journalEntry)
+                        <li @class(['flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5', 'bg-[#f6f4fd]' => $journalEntry->id >= $entry->id])>
+                            <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
                             <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">
-                                {{ $entrada->type->label() }}@if ($entrada->place_name) <span class="text-ink-soft">· {{ $entrada->place_name }}</span>@endif
-                                @if ($entrada->id === $entry->id && $entrada->body)
-                                    <em class="block text-ink-soft">«{{ $entrada->body }}»</em>
+                                {{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
+                                @if ($journalEntry->id === $entry->id && $journalEntry->body)
+                                    <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
                                 @endif
                             </span>
-                            <span class="ml-auto text-ink-soft sm:ml-0">{{ $entrada->authorFor(auth()->user()) }}</span>
+                            <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
                         </li>
                     @endforeach
                 </ol>
             </section>
 
-            <section aria-labelledby="ahora" class="flex flex-col gap-4 lg:w-[22rem] lg:shrink-0">
-                <h2 id="ahora" class="text-xl font-extrabold lg:text-[1.375rem]">{{ __('And now') }}</h2>
+            <section aria-labelledby="now" class="flex flex-col gap-4 lg:w-[22rem] lg:shrink-0">
+                <h2 id="now" class="text-xl font-extrabold lg:text-[1.375rem]">{{ __('And now') }}</h2>
                 @if ($kept && $guest)
                     <p class="lg:text-lg">{{ __('Read it calmly. When you finish it, leave it in a public place and come back to tell it here, with its code.') }}</p>
                 @elseif ($kept)
@@ -70,8 +70,8 @@
                     </p>
                 @endif
                 @if ($guest)
-                    <section aria-labelledby="cuenta" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cardstock-border bg-[#fbf6e8] p-5">
-                        <h3 id="cuenta" class="text-xl font-extrabold">{{ __('Fancy releasing yours?') }}</h3>
+                    <section aria-labelledby="account-invite" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cardstock-border bg-[#fbf6e8] p-5">
+                        <h3 id="account-invite" class="text-xl font-extrabold">{{ __('Fancy releasing yours?') }}</h3>
                         <p>{{ __('With an account, your catches are yours and you can register your books and follow their journey.') }}</p>
                         <a href="{{ route('register') }}" class="inline-flex min-h-[3.25rem] items-center justify-center rounded-lg bg-stamp px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Create an account') }}</a>
                     </section>

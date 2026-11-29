@@ -6,21 +6,21 @@
 @php
     use App\Actions\Books\ReleaseBook;
 
-    $obra = $book->work;
+    $work = $book->work;
     $zbid = $book->code()->formatted();
-    $campo = 'h-12 w-full rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] focus:border-stamp focus:outline-none';
+    $inputClass = 'h-12 w-full rounded-lg border-2 border-line-strong bg-white px-3.5 font-display text-[1.0625rem] focus:border-stamp focus:outline-none';
 @endphp
 
 <x-layouts::app :title="__('Release the book')">
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
-        <a href="{{ route('books.show', $zbid) }}" class="font-display text-[0.95rem] font-semibold text-stamp underline">← {{ $obra->title }}</a>
+        <a href="{{ route('books.show', $zbid) }}" class="font-display text-[0.95rem] font-semibold text-stamp underline">← {{ $work->title }}</a>
 
         <div class="mt-3.5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
                 <h1 class="text-[1.875rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{{ __('Release the book') }}</h1>
                 <p class="mt-1.5 text-ink-soft lg:text-lg">{{ __('Mark where you leave it so the next reader can find it.') }}</p>
             </div>
-            <x-zbid-ticket :zbid="$zbid" :label="$obra->title" :stub="__('copy')" size="mediano" class="lg:min-w-72" />
+            <x-zbid-ticket :zbid="$zbid" :label="$work->title" :stub="__('copy')" size="medium" class="lg:min-w-72" />
         </div>
 
         <form method="POST" action="{{ route('books.release.store', $zbid) }}" class="mt-7 flex flex-col gap-8 lg:flex-row lg:items-start" novalidate>
@@ -29,7 +29,7 @@
             {{-- Mapa: en móvil, arriba --}}
             <div class="flex min-w-0 flex-1 flex-col gap-3">
                 <span class="font-display text-[0.95rem] font-bold">{{ __('Where do you leave it?') }}</span>
-                @include('books.partials.mapa-punto', ['id' => 'liberar', 'etiquetaMapa' => __('Map: tap where you leave the book'), 'alto' => 'h-60 lg:h-[28rem]'])
+                @include('books.partials.point-map', ['id' => 'release', 'mapLabel' => __('Map: tap where you leave the book'), 'height' => 'h-60 lg:h-[28rem]'])
             </div>
 
             <div class="rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:w-[25rem] lg:shrink-0">
@@ -37,22 +37,22 @@
                     <span class="font-display text-[1.0625rem] font-bold">{{ __('Release card') }}</span>
                 </div>
                 <div class="flex flex-col gap-5 px-5 py-5 lg:px-6">
-                    @include('books.partials.aviso-sitio-publico')
+                    @include('books.partials.public-place-notice')
 
                     <div class="flex flex-col gap-1.5">
                         <label for="place_name" class="font-display text-[0.95rem] font-bold">{{ __('Name of the place') }}</label>
                         <input id="place_name" name="place_name" value="{{ old('place_name') }}" maxlength="{{ ReleaseBook::PLACE_MAX }}" required
-                               aria-describedby="place-ayuda @error('place_name') place-error @enderror" @error('place_name') aria-invalid="true" @enderror class="{{ $campo }}">
-                        <p id="place-ayuda" class="text-sm text-ink-soft">{{ __('How someone walking by would call it.') }}</p>
+                               aria-describedby="place-help @error('place_name') place-error @enderror" @error('place_name') aria-invalid="true" @enderror class="{{ $inputClass }}">
+                        <p id="place-help" class="text-sm text-ink-soft">{{ __('How someone walking by would call it.') }}</p>
                         @error('place_name') <p id="place-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="flex flex-col gap-1.5" x-data="{ n: {{ mb_strlen((string) old('hint', '')) }} }">
                         <label for="hint" class="font-display text-[0.95rem] font-bold">{{ __('Hint to find it') }} <span class="font-normal text-ink-soft">({{ __('optional') }})</span></label>
                         <textarea id="hint" name="hint" rows="3" maxlength="{{ ReleaseBook::HINT_MAX }}" @input="n = $el.value.length"
-                                  aria-describedby="hint-cuenta @error('hint') hint-error @enderror" @error('hint') aria-invalid="true" @enderror
-                                  class="{{ $campo }} h-auto py-2.5 leading-normal">{{ old('hint') }}</textarea>
-                        <p id="hint-cuenta" class="text-right text-sm text-ink-soft"><span x-text="n">{{ mb_strlen((string) old('hint', '')) }}</span> / {{ ReleaseBook::HINT_MAX }}</p>
+                                  aria-describedby="hint-count @error('hint') hint-error @enderror" @error('hint') aria-invalid="true" @enderror
+                                  class="{{ $inputClass }} h-auto py-2.5 leading-normal">{{ old('hint') }}</textarea>
+                        <p id="hint-count" class="text-right text-sm text-ink-soft"><span x-text="n">{{ mb_strlen((string) old('hint', '')) }}</span> / {{ ReleaseBook::HINT_MAX }}</p>
                         @error('hint') <p id="hint-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
 

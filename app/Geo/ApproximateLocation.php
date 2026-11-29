@@ -8,7 +8,7 @@ namespace App\Geo;
  *
  * La rejilla va en metros, no en grados: un grado de longitud mide 111 km en
  * el ecuador y unos 84 km en Barcelona. El mismo cálculo está en
- * resources/js/zona.js para enseñar en el mapa el punto que se guardará.
+ * resources/js/zone.js para enseñar en el mapa el punto que se guardará.
  */
 class ApproximateLocation
 {

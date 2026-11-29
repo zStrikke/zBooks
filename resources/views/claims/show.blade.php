@@ -4,8 +4,8 @@
 --}}
 @php
     $zbid = $book->code()->formatted();
-    $sello = '-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp';
-    $boton = 'inline-flex min-h-[3.25rem] items-center justify-center rounded-lg px-6 font-display text-[1.0625rem] font-bold';
+    $stampClasses = '-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp';
+    $buttonClasses = 'inline-flex min-h-[3.25rem] items-center justify-center rounded-lg px-6 font-display text-[1.0625rem] font-bold';
 @endphp
 
 <x-layouts::app :title="__('This catch is yours')">
@@ -28,7 +28,7 @@
                     <span class="font-mono font-semibold">{{ $zbid }}</span>
                 </div>
                 <div class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 border-t border-[#e3dcc6] pt-3">
-                    <span class="{{ $sello }}">{{ $entry->moment()->label() }}</span>
+                    <span class="{{ $stampClasses }}">{{ $entry->moment()->label() }}</span>
                     <span>{{ __('Caught') }} {{ __('by a guest') }}@if ($entry->place_name) <span class="text-ink-soft">· {{ $entry->place_name }}</span>@endif</span>
                     @if ($entry->body)
                         <em class="basis-full text-ink-soft">«{{ $entry->body }}»</em>
@@ -39,12 +39,12 @@
             @auth
                 <form method="POST" action="{{ route('claims.claim', request()->route('token')) }}">
                     @csrf
-                    <button type="submit" class="{{ $boton }} bg-stamp text-white hover:bg-stamp-dark">{{ __('Make the catch mine') }}</button>
+                    <button type="submit" class="{{ $buttonClasses }} bg-stamp text-white hover:bg-stamp-dark">{{ __('Make the catch mine') }}</button>
                 </form>
             @else
                 <div class="flex flex-col gap-2.5 sm:flex-row">
-                    <a href="{{ route('register', array_filter(['e' => request()->query('e')])) }}" class="{{ $boton }} bg-stamp text-white hover:bg-stamp-dark">{{ __('Create an account') }}</a>
-                    <a href="{{ route('login') }}" class="{{ $boton }} border-2 border-ink hover:bg-white">{{ __('I already have an account') }}</a>
+                    <a href="{{ route('register', array_filter(['e' => request()->query('e')])) }}" class="{{ $buttonClasses }} bg-stamp text-white hover:bg-stamp-dark">{{ __('Create an account') }}</a>
+                    <a href="{{ route('login') }}" class="{{ $buttonClasses }} border-2 border-ink hover:bg-white">{{ __('I already have an account') }}</a>
                 </div>
                 <p class="text-[0.95rem] text-ink-soft">{{ __('When you finish you will come back here. This link works once and expires on :date.', ['date' => $entry->claim_expires_at?->locale(app()->getLocale())->translatedFormat('j \d\e F')]) }}</p>
             @endauth

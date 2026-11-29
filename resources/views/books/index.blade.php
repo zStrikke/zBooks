@@ -1,22 +1,22 @@
 {{-- Mis libros (#109): los que tengo y, en «De viaje» (#129), los que registré o liberé y ya no tengo. Diseño: docs/diseno/v0.3.0 y v0.4.0 --}}
 @php
-    $vacia = $books->isEmpty() && $travelling->isEmpty();
+    $isEmpty = $books->isEmpty() && $travelling->isEmpty();
 @endphp
 <x-layouts::app :title="__('My books')">
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <h1 class="text-[1.875rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{{ __('My books') }}</h1>
-                @unless ($vacia)
+                @unless ($isEmpty)
                     <p class="mt-1 text-ink-soft lg:text-lg">{{ trans_choice(':count copy on your shelf|:count copies on your shelf', $books->count()) }}@if ($travelling->isNotEmpty()) · {{ trans_choice(':count travelling|:count travelling', $travelling->count()) }}@endif</p>
                 @endunless
             </div>
-            @unless ($vacia)
+            @unless ($isEmpty)
                 <a href="{{ route('books.create') }}" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-stamp px-6 font-display font-bold text-white hover:bg-stamp-dark">{{ __('Register a book') }}</a>
             @endunless
         </div>
 
-        @if ($vacia)
+        @if ($isEmpty)
             <div class="mx-auto mt-12 flex max-w-[34rem] flex-col items-center gap-5 text-center">
                 <svg class="h-auto w-56 lg:w-72" viewBox="0 0 220 170" aria-hidden="true">
                     <rect x="70" y="18" width="80" height="62" rx="4" fill="#fffdf7" stroke="#b29d63" stroke-width="2"/>
@@ -37,7 +37,7 @@
                 <h2 class="mt-7 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('On your shelf') }} <span class="font-mono text-sm font-medium text-ink-soft">{{ $books->count() }}</span></h2>
                 <ul class="mt-3 flex flex-col gap-2.5 lg:gap-3">
                     @foreach ($books as $book)
-                        @include('books.partials.fila', ['book' => $book])
+                        @include('books.partials.row', ['book' => $book])
                     @endforeach
                 </ul>
             @endif
@@ -45,7 +45,7 @@
                 <h2 class="mt-8 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('Travelling') }} <span class="font-mono text-sm font-medium text-ink-soft">{{ $travelling->count() }}</span></h2>
                 <ul class="mt-3 flex flex-col gap-2.5 lg:gap-3">
                     @foreach ($travelling as $book)
-                        @include('books.partials.fila', ['book' => $book, 'deViaje' => true])
+                        @include('books.partials.row', ['book' => $book, 'inTransit' => true])
                     @endforeach
                 </ul>
             @endif

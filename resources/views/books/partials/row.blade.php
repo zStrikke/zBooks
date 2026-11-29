@@ -3,10 +3,10 @@
     con asterisco: es la última ubicación registrada. Nunca quién lo tiene.
 --}}
 @php
-    $deViaje ??= false;
-    $ultima = $deViaje ? $book->latestEntry : null;
-    $novedad = $ultima?->place_name
-        ? __(':what in :place', ['what' => $ultima->type->label(), 'place' => $ultima->place_name]).'*'
+    $inTransit ??= false;
+    $latest = $inTransit ? $book->latestEntry : null;
+    $isNew = $latest?->place_name
+        ? __(':what in :place', ['what' => $latest->type->label(), 'place' => $latest->place_name]).'*'
         : $book->status->publicLabel();
 @endphp
 <li class="rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
@@ -19,8 +19,8 @@
         <span class="flex min-w-0 flex-1 flex-col gap-1.5 lg:flex-row lg:items-center lg:gap-5">
             <span class="min-w-0 lg:flex-1">
                 <span class="block font-serif text-lg font-semibold leading-tight lg:text-xl">{{ $book->work->title }}</span>
-                @if ($deViaje)
-            <span class="block text-sm lg:text-[0.95rem]">{{ $novedad }}</span>
+                @if ($inTransit)
+            <span class="block text-sm lg:text-[0.95rem]">{{ $isNew }}</span>
         @else
             <span class="block text-sm text-ink-soft lg:text-[0.95rem]">{{ $book->work->author }}@if ($book->work->languageName()) · {{ $book->work->languageName() }}@endif</span>
         @endif
@@ -30,7 +30,7 @@
                     <span class="hidden font-mono text-[0.6875rem] text-cardstock-ink lg:inline">ZBID</span>
                     <span class="font-mono text-sm font-semibold tracking-wider lg:text-base">{{ $book->code()->formatted() }}</span>
                 </span>
-                <span @class(['-rotate-3 whitespace-nowrap rounded border-2 px-1.5 py-px font-mono text-[0.6875rem] font-semibold lg:px-2 lg:py-0.5 lg:text-xs', 'border-route text-route' => $deViaje, 'border-stamp text-stamp' => ! $deViaje])>{{ $deViaje ? __('Travelling') : $book->status->label() }}</span>
+                <span @class(['-rotate-3 whitespace-nowrap rounded border-2 px-1.5 py-px font-mono text-[0.6875rem] font-semibold lg:px-2 lg:py-0.5 lg:text-xs', 'border-route text-route' => $inTransit, 'border-stamp text-stamp' => ! $inTransit])>{{ $inTransit ? __('Travelling') : $book->status->label() }}</span>
             </span>
         </span>
         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
