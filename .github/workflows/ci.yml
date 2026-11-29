@@ -143,3 +143,106 @@ jobs:
 
       - name: Pest
         run: php artisan test --compact
+
+  # ---------------------------------------------------------------------------
+  # Tests de navegador (#167): los mapas en Chromium. Pocos y en su propio job,
+  # para que la suite principal no espere al navegador.
+  # ---------------------------------------------------------------------------
+  browser:
+    name: Navegador (mapas en Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: zbooks
+          POSTGRES_USER: zbooks
+          POSTGRES_PASSWORD: secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U zbooks"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: 127.0.0.1
+      REDIS_HOST: 127.0.0.1
+      PGPASSWORD: secret
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Caché de Composer
+        uses: actions/cache@v6
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Instalar dependencias
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          npm ci
+
+      - name: Caché de Chromium (Playwright)
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Instalar Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Dependencias del sistema de Chromium
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Compilar assets
+        run: npm run build
+
+      - name: Preparar PostgreSQL
+        run: psql -h 127.0.0.1 -U zbooks -d zbooks -v ON_ERROR_STOP=1 -f docker/postgres/init/01-extensiones-y-bd-tests.sql
+
+      - name: Preparar .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Pest (grupo navegador)
+        run: php vendor/bin/pest --group=navegador
+
+      - name: Capturas de los tests que fallen
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas-navegador
+          path: tests/Browser/Screenshots
+          if-no-files-found: ignore

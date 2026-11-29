@@ -8,7 +8,7 @@ const POINT_ZOOM = 17;
 
 async function createMap(element, config, options = {}) {
     const L = (await import('leaflet')).default;
-    const map = L.map(element, { scrollWheelZoom: false, ...opciones }).setView(config.center, config.zoom);
+    const map = L.map(element, { scrollWheelZoom: false, ...options }).setView(config.center, config.zoom);
     L.tileLayer(config.tiles, { maxZoom: 19, attribution: config.attribution }).addTo(map);
 
     return { L, map };

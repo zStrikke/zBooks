@@ -255,6 +255,9 @@ No añadas excepciones ni bajes niveles para que pase: coméntalo en el PR. La �
 **Marcar un test como crítico.**
 Los tests que protegen seguridad, privacidad o datos llevan `->group('critico')` detrás del `it(...)`. El panel los cuenta y los pinta en rojo, y `make test c="--group=critico"` ejecuta solo esos. Si escribes uno de ese tipo, márcalo en el mismo PR.
 
+**Tests de navegador (mapas).**
+Pest no ejecuta JavaScript. Los tests de `tests/Browser` (#167) abren las páginas en Chromium con Pest Browser y Playwright, y comprueban que los mapas de Leaflet arrancan. Van en el grupo `navegador`, que la suite normal excluye: `make test` no los lanza. En la CI tienen su propio job, «Navegador»; si fallan, la captura de la página queda como artefacto del job. Nada sale a internet: las teselas son una imagen en línea y Nominatim se simula con `Http::fake`. Para ejecutarlos fuera de Docker, con PHP y Node en tu equipo: `npx playwright install chromium` y `php vendor/bin/pest --group=navegador`.
+
 **En local pasa y en la CI falla.**
 - Mira el paso que falla en la pestaña *Checks* del PR: los errores salen también anotados en las líneas del código.
 - Causas típicas: un fichero sin añadir al commit (`git status`), una migración o un `.env` que solo existe en tu equipo, o un test que depende del orden o de la hora.

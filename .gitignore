@@ -28,3 +28,6 @@ Thumbs.db
 
 # make descargar-docs
 /zbooks-docs-*.zip
+
+# Tests de navegador (#167): capturas de los que fallan
+/tests/Browser/Screenshots
