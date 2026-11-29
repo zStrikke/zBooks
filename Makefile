@@ -17,7 +17,11 @@ setup: ## Primera instalación: .env, imagen, dependencias, base de datos y fron
 	$(EXEC) php artisan migrate
 	$(EXEC) php artisan storage:link
 	$(MAKE) assets
+	$(MAKE) hooks
 	@echo "Listo: http://localhost"
+
+hooks: ## Activa los hooks de Git del repo (.githooks: lint y análisis antes de cada push)
+	git config core.hooksPath .githooks
 
 assets: ## Compila el CSS y el JS (sin Vite en marcha)
 	$(DC) run --rm --no-deps node sh -c "npm ci && npm run build"

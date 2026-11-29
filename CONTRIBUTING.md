@@ -71,7 +71,7 @@ Ejemplos: `feat(auth): verificación de email en el registro` · `fix(geo): radi
 
 ## 5. Pull requests
 
-**Antes de abrir un PR**, `make check` tiene que pasar. Hace lo mismo que la CI:
+**Antes de cada push**: `make format`, `make lint`, `make analyse`, los tests de lo tocado y el grupo `critico` (`make test c="--group=critico"`). La CI pasa todo (`make check`) en cada push y tiene que estar en verde para fusionar. Con cambios transversales (migraciones, modelos compartidos, middleware, refactors amplios), `make check` completo en local:
 
 | Comando | Qué hace | Herramienta |
 |---|---|---|

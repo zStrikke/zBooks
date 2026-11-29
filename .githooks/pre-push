@@ -1,0 +1,12 @@
+#!/bin/sh
+# Antes de cada push: estilo y análisis estático, que son rápidos.
+# Los tests completos y PHP Insights los pasa la CI.
+# Con el entorno parado no bloquea: avisa y deja subir (la CI lo comprobará).
+# Para saltarlo una vez: git push --no-verify
+
+if [ -z "$(docker compose ps --status running --quiet app 2>/dev/null)" ]; then
+    echo "⚠ Entorno parado: me salto lint y análisis, lo pasará la CI."
+    exit 0
+fi
+
+make lint analyse
