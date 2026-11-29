@@ -36,7 +36,15 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | `make test c="--filter=health"` | Solo los tests cuyo nombre contiene «health» |
 | **`make check`** | **Todo lo anterior, en el orden de la CI.** Si pasa aquí, pasa en GitHub. Muestra una línea por paso (✓/✗), la salida solo de los que fallan y qué hacer para arreglarlos |
 
-La rutina: **`make format && make check`** antes de cada `git push`.
+La rutina antes de cada `git push`:
+
+```bash
+make format && make lint analyse
+make test c="--filter=<lo que has tocado>"
+make test c="--group=critico"
+```
+
+La suite completa y PHP Insights los pasa la CI en cada push; si falla algo de otra parte, se corrige en la misma PR. **`make check` completo en local** solo con cambios transversales (migraciones, modelos compartidos, middleware, refactors amplios) o cuando la CI falla y quieres reproducirlo.
 
 **`make panel`** genera el panel del proyecto en `storage/app/panel/index.html` (fuera de git). Ejecuta los tests y PHP Insights y junta en un solo HTML, que abre con doble clic y sin internet:
 - **Resumen:** versión, tests, Actions, PRs y commits, notas de Insights y tablas;
@@ -51,11 +59,7 @@ La rutina: **`make format && make check`** antes de cada `git push`.
 
 Tarda lo que los tests más Insights (un par de minutos). Las PRs las cuenta con la API de GitHub: sin conexión, la tarjeta lo dice.
 
-> **Para no olvidarlo:** un *hook* de Git que ejecuta `make check` antes de cada push y lo cancela si falla. Es local, no se sube al repo:
-> ```bash
-> printf '#!/bin/sh\nmake check\n' > .git/hooks/pre-push && chmod +x .git/hooks/pre-push
-> ```
-> Para saltártelo una vez (por ejemplo, para subir un trabajo a medias): `git push --no-verify`.
+> **Para no olvidarlo:** el repo trae un *hook* de Git en `.githooks/pre-push` que ejecuta `make lint analyse` antes de cada push y lo cancela si falla. `make setup` lo activa; en una copia ya instalada, `make hooks` (una vez). Para saltártelo una vez (por ejemplo, para subir un trabajo a medias): `git push --no-verify`.
 
 ## 2. Flujo de trabajo
 
@@ -73,7 +77,8 @@ Tarda lo que los tests más Insights (un par de minutos). Las PRs las cuenta con
    git commit -m "feat(auth): verificación de email en el registro"
         │
 4. ANTES DEL PUSH
-   make format && make check
+   make format && make lint analyse
+   tests de lo tocado + grupo critico (la suite entera, en la CI)
    CHANGELOG (Unreleased), diario, ADR o diagramas si aplica
         │
 5. PUSH + PR
