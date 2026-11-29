@@ -14,7 +14,7 @@
             <p class="mt-4 text-ink-soft">
                 {{ __('There is no book with that code. Check that it is written exactly as on the label.') }}
             </p>
-        @elseif ($escrito)
+        @elseif ($typed)
             <p class="mt-6" role="alert">
                 {{ __('That does not look like a zBooks code. It has 8 letters and numbers, like :example.', ['example' => '7K3M-Q9TD']) }}
             </p>

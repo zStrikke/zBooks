@@ -23,13 +23,13 @@ readonly class PublicMoment
 
     public static function of(DateTimeInterface $at, ?DateTimeInterface $now = null): self
     {
-        $zona = (string) config('app.display_timezone');
-        $local = CarbonImmutable::instance($at)->setTimezone($zona);
-        $ahora = CarbonImmutable::instance($now ?? now())->setTimezone($zona);
+        $timezone = (string) config('app.display_timezone');
+        $local = CarbonImmutable::instance($at)->setTimezone($timezone);
+        $currentTime = CarbonImmutable::instance($now ?? now())->setTimezone($timezone);
 
-        $reciente = $local->greaterThan($ahora->subDays(self::DATE_ONLY_AFTER_DAYS));
+        $isRecent = $local->greaterThan($currentTime->subDays(self::DATE_ONLY_AFTER_DAYS));
 
-        return new self($local, $reciente ? DayPeriod::fromHour($local->hour) : null);
+        return new self($local, $isRecent ? DayPeriod::fromHour($local->hour) : null);
     }
 
     /** La fecha, sin hora: 2026-11-28 */
@@ -46,8 +46,8 @@ readonly class PublicMoment
     /** «28 nov. 2026 · tarde», o «28 nov 2026» pasados 30 días */
     public function label(): string
     {
-        $fecha = $this->local->locale(app()->getLocale())->translatedFormat('j M Y');
+        $date = $this->local->locale(app()->getLocale())->translatedFormat('j M Y');
 
-        return $this->period === null ? $fecha : $fecha.' · '.$this->period->label();
+        return $this->period === null ? $date : $date.' · '.$this->period->label();
     }
 }

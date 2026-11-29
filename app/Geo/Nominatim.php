@@ -30,12 +30,12 @@ class Nominatim
     public function search(string $query, string $locale, bool $settlements = false): ?array
     {
         $query = Str::of($query)->squish()->lower()->limit(120, '')->toString();
-        $clave = 'nominatim:'.($settlements ? 'settlement:' : '').$locale.':'.hash('sha256', $query);
+        $key = 'nominatim:'.($settlements ? 'settlement:' : '').$locale.':'.hash('sha256', $query);
 
-        /** @var list<array{name: string, label: string, latitude: float, longitude: float}>|null $enCache */
-        $enCache = Cache::get($clave);
-        if ($enCache !== null) {
-            return $enCache;
+        /** @var list<array{name: string, label: string, latitude: float, longitude: float}>|null $cached */
+        $cached = Cache::get($key);
+        if ($cached !== null) {
+            return $cached;
         }
 
         if (RateLimiter::tooManyAttempts(self::LIMITER, 1)) {
@@ -43,10 +43,10 @@ class Nominatim
         }
         RateLimiter::hit(self::LIMITER, 1);
 
-        $resultados = $this->request($query, $locale, $settlements);
-        Cache::put($clave, $resultados, now()->addDays(self::CACHE_DAYS));
+        $results = $this->request($query, $locale, $settlements);
+        Cache::put($key, $results, now()->addDays(self::CACHE_DAYS));
 
-        return $resultados;
+        return $results;
     }
 
     /**
@@ -54,7 +54,7 @@ class Nominatim
      */
     private function request(string $query, string $locale, bool $settlements): array
     {
-        $respuesta = Http::withUserAgent((string) config('zbooks.nominatim.user_agent'))
+        $response = Http::withUserAgent((string) config('zbooks.nominatim.user_agent'))
             ->timeout(5)
             ->get((string) config('zbooks.nominatim.url'), array_filter([
                 'q' => $query,
@@ -64,29 +64,29 @@ class Nominatim
                 'featureType' => $settlements ? 'settlement' : null,
             ]));
 
-        if (! $respuesta->successful() || ! is_array($respuesta->json())) {
+        if (! $response->successful() || ! is_array($response->json())) {
             return [];
         }
 
-        /** @var list<array{display_name: string, name?: string, lat: string, lon: string}> $lugares */
-        $lugares = $respuesta->json();
+        /** @var list<array{display_name: string, name?: string, lat: string, lon: string}> $places */
+        $places = $response->json();
 
-        return array_map(fn (array $lugar): array => self::result($lugar, $settlements), $lugares);
+        return array_map(fn (array $place): array => self::result($place, $settlements), $places);
     }
 
     /**
-     * @param  array{display_name: string, name?: string, lat: string, lon: string}  $lugar
+     * @param  array{display_name: string, name?: string, lat: string, lon: string}  $place
      * @return array{name: string, label: string, latitude: float, longitude: float}
      */
-    private static function result(array $lugar, bool $settlements): array
+    private static function result(array $place, bool $settlements): array
     {
-        $corto = (string) ($lugar['name'] ?? '');
+        $shortName = (string) ($place['name'] ?? '');
 
         return [
-            'name' => $settlements && $corto !== '' ? $corto : $lugar['display_name'],
-            'label' => $lugar['display_name'],
-            'latitude' => (float) $lugar['lat'],
-            'longitude' => (float) $lugar['lon'],
+            'name' => $settlements && $shortName !== '' ? $shortName : $place['display_name'],
+            'label' => $place['display_name'],
+            'latitude' => (float) $place['lat'],
+            'longitude' => (float) $place['lon'],
         ];
     }
 }

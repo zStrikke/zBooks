@@ -20,15 +20,15 @@ Route::view('/', 'home')->name('home');
 // Búsqueda por ZBID (#107, #109): lee el código como lo escriba la persona (ADR-0015)
 // y, si existe, lleva a su ficha. Con límite de intentos: los ZBID no se pueden ir probando.
 Route::get('/zbid', function (Request $request) {
-    $escrito = trim((string) $request->query('codigo', ''));
-    $zbid = Zbid::fromInput($escrito);
+    $typed = trim((string) $request->query('code', ''));
+    $zbid = Zbid::fromInput($typed);
 
     if ($zbid !== null && Book::zbidTaken($zbid->value)) {
         return to_route('books.show', $zbid->formatted());
     }
 
-    return view('zbid.buscar', ['escrito' => $escrito !== '', 'zbid' => $zbid]);
-})->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')->name('zbid.buscar');
+    return view('zbid.search', ['typed' => $typed !== '', 'zbid' => $zbid]);
+})->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')->name('zbid.search');
 
 // Textos legales (RGPD y LSSI, issue #48)
 Route::get('/legal-notice', [LegalController::class, 'notice'])->name('legal.notice');

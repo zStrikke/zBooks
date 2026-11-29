@@ -7,9 +7,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ### Added
 - Maquetas de la v0.5.0 (móvil y escritorio): ficha con pestañas, pestaña «Viaje» con sus estados y «Libros cerca» con la lista «sin especificar por tu zona» (#175).
 
+### Fixed
+- El enlace «Avisos por email» volvía a Mi cuenta sin bajar a su sección: el ancla había cambiado en el renombrado de las vistas (#163).
+
 ### Changed
 - Tokens de Tailwind y clases propias en inglés (`ink`, `stamp`, `paper`, `route`, `cloth`, `gilt`, `catalog`…; `field`, `label-edge`): mismo CSS compilado, solo cambian los nombres (#163).
 - Vistas, componentes y JS en inglés: partials y componentes renombrados (`<x-mini-avatar>`, `<x-zone-toggle>`…), estado de Alpine, funciones de los mapas (`zone.js`, `maps.js`) y variables locales de las vistas (#163).
+- PHP en inglés: variables de Actions, controladores, notificaciones y clases de apoyo; ruta `zbid.search` con `?code=`; anclas de Mi cuenta (`#profile`, `#zone`, `#notices`…) y el panel del proyecto (#163).
 - ADR-0018 revisado: una captura sin decir dónde es una parada sin sitio, que no suma km (#175).
 - Versión `0.5.0-dev` y refinamiento de la v0.5.0: el viaje del libro y «Libros cerca» (#169).
 

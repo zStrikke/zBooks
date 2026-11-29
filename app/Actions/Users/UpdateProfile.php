@@ -60,11 +60,11 @@ class UpdateProfile
 
     private function replaceAvatar(User $user, UploadedFile $file): void
     {
-        $ruta = 'avatars/'.Str::random(40).'.webp';
-        Storage::disk(self::DISK)->put($ruta, AvatarImage::fromUpload($file));
+        $path = 'avatars/'.Str::random(40).'.webp';
+        Storage::disk(self::DISK)->put($path, AvatarImage::fromUpload($file));
 
         $this->deleteStoredAvatar($user);
-        $user->forceFill(['avatar' => $ruta]);
+        $user->forceFill(['avatar' => $path]);
     }
 
     private function deleteStoredAvatar(User $user): void

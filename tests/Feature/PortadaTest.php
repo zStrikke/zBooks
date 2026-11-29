@@ -15,20 +15,20 @@ it('muestra la versión de la aplicación en el pie', function () {
 
 describe('buscador de ZBID (#107)', function () {
     it('lee el código como lo escriba la persona y lo muestra con su guion', function () {
-        $this->get(route('zbid.buscar', ['codigo' => '  7k3m q9td ']))
+        $this->get(route('zbid.search', ['code' => '  7k3m q9td ']))
             ->assertOk()
             ->assertSee('7K3M-Q9TD');
     });
 
     it('avisa si lo escrito no es un ZBID, sin repetirlo en la página', function () {
-        $this->get(route('zbid.buscar', ['codigo' => '<script>alert(1)</script>']))
+        $this->get(route('zbid.search', ['code' => '<script>alert(1)</script>']))
             ->assertOk()
             ->assertSee('Eso no parece un código de zBooks')
             ->assertDontSee('alert(1)', escape: false);
     })->group('critico');
 
     it('sin código, explica qué escribir', function () {
-        $this->get(route('zbid.buscar'))
+        $this->get(route('zbid.search'))
             ->assertOk()
             ->assertSee('Escribe el código de la etiqueta del libro');
     });
@@ -38,8 +38,8 @@ it('la cabecera ya no enlaza a «Cómo funciona»: está en la portada y en el p
     $html = $this->get('/')->getContent();
     preg_match('~<header\b.*?</header>~s', $html, $cabecera);
 
-    expect($cabecera[0] ?? '')->not->toContain('#como-funciona')
-        ->and($html)->toContain('id="como-funciona"');
+    expect($cabecera[0] ?? '')->not->toContain('#how-it-works')
+        ->and($html)->toContain('id="how-it-works"');
 });
 
 it('«Registrar mi primer libro» funciona: sin sesión lleva a crear la cuenta; con sesión, a registrar el libro', function () {

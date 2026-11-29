@@ -14,7 +14,7 @@
                    class="rounded-md bg-stamp px-5 py-3 font-semibold text-white hover:bg-stamp-dark">
                     {{ __('Register my first book') }}
                 </a>
-                <a href="#como-funciona" class="font-semibold text-stamp underline decoration-2 underline-offset-4 hover:text-stamp-dark">
+                <a href="#how-it-works" class="font-semibold text-stamp underline decoration-2 underline-offset-4 hover:text-stamp-dark">
                     {{ __('See how it works') }}
                 </a>
             </div>
@@ -32,10 +32,10 @@
                     {{ __('Did you find it? Type the code on its label to see where it comes from and tell where it was.') }}
                 </p>
 
-                <form action="{{ route('zbid.buscar') }}" method="GET" class="mt-6">
-                    <label for="zbid-portada" class="block font-display text-sm font-semibold">{{ __('Book code') }}</label>
+                <form action="{{ route('zbid.search') }}" method="GET" class="mt-6">
+                    <label for="zbid-home" class="block font-display text-sm font-semibold">{{ __('Book code') }}</label>
                     <div class="mt-2 flex flex-col gap-3 sm:flex-row">
-                        <input id="zbid-portada" name="codigo" type="text" required autocomplete="off" spellcheck="false"
+                        <input id="zbid-home" name="code" type="text" required autocomplete="off" spellcheck="false"
                                placeholder="7K3M-Q9TD"
                                class="min-w-0 flex-1 rounded-md border-2 border-ink/80 bg-white/90 px-3 py-2.5 font-mono text-lg uppercase tracking-wider placeholder:text-ink/35 focus:border-stamp focus:outline-none">
                         <button type="submit"
@@ -49,7 +49,7 @@
     </section>
 
     {{-- Cómo funciona: es una secuencia real, por eso va numerada y unida por una ruta --}}
-    <section id="como-funciona" class="border-t border-line bg-paper-deep/60">
+    <section id="how-it-works" class="border-t border-line bg-paper-deep/60">
         <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
             <h2 class="font-display text-3xl font-bold tracking-tight">{{ __('How it works') }}</h2>
 

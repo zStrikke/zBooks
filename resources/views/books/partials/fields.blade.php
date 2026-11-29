@@ -53,9 +53,9 @@
     <label for="note" class="text-[0.95rem] font-semibold">{{ __('Note') }} <span class="font-normal text-ink-soft">({{ __('optional') }})</span></label>
     <textarea id="note" name="note" rows="2" maxlength="{{ Book::NOTE_MAX }}" x-model="note"
               placeholder="{{ __('Why you liked it, who you would recommend it to…') }}"
-              aria-describedby="note-ayuda @error('note') note-error @enderror"
+              aria-describedby="note-help @error('note') note-error @enderror"
               class="w-full resize-none rounded-lg border-2 border-line-strong bg-white px-3.5 py-3 font-serif leading-normal focus:border-stamp focus:outline-none">{{ old('note', $values['note']) }}</textarea>
-    <p id="note-ayuda" class="flex justify-between gap-3 text-sm text-ink-soft">
+    <p id="note-help" class="flex justify-between gap-3 text-sm text-ink-soft">
         <span>{{ __('Whoever finds it will see it. Do not include personal details.') }}</span>
         <span class="font-mono text-[0.8125rem]" aria-hidden="true"><span x-text="note.length">{{ mb_strlen((string) old('note', $values['note'])) }}</span>/{{ Book::NOTE_MAX }}</span>
     </p>

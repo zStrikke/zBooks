@@ -35,10 +35,10 @@ class ClaimYourCatch extends Notification implements ShouldQueue
 
     public function toMail(): MailMessage
     {
-        $titulo = $this->caught->book->work->title;
+        $title = $this->caught->book->work->title;
 
         return (new MailMessage)
-            ->subject(__('Your catch of «:title» on zBooks', ['title' => $titulo]))
+            ->subject(__('Your catch of «:title» on zBooks', ['title' => $title]))
             ->greeting(__('Thank you for telling it!'))
             ->line(__('If you create an account (or log in) while you still have the book, this catch and the book will be yours.'))
             ->action(__('Make the catch mine'), route('claims.show', array_filter(['token' => $this->token, 'e' => $this->sealedEmail])))

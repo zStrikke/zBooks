@@ -112,21 +112,21 @@ describe('buscador de ZBID', function () {
     it('si el libro existe, lleva a su ficha', function () {
         $book = libroDe($this->user);
 
-        $this->get(route('zbid.buscar', ['codigo' => strtolower($book->zbid)]))
+        $this->get(route('zbid.search', ['code' => strtolower($book->zbid)]))
             ->assertRedirect(route('books.show', $book->code()->formatted()));
     });
 
     it('si no existe, lo dice', function () {
-        $this->get(route('zbid.buscar', ['codigo' => '0000-0000']))
+        $this->get(route('zbid.search', ['code' => '0000-0000']))
             ->assertOk()
             ->assertSeeText(['0000-0000', 'No hay ningún libro con ese código']);
     });
 
     it('limita los intentos: los ZBID no se pueden ir probando', function () {
         foreach (range(1, Book::SEARCH_ATTEMPTS_PER_MINUTE) as $_) {
-            $this->get(route('zbid.buscar', ['codigo' => '0000-0000']))->assertOk();
+            $this->get(route('zbid.search', ['code' => '0000-0000']))->assertOk();
         }
 
-        $this->get(route('zbid.buscar', ['codigo' => '0000-0000']))->assertTooManyRequests();
+        $this->get(route('zbid.search', ['code' => '0000-0000']))->assertTooManyRequests();
     })->group('critico');
 });

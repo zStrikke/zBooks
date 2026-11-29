@@ -70,8 +70,8 @@ class CaptureBook
                 : $this->keep($user, $book);
 
             // En cola y solo si la transacción termina bien (#133)
-            $avisar = CatchRecipients::for($book, $caught, $previousHolder);
-            Notification::send($avisar, new BookCaught($caught, $released));
+            $recipients = CatchRecipients::for($book, $caught, $previousHolder);
+            Notification::send($recipients, new BookCaught($caught, $released));
 
             return $caught;
         });

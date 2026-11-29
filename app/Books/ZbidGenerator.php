@@ -31,7 +31,7 @@ class ZbidGenerator
      */
     public function generate(Closure $isTaken): Zbid
     {
-        for ($intento = 0; $intento < self::MAX_ATTEMPTS; $intento++) {
+        for ($attempt = 0; $attempt < self::MAX_ATTEMPTS; $attempt++) {
             $value = $this->randomValue();
 
             if (! $isTaken($value)) {

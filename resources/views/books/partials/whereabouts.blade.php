@@ -10,7 +10,7 @@
     $isCity = $entry->location_kind === LocationKind::City;
     $wasReleased = $entry->type === JournalEntryType::Released;
 @endphp
-<section aria-labelledby="donde-esta" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:flex">
+<section aria-labelledby="whereabouts-title" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:flex">
     <div x-data="whereaboutsMap(@js([
             'lat' => $entry->location?->getLatitude(),
             'lon' => $entry->location?->getLongitude(),
@@ -25,7 +25,7 @@
              aria-label="{{ $isCity ? __('Map: the book is somewhere in :place', ['place' => $entry->place_name]) : __('Map: the book is at :place', ['place' => $entry->place_name]) }}"></div>
     </div>
     <div class="flex flex-col gap-1.5 px-4 py-3.5 lg:w-72 lg:shrink-0 lg:px-5 lg:py-5">
-        <h2 id="donde-esta" class="text-lg font-extrabold lg:text-xl">{{ __('Where it is') }}*</h2>
+        <h2 id="whereabouts-title" class="text-lg font-extrabold lg:text-xl">{{ __('Where it is') }}*</h2>
         <p class="font-serif text-[1.0625rem] font-semibold">{{ $isCity ? __('Somewhere in :place', ['place' => $entry->place_name]) : $entry->place_name }}</p>
         <p class="text-[0.95rem] text-ink-soft">
             {{ $wasReleased ? __('Released') : __('Caught') }} · {{ $entry->moment()->label() }}@if ($isCity) · {{ __('we only know the city') }}@endif

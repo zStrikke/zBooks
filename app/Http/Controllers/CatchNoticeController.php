@@ -36,6 +36,6 @@ class CatchNoticeController extends Controller
 
         $user->forceFill(['notify_catches' => $request->boolean('notify_catches')])->save();
 
-        return to_route('account')->withFragment('avisos')->with('status', self::UPDATED);
+        return to_route('account')->withFragment('notices')->with('status', self::UPDATED);
     }
 }

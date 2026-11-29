@@ -94,8 +94,8 @@
             </div>
         </div>
 
-        <section aria-labelledby="como" class="flex flex-col gap-3 border-t-2 border-dashed border-ink pt-5">
-            <h2 id="como" class="text-xl font-extrabold">{{ __('How to prepare it') }}</h2>
+        <section aria-labelledby="how-to" class="flex flex-col gap-3 border-t-2 border-dashed border-ink pt-5">
+            <h2 id="how-to" class="text-xl font-extrabold">{{ __('How to prepare it') }}</h2>
             <ol class="list-decimal space-y-1 pl-6 font-serif">
                 <li>{{ __('Cut along the edge of each piece.') }}</li>
                 <li>{{ __('Stick the big label inside the cover: that way the rain will not peel it off.') }}</li>

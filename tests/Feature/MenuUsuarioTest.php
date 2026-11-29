@@ -27,7 +27,7 @@ it('con sesión, el avatar abre el menú con saludo, cifras, zona y enlaces', fu
         ->assertSeeInOrder(['0', 'liberados', '0', 'capturados'])
         ->assertSee(route('profile.show', 'zStrikke'), false)
         ->assertSee(route('account'), false)
-        ->assertSee(route('account').'#zona', false)
+        ->assertSee(route('account').'#zone', false)
         ->assertSee('action="'.route('logout').'"', false)
         ->assertSeeText(['Mi perfil', 'Mi cuenta', 'Cerrar sesión', 'Dar feedback'])
         ->assertDontSeeText('Entrar');
@@ -81,7 +81,7 @@ it('en móvil, el panel lateral lleva el menú de usuario, la navegación y el b
     $this->actingAs($this->user)->get('/')
         ->assertSee('aria-controls="mobile-panel"', false)
         ->assertSee('id="mobile-panel"', false)
-        ->assertSee('id="zbid-movil"', false);
+        ->assertSee('id="zbid-mobile"', false);
 });
 
 it('sin sesión, el panel lateral lleva Entrar y Crear cuenta', function () {

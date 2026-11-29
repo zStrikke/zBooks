@@ -26,16 +26,16 @@ class PlaceController extends Controller
 
     private function answer(Request $request, Nominatim $nominatim, bool $settlements): JsonResponse
     {
-        $consulta = trim((string) $request->query('q', ''));
+        $query = trim((string) $request->query('q', ''));
 
-        if (mb_strlen($consulta) < 3) {
+        if (mb_strlen($query) < 3) {
             return response()->json(['results' => []]);
         }
 
-        $resultados = $nominatim->search($consulta, app()->getLocale(), $settlements);
+        $results = $nominatim->search($query, app()->getLocale(), $settlements);
 
-        return $resultados === null
+        return $results === null
             ? response()->json(['message' => __('Too many searches. Try again in a moment.')], 429)
-            : response()->json(['results' => $resultados]);
+            : response()->json(['results' => $results]);
     }
 }

@@ -26,7 +26,7 @@ class ZoneController extends Controller
     {
         $action->set($this->user($request), $request->only(['latitude', 'longitude', 'radius_m', 'source']));
 
-        return redirect(route('account').'#zona')->with('status', self::UPDATED);
+        return redirect(route('account').'#zone')->with('status', self::UPDATED);
     }
 
     /**
@@ -35,35 +35,35 @@ class ZoneController extends Controller
      */
     public function toggle(Request $request, SetHomeZone $action): RedirectResponse
     {
-        $activa = $request->boolean('active');
+        $active = $request->boolean('active');
 
-        if (! $action->setActive($this->user($request), $activa)) {
-            return redirect(route('account').'#zona');
+        if (! $action->setActive($this->user($request), $active)) {
+            return redirect(route('account').'#zone');
         }
 
-        return back()->with('status', $activa ? self::ACTIVATED : self::DEACTIVATED);
+        return back()->with('status', $active ? self::ACTIVATED : self::DEACTIVATED);
     }
 
     public function destroy(Request $request, SetHomeZone $action): RedirectResponse
     {
         $action->remove($this->user($request));
 
-        return redirect(route('account').'#zona')->with('status', self::REMOVED);
+        return redirect(route('account').'#zone')->with('status', self::REMOVED);
     }
 
     public function search(Request $request, Nominatim $nominatim): JsonResponse
     {
-        $consulta = trim((string) $request->query('q', ''));
+        $query = trim((string) $request->query('q', ''));
 
-        if (mb_strlen($consulta) < 3) {
+        if (mb_strlen($query) < 3) {
             return response()->json(['results' => []]);
         }
 
-        $resultados = $nominatim->search($consulta, app()->getLocale());
+        $results = $nominatim->search($query, app()->getLocale());
 
-        return $resultados === null
+        return $results === null
             ? response()->json(['message' => __('Too many searches. Try again in a moment.')], 429)
-            : response()->json(['results' => $resultados]);
+            : response()->json(['results' => $results]);
     }
 
     private function user(Request $request): User

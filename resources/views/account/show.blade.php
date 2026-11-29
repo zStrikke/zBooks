@@ -21,9 +21,9 @@
             <h1 class="text-[2rem] font-extrabold leading-none tracking-tight lg:text-4xl">{{ __('My account') }}</h1>
             <nav aria-label="{{ __('Account sections') }}"
                  class="-mx-4 flex gap-2 overflow-x-auto px-4 font-display text-[0.95rem] font-bold sm:mx-0 sm:px-0 lg:flex-col lg:gap-0 lg:border-l-2 lg:border-line lg:text-[1.0625rem]">
-                <a href="#perfil" class="shrink-0 rounded-full border-[1.5px] border-line-strong px-3.5 py-2 hover:border-ink lg:-ml-0.5 lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-4 lg:hover:border-stamp">{{ __('Profile') }}</a>
-                <a href="#contrasena" class="shrink-0 rounded-full border-[1.5px] border-line-strong px-3.5 py-2 hover:border-ink lg:-ml-0.5 lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-4 lg:hover:border-stamp">{{ __('Password') }}</a>
-                <a href="#zona" class="shrink-0 rounded-full border-[1.5px] border-line-strong px-3.5 py-2 hover:border-ink lg:-ml-0.5 lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-4 lg:hover:border-stamp">{{ __('My zone') }}</a>
+                <a href="#profile" class="shrink-0 rounded-full border-[1.5px] border-line-strong px-3.5 py-2 hover:border-ink lg:-ml-0.5 lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-4 lg:hover:border-stamp">{{ __('Profile') }}</a>
+                <a href="#password-section" class="shrink-0 rounded-full border-[1.5px] border-line-strong px-3.5 py-2 hover:border-ink lg:-ml-0.5 lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-4 lg:hover:border-stamp">{{ __('Password') }}</a>
+                <a href="#zone" class="shrink-0 rounded-full border-[1.5px] border-line-strong px-3.5 py-2 hover:border-ink lg:-ml-0.5 lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-4 lg:hover:border-stamp">{{ __('My zone') }}</a>
             </nav>
             <a href="{{ route('profile.show', $user->username) }}" class="hidden font-display text-[0.95rem] font-semibold text-stamp underline hover:text-stamp-dark lg:block">{{ __('See my profile') }}</a>
         </div>
@@ -39,7 +39,7 @@
              }"
              class="contents">
 
-            <section id="perfil" aria-labelledby="profile-title" class="flex scroll-mt-6 flex-col gap-5 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
+            <section id="profile" aria-labelledby="profile-title" class="flex scroll-mt-6 flex-col gap-5 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
                 <div>
                     <h2 id="profile-title" class="text-2xl font-extrabold">{{ __('Profile') }}</h2>
                     <p class="mt-1 text-[0.95rem] text-ink-soft">
@@ -47,7 +47,7 @@
                     </p>
                 </div>
 
-                <form id="form-perfil" method="POST" action="{{ route('account.profile.update') }}" enctype="multipart/form-data" class="flex flex-col gap-5">
+                <form id="profile-form" method="POST" action="{{ route('account.profile.update') }}" enctype="multipart/form-data" class="flex flex-col gap-5">
                     @csrf
                     @method('PATCH')
 
@@ -62,14 +62,14 @@
                             <label for="avatar" class="inline-flex h-11 cursor-pointer items-center rounded-lg border-2 border-ink px-4 text-[0.95rem] font-bold focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-stamp hover:bg-paper">
                                 {{ __('Change photo') }}
                                 <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" @change="choose($event)"
-                                       aria-describedby="avatar-ayuda @if ($profileError->has('avatar')) avatar-error @endif"
+                                       aria-describedby="avatar-help @if ($profileError->has('avatar')) avatar-error @endif"
                                        class="sr-only">
                             </label>
                             @if ($user->avatar)
-                                <button type="submit" form="form-quitar-avatar" class="font-display text-[0.95rem] font-semibold text-error underline">{{ __('Remove photo') }}</button>
+                                <button type="submit" form="remove-avatar-form" class="font-display text-[0.95rem] font-semibold text-error underline">{{ __('Remove photo') }}</button>
                             @endif
                         </div>
-                        <p id="avatar-ayuda" class="basis-full text-sm text-ink-soft">{{ __('JPG, PNG or WebP, up to 2 MB. It is cropped square.') }}</p>
+                        <p id="avatar-help" class="basis-full text-sm text-ink-soft">{{ __('JPG, PNG or WebP, up to 2 MB. It is cropped square.') }}</p>
                         @if ($profileError->has('avatar'))
                             <p id="avatar-error" class="basis-full text-sm font-semibold text-error">{{ $profileError->first('avatar') }}</p>
                         @endif
@@ -78,10 +78,10 @@
                     <div class="flex flex-col gap-1.5">
                         <label for="bio" class="text-[0.95rem] font-semibold">{{ __('Bio') }}</label>
                         <textarea id="bio" name="bio" rows="4" maxlength="{{ UpdateProfile::BIO_MAX }}" x-model="bio"
-                                  aria-describedby="bio-contador @if ($profileError->has('bio')) bio-error @endif"
+                                  aria-describedby="bio-count @if ($profileError->has('bio')) bio-error @endif"
                                   @if ($profileError->has('bio')) aria-invalid="true" @endif
                                   class="resize-y rounded-lg border-2 border-line-strong bg-white px-3.5 py-3 font-serif text-base leading-normal focus:border-ink focus:outline-none {{ $profileError->has('bio') ? 'border-error focus:border-error' : '' }}">{{ old('bio', $user->bio) }}</textarea>
-                        <p id="bio-contador" class="self-end font-mono text-[0.8125rem] text-ink-soft">
+                        <p id="bio-count" class="self-end font-mono text-[0.8125rem] text-ink-soft">
                             <span x-text="bio.length">{{ mb_strlen((string) old('bio', $user->bio)) }}</span> / {{ UpdateProfile::BIO_MAX }}
                         </p>
                         @if ($profileError->has('bio'))
@@ -98,7 +98,7 @@
                 </form>
 
                 @if ($user->avatar)
-                    <form id="form-quitar-avatar" method="POST" action="{{ route('account.avatar.destroy') }}" class="hidden">
+                    <form id="remove-avatar-form" method="POST" action="{{ route('account.avatar.destroy') }}" class="hidden">
                         @csrf
                         @method('DELETE')
                     </form>
@@ -116,7 +116,7 @@
             </section>
         </div>
 
-        <section id="contrasena" aria-labelledby="password-title" @if ($passwordError->any()) x-data x-init="$el.scrollIntoView()" @endif class="flex scroll-mt-6 flex-col gap-5 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
+        <section id="password-section" aria-labelledby="password-title" @if ($passwordError->any()) x-data x-init="$el.scrollIntoView()" @endif class="flex scroll-mt-6 flex-col gap-5 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
             <h2 id="password-title" class="text-2xl font-extrabold">{{ __('Password') }}</h2>
 
             <form method="POST" action="{{ route('user-password.update') }}" class="flex flex-col gap-5">
@@ -127,19 +127,19 @@
                     'current_password' => [__('Current password'), 'current-password'],
                     'password' => [__('New password'), 'new-password'],
                     'password_confirmation' => [__('Repeat the new password'), 'new-password'],
-                ] as $inputClass => [$label, $autocomplete])
+                ] as $field => [$label, $autocomplete])
                     <div class="flex flex-col gap-1.5">
-                        <label for="{{ $inputClass }}" class="text-[0.95rem] font-semibold">{{ $label }}</label>
-                        <input id="{{ $inputClass }}" name="{{ $inputClass }}" type="password" required autocomplete="{{ $autocomplete }}"
-                               @if ($inputClass === 'password') minlength="8" aria-describedby="password-help @if ($passwordError->has('password')) password-error @endif" @endif
-                               @if ($inputClass === 'current_password' && $passwordError->has('current_password')) aria-describedby="current_password-error" @endif
-                               @if ($passwordError->has($inputClass)) aria-invalid="true" @endif
-                               class="field {{ $passwordError->has($inputClass) ? 'field-error' : '' }}">
-                        @if ($inputClass === 'password')
+                        <label for="{{ $field }}" class="text-[0.95rem] font-semibold">{{ $label }}</label>
+                        <input id="{{ $field }}" name="{{ $field }}" type="password" required autocomplete="{{ $autocomplete }}"
+                               @if ($field === 'password') minlength="8" aria-describedby="password-help @if ($passwordError->has('password')) password-error @endif" @endif
+                               @if ($field === 'current_password' && $passwordError->has('current_password')) aria-describedby="current_password-error" @endif
+                               @if ($passwordError->has($field)) aria-invalid="true" @endif
+                               class="field {{ $passwordError->has($field) ? 'field-error' : '' }}">
+                        @if ($field === 'password')
                             <p id="password-help" class="text-sm text-ink-soft">{{ __('At least 8 characters.') }}</p>
                         @endif
-                        @if ($passwordError->has($inputClass))
-                            <p id="{{ $inputClass }}-error" class="text-sm font-semibold text-error">{{ $passwordError->first($inputClass) }}</p>
+                        @if ($passwordError->has($field))
+                            <p id="{{ $field }}-error" class="text-sm font-semibold text-error">{{ $passwordError->first($field) }}</p>
                         @endif
                     </div>
                 @endforeach
@@ -154,10 +154,10 @@
         </section>
 
         {{-- Mi zona (#18): el punto se redondea a ~250 m en el navegador (para enseñarlo) y en el servidor (para guardarlo) --}}
-        <section id="zona" aria-labelledby="zona-titulo" @if ($zoneError->any() || in_array($status, [ZoneController::UPDATED, ZoneController::REMOVED], true)) x-data x-init="$el.scrollIntoView()" @endif
+        <section id="zone" aria-labelledby="zone-title" @if ($zoneError->any() || in_array($status, [ZoneController::UPDATED, ZoneController::REMOVED], true)) x-data x-init="$el.scrollIntoView()" @endif
                  class="flex scroll-mt-6 flex-col gap-4.5 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
             <div>
-                <h2 id="zona-titulo" class="text-2xl font-extrabold">{{ __('My zone') }}</h2>
+                <h2 id="zone-title" class="text-2xl font-extrabold">{{ __('My zone') }}</h2>
                 <p class="mt-1 text-[0.95rem] text-ink-soft">{{ __('Where you move around, to see books nearby without revealing your home.') }}</p>
             </div>
 
@@ -271,7 +271,7 @@
                     <div x-show="hasPoint" @style(['display: none' => ! $zone]) class="flex flex-wrap items-center gap-4">
                         <button type="submit" class="h-12 rounded-lg bg-stamp px-5.5 font-bold text-white hover:bg-stamp-dark">{{ __('Save zone') }}</button>
                         @if ($zone)
-                            <button type="submit" form="form-quitar-zona" class="font-display text-[0.95rem] font-semibold text-error underline">{{ __('Remove zone') }}</button>
+                            <button type="submit" form="remove-zone-form" class="font-display text-[0.95rem] font-semibold text-error underline">{{ __('Remove zone') }}</button>
                         @endif
                         @if (in_array($status, [ZoneController::UPDATED, ZoneController::REMOVED], true))
                             <p role="status" class="font-display font-semibold text-route">✓ {{ $status === ZoneController::UPDATED ? __('Zone saved') : __('Zone removed') }}</p>
@@ -281,7 +281,7 @@
             </div>
 
             @if ($zone)
-                <form id="form-quitar-zona" method="POST" action="{{ route('account.zone.destroy') }}" class="hidden">
+                <form id="remove-zone-form" method="POST" action="{{ route('account.zone.destroy') }}" class="hidden">
                     @csrf
                     @method('DELETE')
                 </form>
@@ -291,8 +291,8 @@
         </section>
 
         {{-- Avisos por email (#133) --}}
-        <section id="open" aria-labelledby="avisos-titulo" class="flex scroll-mt-6 flex-col gap-4 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
-            <h2 id="avisos-titulo" class="text-2xl font-extrabold">{{ __('Email notices') }}</h2>
+        <section id="notices" aria-labelledby="notices-title" class="flex scroll-mt-6 flex-col gap-4 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
+            <h2 id="notices-title" class="text-2xl font-extrabold">{{ __('Email notices') }}</h2>
             <form method="POST" action="{{ route('account.notices.update') }}" class="flex flex-col gap-4">
                 @csrf
                 @method('PATCH')

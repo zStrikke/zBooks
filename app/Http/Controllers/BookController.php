@@ -47,9 +47,9 @@ class BookController extends Controller
         return view('books.create', ['languages' => Work::languageNames()]);
     }
 
-    public function store(Request $request, RegisterBook $registrar): RedirectResponse
+    public function store(Request $request, RegisterBook $registerBook): RedirectResponse
     {
-        $book = $registrar->register(
+        $book = $registerBook->register(
             $this->user($request),
             $request->only(['isbn', 'title', 'author', 'language', 'condition', 'note']),
         );
@@ -83,10 +83,10 @@ class BookController extends Controller
      */
     public function short(string $zbid): RedirectResponse
     {
-        $codigo = Zbid::fromInput($zbid);
-        abort_unless($codigo !== null && Book::zbidTaken($codigo->value), 404);
+        $code = Zbid::fromInput($zbid);
+        abort_unless($code !== null && Book::zbidTaken($code->value), 404);
 
-        return to_route('books.show', $codigo->formatted());
+        return to_route('books.show', $code->formatted());
     }
 
     /** Corregir los datos (#110): solo su poseedor */
@@ -212,9 +212,9 @@ class BookController extends Controller
     /** El ejemplar de un ZBID escrito como sea, o 404 */
     private function find(string $zbid): Book
     {
-        $codigo = Zbid::fromInput($zbid);
+        $code = Zbid::fromInput($zbid);
 
-        return Book::with('work')->where('zbid', $codigo?->value)->firstOrFail();
+        return Book::with('work')->where('zbid', $code?->value)->firstOrFail();
     }
 
     private function user(Request $request): User

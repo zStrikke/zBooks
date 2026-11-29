@@ -41,46 +41,46 @@ class BookCaught extends Notification implements ShouldQueue
     public function toMail(User $notifiable): MailMessage
     {
         $book = $this->caught->book;
-        $titulo = $book->work->title;
+        $title = $book->work->title;
 
         $mail = (new MailMessage)
-            ->subject(__('Someone has found «:title»', ['title' => $titulo]))
+            ->subject(__('Someone has found «:title»', ['title' => $title]))
             ->greeting(__('Hello, :username!', ['username' => $notifiable->username]))
-            ->line($this->where($titulo, $book->code()->formatted()));
+            ->line($this->where($title, $book->code()->formatted()));
 
         if ($this->caught->body) {
             $mail->line('«'.self::plain($this->caught->body).'»');
         }
 
-        $dejado = $this->released?->place_name;
-        if ($dejado !== null) {
-            $mail->line(__('And they have left it again at :place, for the next reader.', ['place' => self::plain($dejado)]));
+        $leftAt = $this->released?->place_name;
+        if ($leftAt !== null) {
+            $mail->line(__('And they have left it again at :place, for the next reader.', ['place' => self::plain($leftAt)]));
         }
 
-        $porQue = __('We are writing to you because you registered, released or had this book.');
+        $reason = __('We are writing to you because you registered, released or had this book.');
 
         return $mail
             ->action(__('See its journal'), route('books.show', $book->code()->formatted()))
-            ->line($porQue.' '.__('We will never tell you who found it.'))
+            ->line($reason.' '.__('We will never tell you who found it.'))
             ->line('['.__('Stop receiving these notices').']('.self::unsubscribeUrl($notifiable).')');
     }
 
     public static function unsubscribeUrl(User $user): string
     {
-        $caduca = now()->addDays(self::UNSUBSCRIBE_DAYS);
+        $expiresAt = now()->addDays(self::UNSUBSCRIBE_DAYS);
 
-        return URL::temporarySignedRoute('notifications.catches.off', $caduca, ['user' => $user->id]);
+        return URL::temporarySignedRoute('notifications.catches.off', $expiresAt, ['user' => $user->id]);
     }
 
     private function where(string $title, string $zbid): string
     {
-        $sitio = $this->caught->place_name;
-        $datos = ['title' => self::plain($title), 'zbid' => $zbid, 'place' => $sitio === null ? null : self::plain($sitio)];
+        $place = $this->caught->place_name;
+        $replacements = ['title' => self::plain($title), 'zbid' => $zbid, 'place' => $place === null ? null : self::plain($place)];
 
         return match (true) {
-            $datos['place'] === null => __('Someone has found «:title» (:zbid).', $datos),
-            $this->caught->location_kind === LocationKind::City => __('Someone has found «:title» (:zbid) in :place.', $datos),
-            default => __('Someone has found «:title» (:zbid) at :place.', $datos),
+            $replacements['place'] === null => __('Someone has found «:title» (:zbid).', $replacements),
+            $this->caught->location_kind === LocationKind::City => __('Someone has found «:title» (:zbid) in :place.', $replacements),
+            default => __('Someone has found «:title» (:zbid) at :place.', $replacements),
         };
     }
 

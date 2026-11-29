@@ -20,13 +20,13 @@ class CatchRecipients
      */
     public static function for(Book $book, JournalEntry $caught, ?int $previousHolderId): Collection
     {
-        $ultimaLiberacion = $book->journalEntries()
+        $lastReleaserId = $book->journalEntries()
             ->where('type', JournalEntryType::Released)
             ->where('id', '<', $caught->id)
             ->latest('id')
             ->value('user_id');
 
-        $ids = collect([$book->registered_by, $ultimaLiberacion, $previousHolderId])
+        $ids = collect([$book->registered_by, $lastReleaserId, $previousHolderId])
             ->filter()
             ->unique()
             ->reject(fn (int $id): bool => $id === $caught->user_id);

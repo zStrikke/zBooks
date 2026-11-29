@@ -25,7 +25,7 @@
         </button>
     </form>
 @else
-    <a href="{{ route('account') }}#zona" {{ $attributes->class('flex items-center justify-between gap-3 hover:text-stamp') }}>
+    <a href="{{ route('account') }}#zone" {{ $attributes->class('flex items-center justify-between gap-3 hover:text-stamp') }}>
         <span>{{ $label }}</span>
         <span class="flex items-center gap-2 text-sm text-ink-soft">
             {{ __('choose it') }}
