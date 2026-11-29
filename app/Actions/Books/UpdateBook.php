@@ -3,9 +3,7 @@
 namespace App\Actions\Books;
 
 use App\Models\Book;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 
 /**
  * Corregir los datos de un libro (#110, ADR-0017). El ZBID no cambia nunca.
@@ -18,14 +16,11 @@ use Illuminate\Support\Facades\Validator;
 class UpdateBook
 {
     /**
-     * @param  array<string, mixed>  $input
+     * @param  array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null}  $data  validado (UpdateBookRequest)
      */
-    public function update(Book $book, array $input): void
+    public function update(Book $book, array $data): void
     {
         $canEditWork = self::canEditWork($book);
-
-        /** @var array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null} $data */
-        $data = Validator::make($input, self::rules($canEditWork))->validate();
 
         DB::transaction(function () use ($book, $data, $canEditWork): void {
             if ($canEditWork) {
@@ -47,15 +42,5 @@ class UpdateBook
     public static function canEditWork(Book $book): bool
     {
         return $book->work->isbn === null;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function rules(bool $canEditWork = true): array
-    {
-        $rules = Arr::except(RegisterBook::rules(), ['isbn']);
-
-        return $canEditWork ? $rules : Arr::only($rules, ['condition', 'note']);
     }
 }

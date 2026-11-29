@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Zones\SetHomeZone;
 use App\Geo\Nominatim;
+use App\Http\Requests\Account\UpdateZoneRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -22,9 +23,11 @@ class ZoneController extends Controller
 
     public const DEACTIVATED = 'zone-deactivated';
 
-    public function update(Request $request, SetHomeZone $action): RedirectResponse
+    public function update(UpdateZoneRequest $request, SetHomeZone $action): RedirectResponse
     {
-        $action->set($this->user($request), $request->only(['latitude', 'longitude', 'radius_m', 'source']));
+        /** @var array{latitude: numeric, longitude: numeric, radius_m: numeric, source: string} $data */
+        $data = $request->validated();
+        $action->set($this->user($request), $data);
 
         return redirect(route('account').'#zone')->with('status', self::UPDATED);
     }

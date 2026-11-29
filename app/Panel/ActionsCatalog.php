@@ -2,14 +2,16 @@
 
 namespace App\Panel;
 
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use ReflectionClass;
 use ReflectionMethod;
 use Symfony\Component\Finder\Finder;
 
 /**
- * Actions del panel (#115): qué hace cada una (su comentario), sus reglas de
- * validación (si tiene un rules() estático) y qué ficheros la usan.
+ * Actions del panel (#115): qué hace cada una (su comentario), las reglas de
+ * validación del Form Request que la alimenta (#180) y qué ficheros la usan.
+ * El Form Request se lee del PHPDoc de sus métodos: «validado (XRequest)».
  */
 class ActionsCatalog
 {
@@ -47,7 +49,7 @@ class ActionsCatalog
             'summary' => self::summary((string) $reflection->getDocComment()),
             'methods' => array_values(array_map(
                 fn (ReflectionMethod $m): string => $m->getName(),
-                array_filter($reflection->getMethods(ReflectionMethod::IS_PUBLIC), fn (ReflectionMethod $m): bool => $m->class === $class && ! $m->isConstructor() && $m->getName() !== 'rules'),
+                array_filter($reflection->getMethods(ReflectionMethod::IS_PUBLIC), fn (ReflectionMethod $m): bool => $m->class === $class && ! $m->isConstructor()),
             )),
             'rules' => self::rules($reflection),
             'usedBy' => array_keys(array_filter($sources, fn (string $code, string $path): bool => $path !== 'app/Actions/'.str_replace('\\', '/', Str::after($class, 'App\\Actions\\')).'.php' && str_contains($code, $class), ARRAY_FILTER_USE_BOTH)),
@@ -69,17 +71,44 @@ class ActionsCatalog
      */
     private static function rules(ReflectionClass $reflection): array
     {
-        if (! $reflection->hasMethod('rules') || ! $reflection->getMethod('rules')->isStatic()) {
+        $request = self::formRequest($reflection);
+        if ($request === null) {
             return [];
         }
 
-        /** @var array<string, mixed> $rules */
-        $rules = $reflection->getMethod('rules')->invoke(null);
+        // Si las reglas dependen del contexto, rulesFor() sin argumentos da el juego completo
+        $form = new ReflectionClass($request);
+        $rules = $form->hasMethod('rulesFor')
+            ? $form->getMethod('rulesFor')->invoke(null)
+            : $form->getMethod('rules')->invoke($form->newInstance());
+        if (! is_array($rules)) {
+            return [];
+        }
 
         return array_map(
             fn ($list): array => array_map(fn ($rule): string => is_string($rule) ? $rule : class_basename($rule), is_array($list) ? array_values($list) : explode('|', (string) $list)),
             $rules,
         );
+    }
+
+    /**
+     * @param  ReflectionClass<object>  $reflection
+     * @return class-string<FormRequest>|null
+     */
+    private static function formRequest(ReflectionClass $reflection): ?string
+    {
+        foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+            if (preg_match('/validado \((\w+Request)\)/', (string) $method->getDocComment(), $m) !== 1) {
+                continue;
+            }
+            foreach (Finder::create()->files()->in(app_path('Http/Requests'))->name($m[1].'.php') as $file) {
+                $class = 'App\\Http\\Requests\\'.str_replace(['/', '.php'], ['\\', ''], $file->getRelativePathname());
+
+                return is_subclass_of($class, FormRequest::class) ? $class : null;
+            }
+        }
+
+        return null;
     }
 
     /**

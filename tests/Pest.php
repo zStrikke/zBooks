@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 /*
@@ -21,3 +22,15 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(LazilyRefreshDatabase::class)
     ->in('Feature');
+
+/**
+ * Los campos que no pasan unas reglas de validación (tests de los Form Requests, #180).
+ *
+ * @param  array<string, mixed>  $rules
+ * @param  array<string, mixed>  $data
+ * @return list<string>
+ */
+function failedFields(array $rules, array $data): array
+{
+    return array_keys(Validator::make($data, $rules)->errors()->messages());
+}

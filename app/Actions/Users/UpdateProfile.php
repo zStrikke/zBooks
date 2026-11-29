@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Users\AvatarImage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 /**
@@ -20,13 +19,10 @@ class UpdateProfile
     public const BIO_MAX = 500;
 
     /**
-     * @param  array<string, mixed>  $input
+     * @param  array{bio?: string|null, avatar?: UploadedFile|null}  $data  validado (UpdateProfileRequest)
      */
-    public function update(User $user, array $input): void
+    public function update(User $user, array $data): void
     {
-        /** @var array{bio?: string|null, avatar?: UploadedFile|null} $data */
-        $data = Validator::make($input, self::rules())->validateWithBag('updateProfile');
-
         $bio = trim((string) ($data['bio'] ?? ''));
         $user->forceFill(['bio' => $bio === '' ? null : $bio]);
 
@@ -41,21 +37,6 @@ class UpdateProfile
     {
         $this->deleteStoredAvatar($user);
         $user->forceFill(['avatar' => null])->save();
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function rules(): array
-    {
-        return [
-            'bio' => ['nullable', 'string', 'max:'.self::BIO_MAX],
-            // Tope de dimensiones: una foto enorme agotaría la memoria al descomprimirla
-            'avatar' => [
-                'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048',
-                'dimensions:max_width=6000,max_height=6000',
-            ],
-        ];
     }
 
     private function replaceAvatar(User $user, UploadedFile $file): void

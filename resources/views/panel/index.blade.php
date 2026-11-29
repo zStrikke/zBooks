@@ -271,7 +271,7 @@ td{padding:7px 10px;border-bottom:1px solid var(--paper-deep);vertical-align:top
 {{-- Actions --}}
 <section role="tabpanel" id="p-actions" aria-labelledby="tab-actions" hidden>
     <h2>Actions</h2>
-    <p class="intro">La lógica de negocio de <code>app/Actions</code>: qué hace cada una (su comentario), sus reglas de validación y qué ficheros la usan.</p>
+    <p class="intro">La lógica de negocio de <code>app/Actions</code>: qué hace cada una (su comentario), las reglas de validación de su Form Request y qué ficheros la usan.</p>
     <div class="two">
         @foreach ($actions as $a)
             <article class="card">

@@ -8,11 +8,9 @@ use App\Enums\LocationKind;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
-use App\Rules\NoLinks;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 
 /**
  * Liberar un libro (#129): su poseedor lo deja en un sitio público. Deja la
@@ -26,15 +24,12 @@ class ReleaseBook
     public const HINT_MAX = 280;
 
     /**
-     * @param  array<string, mixed>  $input
+     * @param  array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null}  $data  validado (ReleaseBookRequest)
      *
      * @throws AuthorizationException si ya no es su poseedor
      */
-    public function release(User $user, Book $book, array $input): JournalEntry
+    public function release(User $user, Book $book, array $data): JournalEntry
     {
-        /** @var array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null} $data */
-        $data = Validator::make($input, self::rules())->validate();
-
         return DB::transaction(function () use ($user, $book, $data): JournalEntry {
             // Bloquea la fila: dos liberaciones a la vez no pueden pisarse
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
@@ -58,18 +53,5 @@ class ReleaseBook
 
             return $entry;
         });
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function rules(): array
-    {
-        return [
-            'latitude' => ['required', 'numeric', 'between:-90,90'],
-            'longitude' => ['required', 'numeric', 'between:-180,180'],
-            'place_name' => ['required', 'string', 'max:'.self::PLACE_MAX, new NoLinks],
-            'hint' => ['nullable', 'string', 'max:'.self::HINT_MAX, new NoLinks],
-        ];
     }
 }

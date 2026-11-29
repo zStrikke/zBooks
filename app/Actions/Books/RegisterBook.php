@@ -5,16 +5,12 @@ namespace App\Actions\Books;
 use App\Books\Isbn;
 use App\Books\OpenLibrary;
 use App\Books\ZbidGenerator;
-use App\Enums\BookCondition;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
-use App\Rules\Isbn as IsbnRule;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 /**
  * Registrar un libro (#108): crea (o reutiliza, si el ISBN ya existe) la obra,
@@ -26,13 +22,10 @@ class RegisterBook
     public function __construct(private ZbidGenerator $zbids, private OpenLibrary $openLibrary) {}
 
     /**
-     * @param  array<string, mixed>  $input
+     * @param  array{isbn?: string|null, title: string, author: string, language?: string|null, condition?: string|null, note?: string|null}  $data  validado (StoreBookRequest)
      */
-    public function register(User $user, array $input): Book
+    public function register(User $user, array $data): Book
     {
-        /** @var array{isbn?: string|null, title: string, author: string, language?: string|null, condition?: string|null, note?: string|null} $data */
-        $data = Validator::make($input, self::rules())->validate();
-
         return DB::transaction(function () use ($user, $data): Book {
             $book = Book::create([
                 'zbid' => $this->zbids->generate(Book::zbidTaken(...))->value,
@@ -52,21 +45,6 @@ class RegisterBook
 
             return $book;
         });
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function rules(): array
-    {
-        return [
-            'isbn' => ['nullable', 'string', 'max:20', new IsbnRule],
-            'title' => ['required', 'string', 'max:255'],
-            'author' => ['required', 'string', 'max:255'],
-            'language' => ['nullable', Rule::in(Work::LANGUAGES)],
-            'condition' => ['nullable', Rule::enum(BookCondition::class)],
-            'note' => ['nullable', 'string', 'max:'.Book::NOTE_MAX],
-        ];
     }
 
     /**
