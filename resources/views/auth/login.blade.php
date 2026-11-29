@@ -60,7 +60,7 @@
 
             <div class="flex flex-col gap-1 rounded-xl bg-paper-deep p-4 lg:hidden">
                 <p class="font-display text-[0.95rem] font-bold">{{ __('Have you found a book?') }}</p>
-                <p class="text-[0.95rem] leading-snug">{!! __('You don\'t need an account to see its journey: :link.', ['link' => '<a href="'.e(route('zbid.buscar')).'" class="text-stamp underline">'.e(__('search the code on its label')).'</a>']) !!}</p>
+                <p class="text-[0.95rem] leading-snug">{!! __('You don\'t need an account to see its journey: :link.', ['link' => '<a href="'.e(route('zbid.search')).'" class="text-stamp underline">'.e(__('search the code on its label')).'</a>']) !!}</p>
             </div>
         </section>
 
@@ -70,9 +70,9 @@
                 <p class="font-display text-[0.95rem] font-bold text-[#3d3416]">{{ __('No account and found a book?') }}</p>
                 <h2 class="text-[2.125rem] font-extrabold leading-[1.05]">{{ __('You don\'t need to sign up to see its journey.') }}</h2>
                 <p class="text-[#3d3416]">{{ __('Type the code on the label inside it.') }}</p>
-                <form method="GET" action="{{ route('zbid.buscar') }}" role="search" class="flex flex-wrap gap-3">
+                <form method="GET" action="{{ route('zbid.search') }}" role="search" class="flex flex-wrap gap-3">
                     <label for="zbid-login" class="w-full text-[0.95rem] font-semibold">{{ __('Book code') }}</label>
-                    <input id="zbid-login" name="codigo" type="text" required placeholder="7K3M-Q9TD" autocomplete="off" spellcheck="false"
+                    <input id="zbid-login" name="code" type="text" required placeholder="7K3M-Q9TD" autocomplete="off" spellcheck="false"
                            class="h-12.5 min-w-0 flex-1 basis-55 rounded-lg border-2 border-ink bg-white/90 px-3.5 font-mono text-lg uppercase tracking-wider focus:outline-none">
                     <button type="submit" class="h-12.5 rounded-lg bg-ink px-5.5 font-bold text-paper hover:bg-ink/85">{{ __('Search book') }}</button>
                 </form>

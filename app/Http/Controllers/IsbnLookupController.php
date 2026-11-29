@@ -28,12 +28,12 @@ class IsbnLookupController extends Controller
             return response()->json(['status' => 'zbooks', 'work' => $work->only(['title', 'author', 'language', 'cover_url'])]);
         }
 
-        $datos = $openLibrary->lookup($isbn);
+        $data = $openLibrary->lookup($isbn);
 
-        return match ($datos) {
+        return match ($data) {
             null => response()->json(['status' => 'unavailable']),
             false => response()->json(['status' => 'not_found']),
-            default => response()->json(['status' => 'found', 'work' => $datos]),
+            default => response()->json(['status' => 'found', 'work' => $data]),
         };
     }
 }

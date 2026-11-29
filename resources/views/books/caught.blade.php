@@ -32,8 +32,8 @@
         </div>
 
         <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
-            <section aria-labelledby="viaje" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:min-w-0 lg:flex-1">
-                <h2 id="viaje" class="border-b-2 border-catalog-rule px-4 pb-2.5 pt-3.5 text-lg font-extrabold lg:px-5 lg:text-xl">{{ __('Its journey so far') }}</h2>
+            <section aria-labelledby="journey" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:min-w-0 lg:flex-1">
+                <h2 id="journey" class="border-b-2 border-catalog-rule px-4 pb-2.5 pt-3.5 text-lg font-extrabold lg:px-5 lg:text-xl">{{ __('Its journey so far') }}</h2>
                 <ol>
                     @foreach ($entries as $journalEntry)
                         <li @class(['flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5', 'bg-[#f6f4fd]' => $journalEntry->id >= $entry->id])>

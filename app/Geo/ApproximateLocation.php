@@ -21,12 +21,12 @@ class ApproximateLocation
      */
     public static function round(float $latitude, float $longitude): array
     {
-        $pasoLat = self::GRID_METERS / self::METERS_PER_DEGREE;
-        $lat = round($latitude / $pasoLat) * $pasoLat;
+        $latStep = self::GRID_METERS / self::METERS_PER_DEGREE;
+        $lat = round($latitude / $latStep) * $latStep;
 
         // Cerca de los polos el coseno tiende a 0: se limita para no dividir por casi nada
-        $pasoLon = $pasoLat / max(cos(deg2rad($lat)), 0.01);
-        $lon = round($longitude / $pasoLon) * $pasoLon;
+        $lonStep = $latStep / max(cos(deg2rad($lat)), 0.01);
+        $lon = round($longitude / $lonStep) * $lonStep;
 
         return [round($lat, 6), round(self::wrap($lon), 6)];
     }

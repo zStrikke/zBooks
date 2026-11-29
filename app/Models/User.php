@@ -51,10 +51,10 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
      */
     public function initials(): string
     {
-        $resto = mb_substr($this->username, 1);
-        $segunda = preg_match('/[A-Z]/', $resto, $m) === 1 ? $m[0] : mb_substr($resto, 0, 1);
+        $rest = mb_substr($this->username, 1);
+        $second = preg_match('/[A-Z]/', $rest, $m) === 1 ? $m[0] : mb_substr($rest, 0, 1);
 
-        return mb_strtoupper(mb_substr($this->username, 0, 1).$segunda);
+        return mb_strtoupper(mb_substr($this->username, 0, 1).$second);
     }
 
     /**

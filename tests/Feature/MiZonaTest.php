@@ -30,7 +30,7 @@ function guardarZona(array $datos): TestResponse
 
 describe('guardar', function () {
     it('guarda el punto redondeado a ~250 m, nunca el exacto', function () {
-        guardarZona([])->assertRedirect(route('account').'#zona')->assertSessionHasNoErrors();
+        guardarZona([])->assertRedirect(route('account').'#zone')->assertSessionHasNoErrors();
 
         $zona = $this->user->homeZone;
         expect($zona->kind)->toBe(ZoneKind::Home)
@@ -69,7 +69,7 @@ describe('guardar', function () {
     it('quitar la zona la borra', function () {
         guardarZona([]);
 
-        $this->actingAs($this->user)->delete('/account/zone')->assertRedirect(route('account').'#zona');
+        $this->actingAs($this->user)->delete('/account/zone')->assertRedirect(route('account').'#zone');
 
         expect(UserZone::count())->toBe(0);
     });
@@ -99,7 +99,7 @@ describe('interruptor', function () {
 
     it('sin zona no hace nada y lleva a elegirla', function () {
         $this->actingAs($this->user)->from('/')->patch('/account/zone/active', ['active' => 1])
-            ->assertRedirect(route('account').'#zona');
+            ->assertRedirect(route('account').'#zone');
 
         expect(UserZone::count())->toBe(0);
     });

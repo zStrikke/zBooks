@@ -47,21 +47,21 @@ class GuestCaptureGuard
             ]);
         }
 
-        $clave = 'guest-capture:'.$book->id;
-        if (RateLimiter::tooManyAttempts($clave, self::PER_BOOK_PER_HOUR)) {
-            throw new TooManyRequestsHttpException(RateLimiter::availableIn($clave));
+        $key = 'guest-capture:'.$book->id;
+        if (RateLimiter::tooManyAttempts($key, self::PER_BOOK_PER_HOUR)) {
+            throw new TooManyRequestsHttpException(RateLimiter::availableIn($key));
         }
-        RateLimiter::hit($clave, 3600);
+        RateLimiter::hit($key, 3600);
     }
 
     private function tookLongEnough(Request $request): bool
     {
         try {
-            $abierto = (int) Crypt::decryptString((string) $request->input(self::STARTED));
+            $startedAt = (int) Crypt::decryptString((string) $request->input(self::STARTED));
         } catch (DecryptException) {
             return false;
         }
 
-        return now()->getTimestamp() - $abierto >= self::MIN_SECONDS;
+        return now()->getTimestamp() - $startedAt >= self::MIN_SECONDS;
     }
 }

@@ -65,8 +65,8 @@
                     </div>
                 @endif
                 @if ($isHolder)
-                    <section aria-labelledby="etiqueta" class="hidden flex-col gap-3.5 lg:flex">
-                        <h2 id="etiqueta" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
+                    <section aria-labelledby="label-desktop" class="hidden flex-col gap-3.5 lg:flex">
+                        <h2 id="label-desktop" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
                         <x-mini-label :book="$book" />
                         <a href="{{ route('books.label', $zbid) }}" class="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-stamp px-5 font-display font-bold text-white hover:bg-stamp-dark">
                             <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
@@ -116,16 +116,16 @@
 
                 @if ($isHolder)
                     {{-- En móvil, la etiqueta va aquí, después de la nota --}}
-                    <section aria-labelledby="etiqueta-movil" class="flex flex-col gap-3.5 lg:hidden">
-                        <h2 id="etiqueta-movil" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
+                    <section aria-labelledby="label-mobile" class="flex flex-col gap-3.5 lg:hidden">
+                        <h2 id="label-mobile" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
                         <x-mini-label :book="$book" />
                         <a href="{{ route('books.label', $zbid) }}" class="flex min-h-[3.25rem] items-center justify-center gap-2 rounded-lg bg-stamp px-5 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Print label (PDF)') }}</a>
                     </section>
                 @endif
 
-                <section aria-labelledby="diario" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
+                <section aria-labelledby="journal" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
                     <div class="flex items-baseline justify-between gap-3 border-b-2 border-catalog-rule px-4 pb-2.5 pt-3.5 lg:px-5">
-                        <h2 id="diario" class="text-lg font-extrabold lg:text-xl">{{ __('Copy journal') }}</h2>
+                        <h2 id="journal" class="text-lg font-extrabold lg:text-xl">{{ __('Copy journal') }}</h2>
                         <span class="font-mono text-xs text-cardstock-ink">{{ $zbid }}</span>
                     </div>
                     <ol>

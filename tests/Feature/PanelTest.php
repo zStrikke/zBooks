@@ -135,7 +135,7 @@ describe('HTML', function () {
         $this->artisan('zbooks:panel', ['--dir' => $this->dir])->assertSuccessful();
 
         expect(File::get($this->dir.'/index.html'))
-            ->toContain('Panel de zBooks', 'id="p-tests"', 'id="p-bd"', 'id="p-pantallas"', 'id="p-contenedores"', 'erDiagram')
+            ->toContain('Panel de zBooks', 'id="p-tests"', 'id="p-db"', 'id="p-screens"', 'id="p-containers"', 'erDiagram')
             ->toContain('No hay informe de tests', 'No hay informe de PHP Insights');
     });
 

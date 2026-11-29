@@ -78,7 +78,7 @@ class RegisterBook
      */
     private function work(array $data): Work
     {
-        $datos = [
+        $attributes = [
             'title' => trim($data['title']),
             'author' => trim($data['author']),
             'language' => $data['language'] ?? null,
@@ -86,16 +86,16 @@ class RegisterBook
         $isbn = Isbn::normalize((string) ($data['isbn'] ?? ''));
 
         if ($isbn === null) {
-            return Work::create($datos);
+            return Work::create($attributes);
         }
 
-        $existente = Work::firstWhere('isbn', $isbn);
-        if ($existente !== null) {
-            return $existente;
+        $existing = Work::firstWhere('isbn', $isbn);
+        if ($existing !== null) {
+            return $existing;
         }
 
         $openLibrary = $this->openLibrary->lookup($isbn);
 
-        return Work::create([...$datos, ...array_filter(is_array($openLibrary) ? $openLibrary : []), 'isbn' => $isbn]);
+        return Work::create([...$attributes, ...array_filter(is_array($openLibrary) ? $openLibrary : []), 'isbn' => $isbn]);
     }
 }

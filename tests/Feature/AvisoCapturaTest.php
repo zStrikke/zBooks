@@ -135,8 +135,12 @@ describe('dejar de recibirlos', function () {
     it('en Mi cuenta se vuelven a encender', function () {
         $this->ana->forceFill(['notify_catches' => false])->save();
 
-        $this->actingAs($this->ana)->get('/account')->assertSeeText(['Avisos por email', 'Cuando alguien encuentre uno de mis libros']);
-        $this->actingAs($this->ana)->patch(route('account.notices.update'), ['notify_catches' => '1'])->assertRedirect();
+        $this->actingAs($this->ana)->get('/account')
+            ->assertSeeText(['Avisos por email', 'Cuando alguien encuentre uno de mis libros'])
+            ->assertSee('id="notices"', false);
+        // Vuelve a su sección de Mi cuenta: el ancla y el id tienen que coincidir
+        $this->actingAs($this->ana)->patch(route('account.notices.update'), ['notify_catches' => '1'])
+            ->assertRedirect(route('account').'#notices');
 
         expect($this->ana->fresh()->notify_catches)->toBeTrue();
     });

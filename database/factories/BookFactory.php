@@ -24,7 +24,7 @@ class BookFactory extends Factory
             'zbid' => (new ZbidGenerator)->generate(Book::zbidTaken(...))->value,
             'work_id' => Work::factory(),
             'registered_by' => User::factory(),
-            'current_holder_id' => fn (array $atributos) => $atributos['registered_by'],
+            'current_holder_id' => fn (array $attributes) => $attributes['registered_by'],
             'status' => BookStatus::OnShelf,
             'condition' => BookCondition::Good,
             'note' => null,

@@ -28,22 +28,22 @@ class OpenLibrary
      */
     public function lookup(string $isbn13): array|false|null
     {
-        $clave = 'openlibrary:'.$isbn13;
+        $key = 'openlibrary:'.$isbn13;
 
-        /** @var array{title: string, author: string, language: string|null, cover_url: string|null}|false|null $enCache */
-        $enCache = Cache::get($clave);
-        if ($enCache !== null) {
-            return $enCache;
+        /** @var array{title: string, author: string, language: string|null, cover_url: string|null}|false|null $cached */
+        $cached = Cache::get($key);
+        if ($cached !== null) {
+            return $cached;
         }
 
-        $resultado = $this->request($isbn13);
+        $result = $this->request($isbn13);
 
         // Los fallos de red no se guardan: la próxima vez se vuelve a probar
-        if ($resultado !== null) {
-            Cache::put($clave, $resultado, now()->addDays(self::CACHE_DAYS));
+        if ($result !== null) {
+            Cache::put($key, $result, now()->addDays(self::CACHE_DAYS));
         }
 
-        return $resultado;
+        return $result;
     }
 
     /**
@@ -52,7 +52,7 @@ class OpenLibrary
     private function request(string $isbn13): array|false|null
     {
         try {
-            $respuesta = Http::withUserAgent((string) config('zbooks.open_library.user_agent'))
+            $response = Http::withUserAgent((string) config('zbooks.open_library.user_agent'))
                 ->timeout(4)
                 ->acceptJson()
                 ->get((string) config('zbooks.open_library.url'), ['bibkeys' => 'ISBN:'.$isbn13, 'format' => 'json', 'jscmd' => 'details']);
@@ -60,30 +60,30 @@ class OpenLibrary
             return null;
         }
 
-        if (! $respuesta->successful()) {
+        if (! $response->successful()) {
             return null;
         }
 
-        $detalles = $respuesta->json('ISBN:'.$isbn13.'.details');
+        $details = $response->json('ISBN:'.$isbn13.'.details');
 
-        return is_array($detalles) && isset($detalles['title']) ? self::parse($detalles) : false;
+        return is_array($details) && isset($details['title']) ? self::parse($details) : false;
     }
 
     /**
-     * @param  array<string, mixed>  $detalles
+     * @param  array<string, mixed>  $details
      * @return array{title: string, author: string, language: string|null, cover_url: string|null}
      */
-    private static function parse(array $detalles): array
+    private static function parse(array $details): array
     {
-        $autores = array_column(is_array($detalles['authors'] ?? null) ? $detalles['authors'] : [], 'name');
-        $idioma = basename((string) data_get($detalles, 'languages.0.key', ''));
-        $portada = data_get($detalles, 'covers.0');
+        $authors = array_column(is_array($details['authors'] ?? null) ? $details['authors'] : [], 'name');
+        $language = basename((string) data_get($details, 'languages.0.key', ''));
+        $cover = data_get($details, 'covers.0');
 
         return [
-            'title' => TextCase::title((string) $detalles['title']),
-            'author' => implode(', ', array_map(TextCase::author(...), $autores ?: [(string) ($detalles['by_statement'] ?? '')])),
-            'language' => self::LANGUAGES[$idioma] ?? null,
-            'cover_url' => is_int($portada) && $portada > 0 ? "https://covers.openlibrary.org/b/id/{$portada}-M.jpg" : null,
+            'title' => TextCase::title((string) $details['title']),
+            'author' => implode(', ', array_map(TextCase::author(...), $authors ?: [(string) ($details['by_statement'] ?? '')])),
+            'language' => self::LANGUAGES[$language] ?? null,
+            'cover_url' => is_int($cover) && $cover > 0 ? "https://covers.openlibrary.org/b/id/{$cover}-M.jpg" : null,
         ];
     }
 }

@@ -7,7 +7,7 @@
             <span class="font-normal text-ink-soft">{{ __('version :version', ['version' => config('app.version')]) }}</span>
         </div>
         <ul class="flex flex-wrap gap-x-6 gap-y-2 font-display text-ink-soft">
-            <li><a href="{{ route('home') }}#como-funciona" class="hover:text-ink">{{ __('How it works') }}</a></li>
+            <li><a href="{{ route('home') }}#how-it-works" class="hover:text-ink">{{ __('How it works') }}</a></li>
             <li><a href="https://github.com/zStrikke/zBooks" class="hover:text-ink">{{ __('Source code') }}</a></li>
             <li><a href="{{ route('legal.privacy') }}" class="hover:text-ink">{{ __('Privacy') }}</a></li>
             <li><a href="{{ route('legal.notice') }}" class="hover:text-ink">{{ __('Legal notice') }}</a></li>

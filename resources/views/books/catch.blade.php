@@ -36,8 +36,8 @@
                     <p class="italic text-ink-soft">{{ $work->author }}</p>
                 </div>
             </div>
-            <section aria-labelledby="viaje" class="hidden overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:block">
-                <h2 id="viaje" class="border-b-2 border-catalog-rule px-4 pb-2 pt-3 text-[1.0625rem] font-extrabold">{{ __('Its journey so far') }}</h2>
+            <section aria-labelledby="journey" class="hidden overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc] lg:block">
+                <h2 id="journey" class="border-b-2 border-catalog-rule px-4 pb-2 pt-3 text-[1.0625rem] font-extrabold">{{ __('Its journey so far') }}</h2>
                 <ol>
                     @foreach ($entries as $journalEntry)
                         <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 text-[0.95rem] last:border-b-0">

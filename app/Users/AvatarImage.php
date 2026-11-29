@@ -46,7 +46,7 @@ class AvatarImage
      */
     private static function square(GdImage $original): GdImage
     {
-        $lado = min(imagesx($original), imagesy($original));
+        $side = min(imagesx($original), imagesy($original));
 
         $avatar = imagecreatetruecolor(self::SIZE, self::SIZE);
         imagealphablending($avatar, false);
@@ -56,12 +56,12 @@ class AvatarImage
             $original,
             0,
             0,
-            intdiv(imagesx($original) - $lado, 2),
-            intdiv(imagesy($original) - $lado, 2),
+            intdiv(imagesx($original) - $side, 2),
+            intdiv(imagesy($original) - $side, 2),
             self::SIZE,
             self::SIZE,
-            $lado,
-            $lado,
+            $side,
+            $side,
         );
 
         return $avatar;
@@ -72,10 +72,10 @@ class AvatarImage
      */
     private static function orient(GdImage $image, UploadedFile $file): GdImage
     {
-        $grados = self::ROTATION[self::exifOrientation($file)] ?? 0;
-        $girada = $grados === 0 ? false : imagerotate($image, $grados, 0);
+        $degrees = self::ROTATION[self::exifOrientation($file)] ?? 0;
+        $rotated = $degrees === 0 ? false : imagerotate($image, $degrees, 0);
 
-        return $girada === false ? $image : $girada;
+        return $rotated === false ? $image : $rotated;
     }
 
     private static function exifOrientation(UploadedFile $file): int
