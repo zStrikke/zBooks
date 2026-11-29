@@ -1,6 +1,5 @@
 <?php
 
-use App\Books\Zbid;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\BookController;
@@ -11,25 +10,18 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
 use App\Models\Book;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
 // Búsqueda por ZBID (#107, #109): lee el código como lo escriba la persona (ADR-0015)
 // y, si existe, lleva a su ficha. Con límite de intentos: los ZBID no se pueden ir probando.
-Route::get('/zbid', function (Request $request) {
-    $typed = trim((string) $request->query('code', ''));
-    $zbid = Zbid::fromInput($typed);
-
-    if ($zbid !== null && Book::zbidTaken($zbid->value)) {
-        return to_route('books.show', $zbid->formatted());
-    }
-
-    return view('zbid.search', ['typed' => $typed !== '', 'zbid' => $zbid]);
-})->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')->name('zbid.search');
+Route::get('/zbid', ZbidSearchController::class)
+    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->name('zbid.search');
 
 // Textos legales (RGPD y LSSI, issue #48)
 Route::get('/legal-notice', [LegalController::class, 'notice'])->name('legal.notice');
