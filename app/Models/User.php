@@ -3,10 +3,14 @@
 namespace App\Models;
 
 use App\Enums\JournalEntryType;
+use App\Enums\Role;
 use App\Enums\ZoneKind;
 use App\Notifications\ResetPassword;
 use App\Notifications\VerifyEmail;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasName;
+use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -21,10 +25,33 @@ use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['username', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
+class User extends Authenticatable implements FilamentUser, HasLocalePreference, HasName, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
+
+    /** Modera zBooks: moderador o admin (#220) */
+    public function canModerate(): bool
+    {
+        return $this->hasAnyRole([Role::Moderator, Role::Admin]);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(Role::Admin);
+    }
+
+    /** El panel (/admin) es solo para quien modera, con el email verificado; al resto, 403 (#220) */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->canModerate() && $this->hasVerifiedEmail();
+    }
+
+    /** En el panel, el nombre de usuario (no hay columna `name`) */
+    public function getFilamentName(): string
+    {
+        return $this->username;
+    }
 
     /**
      * Email de verificación propio: en cola y con los textos de zBooks (#10).
