@@ -35,6 +35,8 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | `make insights` | Puntúa el código; falla por debajo de 90 en cualquier categoría |
 | `make test` | Todos los tests, contra PostGIS (base `zbooks_testing`) |
 | `make test c="--filter=health"` | Solo los tests cuyo nombre contiene «health» |
+| `make test c="--filter=A\|B"` | Los tests de A o de B: `--filter` es una expresión regular y el `\|` va tal cual a Pest (#206) |
+| `make test c='--filter="sin sesión"'` | Comillas simples o dobles dentro de `c` para un argumento con espacios (sin escapes dentro) |
 | `make navegador` | Los tests de navegador (mapas en Chromium); la primera vez descarga Chromium |
 | **`make check`** | **Todo lo anterior, en el orden de la CI.** Si pasa aquí, pasa en GitHub. Muestra una línea por paso (✓/✗), la salida solo de los que fallan y qué hacer para arreglarlos |
 
