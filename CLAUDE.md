@@ -39,16 +39,21 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 ## Tests
 
 - **Primero el test:** escríbelo, míralo fallar y programa, ejecutando solo ese (`--filter`).
-- **Antes del push:** `make format`, `make lint`, `make analyse`, los tests del área tocada y el grupo `critico`.
-- **La suite completa y PHP Insights los pasa la CI.** Si falla algo de otra parte, se corrige en la misma PR mientras siga abierta.
-- **Cambios transversales** (migraciones, modelos compartidos, middleware, refactors amplios): `make check` completo en local antes del push.
+- **Antes del push:** `make format`, `make lint` y `make analyse`.
+- **Recomendado, no obligatorio:** los tests del área tocada y el grupo `critico`; en cambios transversales (migraciones, modelos compartidos, middleware, refactors amplios), `make check` completo.
+- **La CI es la que manda:** pasa la suite completa y PHP Insights, y tiene que estar en verde para fusionar. Si falla algo de otra parte, se corrige en la misma PR mientras siga abierta.
 - Un test nuevo que proteja el ciclo del libro de principio a fin va al grupo `critico`.
 - **JavaScript y mapas:** si se toca, el grupo `navegador` (Chromium) antes del push. Un renombrado o cambio automático se comprueba ejecutando el código, nunca solo compilándolo.
 
 ## Código
 
 - **Validación:** una Form Request por formulario para la forma de los datos; la Action se queda con las reglas de dominio (quién tiene el libro, bloqueos, transacciones). Las Actions de Fortify siguen con `Validator`.
-- **Estructura:** lógica en Actions (`app/Actions`), controladores finos, autorización en Policies. La API llegará en la v0.11.0 y reutilizará las Actions. Capas y fronteras (`app/Books` es vocabulario, nunca llama a las Actions): [ADR-0020](docs/adr/0020-capas-controladores-actions-y-dominio.md).
+- **Estructura (directriz, con criterio):**
+  - Controladores finos: reciben, autorizan con Policies, llaman y devuelven la vista o la redirección.
+  - La lógica va a una Action (`app/Actions`, un caso de uso con un verbo) cuando tiene peso: transacciones, avisos, reglas de dominio, consultas con filtros o PostGIS, o lo que usará la API (v0.11.0). Una lectura sencilla o una comprobación de una línea pueden quedarse en el controlador.
+  - `app/Books` (y `app/Geo`, `app/Users`) es vocabulario del dominio: value objects, cálculos puros y adaptadores externos. Lo usan las Actions, nunca al revés (esto sí lo comprueba `tests/Arch`).
+  - Sin capa `Services` y sin lógica en `routes/`.
+  - Si algo no encaja, se decide con criterio y se explica en la PR; no hace falta apuntar excepciones.
 - **Calidad:** Pint, Larastan nivel 6, PHP Insights ≥ 90, Pest contra PostgreSQL + PostGIS (nunca SQLite). Funciones de 20 líneas como máximo; sin `empty()`.
 - **Privacidad del ciclo (ADR-0010):** en público nunca quién registró, liberó o capturó, ni la hora exacta.
 
