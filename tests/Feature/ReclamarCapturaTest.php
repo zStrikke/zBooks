@@ -1,9 +1,10 @@
 <?php
 
+use App\Actions\Books\CaptureBook;
 use App\Books\ClaimLinks;
-use App\Books\GuestCaptureGuard;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
+use App\Http\Antispam\GuestCaptureGuard;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
@@ -228,4 +229,45 @@ describe('solo mientras el libro siga en sus manos (decisión del PO)', function
         Notification::assertSentOnDemandTimes(ClaimYourCatch::class, 0);
         expect(JournalEntry::whereNotNull('claim_token_hash')->exists())->toBeFalse();
     })->group('critico');
+});
+
+describe('el enlace lo envía la captura, no la web (#195)', function () {
+    it('a un invitado que se lo queda, aunque no pase por el formulario (como hará la API)', function () {
+        $entry = app(CaptureBook::class)->capture(null, $this->book, [
+            'found' => 'none', 'outcome' => 'keep', 'email' => 'ana.invitada@ejemplo.test',
+        ]);
+
+        expect($entry->claim_token_hash)->toHaveLength(64);
+        Notification::assertSentOnDemand(ClaimYourCatch::class, fn ($notice, $channels, AnonymousNotifiable $a) => $a->routes['mail'] === 'ana.invitada@ejemplo.test');
+    });
+
+    it('a nadie más: ni a un miembro ni a un invitado que ya lo ha dejado', function (?string $who, string $outcome) {
+        $user = $who === null ? null : User::factory()->create();
+        $left = ['left_latitude' => 41.38, 'left_longitude' => 2.17, 'left_place' => 'Biblioteca'];
+
+        $entry = app(CaptureBook::class)->capture($user, $this->book, [
+            'found' => 'none', 'outcome' => $outcome, 'email' => 'ana.invitada@ejemplo.test',
+            ...($outcome === 'left' ? $left : []),
+        ]);
+
+        expect($entry->claim_token_hash)->toBeNull();
+        Notification::assertSentOnDemandTimes(ClaimYourCatch::class, 0);
+    })->with([
+        'un miembro que se lo queda' => ['miembro', 'keep'],
+        'un invitado que ya lo ha dejado' => [null, 'left'],
+    ]);
+
+    it('por la web, un invitado que lo deja no recibe enlace aunque escriba su email', function () {
+        test()->travel(-10)->seconds();
+        $startedToken = GuestCaptureGuard::startedToken();
+        test()->travelBack();
+
+        $this->post(route('books.catch.store', $this->zbid), [
+            'found' => 'none', 'outcome' => 'left', 'email' => 'ana.invitada@ejemplo.test',
+            'left_latitude' => 41.38, 'left_longitude' => 2.17, 'left_place' => 'Biblioteca',
+            'started' => $startedToken, 'website' => '',
+        ])->assertRedirect()->assertSessionHas('claim_sent', false);
+
+        Notification::assertSentOnDemandTimes(ClaimYourCatch::class, 0);
+    });
 });

@@ -3,6 +3,7 @@
 namespace App\Actions\Books;
 
 use App\Books\CatchRecipients;
+use App\Books\ClaimLinks;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
@@ -26,8 +27,9 @@ use Illuminate\Validation\ValidationException;
  * Avisa por email a quien lo registró, lo liberó o lo tenía (#133).
  *
  * Sin cuenta (#131), la entrada es de «un invitado» y, si se lo queda, el libro
- * pasa a `caught`, sin poseedor. El antispam de los invitados va antes, en la web
- * (App\Books\GuestCaptureGuard).
+ * pasa a `caught`, sin poseedor; si deja su email, le llega el enlace para
+ * reclamarla (#132), que se usa y no se guarda. El antispam de los invitados va
+ * antes, en la web (App\Http\Antispam\GuestCaptureGuard): la API tendrá el suyo.
  */
 class CaptureBook
 {
@@ -38,7 +40,7 @@ class CaptureBook
     public const OUTCOMES = ['keep', 'left'];
 
     /**
-     * @param  array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string}  $data  validado (CaptureBookRequest)
+     * @param  array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string, email?: string|null}  $data  validado (CaptureBookRequest)
      *
      * @throws ValidationException si ya es su poseedor
      */
@@ -63,9 +65,7 @@ class CaptureBook
                 ? $this->leave($user, $book, $data)
                 : $this->keep($user, $book);
 
-            // En cola y solo si la transacción termina bien (#133)
-            $recipients = CatchRecipients::for($book, $caught, $previousHolder);
-            Notification::send($recipients, new BookCaught($caught, $released));
+            self::notify($user, $book, $caught, $released, $previousHolder, $data);
 
             return $caught;
         });
@@ -136,6 +136,33 @@ class CaptureBook
         return $user === null
             ? ['status' => BookStatus::Caught, 'current_holder_id' => null]
             : ['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id];
+    }
+
+    /**
+     * Los avisos de la captura: a quien lo registró, lo liberó o lo tenía (#133) y,
+     * a un invitado que se lo queda, el enlace para reclamarla (#132). Los dos van
+     * en cola y solo salen si la transacción termina bien (afterCommit).
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private static function notify(?User $user, Book $book, JournalEntry $caught, ?JournalEntry $released, ?int $previousHolder, array $data): void
+    {
+        Notification::send(CatchRecipients::for($book, $caught, $previousHolder), new BookCaught($caught, $released));
+        self::sendClaimLink($user, $caught, $data);
+    }
+
+    /**
+     * El enlace para reclamarla (#132): solo a un invitado que se lo queda y deja
+     * su email. El aviso sale tras la transacción (afterCommit).
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private static function sendClaimLink(?User $user, JournalEntry $caught, array $data): void
+    {
+        $email = trim((string) ($data['email'] ?? ''));
+        if ($user === null && $data['outcome'] === 'keep' && $email !== '') {
+            ClaimLinks::send($caught, $email);
+        }
     }
 
     /** Nadie captura un libro que ya tiene */

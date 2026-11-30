@@ -62,10 +62,10 @@ Marcos, ya con el libro en su estantería, vuelve a introducir el ZBID por error
 ## Variante: sin cuenta (#131)
 
 Igual, con estas diferencias:
-- Antes de la Action, `GuestCaptureGuard`: campo trampa, tiempo mínimo de 3 s entre abrir y enviar, y como mucho 3 capturas de invitados por libro y hora (además del límite por IP de la ruta).
+- Antes de la Action, en la capa HTTP (`CaptureBookRequest`, después de validar), `GuestCaptureGuard`: campo trampa, tiempo mínimo de 3 s entre abrir y enviar, y como mucho 3 capturas de invitados por libro y hora (además del límite por IP de la ruta).
 - La entrada se guarda sin `user_id` y con `by_guest = true`: sale como «un invitado». Una cuenta borrada también deja `user_id` vacío, pero sigue siendo «un usuario».
 - Si se lo queda, el libro pasa a `caught`, sin poseedor. Si ya lo ha dejado, `released` con su punto.
-- La confirmación invita a crear una cuenta. El email para reclamar la captura llega con la #132.
+- La confirmación invita a crear una cuenta. El email para reclamar la captura (#132) lo envía `CaptureBook` si un invitado se lo queda y deja su email (#195): el token se guarda en la transacción y el email sale en cola cuando termina bien.
 
 ## Puntos clave
 

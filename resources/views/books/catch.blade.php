@@ -8,7 +8,7 @@
 @php
     use App\Actions\Books\CaptureBook;
     use App\Actions\Books\ReleaseBook;
-    use App\Books\GuestCaptureGuard;
+    use App\Http\Antispam\GuestCaptureGuard;
 
     $isGuest = auth()->guest();
 

@@ -4,13 +4,15 @@ namespace App\Http\Requests\Books;
 
 use App\Actions\Books\CaptureBook;
 use App\Actions\Books\ReleaseBook;
+use App\Http\Antispam\GuestCaptureGuard;
 use App\Rules\NoLinks;
 use Illuminate\Validation\Rule;
 
 /**
  * Capturar (#130, #131): cualquiera, con o sin cuenta. Que no lo tenga ya quien
- * captura es una regla de dominio y la comprueba CaptureBook; el antispam de los
- * invitados, GuestCaptureGuard.
+ * captura es una regla de dominio y la comprueba CaptureBook. El antispam de los
+ * invitados lee la petición (campo trampa y hora cifrada), así que se queda aquí,
+ * en la capa HTTP, después de validar (#195): la API tendrá el suyo.
  */
 class CaptureBookRequest extends BookRequest
 {
@@ -20,6 +22,14 @@ class CaptureBookRequest extends BookRequest
         $this->book();
 
         return true;
+    }
+
+    /** Después de validar: un invitado pasa por el antispam */
+    protected function passedValidation(): void
+    {
+        if ($this->user() === null) {
+            app(GuestCaptureGuard::class)->check($this, $this->book());
+        }
     }
 
     /**

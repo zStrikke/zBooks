@@ -9,8 +9,6 @@ use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\ShowBook;
 use App\Actions\Books\ShowShelf;
 use App\Actions\Books\UpdateBook;
-use App\Books\ClaimLinks;
-use App\Books\GuestCaptureGuard;
 use App\Enums\BookStatus;
 use App\Http\Requests\Books\CaptureBookRequest;
 use App\Http\Requests\Books\ReleaseBookRequest;
@@ -129,28 +127,18 @@ class BookController extends Controller
         ]);
     }
 
-    public function capture(CaptureBookRequest $request, CaptureBook $capturer, GuestCaptureGuard $guard): RedirectResponse
+    public function capture(CaptureBookRequest $request, CaptureBook $capturer): RedirectResponse
     {
         $book = $request->book();
         $user = $request->user();
-
-        if (! $user instanceof User) {
-            $guard->check($request, $book);
-        }
 
         /** @var array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string, email?: string|null} $data */
         $data = $request->validated();
         $entry = $capturer->capture($user instanceof User ? $user : null, $book, $data);
 
-        // El email para reclamarla (#132): solo de un invitado que se lo queda; se usa y no se guarda
-        $email = (string) ($data['email'] ?? '');
-        if ($email !== '') {
-            ClaimLinks::send($entry, $email);
-        }
-
         return to_route('books.caught', $book->code()->formatted())
             ->with('captured', $entry->id)
-            ->with('claim_sent', $email !== '');
+            ->with('claim_sent', $entry->claim_token_hash !== null);
     }
 
     /** Libro capturado (#130, #131): la confirmación, justo después de capturarlo */
