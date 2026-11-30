@@ -16,7 +16,7 @@ Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamie
 
 | Dentro | Fuera |
 |---|---|
-| Panel Filament: usuarios, libros (lectura y ocultar), roles y configuración (#220) | Zonas ZBZ, canales y eventos en el panel (llegan con sus versiones) |
+| Panel Filament: usuarios, libros (solo lectura), roles y configuración (#220) | Zonas ZBZ, canales y eventos en el panel (llegan con sus versiones) |
 | Reseñas por ejemplar (#221) y media de la obra (#222) | Respuestas o «me gusta» en reseñas |
 | Reportes y ocultado automático (#223) | Suspender cuentas, reputación mínima |
 | Retirar un libro (#224) y perdido a los 12 meses (#225) | Imágenes en el diario (#217) |
@@ -29,7 +29,7 @@ Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamie
 | Reseña (1–5, texto, imagen) | Miembro verificado con el ejemplar en su estantería; una por persona y ejemplar | El autor, solo 5 minutos | El autor, cuando quiera: «Reseña borrada por el usuario» (o «por un moderador»); soft delete | Todos, firmada «un lector»; el autor ve «tú» |
 | Reporte | Miembro verificado; uno por persona y contenido; nunca de lo propio | No; se puede retirar | Se conserva aunque se borre el contenido | Solo moderadores |
 | Ocultado | Al llegar al umbral o por un moderador | El moderador lo restaura | No | Todos ven el aviso; el autor miembro recibe un aviso |
-| Retirado | Quien registró el libro, con el libro en su estantería | Se reactiva si alguien lo captura | No | Marca final en el diario |
+| Retirado | Quien registró el libro, con el libro en su estantería | Vuelve a circular si lo libera desde «Retirados» o si alguien lo captura | No | Marca final en el diario |
 | Perdido | La tarea de los 12 meses | Se reactiva si alguien lo captura | No | Marca final en el diario |
 | Umbral de reportes | Admin, en el panel (por defecto 3) | Admin | No | Admin |
 
@@ -45,8 +45,9 @@ Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamie
 4. **Imagen en la reseña:** una, opcional, con aviso de no enseñar caras; queda ligada a la cuenta. Última historia: si no llega, se aplaza.
 5. **Perdido** es automático: libro liberado sin entradas en el diario en 12 meses. **Retirado** (deteriorado) solo lo marca quien lo registró, y solo si lo tiene en su estantería: no puede archivar un libro que tiene otra persona y le toca ir a buscarlo.
 6. **Capturar siempre funciona**, también un libro perdido o retirado: vuelve a `caught` y el viaje sigue tras la marca. Registrar el mismo libro físico otra vez es un ejemplar nuevo.
-7. **Roles del panel:** moderador y admin ven reportes, usuarios y libros; solo el admin asigna roles, toca la configuración y ve las zonas. Nadie suspende cuentas en esta versión.
-8. **Borrar la cuenta** será soft delete con limpieza programada tras un plazo (#218, Post-MVP).
+7. **Retirar se deshace** liberándolo desde «Retirados» en Mis libros, o con una captura.
+8. **Roles del panel:** moderador y admin ven reportes, usuarios y libros; solo el admin asigna roles, toca la configuración y ve las zonas. Nadie suspende cuentas en esta versión.
+9. **Borrar la cuenta** será soft delete con limpieza programada tras un plazo (#218, Post-MVP).
 
 **7. ADRs e issues afectados.**
 - **ADR-0021** nuevo: reportes y ocultado automático.
@@ -55,7 +56,7 @@ Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamie
 - Nuevas en Post-MVP: #217 (imágenes en el diario) y #218 (borrar la cuenta).
 - Diagramas 02 (ER: reseñas, reportes, configuración) y 03 (estados `lost` y `archived`): se actualizan con sus historias.
 
-**8. Pantallas y servicios externos.** Maquetas en móvil y escritorio antes de programar (#227): ficha con media y reseñas, reportar y ocultado, retirar y marcas del diario, y qué ve el público de un libro oculto. El panel no lleva maquetas (aspecto de Filament). Servicios: ninguno nuevo; el scheduler ya existe en Docker.
+**8. Pantallas y servicios externos.** Maquetas en [`docs/diseno/v0.6.0`](../diseno/README.md) (#227), aprobadas el 2026-11-30: ficha con media y reseñas, reseñar con foto, reportar (con motivo) y ocultado, retirar y marcas del diario. Al validarlas: retirar se deshace liberándolo desde «Retirados» en Mis libros, y no se ocultan libros desde el panel (solo lectura). El panel no lleva maquetas (aspecto de Filament). Servicios: ninguno nuevo; el scheduler ya existe en Docker.
 
 **9. ¿Cabe con buen ritmo?** Siete historias, dos más que la v0.5.0. Orden: panel → reseñas → media → reportes → retirar → perdido → imagen. Si no llega, caen por el final: la imagen y luego el perdido automático.
 

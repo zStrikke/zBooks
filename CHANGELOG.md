@@ -5,7 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
-- Refinamiento de la v0.6.0: nota, siete historias (#220–#226), maquetas pendientes (#227) y ADR-0021, reportes con ocultado automático (#219).
+- Refinamiento de la v0.6.0: nota, siete historias (#220–#226), maquetas de reseñas, reportes y libro retirado en `docs/diseno/v0.6.0` (#227) y ADR-0021, reportes con ocultado automático (#219).
 - `make status`: resumen del entorno en un segundo, con una línea por cosa: contenedores (estado, salud y puertos), web, Mailpit, Vite, Xdebug, migraciones pendientes, cola (worker, jobs en espera y fallidos), rama frente a `origin`, hook de pre-push, assets y Chromium. Cada problema dice el comando que lo arregla; con el entorno parado, enseña lo que no depende de él (#212).
 - `make xdebug-off`: apaga Xdebug sin depender de que `make up` lo haga de paso (#212).
 - Xdebug en la imagen de desarrollo, apagado por defecto: `make xdebug` lo enciende en la app hasta el próximo `make up`, `make xdebug-test c="…"` depura unos tests, y la guía del desarrollador explica cómo usarlo con VS Code (#210).
