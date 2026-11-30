@@ -56,6 +56,8 @@ Entre paréntesis, la versión en la que salieron.
 - **Probar en local lo que se toca y dejar la suite entera a la CI**, salvo en cambios transversales. (v0.4.0)
 - **Autonomía después de un buen refinamiento:** con las maquetas recorridas con un caso real, una PR por historia y parando en cada una, la iteración avanzó sin trabajo tirado. Solo hubo que parar para una decisión (#173). (v0.5.0)
 - **Una vía corta para las ideas espontáneas** (plantilla «Propuesta»): se proponen, se revisan y, si encajan, entran en un hito. No se cuelan en la iteración en curso. (v0.5.0)
+- **Una regla que necesita excepciones desde el primer día es una directriz:** se escribe como tal y se cuida en la revisión, no con un test lleno de excepciones (ADR-0020, retirado). (v0.6.0)
+- **Antes de programar una propuesta aprobada, releer sus comentarios:** la revisión puede haber cambiado el plan de la descripción. (v0.6.0)
 
 ### Calidad
 
@@ -68,6 +70,7 @@ Entre paréntesis, la versión en la que salieron.
 - **Un renombrado automático se comprueba ejecutando el código, no compilándolo:** el script de la #163 rompió una ruta, un ancla y los mapas, y ni `vite build` ni `node --check` lo vieron. Lo vieron la CI, el PO y el primer test de navegador. (v0.5.0)
 - **Un test de navegador para lo que pinta JavaScript:** cazó a la primera un mapa roto que ningún test de PHP podía ver (#167). (v0.5.0)
 - **Un `return` silencioso esconde fallos.** Cuando algo «no hace nada» y no hay error, buscar los retornos tempranos. Y los tests de PHP no ven el JavaScript (#164). (v0.4.0)
+- **Una revisión automática antes de abrir la PR** (`/code-review`) cazó lo que se había escapado: permisos con comodín y una variable del `Makefile` que podía ejecutar comandos en el PC (#202, #206). (v0.6.0)
 
 ### Entorno
 
@@ -75,3 +78,4 @@ Entre paréntesis, la versión en la que salieron.
 - **Los mismos checks en local que en la CI** (`make check`), para que «en local pasa» signifique algo. (v0.1.0)
 - **El entorno de quien programa tiene que poder pasar los tests**, aunque haya que compilar PHP: sin él, la CI se convierte en el único test y los fallos llegan tarde (v0.5.0).
 - **Las extensiones que pide una dependencia, comprobadas por un test:** la CI y el entorno de Claude traían `ext-sockets` sin pedirla y solo Docker falló (#189). (v0.5.0)
+- **Se programa en la terminal, con el Docker del PO:** el «primero el test» se cumple de verdad y no hay que montar entornos en cada sesión. La app de escritorio, para pensar: refinamiento, maquetas y revisiones (#202). (v0.6.0)
