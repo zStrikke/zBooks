@@ -34,7 +34,8 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 - **Maquetas antes de programar** cada pantalla nueva, en móvil y escritorio, en el lienzo de diseño ([`docs/diseno/`](docs/diseno/README.md)).
 - Una idea nueva durante una revisión va a una issue, no a la PR abierta.
 - Si una decisión cuesta deshacer y es ambigua, pregunta antes; si no, empieza y pregunta con los primeros resultados.
-- **Autonomía por iteración:** con el refinamiento y las maquetas aprobados (recorridas con un caso real), avanza historia a historia sin esperar instrucciones: una PR pequeña por historia y para en cada una hasta que el PO la fusione. Si una historia obliga a cambiar una decisión del refinamiento, para y pregunta.
+- **Se valida en local antes de subir:** Claude programa y prueba en el PC del PO, que ve los cambios ahí y los debate en el chat. Al terminar, para con un resumen (qué cambia, cómo se ha probado, dudas) y espera su visto bueno; solo entonces `/code-review medium`, commit, push y PR. Lo que corrija la review también se resume antes de subirlo.
+- **Autonomía por iteración:** con el refinamiento y las maquetas aprobados (recorridas con un caso real), avanza historia a historia sin esperar instrucciones, con ese punto de control antes de subir cada una: una PR pequeña por historia y para en cada una hasta que el PO la fusione. Si una historia obliga a cambiar una decisión del refinamiento, para y pregunta.
 - **La conversación de una PR, en la PR:** lee los comentarios del PO con `gh` y responde en el mismo hilo. Si una PR crece demasiado, pártela.
 
 ## Tests
