@@ -13,6 +13,7 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | Comando | Para qué |
 |---|---|
 | `make up` / `make down` | Arrancar o parar el entorno |
+| `make status` | Cómo está todo, en un segundo más o menos: contenedores, web, Mailpit, Vite, Xdebug, migraciones pendientes, cola, rama frente a `origin`, hook de pre-push, assets y Chromium. ✓ bien, ✗ hay que hacer algo (lo dice entre paréntesis), · apagado sin problema. No cambia nada ni sale a internet |
 | `make descargar-docs` | Baja la carpeta `docs/` de `master` en GitHub a `zbooks-docs-AAAA-MM-DD.zip` (`destino=<ruta.zip>` para elegir dónde) |
 | `make post-pull` | Después de un `git pull`: ejecuta lo que haga falta para que el entorno siga funcionando y te dice qué hizo ([ver abajo](#después-de-un-git-pull)) |
 | `make front` | Vite en modo desarrollo: los cambios de CSS y JS se ven al momento |
@@ -312,7 +313,7 @@ Pon un punto de ruptura y arranca «Xdebug (Docker)» (F5): VS Code queda escuch
 
 VS Code se para en el punto de ruptura; sin la cookie, las páginas van como siempre.
 
-**¿Está encendido?** `docker compose exec app sh -c 'echo $XDEBUG_MODE'` dice `debug` u `off`. **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
+**¿Está encendido?** `make status` lo dice (🐛 encendido). **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
 
 **Un test.** `make xdebug-test c="--filter=portada"`: no hace falta `make xdebug`, enciende Xdebug solo para esos tests.
 

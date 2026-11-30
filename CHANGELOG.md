@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- `make status`: resumen del entorno en un segundo, con una línea por cosa: contenedores (estado, salud y puertos), web, Mailpit, Vite, Xdebug, migraciones pendientes, cola (worker, jobs en espera y fallidos), rama frente a `origin`, hook de pre-push, assets y Chromium. Cada problema dice el comando que lo arregla; con el entorno parado, enseña lo que no depende de él (#212).
 - Xdebug en la imagen de desarrollo, apagado por defecto: `make xdebug` lo enciende en la app hasta el próximo `make up`, `make xdebug-test c="…"` depura unos tests, y la guía del desarrollador explica cómo usarlo con VS Code (#210).
 - Claude Code en la terminal, preparado para el proyecto: Laravel Boost como dependencia de desarrollo con su servidor MCP dentro de Docker (`.mcp.json`), permisos compartidos para los tests y las comprobaciones (`.claude/settings.json`), un hook que al empezar cada sesión le da a Claude la rama, la PR abierta y la última entrada del diario, una barra de estado (modelo · rama · PR · entorno), `/code-review` antes de abrir cada PR y, en la guía del desarrollador, cuándo usar la terminal, VS Code o la app de escritorio (#202).
 - `make navegador`: los tests de navegador en local. La imagen trae Node y las dependencias de Chromium, que se descarga en un volumen; los tests usan los assets compilados aunque Vite esté en marcha. Con Node en la imagen, `make test` sin filtros vuelve a funcionar en local: antes fallaba al arrancar Playwright (#202).

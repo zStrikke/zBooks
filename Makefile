@@ -25,7 +25,7 @@ RUN_C = printf '%s' "$$c" | xargs -r sh -c : _ || { echo 'c="…": revisa las co
 	$(1) "$${args[@]}"
 
 .DEFAULT_GOAL := help
-.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test navegador lint format analyse insights check xdebug xdebug-test post-pull migrate fresh front psql analisis descargar-docs panel demo
+.PHONY: help setup assets up down restart status build logs queue-restart shell artisan composer test navegador lint format analyse insights check xdebug xdebug-test post-pull migrate fresh front psql analisis descargar-docs panel demo
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -55,6 +55,9 @@ down: ## Para el entorno
 	$(DC) down
 
 restart: down up ## Reinicia el entorno
+
+status: ## Resumen rápido del entorno: contenedores, web, Xdebug, base de datos, cola, Git y herramientas
+	@./scripts/status.sh
 
 build: ## Reconstruye la imagen de la app
 	$(DC) build app

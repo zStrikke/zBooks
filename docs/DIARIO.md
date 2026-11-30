@@ -2094,3 +2094,21 @@ El PO fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recur
 
 ### Siguiente paso
 El PO lo prueba con VS Code y fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con las once preguntas y maquetas antes de programar.
+
+---
+
+## [2026-11-30] #090 — `make status` (#212)
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **#211 fusionada** (Xdebug, #210).
+- **`make status`** (`scripts/status.sh`): una línea por cosa con ✓ (bien), ✗ (hay que hacer algo, con el comando entre paréntesis) o · (apagado sin problema). Contenedores con estado, salud y puertos; web y Mailpit (responden); Vite; Xdebug (🐛 encendido); base de datos (conecta y migraciones pendientes, comparando `database/migrations` con la tabla `migrations`); cola (worker, jobs en espera en Redis y fallidos); rama, cambios y ↑/↓ frente a `origin` según el último fetch; hook de pre-push; assets (si `resources/` es más nuevo que el build) y Chromium. Tarda menos de un segundo y no sale a internet. Idea del PO durante la revisión de la #211; nombre en inglés a petición suya.
+- **Probado a mano:** todo en verde; Xdebug encendido y apagado; migración falsa pendiente; job fallido insertado; dos jobs en espera con el worker parado; assets viejos; hook desactivado; entorno parado (`docker compose stop`) y tras `make down`; Docker que no responde; salida sin terminal (sin colores).
+- **`/code-review`:** base de datos sin tabla `migrations` (decía «no conecta»; ahora «sin migrar»), fallidos desconocidos sin pista falsa, Xdebug fijado en `.env` (`make up` no lo apaga), vistas Blade en la comprobación de assets (Tailwind lee las clases de ahí), `FETCH_HEAD` en worktrees y sin fetch, y `.env` con comentarios o CRLF. Todo probado.
+- **Fuera del repo:** el 🐛 de Xdebug también sale en el prompt de bash del PO (`prompt_callback` de bash-git-prompt en su `~/.bashrc`).
+
+### Problemas / bloqueos
+- shellcheck no está en el PC y Claude Code no dejó bajar su imagen de Docker: el script no ha pasado por él.
+
+### Siguiente paso
+El PO fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con las once preguntas y maquetas antes de programar.
