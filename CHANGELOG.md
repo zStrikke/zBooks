@@ -6,11 +6,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Added
 - `make status`: resumen del entorno en un segundo, con una línea por cosa: contenedores (estado, salud y puertos), web, Mailpit, Vite, Xdebug, migraciones pendientes, cola (worker, jobs en espera y fallidos), rama frente a `origin`, hook de pre-push, assets y Chromium. Cada problema dice el comando que lo arregla; con el entorno parado, enseña lo que no depende de él (#212).
+- `make xdebug-off`: apaga Xdebug sin depender de que `make up` lo haga de paso (#212).
 - Xdebug en la imagen de desarrollo, apagado por defecto: `make xdebug` lo enciende en la app hasta el próximo `make up`, `make xdebug-test c="…"` depura unos tests, y la guía del desarrollador explica cómo usarlo con VS Code (#210).
 - Claude Code en la terminal, preparado para el proyecto: Laravel Boost como dependencia de desarrollo con su servidor MCP dentro de Docker (`.mcp.json`), permisos compartidos para los tests y las comprobaciones (`.claude/settings.json`), un hook que al empezar cada sesión le da a Claude la rama, la PR abierta y la última entrada del diario, una barra de estado (modelo · rama · PR · entorno), `/code-review` antes de abrir cada PR y, en la guía del desarrollador, cuándo usar la terminal, VS Code o la app de escritorio (#202).
 - `make navegador`: los tests de navegador en local. La imagen trae Node y las dependencias de Chromium, que se descarga en un volumen; los tests usan los assets compilados aunque Vite esté en marcha. Con Node en la imagen, `make test` sin filtros vuelve a funcionar en local: antes fallaba al arrancar Playwright (#202).
 
 ### Changed
+- Claude programa y prueba en local y para con un resumen antes de subir: review, commit, push y PR solo con el visto bueno del PO (`CLAUDE.md` y guía del desarrollador, #212).
 - Versión `0.6.0-dev`; cambios pendientes del análisis al día y lecciones del arranque de la v0.6.0 (#208).
 - La captura envía ella misma el enlace para reclamarla (#195, PR 3): `CaptureBook` lo manda si un invitado se lo queda y deja su email, así la API lo tendrá sin repetirlo. El antispam de los invitados pasa a la capa HTTP (`App\Http\Antispam\GuestCaptureGuard`, llamado desde `CaptureBookRequest` después de validar) y `BookController::capture` queda en recibir, llamar y redirigir. Mismo comportamiento.
 - Lecturas de libros y ZBID en la ruta (#195, PR 2): un route binding busca el ejemplar del `{zbid}` escrito como sea (o 404) y el middleware `CanonicalZbid` lleva la ficha y su viaje a la forma con guion (301); Mis libros, la ficha y la confirmación de captura leen con las Actions `ShowShelf`, `ShowBook` y `FindCaughtEntry`. Mismo comportamiento, salvo que el QR (`/c/`) de un ejemplar borrado da 404 directamente.

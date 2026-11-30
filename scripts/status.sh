@@ -79,9 +79,9 @@ services() {
     mode=$(docker inspect "$(docker compose ps -q app)" --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null \
         | sed -n 's/^XDEBUG_MODE=//p')
     if [ -n "$mode" ] && [ "$mode" != off ] && [ -z "$(env_value XDEBUG_MODE)${XDEBUG_MODE:-}" ]; then
-        line 🐛 Xdebug "encendido ($mode) · make up lo apaga"
+        line 🐛 Xdebug "encendido ($mode) · lo apaga make xdebug-off"
     elif [ -n "$mode" ] && [ "$mode" != off ]; then
-        line 🐛 Xdebug "encendido ($mode) · fijado en .env o en la terminal (XDEBUG_MODE)"
+        line 🐛 Xdebug "encendido ($mode) · fijado en .env o en la terminal: lo apaga make xdebug-off hasta el próximo make up"
     else
         line off Xdebug "apagado (make xdebug)"
     fi
@@ -119,13 +119,17 @@ data() {
         0) failed_text="sin fallidos" ;;
         *) failed_text="$(plural "$failed" fallido) (make artisan c=\"queue:failed\")" ;;
     esac
-    queued=$(docker compose exec -T redis sh -c \
-        'for k in $(redis-cli --scan --pattern "*queues:default"); do redis-cli llen "$k"; done' 2>/dev/null \
-        | awk '{s+=$1} END {print s+0}')
+    # Jobs en espera en Redis; «?» si Redis no responde (sin claves es 0)
+    if queued=$(docker compose exec -T redis sh -c 'redis-cli ping >/dev/null &&
+        for k in $(redis-cli --scan --pattern "*queues:default"); do redis-cli llen "$k"; done' 2>/dev/null); then
+        queued=$(awk '{s+=$1} END {print s+0}' <<<"$queued")
+    else
+        queued='?'
+    fi
     if ! running queue; then
         line ko Cola "worker parado (make up) · $queued en espera · $failed_text"
-    elif [ "$failed" = 0 ]; then
-        line ok Cola "worker en marcha · $queued en espera · $failed_text"
+    elif [ "$failed" = 0 ] || [ -z "$failed" ]; then
+        line "$([ "$failed" = 0 ] && [ "$queued" != '?' ] && echo ok || echo off)" Cola "worker en marcha · $queued en espera · $failed_text"
     else
         line ko Cola "worker en marcha · $queued en espera · $failed_text"
     fi
@@ -135,7 +139,10 @@ data() {
 sync_text() {
     local upstream ahead behind fetch_head fetched
     upstream=$(git rev-parse --abbrev-ref '@{u}' 2>/dev/null) || upstream=origin/master
-    read -r ahead behind < <(git rev-list --left-right --count "HEAD...$upstream" 2>/dev/null) || return
+    if ! read -r ahead behind < <(git rev-list --left-right --count "HEAD...$upstream" 2>/dev/null); then
+        printf 'sin rama remota con la que comparar'
+        return
+    fi
     fetch_head=$(git rev-parse --git-path FETCH_HEAD)
     if [ -f "$fetch_head" ]; then
         fetched="último fetch hace $(( ($(date +%s) - $(stat -c %Y "$fetch_head")) / 60 )) min"
@@ -168,7 +175,11 @@ tools() {
     if [ ! -f public/build/manifest.json ]; then
         line ko Assets "sin compilar (make assets)"
     elif [ -n "$(find resources/css resources/js resources/views -newer public/build/manifest.json -type f 2>/dev/null | head -1)" ]; then
-        line ko Assets "más viejos que resources/ (make assets, o make front)"
+        if running node; then
+            line off Assets "más viejos que resources/, sin problema con Vite en marcha (make navegador usa el build: make assets)"
+        else
+            line ko Assets "más viejos que resources/ (make assets, o make front)"
+        fi
     else
         line ok Assets "compilados"
     fi

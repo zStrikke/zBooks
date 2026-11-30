@@ -25,7 +25,7 @@ RUN_C = printf '%s' "$$c" | xargs -r sh -c : _ || { echo 'c="…": revisa las co
 	$(1) "$${args[@]}"
 
 .DEFAULT_GOAL := help
-.PHONY: help setup assets up down restart status build logs queue-restart shell artisan composer test navegador lint format analyse insights check xdebug xdebug-test post-pull migrate fresh front psql analisis descargar-docs panel demo
+.PHONY: help setup assets up down restart status build logs queue-restart shell artisan composer test navegador lint format analyse insights check xdebug xdebug-off xdebug-test post-pull migrate fresh front psql analisis descargar-docs panel demo
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -80,8 +80,14 @@ composer: ## Ejecuta composer (make composer c="require foo/bar")
 test: ## Ejecuta los tests (make test c="--filter=portada", varios: c="--filter=A|B")
 	@$(call RUN_C,$(EXEC) composer test --)
 
-xdebug: ## Enciende Xdebug en la app hasta el próximo make up (depurar con VS Code: ver la guía)
-	XDEBUG_MODE=debug $(DC) up -d app
+# Recrean solo app (lo demás no cambia) y reinician nginx, que guarda la IP de app al arrancar
+xdebug: ## Enciende Xdebug en la app (depurar con VS Code: ver la guía); lo apaga make xdebug-off
+	XDEBUG_MODE=debug $(DC) up -d
+	$(DC) restart web
+
+xdebug-off: ## Apaga Xdebug en la app (también lo apaga make up, salvo si está fijado en .env)
+	@$(DC) ps --status running -q app | grep -q . || { echo "El entorno está parado: Xdebug ya está apagado"; exit 0; }; \
+	XDEBUG_MODE=off $(DC) up -d && $(DC) restart web
 
 xdebug-test: ## Ejecuta tests con Xdebug y para en los puntos de ruptura (make xdebug-test c="--filter=portada")
 	$(EXEC) php artisan config:clear

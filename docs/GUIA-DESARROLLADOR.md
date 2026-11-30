@@ -25,7 +25,7 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | `make logs s=app` | Logs de un servicio |
 | `make queue-restart` | Reinicia el worker de la cola (servicio `queue`) para que use el código nuevo. Los emails llegan a Mailpit: http://localhost:8025 |
 | `make psql` | Consola de PostgreSQL |
-| `make xdebug` / `make xdebug-test c="…"` | Depurar paso a paso con VS Code: las páginas o unos tests ([ver abajo](#depurar-con-xdebug-vs-code)) |
+| `make xdebug` / `make xdebug-off` / `make xdebug-test c="…"` | Depurar paso a paso con VS Code: las páginas o unos tests ([ver abajo](#depurar-con-xdebug-vs-code)) |
 
 ### Calidad: antes de cada push
 
@@ -313,7 +313,7 @@ Pon un punto de ruptura y arranca «Xdebug (Docker)» (F5): VS Code queda escuch
 
 VS Code se para en el punto de ruptura; sin la cookie, las páginas van como siempre.
 
-**¿Está encendido?** `make status` lo dice (🐛 encendido). **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
+**¿Está encendido?** `make status` lo dice (🐛 encendido). **`make xdebug-off` lo apaga.** Ojo: `make up` y `make restart` también, así que tras ellos, otra vez `make xdebug`.
 
 **Un test.** `make xdebug-test c="--filter=portada"`: no hace falta `make xdebug`, enciende Xdebug solo para esos tests.
 
@@ -398,9 +398,9 @@ Un chat muy largo se resume para seguir, y en el resumen se pierden detalles.
 
 **Buenas prácticas**
 
-- **Comentar en la PR**, en las líneas concretas, mejor que en el chat: Claude los lee desde GitHub y quedan junto al código.
+- **Antes de subir, en el chat; después, en la PR.** Claude para con un resumen antes de cada push: lo de antes se debate en el chat, con los cambios a la vista en el PC. Con la PR abierta, mejor comentar en sus líneas: Claude los lee desde GitHub y quedan junto al código.
 - **Revisar la PR entera y mandar todo junto:** un commit de correcciones en lugar de varios.
 - **Decir «actualizado» tras hacer pull**, para no perseguir fallos que solo están en la copia local.
 - **Lo nuevo, a una issue**, no a la PR abierta: las PRs se quedan cortas.
-- **Autonomía con puntos de control:** «haz la iteración entera y para en cada PR».
+- **Autonomía con puntos de control:** «haz la iteración entera»: Claude para antes de subir cada historia y en cada PR hasta que se fusiona.
 - **Aprender aparte:** para entender a fondo una clase, mejor un chat de dudas que mezclarlo con una entrega.
