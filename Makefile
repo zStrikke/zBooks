@@ -25,10 +25,10 @@ RUN_C = printf '%s' "$$c" | xargs -r sh -c : _ || { echo 'c="…": revisa las co
 	$(1) "$${args[@]}"
 
 .DEFAULT_GOAL := help
-.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test navegador lint format analyse insights check post-pull migrate fresh front psql analisis descargar-docs panel demo
+.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test navegador lint format analyse insights check xdebug xdebug-test post-pull migrate fresh front psql analisis descargar-docs panel demo
 
 help: ## Muestra esta ayuda
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 
 setup: ## Primera instalación: .env, imagen, dependencias, base de datos y front
 	@test -f .env || cp .env.example .env
@@ -76,6 +76,13 @@ composer: ## Ejecuta composer (make composer c="require foo/bar")
 
 test: ## Ejecuta los tests (make test c="--filter=portada", varios: c="--filter=A|B")
 	@$(call RUN_C,$(EXEC) composer test --)
+
+xdebug: ## Enciende Xdebug en la app hasta el próximo make up (depurar con VS Code: ver la guía)
+	XDEBUG_MODE=debug $(DC) up -d app
+
+xdebug-test: ## Ejecuta tests con Xdebug y para en los puntos de ruptura (make xdebug-test c="--filter=portada")
+	$(EXEC) php artisan config:clear
+	@$(call RUN_C,$(DC) exec -e XDEBUG_MODE=debug -e XDEBUG_TRIGGER=1 app php vendor/bin/pest)
 
 navegador: ## Tests de navegador (mapas en Chromium); la primera vez descarga Chromium
 	@test -x node_modules/.bin/playwright || { echo "Falta Playwright en node_modules: make assets"; exit 1; }

@@ -24,6 +24,7 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | `make logs s=app` | Logs de un servicio |
 | `make queue-restart` | Reinicia el worker de la cola (servicio `queue`) para que use el código nuevo. Los emails llegan a Mailpit: http://localhost:8025 |
 | `make psql` | Consola de PostgreSQL |
+| `make xdebug` / `make xdebug-test c="…"` | Depurar paso a paso con VS Code: las páginas o unos tests ([ver abajo](#depurar-con-xdebug-vs-code)) |
 
 ### Calidad: antes de cada push
 
@@ -281,6 +282,54 @@ A **Mailpit**: http://localhost:8025. Es una bandeja de entrada falsa: recoge to
 - **Reclamar una captura** (#132): sin sesión, captura un libro con «Me lo quedo para leerlo» y pon un email cualquiera (`yo@prueba.test`). El enlace del mensaje lleva a quedarse la captura.
 
 **¿Y en producción?** Los emails los entrega un proveedor (por decidir en el despliegue, v0.6.0), que guarda un registro técnico de cada envío (a quién, asunto, si llegó) durante unos días. zBooks no guarda el email de los invitados, pero ese registro existe: hay que configurar la retención mínima y contarlo en la política de privacidad.
+
+### Depurar con Xdebug (VS Code)
+
+La imagen trae Xdebug **apagado**: encendido, los tests y PHP Insights van más lentos. Se enciende con la variable `XDEBUG_MODE` sin reconstruir nada, y solo se para cuando se lo pides con el disparador `XDEBUG_TRIGGER` (#210).
+
+**Preparar VS Code (una vez).** Instala la extensión *PHP Debug* (`xdebug.php-debug`) y crea `.vscode/launch.json` (la carpeta `.vscode` no va al repo):
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Xdebug (Docker)",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "pathMappings": { "/var/www/html": "${workspaceFolder}" }
+    }
+  ]
+}
+```
+
+Pon un punto de ruptura y arranca «Xdebug (Docker)» (F5): VS Code queda escuchando en el puerto 9003.
+
+**Una página.** `make xdebug` enciende Xdebug en la app. Luego, una de dos:
+- **La extensión *Xdebug Helper*** del navegador, en «Debug»: manda la cookie `XDEBUG_SESSION` en todas las peticiones (también formularios y POST) hasta que la apagas. La más cómoda.
+- **Sin extensión:** abre una vez http://localhost/?XDEBUG_SESSION_START=1, que deja la misma cookie; `?XDEBUG_SESSION_STOP=1` la quita.
+
+VS Code se para en el punto de ruptura; sin la cookie, las páginas van como siempre.
+
+**¿Está encendido?** `docker compose exec app sh -c 'echo $XDEBUG_MODE'` dice `debug` u `off`. **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
+
+**Un test.** `make xdebug-test c="--filter=portada"`: no hace falta `make xdebug`, enciende Xdebug solo para esos tests.
+
+**Un job de la cola** (un email, por ejemplo). El disparador de la página no llega al job: el worker es otro proceso. Para el worker de siempre y lanza uno a mano con Xdebug, que procesa un job y termina:
+
+```bash
+docker compose stop queue
+# haz en la web lo que encola el job y, con VS Code escuchando:
+docker compose exec -e XDEBUG_MODE=debug -e XDEBUG_TRIGGER=1 app php artisan queue:work --once
+make up   # vuelve el worker de siempre
+```
+
+**VS Code no se para.**
+- ¿Está escuchando? La barra de abajo se pone naranja.
+- `make shell` y `echo $XDEBUG_MODE`: tiene que decir `debug` (con `make xdebug-test`, ya lo pone él).
+- ¿Llega a conectar? Xdebug calla los avisos; para verlos, `docker compose exec -e XDEBUG_MODE=debug -e XDEBUG_TRIGGER=1 -e XDEBUG_CONFIG="log_level=7" app php -r 'echo 1;'`. «Could not connect to debugging client» quiere decir que no llega al PC.
+- Un cortafuegos en el PC (`ufw`) puede cortar esa conexión al puerto 9003. Mira la red de Docker con `docker network inspect zbooks_default -f '{{(index .IPAM.Config 0).Subnet}}'` y ábrela: `sudo ufw allow from <esa red> to any port 9003`.
 
 ### Base de datos y dependencias
 

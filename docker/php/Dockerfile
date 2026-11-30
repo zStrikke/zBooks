@@ -4,8 +4,9 @@ FROM php:8.4-fpm-bookworm AS base
 # Instalador oficial de extensiones de PHP (resuelve dependencias del sistema)
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 
+# Xdebug va instalado pero apagado: lo enciende XDEBUG_MODE (docker-compose.yml, make xdebug)
 RUN install-php-extensions \
-        pdo_pgsql pgsql redis intl gd zip bcmath opcache pcntl exif sockets \
+        pdo_pgsql pgsql redis intl gd zip bcmath opcache pcntl exif sockets xdebug \
     && apt-get update && apt-get install -y --no-install-recommends git unzip postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
@@ -33,6 +34,7 @@ RUN groupadd -g ${GID} zbooks && useradd -m -u ${UID} -g ${GID} -s /bin/bash zbo
     && mkdir /ms-playwright && chown zbooks:zbooks /ms-playwright
 
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-zbooks.ini
+COPY docker/php/xdebug.ini /usr/local/etc/php/conf.d/zz-xdebug.ini
 
 WORKDIR /var/www/html
 USER zbooks
