@@ -11,6 +11,12 @@ services:
         UID: ${UID:-1000}
         GID: ${GID:-1000}
     image: zbooks-app:dev
+    environment:
+      # off (por defecto); debug para depurar con VS Code (make xdebug); coverage, en .env, para la cobertura
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
+    # Xdebug llama a VS Code en el PC; en Linux host.docker.internal no existe sin esto
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - .:/var/www/html
       # Chromium para los tests de navegador (make navegador), fuera del repo y de la imagen
