@@ -34,6 +34,14 @@ Elegimos **Filament 3** en `/admin`.
 **Seguimiento**
 - Mantener la lógica de negocio en Actions: los recursos de Filament deben llamarlas, no reimplementarlas.
 
+## Actualización (2026-11-30, #220)
+
+Se instala **Filament 5**, no la 3: es la versión que funciona con Laravel 13 y Livewire 4. La decisión no cambia. Al instalarlo:
+
+- **Sin login propio:** se entra con la cuenta de la web y `User::canAccessPanel()` deja pasar solo a moderadores y admins; el resto, 403.
+- **Autorización estricta** (`strictAuthorization()`): cada recurso usa su Policy y, si le falta un método, falla en vez de dejar pasar.
+- **Configuración editable** con `spatie/laravel-settings` y el plugin oficial de Filament: una clase con propiedades tipadas por grupo (`App\Settings`), sus valores iniciales en `database/settings` (salen con `migrate`) y una página del panel para cambiarlos.
+
 ## Referencias
 
 - RF-25, RF-26, RF-31.
