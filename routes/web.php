@@ -12,6 +12,7 @@ use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
+use App\Http\Middleware\CanonicalZbid;
 use App\Models\Book;
 use Illuminate\Support\Facades\Route;
 
@@ -123,11 +124,11 @@ Route::get('/c/{zbid}', [BookController::class, 'short'])
 // Pestaña «Viaje» de la ficha (#171): pública, como la ficha
 Route::get('/b/{zbid}/journey', [BookController::class, 'journey'])
     ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1', CanonicalZbid::class)
     ->name('books.journey');
 
 // Ficha del ejemplar: pública (la verá quien lo encuentre), con el mismo límite que el buscador
 Route::get('/b/{zbid}', [BookController::class, 'show'])
     ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1', CanonicalZbid::class)
     ->name('books.show');
