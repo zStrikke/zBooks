@@ -16,11 +16,22 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
+| [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido» | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.6.0) | #221–#226 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
 | [v0.4.0](v0.4.0/) | Liberar, capturar con y sin cuenta, libro capturado, reclamar, ficha de un libro liberado o con solo la ciudad, Mis libros con «De viaje» y el email del aviso | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.4.0) | #129–#133 |
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
 | [v0.2.0](v0.2.0/) | Registro, iniciar sesión, verificar email, perfil público, Mi cuenta y Mi zona (móvil y escritorio) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (privado: hay que compartirlo para que otros lo vean) | #10, #11, #16, #17, #18 |
 
+
+### v0.6.0
+
+Decisiones al validarlas (2026-11-30): reseñas firmadas «un lector» (el autor ve «tú»), editables 5 minutos y borradas con aviso («por el usuario» o «por un moderador»); reportar con motivo (ofensiva, spam, datos personales u otro); retirar lleva el libro a «Retirados» en Mis libros, desde donde se puede volver a liberar, y una captura también lo devuelve a circulación; sin ocultar libros desde el panel.
+
+| Pantalla | Móvil | Escritorio | Issue |
+|---|---|---|---|
+| Ficha · tienes el libro: reseñar y retirar | [captura](v0.6.0/capturas/movil-resenar.png) · [html](v0.6.0/html/movil-resenar.html) | [captura](v0.6.0/capturas/escritorio-resenar.png) · [html](v0.6.0/html/escritorio-resenar.html) | #221 · #222 · #224 · #226 |
+| Ficha · tu reseña y reportar | [captura](v0.6.0/capturas/movil-reportar.png) · [html](v0.6.0/html/movil-reportar.html) | [captura](v0.6.0/capturas/escritorio-reportar.png) · [html](v0.6.0/html/escritorio-reportar.html) | #221 · #223 |
+| Retirado y perdido | [captura](v0.6.0/capturas/movil-retirado-perdido.png) · [html](v0.6.0/html/movil-retirado-perdido.html) | [captura](v0.6.0/capturas/escritorio-retirado-perdido.png) · [html](v0.6.0/html/escritorio-retirado-perdido.html) | #224 · #225 |
 
 ### v0.5.0
 
