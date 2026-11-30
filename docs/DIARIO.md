@@ -2171,3 +2171,21 @@ El PO fusiona → en la terminal, historia a historia desde el panel (#220).
 
 ### Siguiente paso
 El PO revisa en local → `/code-review medium`, PR y, cuando se fusione, reseñar un ejemplar (#221).
+
+---
+
+## [2026-11-30] #094 — Maqueta de la ficha pública sin ZBID (#230)
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **#231 fusionada** (panel de administración con Filament).
+- **Problema visto al probar «Libros cerca»:** la ficha pública (`/b/{zbid}`) enseña el ZBID y el botón «Lo he encontrado», así que se puede capturar un libro sin tenerlo en la mano y la barrera de la ADR-0015 no sirve. Issue **#230** (`prio: must`, v0.6.0).
+- **Decisión del PO:** vía A. La ficha pública va por un identificador público (ULID), de solo lectura y sin ZBID; el ZBID abre la vista accionable (la del QR) y viaja en la URL de cada acción, sin estado en sesión. Rutas en inglés.
+- **Maqueta aprobada** de la ficha pública, en móvil y escritorio, exportada a `docs/diseno/v0.6.0`: sin el ticket del ZBID y con «¿Lo tienes en la mano?» que lleva al buscador de ZBID.
+
+### Aprendido
+- Un dato que sirve de prueba de posesión no puede salir en una pantalla pública: hay que repasarlo en cada pantalla nueva que enseñe el libro, como la privacidad del ciclo (ADR-0010).
+
+### Siguiente paso
+El PO fusiona → decidir con él si #230 entra antes de reseñar un ejemplar (#221). #230 lleva una ADR nueva (identificador público y código de posesión).
+
