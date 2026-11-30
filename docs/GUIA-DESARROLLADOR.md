@@ -312,7 +312,7 @@ Pon un punto de ruptura y arranca «Xdebug (Docker)» (F5): VS Code queda escuch
 
 VS Code se para en el punto de ruptura; sin la cookie, las páginas van como siempre.
 
-**¿Está encendido?** La barra de estado de Claude Code dice «xdebug debug» al lado de «entorno ✓»; sin Claude, `docker compose exec app sh -c 'echo $XDEBUG_MODE'`. **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
+**¿Está encendido?** `docker compose exec app sh -c 'echo $XDEBUG_MODE'` dice `debug` u `off`. **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
 
 **Un test.** `make xdebug-test c="--filter=portada"`: no hace falta `make xdebug`, enciende Xdebug solo para esos tests.
 

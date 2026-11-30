@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Barra de estado de Claude Code (#202): modelo · rama · PR abierta · entorno (· xdebug, #210).
+# Barra de estado de Claude Code (#202): modelo · rama · PR abierta · entorno.
 # Claude Code la refresca a menudo: la PR se consulta a GitHub como mucho cada minuto.
 cd "$(dirname "$0")/.." || exit 0
 
@@ -27,13 +27,8 @@ else
     pr_text="sin PR abierta"
 fi
 
-app_id=$(docker compose ps --status running --quiet app 2>/dev/null)
-if [ -n "$app_id" ]; then
+if [ -n "$(docker compose ps --status running --quiet app 2>/dev/null)" ]; then
     env_text="entorno ✓"
-    # Xdebug encendido (make xdebug): se lee del contenedor sin entrar en él
-    xdebug=$(docker inspect "$app_id" --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null \
-        | sed -n 's/^XDEBUG_MODE=//p')
-    [ -n "$xdebug" ] && [ "$xdebug" != off ] && env_text="$env_text · xdebug $xdebug"
 else
     env_text="entorno parado"
 fi
