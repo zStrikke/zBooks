@@ -36,3 +36,4 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 | [0017](0017-obra-y-ejemplar-el-isbn-manda.md) | Obra y ejemplar: el ISBN manda sobre los datos de la obra | Aceptado | 2026-11-28 |
 | [0018](0018-la-ubicacion-vive-en-el-diario.md) | La ubicación vive en el diario, no en el libro ni en una tabla de liberaciones | Aceptado | 2026-11-28 |
 | [0019](0019-validacion-en-form-requests.md) | La forma de los datos se valida en Form Requests; las reglas de dominio, en las Actions | Aceptado | 2026-11-29 |
+| [0020](0020-capas-controladores-actions-y-dominio.md) | Capas: controladores finos, Actions para los casos de uso y `app/Books` para el vocabulario del dominio | Aceptado | 2026-11-30 |

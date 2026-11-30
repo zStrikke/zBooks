@@ -48,7 +48,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 ## Código
 
 - **Validación:** una Form Request por formulario para la forma de los datos; la Action se queda con las reglas de dominio (quién tiene el libro, bloqueos, transacciones). Las Actions de Fortify siguen con `Validator`.
-- **Estructura:** lógica en Actions (`app/Actions`), controladores finos, autorización en Policies. La API llegará en la v0.11.0 y reutilizará las Actions.
+- **Estructura:** lógica en Actions (`app/Actions`), controladores finos, autorización en Policies. La API llegará en la v0.11.0 y reutilizará las Actions. Capas y fronteras (`app/Books` es vocabulario, nunca llama a las Actions): [ADR-0020](docs/adr/0020-capas-controladores-actions-y-dominio.md).
 - **Calidad:** Pint, Larastan nivel 6, PHP Insights ≥ 90, Pest contra PostgreSQL + PostGIS (nunca SQLite). Funciones de 20 líneas como máximo; sin `empty()`.
 - **Privacidad del ciclo (ADR-0010):** en público nunca quién registró, liberó o capturó, ni la hora exacta.
 
