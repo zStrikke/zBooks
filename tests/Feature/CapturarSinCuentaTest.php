@@ -1,8 +1,8 @@
 <?php
 
-use App\Books\GuestCaptureGuard;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
+use App\Http\Antispam\GuestCaptureGuard;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;

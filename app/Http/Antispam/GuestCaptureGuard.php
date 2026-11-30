@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Books;
+namespace App\Http\Antispam;
 
 use App\Models\Book;
 use Illuminate\Contracts\Encryption\DecryptException;

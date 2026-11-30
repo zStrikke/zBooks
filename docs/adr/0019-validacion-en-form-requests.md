@@ -24,7 +24,7 @@ Elegimos la **opción 2**:
 - **Las Actions reciben el array validado** (su forma, en el PHPDoc) y se quedan con las reglas de dominio: quién tiene el libro, `lockForUpdate`, transacciones y avisos.
 - **Los formularios sobre un ejemplar** buscan el libro y comprueban el poseedor antes de validar (`BookRequest`). Un ZBID que no existe, o un libro ajeno, da 404 y no errores de validación.
 - **Las reglas que dependen del contexto** (si la obra tiene ISBN, si quien captura es un invitado) están en un `rulesFor()` estático que se prueba sin petición.
-- **Se quedan fuera:** las Actions de Fortify, que siguen con `Validator` porque así las llama Fortify, y el antispam de los invitados (`GuestCaptureGuard`), que va después de validar.
+- **Se quedan fuera:** las Actions de Fortify, que siguen con `Validator` porque así las llama Fortify, y el antispam de los invitados (`GuestCaptureGuard`), que va después de validar (desde la #195, en `CaptureBookRequest::passedValidation()`).
 - Un test de arquitectura impide volver a usar `Validator` en `App\Actions` fuera de Fortify.
 
 ## Consecuencias

@@ -11,8 +11,9 @@ use Illuminate\View\View;
 /**
  * Buscador de ZBID (#107, #109): lee el código como lo escriba la persona (ADR-0015)
  * y, si existe, lleva a su ficha; si no, dice por qué. Lo escrito no se repite en la
- * página, solo el código ya leído. Era una closure de routes/web.php (#195); la
- * búsqueda por ZBID pasará a un route binding en la PR siguiente.
+ * página, solo el código ya leído. Era una closure de routes/web.php (#195). No usa
+ * el route binding de {zbid}: aquí el código llega en la query y, si no existe, la
+ * página lo explica en lugar de dar 404.
  */
 class ZbidSearchController extends Controller
 {
