@@ -2,24 +2,23 @@
 
 namespace App\Http\Requests\Books;
 
-use App\Books\Zbid;
 use App\Models\Book;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Base de los formularios sobre un ejemplar (/b/{zbid}/…): busca el libro antes
- * de validar, para que un ZBID que no existe dé 404 y no errores de validación.
+ * Base de los formularios sobre un ejemplar (/b/{zbid}/…). El route binding de
+ * {zbid} ya ha buscado el libro (o dado 404) antes de validar, así que un ZBID que
+ * no existe nunca da errores de validación (#195).
  */
 abstract class BookRequest extends FormRequest
 {
-    private ?Book $book = null;
-
-    /** El ejemplar del ZBID de la ruta, escrito como sea, o 404 */
+    /** El ejemplar del ZBID de la ruta */
     public function book(): Book
     {
-        return $this->book ??= Book::with('work')
-            ->where('zbid', Zbid::fromInput((string) $this->route('zbid'))?->value)
-            ->firstOrFail();
+        $book = $this->route('zbid');
+        abort_unless($book instanceof Book, 404);
+
+        return $book;
     }
 
     /**
