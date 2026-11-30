@@ -14,6 +14,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Las capas pasan a ser una directriz en `CLAUDE.md` que se aplica con criterio: Action cuando la lógica tiene peso o la usará la API, sin excepciones apuntadas. ADR-0020 retirado y fuera las reglas de arquitectura de los controladores (avisos, `ClaimLinks`, `DB`); se queda «`app/Books` no usa Actions». Los tests en local, recomendados; la CI manda. `CONTRIBUTING.md`: un refactor grande puede ir en varias PRs con `Part of #nº` y una lista de seguimiento (#199).
 - Capas escritas y comprobadas (#195, primera de cuatro PRs): ADR-0020 (controladores finos, Actions para los casos de uso, `app/Books` para el vocabulario del dominio y sin capa `Services`), tests de arquitectura (`app/Books` sin Actions, controladores sin avisos, `ClaimLinks` ni `DB`) y el buscador de ZBID, que era una closure de `routes/web.php`, ahora en `ZbidSearchController`. Mismo comportamiento.
 
+### Fixed
+- Las variables del `Makefile` (`c`, `s`, `destino`, `desde`, `ver`) ya no pueden ejecutar nada en el PC: un `|`, un `;`, un `*` o un `$(shell …)` van tal cual. En `c`, las comillas simples o dobles agrupan un argumento con espacios (`c='--filter="sin sesión"'`), una comilla sin cerrar para con error y el eco enseña los argumentos tal como llegan. `make test c="--filter=A|B"` ya funciona (#206).
+
 ## [0.5.0] - 2026-11-30
 
 **El MVP:** el viaje del libro en un mapa, con sus km, y «Libros cerca» de tu zona. La frase *registro un libro, obtengo su ZBID, lo libero en un sitio, alguien lo captura con el código y yo veo su viaje* funciona de principio a fin.

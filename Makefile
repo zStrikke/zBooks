@@ -2,6 +2,28 @@
 DC = docker compose
 EXEC = $(DC) exec app
 
+SHELL := /bin/bash
+
+# Las variables de la línea de comandos (c, s, destino, desde, ver) nunca ejecutan nada en
+# el PC (#206): make las guarda tal cual, sin expandir un $(shell …) ($(value …)), y las
+# recetas las leen como variables de entorno, entre comillas. c se parte en argumentos con
+# xargs: comillas simples o dobles para un argumento con espacios (sin escapes dentro), y
+# |, ; o * van tal cual. El printf es el de sh: el de algunos sistemas
+# responde a --version aunque no sea su primer argumento. Una comilla sin cerrar para
+# aquí. RUN_C enseña el comando con los argumentos tal como llegan y lo ejecuta:
+# $(call RUN_C,docker compose exec app composer)
+override c := $(value c)
+override s := $(value s)
+override destino := $(value destino)
+override desde := $(value desde)
+override ver := $(value ver)
+export c s destino desde ver
+RUN_C = printf '%s' "$$c" | xargs -r sh -c : _ || { echo 'c="…": revisa las comillas' >&2; exit 2; }; \
+	args=(); while IFS= read -r -d '' arg; do args+=("$$arg"); done \
+		< <(printf '%s' "$$c" | xargs -r sh -c 'printf "%s\0" "$$@"' _); \
+	printf '%s' '$(1)'; [ $${\#args[@]} -eq 0 ] || printf ' %q' "$${args[@]}"; echo; \
+	$(1) "$${args[@]}"
+
 .DEFAULT_GOAL := help
 .PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test navegador lint format analyse insights check post-pull migrate fresh front psql analisis descargar-docs panel demo
 
@@ -38,7 +60,7 @@ build: ## Reconstruye la imagen de la app
 	$(DC) build app
 
 logs: ## Muestra los logs (make logs s=app)
-	$(DC) logs -f --tail=200 $(s)
+	@set -f; echo "$(DC) logs -f --tail=200 $$s"; $(DC) logs -f --tail=200 $$s
 
 queue-restart: ## Reinicia el worker de la cola para que cargue el código nuevo
 	$(DC) restart queue
@@ -47,18 +69,18 @@ shell: ## Abre una terminal dentro de la app
 	$(EXEC) bash
 
 artisan: ## Ejecuta artisan (make artisan c="migrate")
-	$(EXEC) php artisan $(c)
+	@$(call RUN_C,$(EXEC) php artisan)
 
 composer: ## Ejecuta composer (make composer c="require foo/bar")
-	$(EXEC) composer $(c)
+	@$(call RUN_C,$(EXEC) composer)
 
-test: ## Ejecuta los tests (make test c="--filter=portada")
-	$(EXEC) composer test -- $(c)
+test: ## Ejecuta los tests (make test c="--filter=portada", varios: c="--filter=A|B")
+	@$(call RUN_C,$(EXEC) composer test --)
 
 navegador: ## Tests de navegador (mapas en Chromium); la primera vez descarga Chromium
 	@test -x node_modules/.bin/playwright || { echo "Falta Playwright en node_modules: make assets"; exit 1; }
 	$(EXEC) npx --no-install playwright install chromium
-	$(EXEC) composer test -- --group=navegador $(c)
+	@$(call RUN_C,$(EXEC) composer test -- --group=navegador)
 
 lint: ## Comprueba el estilo con Pint
 	$(EXEC) composer lint
@@ -76,7 +98,7 @@ check: ## Estilo, análisis, PHP Insights y tests (lo mismo que la CI)
 	@./scripts/check.sh
 
 post-pull: ## Tras un git pull: ejecuta lo que haga falta y lo resume (desde=<commit>, ver=1 solo lista)
-	@DESDE="$(desde)" VER="$(ver)" ./scripts/post-pull.sh
+	@DESDE="$$desde" VER="$$ver" ./scripts/post-pull.sh
 
 migrate: ## Ejecuta las migraciones
 	$(EXEC) php artisan migrate
@@ -101,6 +123,6 @@ panel: ## Genera el panel del proyecto: tests, base de datos, Actions, rutas, ca
 
 descargar-docs: ## Baja docs/ de master en GitHub a un zip (destino=<ruta.zip> para elegir dónde)
 	@git fetch --quiet origin +master:refs/remotes/origin/master
-	@destino="$(or $(destino),zbooks-docs-$$(date +%F).zip)"; \
+	@destino="$${destino:-zbooks-docs-$$(date +%F).zip}"; \
 	git archive --format=zip --prefix=zbooks-docs/ -o "$$destino" origin/master:docs && \
 	echo "✓ $$destino ($$(git log -1 --format='%h, %cs' origin/master -- docs), $$(unzip -l "$$destino" | tail -1 | awk '{print $$2}') ficheros)"
