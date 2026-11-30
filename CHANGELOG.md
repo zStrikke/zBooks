@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Added
+- Claude Code en la terminal, preparado para el proyecto: Laravel Boost como dependencia de desarrollo con su servidor MCP dentro de Docker (`.mcp.json`), permisos compartidos para los tests y las comprobaciones (`.claude/settings.json`) y, en la guía del desarrollador, cuándo usar la terminal, VS Code o la app de escritorio (#202).
+
 ### Changed
 - Lecturas de libros y ZBID en la ruta (#195, PR 2): un route binding busca el ejemplar del `{zbid}` escrito como sea (o 404) y el middleware `CanonicalZbid` lleva la ficha y su viaje a la forma con guion (301); Mis libros, la ficha y la confirmación de captura leen con las Actions `ShowShelf`, `ShowBook` y `FindCaughtEntry`. Mismo comportamiento, salvo que el QR (`/c/`) de un ejemplar borrado da 404 directamente.
 - Las capas pasan a ser una directriz en `CLAUDE.md` que se aplica con criterio: Action cuando la lógica tiene peso o la usará la API, sin excepciones apuntadas. ADR-0020 retirado y fuera las reglas de arquitectura de los controladores (avisos, `ClaimLinks`, `DB`); se queda «`app/Books` no usa Actions». Los tests en local, recomendados; la CI manda. `CONTRIBUTING.md`: un refactor grande puede ir en varias PRs con `Part of #nº` y una lista de seguimiento (#199).

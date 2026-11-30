@@ -1984,3 +1984,22 @@ El PO fusiona → refinamiento de la v0.6.0 con `0.6.0-dev` → PR 2 de la #195.
 
 ### Siguiente paso
 El PO pasa la suite mínima en local (los dos ficheros nuevos, las páginas de libros, `tests/Feature/Requests`, `critico` y `tests/Arch`) → se abre la PR → PR 3.
+
+---
+
+## [2026-11-30] #085 — Claude en la terminal: Boost, permisos y guía (#202)
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **Con el PO:** la terminal es la mejor herramienta para programar, porque Claude usa el Docker del PO y el «primero el test» se cumple de verdad. La app de escritorio queda para pensar (refinamiento, maquetas, revisiones). Escrito en la guía del desarrollador (sección 5), con «una sesión por copia del repo» y el modelo según la tarea.
+- **Laravel Boost** (`require --dev`) con el servidor MCP en Docker (`.mcp.json`); el plugin de Claude Code, que busca `php` en el PC, queda desactivado en el proyecto. No se ha ejecutado `boost:install`, porque reescribiría `CLAUDE.md` con sus guías.
+- **`.claude/settings.json`** compartido: `make test`, `lint`, `analyse`, `check` y las herramientas de lectura de Boost sin preguntar.
+- En esta sesión se pasó la suite mínima de la PR 2 de la #195 (#201) en local: todo en verde.
+- El hook de pre-push no era el del repo (`core.hooksPath` sin configurar; un hook viejo lanzaba `make check`): activado con `make hooks`.
+- Playwright no está instalado en el contenedor: el grupo `navegador` no se puede pasar en local.
+
+### Aprendido
+- Boost 2 trae menos herramientas que la 1 (sin `list-routes` ni `tinker`). Los nombres de los permisos se sacaron del propio servidor (`tools/list`), no de memoria.
+
+### Siguiente paso
+El PO fusiona la #201 (PR 2 de la #195, ya probada en local) → se sube esta rama y se abre su PR → PR 3 de la #195.

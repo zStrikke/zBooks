@@ -307,6 +307,25 @@ Si un enum de PHP refleja datos de referencia (como `App\Enums\Role`), un test c
 
 Claude lee [`CLAUDE.md`](../CLAUDE.md) al empezar cada chat: ahí están las reglas de trabajo. Si una regla cambia, se cambia ahí.
 
+**Dónde abrir Claude**
+
+| Herramienta | Para qué | Por qué |
+|---|---|---|
+| **Claude Code en la terminal** (en el PC del PO) | Programar: historias, refactors, correcciones de una PR | Usa el entorno Docker: escribe el test, lo ve fallar con `make test`, programa y lo ve pasar. También `make`, `git` y `gh` (PRs, comentarios) |
+| **Claude Code en VS Code** | Lo mismo, cuando el PO quiere revisar cambio a cambio | Es el mismo Claude Code: ve el fichero abierto y la selección, y enseña los cambios como diff en el editor |
+| **App de escritorio o web** (claude.ai) | Pensar: refinamiento, alcance, retros, issues, maquetas, revisar una PR con calma | No necesita el entorno. Si la sesión corre en la nube, no tiene el Docker del PO: los tests no se pueden ejecutar (pasó en la #198 y en la PR 2 de la #195) |
+
+Si en la app de escritorio sale código, se queda en una propuesta o una issue, y se programa en la terminal con sus tests.
+
+**Una sola sesión por copia del repo.** Dos sesiones a la vez (terminal y VS Code, por ejemplo) que cambian de rama o editan ficheros se estropean el trabajo. Si hacen falta dos en paralelo, cada una en su `git worktree`.
+
+**El modelo, según la tarea** (`/model`): Opus para el refinamiento, la arquitectura y las revisiones difíciles; Sonnet basta para historias ya refinadas y tareas mecánicas.
+
+**Claude Code en la terminal, preparado para el proyecto** (#202)
+- **Laravel Boost** (dependencia de desarrollo): servidor MCP con el que Claude consulta el esquema de la base de datos, los logs, el último error y la documentación de Laravel de las versiones instaladas. Se lanza dentro de Docker (`.mcp.json`), así que **necesita `make up`**; `/mcp` dice si está conectado. El plugin «laravel-boost» de Claude Code queda desactivado en este proyecto porque busca `php` en el PC, y PHP vive en Docker.
+- **Permisos compartidos** (`.claude/settings.json`): sin preguntar, `make test`, `make lint`, `make analyse`, `make check` y las herramientas de lectura de Boost. Lo que escribe o sube (`git push`, `gh pr create`, migraciones) sigue preguntando. Los permisos personales van en `.claude/settings.local.json`, que no se sube.
+- **Comandos del PO en la sesión:** `! make up` ejecuta el comando en la terminal de Claude, y Claude ve el resultado.
+
 **Cuándo abrir un chat nuevo**
 
 | Situación | Chat |
