@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Changed
+- Las capas pasan a ser una directriz en `CLAUDE.md` que se aplica con criterio: Action cuando la lógica tiene peso o la usará la API, sin excepciones apuntadas. ADR-0020 retirado y fuera las reglas de arquitectura de los controladores (avisos, `ClaimLinks`, `DB`); se queda «`app/Books` no usa Actions». Los tests en local, recomendados; la CI manda. `CONTRIBUTING.md`: un refactor grande puede ir en varias PRs con `Part of #nº` y una lista de seguimiento (#199).
 - Capas escritas y comprobadas (#195, primera de cuatro PRs): ADR-0020 (controladores finos, Actions para los casos de uso, `app/Books` para el vocabulario del dominio y sin capa `Services`), tests de arquitectura (`app/Books` sin Actions, controladores sin avisos, `ClaimLinks` ni `DB`) y el buscador de ZBID, que era una closure de `routes/web.php`, ahora en `ZbidSearchController`. Mismo comportamiento.
 
 ## [0.5.0] - 2026-11-30

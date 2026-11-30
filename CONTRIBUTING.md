@@ -72,7 +72,7 @@ Ejemplos: `feat(auth): verificación de email en el registro` · `fix(geo): radi
 
 ## 5. Pull requests
 
-**Antes de cada push**: `make format`, `make lint`, `make analyse`, los tests de lo tocado y el grupo `critico` (`make test c="--group=critico"`). La CI pasa todo (`make check`) en cada push y tiene que estar en verde para fusionar. Con cambios transversales (migraciones, modelos compartidos, middleware, refactors amplios), `make check` completo en local:
+**Antes de cada push**: `make format`, `make lint` y `make analyse`. **Recomendado:** los tests de lo tocado y el grupo `critico` (`make test c="--group=critico"`), y `make check` completo en local con cambios transversales (migraciones, modelos compartidos, middleware, refactors amplios). La CI pasa todo (`make check`) en cada push y tiene que estar en verde para fusionar:
 
 | Comando | Qué hace | Herramienta |
 |---|---|---|
@@ -87,6 +87,7 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
 
 - Título con formato de commit convencional.
 - Cuerpo con la plantilla: qué cambia, `Closes #nº`, cómo probarlo y la checklist de la DoD.
+- **Un refactor grande puede ir en varias PRs pequeñas** de la misma issue: cada una lleva `Part of #nº` (la última, `Closes #nº`) y la issue, una lista «Seguimiento» con las PRs, que se marcan al fusionarse.
 - El PO revisa y comenta en las líneas concretas. Claude responde en el mismo hilo y sube los cambios a la misma rama.
 - Se fusiona cuando el PO aprueba y la CI está en verde.
 

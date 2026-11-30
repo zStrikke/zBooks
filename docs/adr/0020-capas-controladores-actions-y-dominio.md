@@ -1,6 +1,6 @@
 # ADR-0020: Capas: controladores finos, Actions para los casos de uso y `app/Books` para el vocabulario del dominio
 
-- **Estado:** Aceptado
+- **Estado:** Retirado (2026-11-30): pasa a directriz en [`CLAUDE.md`](../../CLAUDE.md#código), sin excepciones apuntadas (#199)
 - **Fecha:** 2026-11-30
 - **Decisores:** PO, Claude
 
