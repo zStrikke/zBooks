@@ -2131,3 +2131,21 @@ El PO fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recur
 
 ### Siguiente paso
 El PO fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con las once preguntas y maquetas antes de programar.
+
+---
+
+## [2026-11-30] #092 — Refinamiento de la v0.6.0 (#219)
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **Refinamiento** de la épica #23 con las once preguntas, en el chat: [nota](notas/2026-11-30-refinamiento-v0.6.0.md).
+- **Historias:** panel Filament (#220), reseñar un ejemplar (#221), media de la obra (#222), reportes y ocultado automático (#223), retirar (#224), perdido a los 12 meses (#225) e imagen en la reseña (#226). Maquetas: #227.
+- **ADR-0021:** reportes con ocultado automático al llegar a un umbral configurable en el panel.
+- **Post-MVP:** imágenes en el diario (#217) y borrar la cuenta (#218).
+- **Decisiones del PO** que cambian el análisis: reseñas por ejemplar firmadas «un lector», solo mientras está en tu estantería; «reportar» en vez de «denunciar»; retirado y perdido entran ya.
+
+### Aprendido
+- Colgar algo de un ejemplar con nombre de usuario revela quién tuvo el libro: la privacidad del ciclo (ADR-0010) hay que repasarla en cada dato nuevo que se enseñe junto al libro.
+
+### Siguiente paso
+El PO fusiona. En la terminal, el panel (#220), que no necesita maquetas; en el chat, las maquetas (#227).
