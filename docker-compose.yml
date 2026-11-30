@@ -13,6 +13,8 @@ services:
     image: zbooks-app:dev
     volumes:
       - .:/var/www/html
+      # Chromium para los tests de navegador (make navegador), fuera del repo y de la imagen
+      - playwright:/ms-playwright
     depends_on:
       db:
         condition: service_healthy
@@ -90,3 +92,4 @@ services:
 volumes:
   pgdata:
   redisdata:
+  playwright:

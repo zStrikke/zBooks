@@ -31,3 +31,6 @@ Thumbs.db
 
 # Tests de navegador (#167): capturas de los que fallan
 /tests/Browser/Screenshots
+
+# Permisos personales de Claude Code (los compartidos, en .claude/settings.json)
+.claude/settings.local.json

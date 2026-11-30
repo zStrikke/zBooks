@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\Work;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Vite;
 
 /*
 | Mapas en el navegador (#167): Pest no ejecuta JavaScript, y un mapa vacío
@@ -28,6 +29,9 @@ pest()->group('navegador');
 const BLANK_TILE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
 beforeEach(function () {
+    // Siempre los assets compilados, como en la CI: con Vite en marcha (make front),
+    // public/hot apunta a localhost:5173, que desde el Chromium del contenedor no existe.
+    Vite::useHotFile(storage_path('framework/testing/no-vite.hot'));
     config(['zbooks.map.tiles' => BLANK_TILE]);
     Http::preventStrayRequests();
 
