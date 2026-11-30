@@ -306,7 +306,13 @@ La imagen trae Xdebug **apagado**: encendido, los tests y PHP Insights van más 
 
 Pon un punto de ruptura y arranca «Xdebug (Docker)» (F5): VS Code queda escuchando en el puerto 9003.
 
-**Una página.** `make xdebug` enciende Xdebug en la app. Abre la página con `?XDEBUG_TRIGGER=1` (http://localhost/?XDEBUG_TRIGGER=1) o activa la extensión *Xdebug Helper* del navegador, que pone la cookie, y VS Code se para en el punto de ruptura. Sin el disparador, las páginas van como siempre. **`make up` lo vuelve a apagar.**
+**Una página.** `make xdebug` enciende Xdebug en la app. Luego, una de dos:
+- **La extensión *Xdebug Helper*** del navegador, en «Debug»: manda la cookie `XDEBUG_SESSION` en todas las peticiones (también formularios y POST) hasta que la apagas. La más cómoda.
+- **Sin extensión:** abre una vez http://localhost/?XDEBUG_SESSION_START=1, que deja la misma cookie; `?XDEBUG_SESSION_STOP=1` la quita.
+
+VS Code se para en el punto de ruptura; sin la cookie, las páginas van como siempre.
+
+**¿Está encendido?** La barra de estado de Claude Code dice «xdebug debug» al lado de «entorno ✓»; sin Claude, `docker compose exec app sh -c 'echo $XDEBUG_MODE'`. **`make up` y `make restart` lo apagan**: tras ellos, otra vez `make xdebug`.
 
 **Un test.** `make xdebug-test c="--filter=portada"`: no hace falta `make xdebug`, enciende Xdebug solo para esos tests.
 
