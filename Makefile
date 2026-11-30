@@ -3,7 +3,7 @@ DC = docker compose
 EXEC = $(DC) exec app
 
 .DEFAULT_GOAL := help
-.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test lint format analyse insights check post-pull migrate fresh front psql analisis descargar-docs panel demo
+.PHONY: help setup assets up down restart build logs queue-restart shell artisan composer test navegador lint format analyse insights check post-pull migrate fresh front psql analisis descargar-docs panel demo
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -54,6 +54,10 @@ composer: ## Ejecuta composer (make composer c="require foo/bar")
 
 test: ## Ejecuta los tests (make test c="--filter=portada")
 	$(EXEC) composer test -- $(c)
+
+navegador: ## Tests de navegador (mapas en Chromium); la primera vez descarga Chromium
+	$(EXEC) npx playwright install chromium
+	$(EXEC) composer test -- --group=navegador $(c)
 
 lint: ## Comprueba el estilo con Pint
 	$(EXEC) composer lint

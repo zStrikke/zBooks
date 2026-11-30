@@ -11,7 +11,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 
 ## Antes de empezar
 
-1. Lee el final de [`docs/DIARIO.md`](docs/DIARIO.md): la última entrada dice dónde lo dejamos y el siguiente paso.
+1. Lee el final de [`docs/DIARIO.md`](docs/DIARIO.md): la última entrada dice dónde lo dejamos y el siguiente paso. En Claude Code ya llega al empezar, junto con la rama y la PR abierta (hook `scripts/claude-inicio.sh`).
 2. Normas completas: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 3. Alcance: [nota del MVP](docs/notas/2026-11-28-alcance-mvp.md) y [análisis funcional](docs/analisis/analisis-funcional.md). Pregunta filtro: *¿esto ayuda a que un libro llegue a su siguiente lector?*
 
@@ -26,6 +26,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 - **Una issue por trabajo** (plantilla, hito y etiqueta `tipo: …`). Rama `tipo/<nº>-descripcion` desde `master` actualizado.
 - **Nunca** commits directos a `master` ni force-push sobre `master`.
 - **Una sola PR abierta a la vez.** El PO fusiona desde GitHub.
+- **Antes de abrir cada PR, `/code-review medium`** sobre el diff: lo confirmado se corrige antes de abrirla y lo descartado no se menciona.
 - **Cada PR lleva:** la plantilla, la sección «Dónde mirar con calma» y, nada más abrirla, un comentario «## Orden recomendado de revisión» (también en las PRs de seguimiento).
 - **En la misma PR:** CHANGELOG (`Unreleased`), entrada de diario y ADR si hay decisión.
 - **No esperes al CI:** avisa al PO al hacer push; él dice si pasó.
@@ -43,7 +44,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 - **Recomendado, no obligatorio:** los tests del área tocada y el grupo `critico`; en cambios transversales (migraciones, modelos compartidos, middleware, refactors amplios), `make check` completo.
 - **La CI es la que manda:** pasa la suite completa y PHP Insights, y tiene que estar en verde para fusionar. Si falla algo de otra parte, se corrige en la misma PR mientras siga abierta.
 - Un test nuevo que proteja el ciclo del libro de principio a fin va al grupo `critico`.
-- **JavaScript y mapas:** si se toca, el grupo `navegador` (Chromium) antes del push. Un renombrado o cambio automático se comprueba ejecutando el código, nunca solo compilándolo.
+- **JavaScript y mapas:** si se toca, `make navegador` (Chromium) antes del push. Un renombrado o cambio automático se comprueba ejecutando el código, nunca solo compilándolo.
 
 ## Código
 

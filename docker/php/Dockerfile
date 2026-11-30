@@ -11,10 +11,23 @@ RUN install-php-extensions \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# Node y las dependencias del sistema de Chromium, para los tests de navegador (#167, #202):
+# Pest Browser arranca Playwright con node en cada ejecución de la suite. Chromium no va
+# en la imagen: lo descarga `make navegador` en el volumen `playwright`, con la versión
+# de package-lock.json.
+COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+    && npx --yes playwright@1.65.1 install-deps chromium \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
 # Usuario sin privilegios con el mismo UID/GID que el del host (evita ficheros de root en el repo)
 ARG UID=1000
 ARG GID=1000
-RUN groupadd -g ${GID} zbooks && useradd -m -u ${UID} -g ${GID} -s /bin/bash zbooks
+RUN groupadd -g ${GID} zbooks && useradd -m -u ${UID} -g ${GID} -s /bin/bash zbooks \
+    && mkdir /ms-playwright && chown zbooks:zbooks /ms-playwright
 
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-zbooks.ini
 

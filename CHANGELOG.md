@@ -5,7 +5,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
-- Claude Code en la terminal, preparado para el proyecto: Laravel Boost como dependencia de desarrollo con su servidor MCP dentro de Docker (`.mcp.json`), permisos compartidos para los tests y las comprobaciones (`.claude/settings.json`) y, en la guía del desarrollador, cuándo usar la terminal, VS Code o la app de escritorio (#202).
+- Claude Code en la terminal, preparado para el proyecto: Laravel Boost como dependencia de desarrollo con su servidor MCP dentro de Docker (`.mcp.json`), permisos compartidos para los tests y las comprobaciones (`.claude/settings.json`), un hook que al empezar cada sesión le da a Claude la rama, la PR abierta y la última entrada del diario, una barra de estado (modelo · rama · PR · entorno), `/code-review` antes de abrir cada PR y, en la guía del desarrollador, cuándo usar la terminal, VS Code o la app de escritorio (#202).
+- `make navegador`: los tests de navegador en local. La imagen trae Node y las dependencias de Chromium, que se descarga en un volumen; los tests usan los assets compilados aunque Vite esté en marcha. Con Node en la imagen, `make test` sin filtros vuelve a funcionar en local: antes fallaba al arrancar Playwright (#202).
 
 ### Changed
 - Lecturas de libros y ZBID en la ruta (#195, PR 2): un route binding busca el ejemplar del `{zbid}` escrito como sea (o 404) y el middleware `CanonicalZbid` lleva la ficha y su viaje a la forma con guion (301); Mis libros, la ficha y la confirmación de captura leen con las Actions `ShowShelf`, `ShowBook` y `FindCaughtEntry`. Mismo comportamiento, salvo que el QR (`/c/`) de un ejemplar borrado da 404 directamente.

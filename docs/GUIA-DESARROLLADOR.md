@@ -35,6 +35,7 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | `make insights` | Puntúa el código; falla por debajo de 90 en cualquier categoría |
 | `make test` | Todos los tests, contra PostGIS (base `zbooks_testing`) |
 | `make test c="--filter=health"` | Solo los tests cuyo nombre contiene «health» |
+| `make navegador` | Los tests de navegador (mapas en Chromium); la primera vez descarga Chromium |
 | **`make check`** | **Todo lo anterior, en el orden de la CI.** Si pasa aquí, pasa en GitHub. Muestra una línea por paso (✓/✗), la salida solo de los que fallan y qué hacer para arreglarlos |
 
 La rutina antes de cada `git push`:
@@ -257,7 +258,7 @@ No añadas excepciones ni bajes niveles para que pase: coméntalo en el PR. La �
 Los tests que protegen seguridad, privacidad o datos llevan `->group('critico')` detrás del `it(...)`. El panel los cuenta y los pinta en rojo, y `make test c="--group=critico"` ejecuta solo esos. Si escribes uno de ese tipo, márcalo en el mismo PR.
 
 **Tests de navegador (mapas).**
-Pest no ejecuta JavaScript. Los tests de `tests/Browser` (#167) abren las páginas en Chromium con Pest Browser y Playwright, y comprueban que los mapas de Leaflet arrancan. Van en el grupo `navegador`, que la suite normal excluye: `make test` no los lanza. En la CI tienen su propio job, «Navegador»; si fallan, la captura de la página queda como artefacto del job. Nada sale a internet: las teselas son una imagen en línea y Nominatim se simula con `Http::fake`. Para ejecutarlos fuera de Docker, con PHP y Node en tu equipo: `npx playwright install chromium` y `php vendor/bin/pest --group=navegador`.
+Pest no ejecuta JavaScript. Los tests de `tests/Browser` (#167) abren las páginas en Chromium con Pest Browser y Playwright, y comprueban que los mapas de Leaflet arrancan. Van en el grupo `navegador`, que la suite normal excluye: `make test` no los lanza. En la CI tienen su propio job, «Navegador»; si fallan, la captura de la página queda como artefacto del job. Nada sale a internet: las teselas son una imagen en línea y Nominatim se simula con `Http::fake`. **En local, `make navegador`**: la imagen trae Node y las dependencias de Chromium, y la primera vez descarga Chromium en el volumen `playwright` (#202). Usan los assets compilados aunque Vite esté en marcha, así que, si has tocado JS o CSS, antes `make assets`.
 
 **En local pasa y en la CI falla.**
 - Mira el paso que falla en la pestaña *Checks* del PR: los errores salen también anotados en las líneas del código.
@@ -324,7 +325,11 @@ Si en la app de escritorio sale código, se queda en una propuesta o una issue, 
 **Claude Code en la terminal, preparado para el proyecto** (#202)
 - **Laravel Boost** (dependencia de desarrollo): servidor MCP con el que Claude consulta el esquema de la base de datos, los logs, el último error y la documentación de Laravel de las versiones instaladas. Se lanza dentro de Docker (`.mcp.json`), así que **necesita `make up`**; `/mcp` dice si está conectado. El plugin «laravel-boost» de Claude Code queda desactivado en este proyecto porque busca `php` en el PC, y PHP vive en Docker.
 - **Permisos compartidos** (`.claude/settings.json`): sin preguntar, `make test`, `make lint`, `make analyse`, `make check` y las herramientas de lectura de Boost. Lo que escribe o sube (`git push`, `gh pr create`, migraciones) sigue preguntando. Los permisos personales van en `.claude/settings.local.json`, que no se sube.
+- **Al empezar cada sesión**, un hook (`scripts/claude-inicio.sh`) le pasa a Claude la rama, los cambios sin commitear, la PR abierta, si el entorno está parado y la última entrada del diario. Basta con «sigue».
+- **Barra de estado** (`scripts/claude-statusline.sh`): modelo · rama · PR abierta · entorno, siempre a la vista.
+- **Antes de abrir cada PR, `/code-review medium`** sobre el diff: Claude corrige lo confirmado antes de abrirla.
 - **Comandos del PO en la sesión:** `! make up` ejecuta el comando en la terminal de Claude, y Claude ve el resultado.
+- Tras fusionar esta configuración, **reinicia Claude Code** para que cargue Boost, el hook y la barra; `/mcp` y `/hooks` dicen qué hay activo.
 
 **Cuándo abrir un chat nuevo**
 

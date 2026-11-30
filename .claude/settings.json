@@ -6,6 +6,8 @@
       "Bash(make test *)",
       "Bash(make lint)",
       "Bash(make analyse)",
+      "Bash(make navegador)",
+      "Bash(make navegador *)",
       "Bash(make help)",
       "Bash(docker compose ps *)",
       "mcp__laravel-boost__browser-logs",
@@ -17,6 +19,23 @@
       "mcp__laravel-boost__read-log-entries",
       "mcp__laravel-boost__search-docs"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/claude-inicio.sh",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/claude-statusline.sh"
   },
   "enableAllProjectMcpServers": false,
   "enabledMcpjsonServers": ["laravel-boost"],
