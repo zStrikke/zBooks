@@ -31,7 +31,7 @@ const BLANK_TILE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAA
 beforeEach(function () {
     // Siempre los assets compilados, como en la CI: con Vite en marcha (make front),
     // public/hot apunta a localhost:5173, que desde el Chromium del contenedor no existe.
-    Vite::useHotFile(storage_path('framework/testing/sin-vite.hot'));
+    Vite::useHotFile(storage_path('framework/testing/no-vite.hot'));
     config(['zbooks.map.tiles' => BLANK_TILE]);
     Http::preventStrayRequests();
 

@@ -56,7 +56,8 @@ test: ## Ejecuta los tests (make test c="--filter=portada")
 	$(EXEC) composer test -- $(c)
 
 navegador: ## Tests de navegador (mapas en Chromium); la primera vez descarga Chromium
-	$(EXEC) npx playwright install chromium
+	@test -x node_modules/.bin/playwright || { echo "Falta Playwright en node_modules: make assets"; exit 1; }
+	$(EXEC) npx --no-install playwright install chromium
 	$(EXEC) composer test -- --group=navegador $(c)
 
 lint: ## Comprueba el estilo con Pint

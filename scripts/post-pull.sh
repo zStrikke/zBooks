@@ -34,6 +34,7 @@ fi
 # El orden importa: primero la imagen, luego las dependencias, el front, la base de datos y la cola.
 REGLAS=(
     "Imagen de Docker;^(docker/|docker-compose\.yml);make build && make restart;auto"
+    "Versión de Playwright (dependencias de Chromium en la imagen);^package-lock\.json$;make build && make restart;auto"
     "Dependencias de PHP;^composer\.(json|lock)$;make composer c=install;auto"
     "Front (dependencias, CSS o JS);^(package(-lock)?\.json$|resources/(css|js)/|vite\.config\.js$);make assets;auto"
     "Migraciones;^database/migrations/;make migrate;auto"

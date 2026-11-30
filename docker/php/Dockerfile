@@ -13,13 +13,16 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Node y las dependencias del sistema de Chromium, para los tests de navegador (#167, #202):
 # Pest Browser arranca Playwright con node en cada ejecución de la suite. Chromium no va
-# en la imagen: lo descarga `make navegador` en el volumen `playwright`, con la versión
-# de package-lock.json.
+# en la imagen: lo descarga `make navegador` en el volumen `playwright`. Las dependencias
+# del sistema siguen la versión de Playwright de package-lock.json: si cambia, esta capa
+# se rehace (make post-pull lanza make build).
 COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
 COPY --from=node:22-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
-RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+RUN --mount=type=bind,source=package-lock.json,target=/tmp/package-lock.json \
+    ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
-    && npx --yes playwright@1.65.1 install-deps chromium \
+    && PLAYWRIGHT_VERSION=$(node -p "require('/tmp/package-lock.json').packages['node_modules/playwright'].version") \
+    && npx --yes "playwright@${PLAYWRIGHT_VERSION}" install-deps chromium \
     && rm -rf /var/lib/apt/lists/* /root/.npm
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 

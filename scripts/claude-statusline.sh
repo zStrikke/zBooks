@@ -3,20 +3,34 @@
 # Claude Code la refresca a menudo: la PR se consulta a GitHub como mucho cada minuto.
 cd "$(dirname "$0")/.." || exit 0
 
-modelo=$(jq -r '.model.display_name // empty' 2>/dev/null)
-rama=$(git branch --show-current 2>/dev/null)
+model=$(jq -r '.model.display_name // empty' 2>/dev/null)
+branch=$(git branch --show-current 2>/dev/null)
 
+# La caché solo se sustituye si gh responde: sin red o sin sesión se queda la anterior,
+# y si nunca respondió se dice «PR ?», no «sin PR abierta».
 cache="${TMPDIR:-/tmp}/zbooks-statusline-pr"
 if [ ! -f "$cache" ] || [ -n "$(find "$cache" -mmin +1 2>/dev/null)" ]; then
-    timeout 5 gh pr list --state open --json number \
-        --template '{{range .}}#{{.number}} {{end}}' > "$cache" 2>/dev/null || true
+    tmp=$(mktemp)
+    if timeout 5 gh pr list --state open --json number \
+        --template '{{range .}}#{{.number}} {{end}}' > "$tmp" 2>/dev/null; then
+        mv "$tmp" "$cache"
+    else
+        rm -f "$tmp"
+    fi
 fi
-pr=$(tr -d '\n' < "$cache" 2>/dev/null | sed 's/ $//')
+
+if [ ! -f "$cache" ]; then
+    pr_text="PR ?"
+elif [ -s "$cache" ]; then
+    pr_text="PR $(sed 's/ $//' "$cache")"
+else
+    pr_text="sin PR abierta"
+fi
 
 if [ -n "$(docker compose ps --status running --quiet app 2>/dev/null)" ]; then
-    entorno="entorno ✓"
+    env_text="entorno ✓"
 else
-    entorno="entorno parado"
+    env_text="entorno parado"
 fi
 
-printf '%s · %s · %s · %s' "${modelo:-Claude}" "${rama:-?}" "${pr:+PR $pr}${pr:-sin PR abierta}" "$entorno"
+printf '%s · %s · %s · %s' "${model:-Claude}" "${branch:-?}" "$pr_text" "$env_text"

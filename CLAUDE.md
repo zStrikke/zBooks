@@ -11,7 +11,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 
 ## Antes de empezar
 
-1. Lee el final de [`docs/DIARIO.md`](docs/DIARIO.md): la última entrada dice dónde lo dejamos y el siguiente paso. En Claude Code ya llega al empezar, junto con la rama y la PR abierta (hook `scripts/claude-inicio.sh`).
+1. Lee el final de [`docs/DIARIO.md`](docs/DIARIO.md): la última entrada dice dónde lo dejamos y el siguiente paso. En Claude Code ya llega al empezar, junto con la rama y la PR abierta (hook `scripts/claude-session-start.sh`).
 2. Normas completas: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 3. Alcance: [nota del MVP](docs/notas/2026-11-28-alcance-mvp.md) y [análisis funcional](docs/analisis/analisis-funcional.md). Pregunta filtro: *¿esto ayuda a que un libro llegue a su siguiente lector?*
 

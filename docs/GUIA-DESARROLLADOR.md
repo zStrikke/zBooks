@@ -318,14 +318,14 @@ Claude lee [`CLAUDE.md`](../CLAUDE.md) al empezar cada chat: ahí están las reg
 
 Si en la app de escritorio sale código, se queda en una propuesta o una issue, y se programa en la terminal con sus tests.
 
-**Una sola sesión por copia del repo.** Dos sesiones a la vez (terminal y VS Code, por ejemplo) que cambian de rama o editan ficheros se estropean el trabajo. Si hacen falta dos en paralelo, cada una en su `git worktree`.
+**Una sola sesión por copia del repo.** Dos sesiones a la vez (terminal y VS Code, por ejemplo) que cambian de rama o editan ficheros se estropean el trabajo. Si hacen falta dos en paralelo, cada una en su `git worktree`, pero el entorno Docker es uno y monta la copia principal: desde un worktree, `make test` y Boost ven el código de la copia principal. Un worktree sirve para leer, escribir docs o preparar una rama, no para probarla.
 
 **El modelo, según la tarea** (`/model`): Opus para el refinamiento, la arquitectura y las revisiones difíciles; Sonnet basta para historias ya refinadas y tareas mecánicas.
 
 **Claude Code en la terminal, preparado para el proyecto** (#202)
 - **Laravel Boost** (dependencia de desarrollo): servidor MCP con el que Claude consulta el esquema de la base de datos, los logs, el último error y la documentación de Laravel de las versiones instaladas. Se lanza dentro de Docker (`.mcp.json`), así que **necesita `make up`**; `/mcp` dice si está conectado. El plugin «laravel-boost» de Claude Code queda desactivado en este proyecto porque busca `php` en el PC, y PHP vive en Docker.
 - **Permisos compartidos** (`.claude/settings.json`): sin preguntar, `make test`, `make lint`, `make analyse`, `make check` y las herramientas de lectura de Boost. Lo que escribe o sube (`git push`, `gh pr create`, migraciones) sigue preguntando. Los permisos personales van en `.claude/settings.local.json`, que no se sube.
-- **Al empezar cada sesión**, un hook (`scripts/claude-inicio.sh`) le pasa a Claude la rama, los cambios sin commitear, la PR abierta, si el entorno está parado y la última entrada del diario. Basta con «sigue».
+- **Al empezar cada sesión**, un hook (`scripts/claude-session-start.sh`) le pasa a Claude la rama, los cambios sin commitear, la PR abierta, si el entorno está parado y la última entrada del diario. Basta con «sigue».
 - **Barra de estado** (`scripts/claude-statusline.sh`): modelo · rama · PR abierta · entorno, siempre a la vista.
 - **Antes de abrir cada PR, `/code-review medium`** sobre el diff: Claude corrige lo confirmado antes de abrirla.
 - **Comandos del PO en la sesión:** `! make up` ejecuta el comando en la terminal de Claude, y Claude ve el resultado.
