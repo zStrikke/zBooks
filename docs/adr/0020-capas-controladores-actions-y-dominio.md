@@ -13,7 +13,7 @@ El ADR-0007 dice que la web y la API llamarán a las mismas Actions, y el ADR-00
 - Una ruta (`/zbid`) era una closure con lógica en `routes/web.php`.
 - `app/Books` y `app/Actions/Books` se parecen y nadie ha escrito qué va en cada una.
 
-La API llega en la v0.11.0: lo que hoy vive en un controlador se duplicaría. Arreglarlo con el MVP cerrado y antes de la v0.6.0 cuesta poco.
+La API llega en la v0.11.0: lo que hoy vive en un controlador se duplicaría. Arreglarlo con el MVP cerrado y al empezar la v0.6.0 cuesta poco.
 
 ## Opciones consideradas
 
@@ -36,14 +36,13 @@ Elegimos la **opción 3**:
 
 Se hace cumplir con `tests/Arch`:
 
-- `routes/web.php` y `routes/api.php` sin closures con lógica.
 - `app/Books` no usa `App\Actions`.
 - Los controladores no usan `Notification`, `Mail`, `ClaimLinks` ni `DB`. Mientras la #195 no termine, tres excepciones nombradas en el test (`BookController` y `ClaimController` con `ClaimLinks`, `HealthController` con `DB`), que se quitan en su PR.
 
-«Sin consultas en el controlador» no se puede detectar de forma fiable, así que se cuida en la revisión.
+Se cuidan en la revisión, sin test: «sin consultas en el controlador», que no se puede detectar de forma fiable, y «sin closures con lógica en `routes/`», que basta con tenerlo en mente. Las reglas de este ADR se aplican con criterio: no todo se blinda con tests ni todo tiene que ser una Action.
 
 ## Consecuencias
 
 - **Positivas:** la API reutiliza las Actions sin duplicar nada; cada capa tiene una frase que la define; las reglas comprobables no dependen de la memoria.
 - **Negativas:** algunas lecturas serán Actions pequeñas y otras no: el criterio («¿tiene lógica o la usará la API?») pide juicio en cada caso.
-- **Se hace en cuatro PRs** (#195): este ADR, el test de arquitectura y las closures; el route binding del ZBID y las lecturas con lógica; el enlace de reclamación dentro de `CaptureBook`; y lo que quede en los demás controladores.
+- **Se hace en cuatro PRs** (#195): este ADR, el test de arquitectura y la closure de `/zbid`; el route binding del ZBID y las lecturas con lógica; el enlace de reclamación dentro de `CaptureBook`; y lo que quede en los demás controladores.

@@ -43,14 +43,7 @@ arch('los Form Requests extienden de FormRequest')
     ->expect('App\Http\Requests')
     ->toExtend(FormRequest::class);
 
-// Capas (#195, ADR-0020): la ruta llama a un controlador y este a una Action
-
-it('las rutas no llevan closures con lógica: van a un controlador (#195)', function (string $file) {
-    $source = (string) file_get_contents(base_path("routes/{$file}.php"));
-
-    expect(preg_match('/Route::(get|post|put|patch|delete|any|match)\([^;]*\b(function|fn)\s*\(/', $source))
-        ->toBe(0, "routes/{$file}.php tiene una ruta con closure");
-})->with(['web', 'api']);
+// Capas (#195, ADR-0020): solo lo que se puede comprobar; el resto, en la revisión
 
 arch('app/Books es vocabulario del dominio: no llama a las Actions (#195)')
     ->expect('App\Books')

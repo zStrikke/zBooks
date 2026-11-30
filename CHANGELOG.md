@@ -5,7 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Changed
-- Capas escritas y comprobadas (#195, primera de cuatro PRs): ADR-0020 (controladores finos, Actions para los casos de uso, `app/Books` para el vocabulario del dominio y sin capa `Services`), tests de arquitectura (rutas sin closures con lógica, `app/Books` sin Actions, controladores sin avisos, `ClaimLinks` ni `DB`) y el buscador de ZBID, que era una closure de `routes/web.php`, ahora en `ZbidSearchController`. Mismo comportamiento.
+- Capas escritas y comprobadas (#195, primera de cuatro PRs): ADR-0020 (controladores finos, Actions para los casos de uso, `app/Books` para el vocabulario del dominio y sin capa `Services`), tests de arquitectura (`app/Books` sin Actions, controladores sin avisos, `ClaimLinks` ni `DB`) y el buscador de ZBID, que era una closure de `routes/web.php`, ahora en `ZbidSearchController`. Mismo comportamiento.
 
 ## [0.5.0] - 2026-11-30
 
