@@ -97,6 +97,34 @@
         linear-gradient(var(--color-label), var(--color-label)) 0 10px / 100% calc(100% - 10px) no-repeat;
 }
 
+/*
+ * Valoración con estrellas (#221): radios en orden (1 a 5) y, sin JavaScript, se
+ * pintan la elegida y las de su izquierda; al pasar el ratón, hasta la señalada.
+ * El :where() baja la especificidad de lo elegido para que el ratón mande sobre ello.
+ */
+.star-rating path {
+    fill: none;
+}
+
+.star-rating:where(:has(input[value='1']:checked)) label:nth-child(-n + 1) path,
+.star-rating:where(:has(input[value='2']:checked)) label:nth-child(-n + 2) path,
+.star-rating:where(:has(input[value='3']:checked)) label:nth-child(-n + 3) path,
+.star-rating:where(:has(input[value='4']:checked)) label:nth-child(-n + 4) path,
+.star-rating:where(:has(input[value='5']:checked)) label:nth-child(-n + 5) path {
+    fill: #e0b13a;
+}
+
+@media (hover: hover) {
+    .star-rating:hover label path {
+        fill: none;
+    }
+
+    .star-rating label:has(~ label:hover) path,
+    .star-rating label:hover path {
+        fill: #f0cf73;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         transition: none !important;

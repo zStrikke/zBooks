@@ -3,7 +3,7 @@
     y v0.4.0 (ficha de un libro liberado). Pública: nunca dice quién lo registró ni quién lo
     tiene (ADR-0010). Su poseedor ve además la etiqueta y qué puede hacer con el libro.
     «Dónde está» es la última ubicación registrada (ADR-0018), solo si nadie lo tiene en su estantería.
-    Dos pestañas (#171): la ficha y su viaje ($tab), cada una en su URL.
+    Dos pestañas (#171): la ficha y su viaje ($tab), cada una en su URL. Reseñas (#221): docs/diseno/v0.6.0.
 --}}
 @php
     use App\Http\Controllers\BookController;
@@ -132,6 +132,8 @@
                         <a href="{{ route('books.label', $zbid) }}" class="flex min-h-[3.25rem] items-center justify-center gap-2 rounded-lg bg-stamp px-5 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Print label (PDF)') }}</a>
                     </section>
                 @endif
+
+                @include('books.partials.reviews')
 
                 <section aria-labelledby="journal" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
                     <div class="flex items-baseline justify-between gap-3 border-b-2 border-catalog-rule px-4 pb-2.5 pt-3.5 lg:px-5">
