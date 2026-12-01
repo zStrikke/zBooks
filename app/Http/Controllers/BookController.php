@@ -174,7 +174,7 @@ class BookController extends Controller
         return view('books.show', [
             'book' => $book,
             'tab' => $tab,
-            ...$page->show($book),
+            ...$page->show($book, withReviews: $tab === 'details'),
             'isHolder' => $request->user()?->can('manage', $book) ?? false,
         ]);
     }
