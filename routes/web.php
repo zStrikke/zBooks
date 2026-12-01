@@ -10,6 +10,7 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
 use App\Http\Middleware\CanonicalZbid;
@@ -62,7 +63,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
 });
 
-// Libros (#108, #109) y liberar (#129)
+// Libros (#108, #109), liberar (#129) y reseñar (#221)
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/nearby', NearbyController::class)->name('books.nearby');
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
@@ -79,6 +80,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('throttle:30,1')
         ->name('books.release.store');
     Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
+
+    // Reseñar (#221): la mía de este ejemplar, sin id (una por persona y ejemplar)
+    Route::prefix('/b/{zbid}/review')->where(['zbid' => '[0-9A-Za-z -]{8,12}'])->name('books.review')->group(function () {
+        Route::post('/', [ReviewController::class, 'store'])->middleware('throttle:10,1')->name('.store');
+        Route::get('/edit', [ReviewController::class, 'edit'])->name('.edit');
+        Route::patch('/', [ReviewController::class, 'update'])->middleware('throttle:10,1')->name('.update');
+        Route::delete('/', [ReviewController::class, 'destroy'])->middleware('throttle:10,1')->name('.destroy');
+    });
 });
 
 // Capturar (#130), también sin cuenta (#131): el formulario y la confirmación son públicos

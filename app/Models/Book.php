@@ -84,6 +84,16 @@ class Book extends Model
     }
 
     /**
+     * Reseñas del ejemplar (#221).
+     *
+     * @return HasMany<Review, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
      * La última entrada del diario: qué fue lo último que pasó (Mis libros, #129).
      *
      * @return HasOne<JournalEntry, $this>

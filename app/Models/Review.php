@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\ReviewFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
+
+/**
+ * Reseña de un ejemplar (#221). Opinión del ejemplar encontrado, no de la obra:
+ * se escribe mientras está en tu estantería. En público va firmada «un lector»
+ * y con el mes, nunca con el nombre ni la hora (ADR-0010).
+ *
+ * @property int $book_id
+ * @property int|null $user_id
+ * @property int $rating De 1 a 5
+ * @property string $body
+ * @property Carbon $created_at
+ * @property Carbon|null $deleted_at Borrada por su autor: queda el aviso y se conserva para moderar
+ */
+class Review extends Model
+{
+    /** @use HasFactory<ReviewFactory> */
+    use HasFactory, SoftDeletes;
+
+    public const BODY_MIN = 30;
+
+    public const BODY_MAX = 2000;
+
+    /** Minutos que tiene el autor para corregirla */
+    public const EDIT_MINUTES = 5;
+
+    protected $guarded = ['id'];
+
+    /** La reseña (sin borrar) que $user escribió de $book */
+    public static function ownOf(User $user, Book $book): ?self
+    {
+        return $book->reviews()->where('user_id', $user->id)->first();
+    }
+
+    public function isBy(?User $user): bool
+    {
+        return $user !== null && $this->user_id === $user->id;
+    }
+
+    /** ¿Aún está en los minutos para corregirla? */
+    public function isEditable(): bool
+    {
+        return ! $this->trashed() && $this->created_at->gt(now()->subMinutes(self::EDIT_MINUTES));
+    }
+
+    /** Minutos que le quedan para corregirla (redondeando hacia arriba) */
+    public function minutesLeftToEdit(): int
+    {
+        $seconds = now()->diffInSeconds($this->created_at->addMinutes(self::EDIT_MINUTES), false);
+
+        return max(0, (int) ceil($seconds / 60));
+    }
+
+    /** Cuánto hace, para su autor: «ahora mismo» el primer minuto y luego «hace 3 min» */
+    public function ageForAuthor(): string
+    {
+        return $this->created_at->gt(now()->subMinute())
+            ? __('just now')
+            : $this->created_at->diffForHumans(short: true);
+    }
+
+    /**
+     * @return BelongsTo<Book, $this>
+     */
+    public function book(): BelongsTo
+    {
+        return $this->belongsTo(Book::class);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return ['rating' => 'integer'];
+    }
+}
