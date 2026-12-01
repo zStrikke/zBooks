@@ -86,6 +86,11 @@ class Review extends Model implements Reportable
         return $this->user_id;
     }
 
+    public function reportedText(): ?string
+    {
+        return $this->body;
+    }
+
     /** También si el libro se borró antes de enviar el aviso (en cola) */
     public function reportedBook(): Book
     {

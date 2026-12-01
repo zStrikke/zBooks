@@ -67,6 +67,11 @@ class Book extends Model implements Reportable
         return $this->note_author_id;
     }
 
+    public function reportedText(): ?string
+    {
+        return $this->note;
+    }
+
     public function reportedBook(): Book
     {
         return $this;

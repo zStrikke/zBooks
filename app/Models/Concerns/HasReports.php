@@ -49,6 +49,21 @@ trait HasReports
         ])->save();
     }
 
+    /** No se llama restore(): ese es el de SoftDeletes */
+    public function unhide(): void
+    {
+        $this->forceFill([
+            $this->moderationColumn('hidden_at') => null,
+            $this->moderationColumn('hidden_by_id') => null,
+            $this->moderationColumn('restored_at') => now(),
+        ])->save();
+    }
+
+    public function resolveReports(): void
+    {
+        $this->reports()->active()->update(['resolved_at' => now()]);
+    }
+
     protected function moderationPrefix(): string
     {
         return '';
