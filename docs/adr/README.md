@@ -40,3 +40,4 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 | [0019](0019-validacion-en-form-requests.md) | La forma de los datos se valida en Form Requests; las reglas de dominio, en las Actions | Aceptado | 2026-11-29 |
 | [0020](0020-capas-controladores-actions-y-dominio.md) | Capas: controladores finos, Actions para los casos de uso y `app/Books` para el vocabulario del dominio | Retirado (directriz en `CLAUDE.md`) | 2026-11-30 |
 | [0021](0021-reportes-y-ocultado-automatico.md) | Reportes con ocultado automático al llegar a un umbral | Aceptado | 2026-11-30 |
+| [0022](0022-identificador-publico-y-codigo-de-posesion.md) | Identificador público del ejemplar, separado del ZBID | Aceptado | 2026-12-01 |

@@ -78,7 +78,7 @@
                                         <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-stamp font-display text-sm font-bold text-white" aria-hidden="true">{{ $i + 1 }}</span>
                                         <div class="flex min-w-0 flex-1 flex-col gap-0.5">
                                             <div class="flex items-baseline justify-between gap-3">
-                                                <a href="{{ route('books.show', $nearby->book->code()->formatted()) }}" class="font-serif text-lg font-semibold leading-snug hover:text-stamp hover:underline">{{ $work->title }}</a>
+                                                <a href="{{ route('books.public.show', $nearby->book->public_id) }}" class="font-serif text-lg font-semibold leading-snug hover:text-stamp hover:underline">{{ $work->title }}</a>
                                                 <span class="shrink-0 font-mono text-[0.95rem] font-semibold text-stamp">{{ Journey::kmLabel($nearby->distanceKm, true) }}</span>
                                             </div>
                                             <p class="font-serif italic text-ink-soft">{{ $work->author }}</p>

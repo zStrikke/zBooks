@@ -97,11 +97,13 @@ it('nunca dice quién lo dejó ni la hora exacta', function () {
         ->and($text)->not->toMatch('/\b([01]?\d|2[0-3]):[0-5]\d\b/');
 })->group('critico');
 
-it('enlaza cada libro a su ficha', function () {
+it('enlaza cada libro a su ficha pública, sin el ZBID (#230)', function () {
     giveZone($this->ana);
     $book = releasedNear($this->lucia, 'Persépolis', 0.9);
 
-    $this->actingAs($this->ana)->get(route('books.nearby'))->assertSee(route('books.show', $book->code()->formatted()), false);
+    $this->actingAs($this->ana)->get(route('books.nearby'))
+        ->assertSee(route('books.public.show', $book->public_id), false)
+        ->assertDontSee($book->code()->formatted());
 });
 
 it('sin zona, invita a elegirla', function () {

@@ -176,6 +176,8 @@ class BookController extends Controller
             'tab' => $tab,
             ...$page->show($book, withReviews: $tab === 'details'),
             'isHolder' => $request->user()?->can('manage', $book) ?? false,
+            // Por ZBID: quien llega tiene el código, así que ve el ZBID y las acciones (#230)
+            'actionable' => true,
         ]);
     }
 

@@ -34,6 +34,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->getAuthIdentifier() ?? $request->ip()));
 
+        // Ficha pública (#230): el límite del buscador, pero con su propio contador, para que
+        // curiosear desde «Libros cerca» no gaste los intentos de buscar un ZBID o registrar
+        RateLimiter::for(Book::PUBLIC_PAGE_LIMITER, fn (Request $request) => Limit::perMinute(Book::SEARCH_ATTEMPTS_PER_MINUTE)
+            ->by($request->user()?->getAuthIdentifier() ?? $request->ip()));
+
         // Verificación del email (#10, #69): reenviar, 1 por minuto; abrir el enlace, 6 por minuto
         RateLimiter::for(VerificationEmailThrottle::LIMITER, VerificationEmailThrottle::forRequest(...));
 

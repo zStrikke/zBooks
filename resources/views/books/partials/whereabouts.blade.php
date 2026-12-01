@@ -34,7 +34,7 @@
             <p class="mt-1.5 font-serif italic leading-normal">{{ __('Hint') }}: «{{ $entry->body }}»</p>
         @endif
         @if ($journey->hasStarted())
-            <a href="{{ route('books.journey', $zbid) }}" class="mt-3 self-start font-display font-semibold text-stamp underline hover:text-stamp-dark">{{ trans_choice('See its journey: :km:count stop|See its journey: :km:count stops', count($journey->stops), ['km' => $journey->totalLabel() ? $journey->totalLabel().', ' : '', 'count' => count($journey->stops)]) }} <span aria-hidden="true">→</span></a>
+            <a href="{{ $journeyUrl }}" class="mt-3 self-start font-display font-semibold text-stamp underline hover:text-stamp-dark">{{ trans_choice('See its journey: :km:count stop|See its journey: :km:count stops', count($journey->stops), ['km' => $journey->totalLabel() ? $journey->totalLabel().', ' : '', 'count' => count($journey->stops)]) }} <span aria-hidden="true">→</span></a>
         @endif
         <p class="mt-auto border-t border-[#e3dcc6] pt-2.5 text-[0.8125rem] leading-normal text-ink-soft">* {{ __('It is the last recorded location: someone may have moved it without telling.') }}</p>
     </div>

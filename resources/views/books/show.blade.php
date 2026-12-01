@@ -4,12 +4,17 @@
     tiene (ADR-0010). Su poseedor ve además la etiqueta y qué puede hacer con el libro.
     «Dónde está» es la última ubicación registrada (ADR-0018), solo si nadie lo tiene en su estantería.
     Dos pestañas (#171): la ficha y su viaje ($tab), cada una en su URL. Reseñas (#221): docs/diseno/v0.6.0.
+    Dos entradas (#230, ADR-0022): por ZBID ($actionable), con el código y las acciones; o la pública,
+    por su identificador público, sin el ZBID en ninguna parte y sin acciones (docs/diseno/v0.6.0).
 --}}
 @php
     use App\Http\Controllers\BookController;
 
     $work = $book->work;
-    $zbid = $book->code()->formatted();
+    // En la pública, ni rastro del ZBID: ni en el HTML ni en los enlaces
+    $zbid = $actionable ? $book->code()->formatted() : null;
+    $detailsUrl = $actionable ? route('books.show', $zbid) : route('books.public.show', $book->public_id);
+    $journeyUrl = $actionable ? route('books.journey', $zbid) : route('books.public.journey', $book->public_id);
     $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
     $justCorrected = $isHolder && session('status') === BookController::UPDATED;
     $justReleased = session('status') === BookController::RELEASED;
@@ -49,11 +54,11 @@
         @endif
 
         <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-            {{-- Columna izquierda: tapa y etiqueta (poseedor) o ticket del ZBID buscado (resto) --}}
+            {{-- Columna izquierda: tapa y etiqueta (poseedor), ticket del ZBID buscado (resto) o, en la pública, «¿Lo tienes en la mano?» --}}
             <div class="flex flex-col gap-6 lg:w-80 lg:shrink-0">
-                @unless ($isHolder)
+                @if ($actionable && ! $isHolder)
                     <x-zbid-ticket :zbid="$zbid" :label="__('You searched for the ZBID')" :stub="__('copy')" />
-                @endunless
+                @endif
                 @if ($work->cover_url)
                     {{-- Portada de Open Library (#111): se pide sin decirle desde qué página --}}
                     <img src="{{ $work->cover_url }}" alt="{{ __('Cover of :title', ['title' => $work->title]) }}" referrerpolicy="no-referrer" loading="lazy"
@@ -66,6 +71,9 @@
                         </div>
                     </div>
                 @endif
+                @unless ($actionable)
+                    @include('books.partials.in-hand', ['headingId' => 'in-hand-desktop', 'class' => 'hidden lg:flex'])
+                @endunless
                 @if ($isHolder)
                     <section aria-labelledby="label-desktop" class="hidden flex-col gap-3.5 lg:flex">
                         <h2 id="label-desktop" class="text-lg font-extrabold">{{ __('Its label') }}</h2>
@@ -116,12 +124,12 @@
                 @if ($book->note)
                     <figure class="rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
                         <blockquote class="px-5 pb-1.5 pt-4 font-serif text-lg italic leading-normal lg:text-[1.1875rem]">«{{ $book->note }}»</blockquote>
-                        <figcaption class="px-5 pb-4 font-display text-sm text-ink-soft">{{ $isHolder ? __('Note from whoever registered it · anyone with the code can see it') : __('Note from whoever registered it') }}</figcaption>
+                        <figcaption class="px-5 pb-4 font-display text-sm text-ink-soft">{{ $isHolder ? __('Note from whoever registered it · it is public') : __('Note from whoever registered it') }}</figcaption>
                     </figure>
                 @endif
 
                 @if ($whereabouts)
-                    @include('books.partials.whereabouts', ['entry' => $whereabouts, 'journey' => $journey, 'zbid' => $zbid])
+                    @include('books.partials.whereabouts', ['entry' => $whereabouts, 'journey' => $journey, 'journeyUrl' => $journeyUrl])
                 @endif
 
                 @if ($isHolder)
@@ -138,7 +146,9 @@
                 <section aria-labelledby="journal" class="overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
                     <div class="flex items-baseline justify-between gap-3 border-b-2 border-catalog-rule px-4 pb-2.5 pt-3.5 lg:px-5">
                         <h2 id="journal" class="text-lg font-extrabold lg:text-xl">{{ __('Copy journal') }}</h2>
-                        <span class="font-mono text-xs text-cardstock-ink">{{ $zbid }}</span>
+                        @if ($zbid)
+                            <span class="font-mono text-xs text-cardstock-ink">{{ $zbid }}</span>
+                        @endif
                     </div>
                     <ol>
                         @foreach ($entries as $journalEntry)
@@ -162,6 +172,8 @@
                         <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg border-2 border-ink px-5 font-display font-bold hover:bg-white">{{ __('Correct its details') }}</a>
                         <p class="text-ink-soft">{{ __('When you release it, its journey will start here.') }}</p>
                     </div>
+                @elseif (! $actionable)
+                    @include('books.partials.in-hand', ['headingId' => 'in-hand-mobile', 'class' => 'flex lg:hidden'])
                 @else
                     <section aria-labelledby="found-it" class="flex flex-col gap-3 rounded-[10px] border-2 border-dashed border-cardstock-border bg-[#fbf6e8] p-5 lg:flex-row lg:items-center lg:justify-between">
                         <div>
@@ -174,7 +186,7 @@
 
                 <p class="flex items-start gap-2.5 text-[0.95rem] text-ink-soft">
                     <svg class="mt-0.5 size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                    <span>{{ $isHolder ? __('The page is public for anyone with the code, but nobody sees who registered it or who has it.') : __('On zBooks nobody sees who registered, released or has a book.') }}</span>
+                    <span>{{ $isHolder ? __('Its page is public, but nobody sees who registered it or who has it.') : __('On zBooks nobody sees who registered, released or has a book.') }}</span>
                 </p>
             </div>
         </div>
