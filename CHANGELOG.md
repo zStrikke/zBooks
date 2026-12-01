@@ -28,6 +28,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Capas escritas y comprobadas (#195, primera de cuatro PRs): ADR-0020 (controladores finos, Actions para los casos de uso, `app/Books` para el vocabulario del dominio y sin capa `Services`), tests de arquitectura (`app/Books` sin Actions, controladores sin avisos, `ClaimLinks` ni `DB`) y el buscador de ZBID, que era una closure de `routes/web.php`, ahora en `ZbidSearchController`. Mismo comportamiento.
 
 ### Fixed
+- `make demo` ya no falla si un libro de la demo tiene reseñas o reportes: al rehacerla se borran también (#245).
 - El máximo de capturas de invitados por libro (3 por hora) solo cuenta las capturas que se guardan: si una falla después del antispam, ya no gasta el intento (#205). `GuestCaptureGuard::check()` reserva el intento de forma atómica (capturas a la vez no se pasan del máximo) y `BookController::capture` lo devuelve con `refund()` si la captura falla.
 - `make front` ya no cambia `package-lock.json`: `package.json` lleva `"name": "zbooks"` y npm deja de usar el nombre de la carpeta del contenedor (`html`) (#214).
 - Las variables del `Makefile` (`c`, `s`, `destino`, `desde`, `ver`) ya no pueden ejecutar nada en el PC: un `|`, un `;`, un `*` o un `$(shell …)` van tal cual. En `c`, las comillas simples o dobles agrupan un argumento con espacios (`c='--filter="sin sesión"'`), una comilla sin cerrar para con error y el eco enseña los argumentos tal como llegan. `make test c="--filter=A|B"` ya funciona (#206).

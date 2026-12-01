@@ -12,11 +12,16 @@ use App\Enums\ZoneMode;
 use App\Enums\ZoneSource;
 use App\Models\Book;
 use App\Models\JournalEntry;
+use App\Models\Report;
+use App\Models\Review;
 use App\Models\User;
 use App\Models\Work;
 use Clickbar\Magellan\Data\Geometries\Point;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -66,13 +71,33 @@ class DemoSeeder extends Seeder
     }
 
     /** Borra la demo anterior, en el orden que piden las claves foráneas */
+    /**
+     * Los reportes de los contenidos de la demo (#245): son polimórficos y no tienen clave
+     * foránea, así que no se borran solos con su reseña, su comentario o su libro
+     *
+     * @param  array<class-string<Model>, Collection<int, int>>  $contents
+     */
+    private static function deleteReports(array $contents): void
+    {
+        Report::query()->where(function (Builder $query) use ($contents): void {
+            foreach ($contents as $class => $ids) {
+                $query->orWhere(fn (Builder $one) => $one->where('reportable_type', (new $class)->getMorphClass())->whereIn('reportable_id', $ids));
+            }
+        })->delete();
+    }
+
     private function clear(): void
     {
         $users = User::where('email', 'like', '%@'.self::DOMAIN)->pluck('id');
         $books = Book::withTrashed()->whereIn('registered_by', $users)->pluck('id');
         $works = Book::withTrashed()->whereIn('id', $books)->pluck('work_id');
 
-        JournalEntry::withTrashed()->whereIn('book_id', $books)->forceDelete();
+        $entries = JournalEntry::withTrashed()->whereIn('book_id', $books)->pluck('id');
+        $reviews = Review::withTrashed()->whereIn('book_id', $books)->pluck('id');
+
+        self::deleteReports([Review::class => $reviews, JournalEntry::class => $entries, Book::class => $books]);
+        Review::withTrashed()->whereIn('id', $reviews)->forceDelete();
+        JournalEntry::withTrashed()->whereIn('id', $entries)->forceDelete();
         Book::withTrashed()->whereIn('id', $books)->forceDelete();
         Work::withTrashed()->whereIn('id', $works)->whereDoesntHave('books')->forceDelete();
         User::whereIn('id', $users)->delete();

@@ -4,6 +4,8 @@ use App\Actions\Books\FindNearbyBooks;
 use App\Actions\Books\TraceJourney;
 use App\Models\Book;
 use App\Models\JournalEntry;
+use App\Models\Report;
+use App\Models\Review;
 use App\Models\User;
 use App\Models\Work;
 use Database\Seeders\DemoSeeder;
@@ -65,6 +67,22 @@ it('ejecutarlo dos veces no duplica nada', function () {
     $this->artisan('zbooks:demo')->assertSuccessful();
 
     expect([User::count(), Work::count(), Book::count(), JournalEntry::count()])->toBe($counts);
+});
+
+it('se rehace aunque sus libros tengan reseñas y reportes (#245)', function () {
+    $this->artisan('zbooks:demo')->assertSuccessful();
+    $ana = User::where('username', 'demo_ana')->firstOrFail();
+    $book = Book::where('current_holder_id', $ana->id)->firstOrFail();
+    $review = Review::factory()->for($book)->create(['user_id' => $ana->id]);
+    $outsider = User::factory()->create();
+    $review->reports()->create(['user_id' => $outsider->id, 'reason' => 'spam']);
+    $book->journalEntries()->firstOrFail()->reports()->create(['user_id' => $outsider->id, 'reason' => 'spam']);
+
+    $this->artisan('zbooks:demo')->assertSuccessful();
+
+    expect(Review::withTrashed()->whereKey($review->id)->exists())->toBeFalse()
+        ->and(Report::count())->toBe(0)
+        ->and($outsider->fresh())->not->toBeNull();
 });
 
 it('no toca los datos de verdad: solo rehace los de la demo', function () {

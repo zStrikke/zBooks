@@ -2304,3 +2304,19 @@ El PO revisa en local → `/code-review medium`, PR 2 (`Closes #223`) y, cuando 
 
 ### Siguiente paso
 Retirar un libro deteriorado (#224), una vez fusionada esta PR.
+
+---
+
+## [2026-12-02] #101 — La demo se rehace aunque tenga reseñas (#245)
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **#242 y #244 fusionadas:** la #223 (reportar) queda cerrada y el estándar de estilo, escrito.
+- **Rama `tmp/demo-ngrok`** rehecha sobre el `master` actual, con sus dos commits temporales (proxy y email verificado), sin upstream para no subirla por error.
+- **#245:** al rehacer la demo, `make demo` fallaba con una reseña en uno de sus libros (clave foránea). `DemoSeeder::clear()` borra ahora también las reseñas de sus libros y los reportes de sus reseñas, comentarios y notas, que son polimórficos y no tienen clave foránea.
+
+### Aprendido
+- Cada tabla nueva que cuelga de un libro tiene que entrar en `DemoSeeder::clear()`. El test de la demo no lo veía porque la demo no crea reseñas.
+
+### Siguiente paso
+El PO revisa → `/code-review medium` y PR de la #245; después, retirar un libro deteriorado (#224).
