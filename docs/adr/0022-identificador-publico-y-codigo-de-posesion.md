@@ -42,3 +42,7 @@ Elegimos la **opción 2** (PO, 2026-11-30):
 
 - ADR-0010 (privacidad del ciclo), ADR-0015 (formato del ZBID)
 - #230, #131, #172
+
+## Revisiones
+
+- **2026-12-01 (#223, PO):** «sin acciones» se refiere a las del ciclo del libro, las que piden el ZBID (capturar, liberar, corregir, etiqueta, reseñar). **Reportar** sí está en la ficha pública: no pide tener el libro, solo ser miembro verificado, y sus rutas van por el contenido (`/reports/{review|entry}/{id}` y, para la nota, `/reports/note/{public_id}`), nunca por el ZBID.

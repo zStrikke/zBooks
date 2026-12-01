@@ -64,7 +64,7 @@
                     <div class="qr w-32 shrink-0" role="img" aria-label="{{ __('QR code of :zbid', ['zbid' => $zbid]) }}">{!! $qr !!}</div>
                     <p class="font-serif text-[0.9375rem] leading-snug">{{ __('Scan the code or go to') }} <span class="break-all font-mono text-sm">{{ $visibleUrl }}</span> {{ __('and tell where you found me. No need to sign up.') }}</p>
                 </div>
-                @if ($book->note)
+                @if ($book->note && ! $book->isHidden())
                     <p class="mt-auto font-serif text-[0.9375rem] italic leading-snug">«{{ $book->note }}»</p>
                 @endif
             </section>

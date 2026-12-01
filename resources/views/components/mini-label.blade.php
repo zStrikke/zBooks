@@ -20,7 +20,8 @@
         <span class="w-[70px] shrink-0 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" data-qr>{!! \App\Books\LabelQr::svg(\App\Books\LabelQr::url($book)) !!}</span>
         <span class="font-serif text-[0.65625rem] leading-snug">{{ __('Scan the code or enter it on zBooks and tell where you found me.') }}</span>
     </div>
-    @if ($book->note)
+    {{-- Una nota oculta por reportes (#223) no se imprime --}}
+    @if ($book->note && ! $book->isHidden())
         <div aria-hidden="true" class="font-serif text-[0.6875rem] italic leading-snug">«{{ $book->note }}»</div>
     @endif
 </div>

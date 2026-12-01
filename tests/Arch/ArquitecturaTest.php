@@ -20,9 +20,10 @@ arch('env() no se usa en el código de la app (solo en config/)')
     ->expect('env')
     ->not->toBeUsedIn(['App', 'Database']);
 
-arch('los modelos extienden de Eloquent')
+arch('los modelos extienden de Eloquent (sus traits y contratos, aparte)')
     ->expect('App\Models')
-    ->toExtend(Model::class);
+    ->toExtend(Model::class)
+    ->ignoring(['App\Models\Concerns', 'App\Models\Contracts']);
 
 arch()->preset()->php();
 arch()->preset()->security();

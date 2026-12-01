@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasReports;
+use App\Models\Contracts\Reportable;
 use Database\Factories\ReviewFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,11 +22,12 @@ use Illuminate\Support\Carbon;
  * @property string $body
  * @property Carbon $created_at
  * @property Carbon|null $deleted_at Borrada por su autor: queda el aviso y se conserva para moderar
+ * @property Carbon|null $hidden_at Oculta por reportes o por un moderador (#223)
  */
-class Review extends Model
+class Review extends Model implements Reportable
 {
     /** @use HasFactory<ReviewFactory> */
-    use HasFactory, SoftDeletes;
+    use HasFactory, HasReports, SoftDeletes;
 
     public const BODY_MIN = 30;
 
@@ -66,6 +69,27 @@ class Review extends Model
         return $this->created_at->gt(now()->subMinute())
             ? __('just now')
             : $this->created_at->diffForHumans(short: true);
+    }
+
+    public function reportRouteKey(): int
+    {
+        return $this->id;
+    }
+
+    public function reportRouteType(): string
+    {
+        return 'review';
+    }
+
+    public function reportAuthorId(): ?int
+    {
+        return $this->user_id;
+    }
+
+    /** También si el libro se borró antes de enviar el aviso (en cola) */
+    public function reportedBook(): Book
+    {
+        return $this->book()->withTrashed()->firstOrFail();
     }
 
     /**

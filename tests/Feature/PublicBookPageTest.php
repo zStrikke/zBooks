@@ -20,7 +20,7 @@ use Illuminate\Testing\TestResponse;
 | identificador público, sin el código y sin acciones. La del QR (/b/{zbid}) sigue igual.
 */
 
-const ESTACION = [42.6966, 2.8794];
+const STATION = [42.6966, 2.8794];
 
 beforeEach(function () {
     $this->lucia = User::factory()->create();
@@ -30,7 +30,7 @@ beforeEach(function () {
     $this->book->journalEntries()->create(['user_id' => $this->lucia->id, 'type' => JournalEntryType::Registered]);
     $this->book->journalEntries()->create([
         'user_id' => $this->lucia->id, 'type' => JournalEntryType::Released, 'place_name' => 'Sala de espera de la estación',
-        'location' => Point::makeGeodetic(...ESTACION), 'location_kind' => LocationKind::Point,
+        'location' => Point::makeGeodetic(...STATION), 'location_kind' => LocationKind::Point,
     ]);
     Review::factory()->for($this->book)->create(['user_id' => $this->lucia->id, 'rating' => 5]);
     $this->zbid = $this->book->code()->formatted();
@@ -102,7 +102,7 @@ it('«Libros cerca» enlaza a la ficha pública, nunca por ZBID', function () {
     $ana = User::factory()->create();
     $ana->homeZone()->create([
         'kind' => ZoneKind::Home, 'mode' => ZoneMode::Radius, 'source' => ZoneSource::Map,
-        'location' => Point::makeGeodetic(...ESTACION), 'radius_m' => 2500, 'is_active' => true,
+        'location' => Point::makeGeodetic(...STATION), 'radius_m' => 2500, 'is_active' => true,
     ]);
 
     $response = $this->actingAs($ana)->get(route('books.nearby'))

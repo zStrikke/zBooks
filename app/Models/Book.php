@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Books\Zbid;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
+use App\Models\Concerns\HasReports;
+use App\Models\Contracts\Reportable;
 use Database\Factories\BookFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,14 +27,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|null $current_holder_id
  * @property BookStatus $status
  * @property BookCondition|null $condition
- * @property string|null $note Pública: la ve quien lo encuentre, sin nombre
+ * @property string|null $note Pública: la ve quien lo encuentre, sin nombre. Se puede reportar (#223)
+ * @property int|null $note_author_id Quien escribió la nota: al registrarlo, o quien lo tiene si la reescribe
  * @property-read Work $work
  */
-class Book extends Model
+class Book extends Model implements Reportable
 {
     /** @use HasFactory<BookFactory> */
     use HasFactory;
 
+    use HasReports;
     use HasUlids;
     use SoftDeletes;
 
@@ -45,6 +49,33 @@ class Book extends Model
     public const PUBLIC_PAGE_LIMITER = 'public-book';
 
     protected $guarded = ['id'];
+
+    /** Lo que se reporta de un ejemplar es su nota, por su public_id (#223, ADR-0022) */
+    public function reportRouteKey(): string
+    {
+        return $this->public_id;
+    }
+
+    public function reportRouteType(): string
+    {
+        return 'note';
+    }
+
+    /** La nota la puede reescribir quien lo tiene: su autor no es siempre quien lo registró */
+    public function reportAuthorId(): ?int
+    {
+        return $this->note_author_id;
+    }
+
+    public function reportedBook(): Book
+    {
+        return $this;
+    }
+
+    protected function moderationPrefix(): string
+    {
+        return 'note_';
+    }
 
     /**
      * El ULID se genera solo al crear el ejemplar; la clave primaria sigue siendo el id

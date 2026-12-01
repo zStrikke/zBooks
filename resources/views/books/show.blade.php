@@ -15,6 +15,8 @@
     $zbid = $actionable ? $book->code()->formatted() : null;
     $detailsUrl = $actionable ? route('books.show', $zbid) : route('books.public.show', $book->public_id);
     $journeyUrl = $actionable ? route('books.journey', $zbid) : route('books.public.journey', $book->public_id);
+    // Lo que el visitante ya ha reportado de esta ficha (#223), en una sola consulta
+    $reported = App\Models\Report::keysReportedBy(auth()->user(), $book, ...$entries->whereNotNull('body')->all(), ...$reviews->all());
     $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
     $justCorrected = $isHolder && session('status') === BookController::UPDATED;
     $justReleased = session('status') === BookController::RELEASED;
@@ -122,9 +124,18 @@
                     @include('books.partials.journey')
                 @else
                 @if ($book->note)
-                    <figure class="rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
-                        <blockquote class="px-5 pb-1.5 pt-4 font-serif text-lg italic leading-normal lg:text-[1.1875rem]">«{{ $book->note }}»</blockquote>
-                        <figcaption class="px-5 pb-4 font-display text-sm text-ink-soft">{{ $isHolder ? __('Note from whoever registered it · it is public') : __('Note from whoever registered it') }}</figcaption>
+                    {{-- Lo que se reporta de un ejemplar es su nota: isHidden() habla de ella (#223) --}}
+                    <figure id="note-{{ $book->id }}" class="scroll-mt-6 rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
+                        @if ($book->isHidden())
+                            <div class="flex flex-col gap-2 p-4">
+                                @include('moderation.hidden', ['message' => $book->hiddenByModerator() ? __('Note hidden by a moderator') : __('Note hidden because several people reported it')])
+                                @include('moderation.flash', ['content' => $book])
+                            </div>
+                        @else
+                            <blockquote class="px-5 pb-1.5 pt-4 font-serif text-lg italic leading-normal lg:text-[1.1875rem]">«{{ $book->note }}»</blockquote>
+                            <figcaption class="px-5 pb-3 font-display text-sm text-ink-soft">{{ $isHolder ? __('Note from whoever registered it · it is public') : __('Note from whoever registered it') }}</figcaption>
+                            <div class="px-5 pb-3">@include('moderation.report', ['content' => $book, 'title' => __('Report this note')])</div>
+                        @endif
                     </figure>
                 @endif
 
@@ -152,11 +163,19 @@
                     </div>
                     <ol>
                         @foreach ($entries as $journalEntry)
-                            <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
+                            <li id="entry-{{ $journalEntry->id }}" class="flex scroll-mt-6 flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
                                 <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
                                 <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
-                                    @if ($journalEntry->type === App\Enums\JournalEntryType::Caught && $journalEntry->body)
+                                    {{-- El comentario de la entrada (al capturar, o la pista al liberar), que se puede reportar (#223) --}}
+                                    @if ($journalEntry->body && $journalEntry->isHidden())
+                                        <em class="mt-1 flex items-center gap-2 text-sm text-ink-soft">
+                                            <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3.2 4.3M6.1 6.1A13 13 0 0 0 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.2-.9"/></svg>
+                                            {{ $journalEntry->hiddenByModerator() ? __('Comment hidden by a moderator') : __('Comment hidden because several people reported it') }}
+                                        </em>
+                                        @include('moderation.flash', ['content' => $journalEntry])
+                                    @elseif ($journalEntry->body)
                                         <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
+                                        @include('moderation.report', ['content' => $journalEntry, 'title' => __('Report this comment')])
                                     @endif
                                 </span>
                                 <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>

@@ -93,7 +93,7 @@ class BookController extends Controller
         $book = $request->book();
         /** @var array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null} $data */
         $data = $request->validated();
-        $updater->update($book, $data);
+        $updater->update($this->user($request), $book, $data);
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::UPDATED);
     }
