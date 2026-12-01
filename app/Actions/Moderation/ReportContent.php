@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Reportar un contenido (#223, ADR-0021): una reseña, un comentario del diario o la
  * nota de un libro. Uno por persona y contenido (repetir solo cambia el motivo, y
- * vuelve a contar si lo había retirado), nunca lo propio. Al llegar al umbral de la
+ * vuelve a contar si lo había retirado o un moderador lo descartó), nunca lo propio. Al llegar al umbral de la
  * configuración se oculta solo y se avisa al autor si es miembro; lo que restauró un
  * moderador ya no se oculta solo. La usará también la API (v0.11.0).
  */
@@ -35,7 +35,7 @@ class ReportContent
         return DB::transaction(function () use ($user, $content, $reason): Report {
             // Bloquea el contenido: dos reportes a la vez no lo ocultan dos veces
             $content = $content->newQuery()->lockForUpdate()->findOrFail($content->getKey());
-            $report = $content->reports()->updateOrCreate(['user_id' => $user->id], ['reason' => $reason, 'withdrawn_at' => null]);
+            $report = $content->reports()->updateOrCreate(['user_id' => $user->id], ['reason' => $reason, 'withdrawn_at' => null, 'resolved_at' => null]);
             $this->hideIfOverThreshold($content);
 
             return $report;

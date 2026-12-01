@@ -6,6 +6,7 @@ use App\Enums\ReportReason;
 use App\Models\Contracts\Reportable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 
@@ -34,6 +35,24 @@ class Report extends Model
     public function reportable(): MorphTo
     {
         return $this->morphTo()->withTrashed();
+    }
+
+    /** El contenido reportado, también si se borró; null si ya no existe */
+    public function content(): (Model&Reportable)|null
+    {
+        $content = $this->reportable;
+
+        return $content instanceof Reportable ? $content : null;
+    }
+
+    /**
+     * Quién reportó: solo lo ven los moderadores
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     /**

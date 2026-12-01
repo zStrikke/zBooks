@@ -28,6 +28,9 @@ interface Reportable
     /** Quién lo escribió, para no reportar lo propio y avisarle; null si fue un invitado */
     public function reportAuthorId(): ?int;
 
+    /** El texto reportado, para el panel: el de la reseña, el comentario o la nota */
+    public function reportedText(): ?string;
+
     /** El ejemplar donde se ve, para el aviso al autor */
     public function reportedBook(): Book;
 
@@ -41,4 +44,10 @@ interface Reportable
 
     /** Oculto a mano por un moderador (panel), no por reportes */
     public function hiddenByModerator(): bool;
+
+    /** Un moderador lo vuelve a enseñar: ya no se oculta solo (ADR-0021) */
+    public function unhide(): void;
+
+    /** Un moderador cierra sus reportes pendientes: dejan de contar */
+    public function resolveReports(): void;
 }
