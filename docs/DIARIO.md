@@ -2288,3 +2288,19 @@ Cuando se fusione la PR 1, la PR 2 de la #223: el panel (lista por contenido, oc
 
 ### Siguiente paso
 El PO revisa en local → `/code-review medium`, PR 2 (`Closes #223`) y, cuando se fusione, retirar un libro deteriorado (#224).
+
+---
+
+## [2026-12-01] #100 — El estándar de estilo, escrito (#243)
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- El PO preguntó si el proyecto sigue PSR-12. Se aplica con Pint (preset `laravel`) y PSR-4 en el autoload, pero no estaba escrito.
+- `CLAUDE.md` y `CONTRIBUTING.md` lo dicen: Pint con el preset `laravel` manda; coincide con PSR-12 en lo esencial sin ser PSR-12 estricto.
+- Sin cambios en `pint.json`, la CI ni el código.
+
+### Aprendido
+- El preset `laravel` de Pint no incluye el conjunto `@PSR12`: es una lista propia de reglas. Se comprobó en su código fuente, no se dio por supuesto.
+
+### Siguiente paso
+Cuando el PO fusione esta PR, la PR 2 de la #223 sigue su curso (retirar un libro deteriorado, #224, después).

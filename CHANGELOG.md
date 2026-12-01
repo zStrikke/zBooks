@@ -19,6 +19,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `make navegador`: los tests de navegador en local. La imagen trae Node y las dependencias de Chromium, que se descarga en un volumen; los tests usan los assets compilados aunque Vite esté en marcha. Con Node en la imagen, `make test` sin filtros vuelve a funcionar en local: antes fallaba al arrancar Playwright (#202).
 
 ### Changed
+- El estándar de estilo, escrito (#243): Pint con el preset `laravel` manda, coincide con PSR-12 en lo esencial sin ser PSR-12 estricto, y el autoload es PSR-4 (`CLAUDE.md` y `CONTRIBUTING.md`). Solo documentación.
 - Claude programa y prueba en local y para con un resumen antes de subir: review, commit, push y PR solo con el visto bueno del PO (`CLAUDE.md` y guía del desarrollador, #212).
 - Versión `0.6.0-dev`; cambios pendientes del análisis al día y lecciones del arranque de la v0.6.0 (#208).
 - La captura envía ella misma el enlace para reclamarla (#195, PR 3): `CaptureBook` lo manda si un invitado se lo queda y deja su email, así la API lo tendrá sin repetirlo. El antispam de los invitados pasa a la capa HTTP (`App\Http\Antispam\GuestCaptureGuard`, llamado desde `CaptureBookRequest` después de validar) y `BookController::capture` queda en recibir, llamar y redirigir. Mismo comportamiento.

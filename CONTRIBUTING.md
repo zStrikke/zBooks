@@ -76,7 +76,7 @@ Ejemplos: `feat(auth): verificación de email en el registro` · `fix(geo): radi
 
 | Comando | Qué hace | Herramienta |
 |---|---|---|
-| `make lint` | Comprueba el estilo sin cambiar nada | Pint (preset `laravel`) |
+| `make lint` | Comprueba el estilo sin cambiar nada | Pint (preset `laravel`: coincide con PSR-12 en lo esencial, sin ser PSR-12 estricto; autoload PSR-4) |
 | `make format` | Corrige el estilo | Pint |
 | `make analyse` | Análisis estático: tipos, métodos inexistentes, errores de Eloquent | Larastan, nivel 6 |
 | `make insights` | Puntúa el código de 0 a 100 en calidad, complejidad, arquitectura y estilo; falla por debajo de 90 | PHP Insights |
