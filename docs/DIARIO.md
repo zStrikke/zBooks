@@ -2303,4 +2303,4 @@ El PO revisa en local → `/code-review medium`, PR 2 (`Closes #223`) y, cuando 
 - El preset `laravel` de Pint no incluye el conjunto `@PSR12`: es una lista propia de reglas. Se comprobó en su código fuente, no se dio por supuesto.
 
 ### Siguiente paso
-Cuando el PO fusione esta PR, la PR 2 de la #223 sigue su curso (retirar un libro deteriorado, #224, después).
+Retirar un libro deteriorado (#224), una vez fusionada esta PR.
