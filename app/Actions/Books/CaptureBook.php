@@ -29,7 +29,8 @@ use Illuminate\Validation\ValidationException;
  * Sin cuenta (#131), la entrada es de «un invitado» y, si se lo queda, el libro
  * pasa a `caught`, sin poseedor; si deja su email, le llega el enlace para
  * reclamarla (#132), que se usa y no se guarda. El antispam de los invitados va
- * antes, en la web (App\Http\Antispam\GuestCaptureGuard): la API tendrá el suyo.
+ * antes, en la web (App\Http\Antispam\GuestCaptureGuard), que reserva un intento del
+ * máximo por libro y lo devuelve si esto falla (#205): la API tendrá el suyo (#239).
  */
 class CaptureBook
 {

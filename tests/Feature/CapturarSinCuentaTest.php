@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Books\CaptureBook;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Http\Antispam\GuestCaptureGuard;
@@ -7,8 +8,10 @@ use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
 use App\Models\Work;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Testing\TestResponse;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 /*
 | Capturar sin cuenta (#131): como un invitado, con antispam sencillo
@@ -136,6 +139,31 @@ describe('antispam', function () {
         captureAsGuest()->assertTooManyRequests();
         expect(JournalEntry::where('type', JournalEntryType::Caught)->count())->toBe(GuestCaptureGuard::PER_BOOK_PER_HOUR);
     })->group('critico');
+
+    it('el intento se reserva al comprobar: capturas a la vez no se pasan del máximo (#205)', function () {
+        // Como si llegaran juntas: ninguna ha terminado de guardarse cuando llega la siguiente
+        $request = Request::create('/', 'POST', [GuestCaptureGuard::STARTED => startedSecondsAgo()]);
+        $guard = app(GuestCaptureGuard::class);
+        foreach (range(1, GuestCaptureGuard::PER_BOOK_PER_HOUR) as $_) {
+            $guard->check($request, $this->book);
+        }
+
+        expect(fn () => $guard->check($request, $this->book))->toThrow(TooManyRequestsHttpException::class);
+    });
+
+    it('una captura que falla no gasta un intento del libro (#205)', function () {
+        // La base de datos falla al guardar: el antispam ya ha dejado pasar, pero no hay captura
+        $this->mock(CaptureBook::class)->shouldReceive('capture')
+            ->times(GuestCaptureGuard::PER_BOOK_PER_HOUR)->andThrow(new RuntimeException('Base de datos caída'));
+        foreach (range(1, GuestCaptureGuard::PER_BOOK_PER_HOUR) as $_) {
+            captureAsGuest()->assertServerError();
+        }
+
+        // Ya bien: solo cuentan las capturas que se guardan
+        $this->app->forgetInstance(CaptureBook::class);
+        captureAsGuest()->assertRedirect();
+        expect(JournalEntry::where('type', JournalEntryType::Caught)->count())->toBe(1);
+    });
 
     it('limita los envíos por IP', function () {
         RateLimiter::clear('guest-capture:'.$this->book->id);
