@@ -11,11 +11,13 @@ use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicBookController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
 use App\Http\Middleware\CanonicalZbid;
 use App\Models\Book;
+use App\Models\Report;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -81,6 +83,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('throttle:30,1')
         ->name('books.release.store');
     Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
+
+    // Reportar una reseña, un comentario del diario o la nota de un libro, y retirarlo (#223).
+    // Por el contenido, nunca por el ZBID: también se reporta desde la ficha pública (ADR-0022)
+    Route::prefix('/reports/{type}/{id}')
+        ->where(['type' => 'review|entry|note', 'id' => '[0-9]{1,18}|[0-9a-hjkmnp-tv-z]{26}'])
+        ->middleware('throttle:'.Report::LIMITER)
+        ->name('reports.')
+        ->group(function () {
+            Route::post('/', [ReportController::class, 'store'])->name('store');
+            Route::delete('/', [ReportController::class, 'destroy'])->name('destroy');
+        });
 
     // Reseñar (#221): la mía de este ejemplar, sin id (una por persona y ejemplar)
     Route::prefix('/b/{zbid}/review')->where(['zbid' => '[0-9A-Za-z -]{8,12}'])->name('books.review')->group(function () {

@@ -3,6 +3,7 @@
 namespace App\Actions\Books;
 
 use App\Models\Book;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -18,11 +19,11 @@ class UpdateBook
     /**
      * @param  array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null}  $data  validado (UpdateBookRequest)
      */
-    public function update(Book $book, array $data): void
+    public function update(User $editor, Book $book, array $data): void
     {
         $canEditWork = self::canEditWork($book);
 
-        DB::transaction(function () use ($book, $data, $canEditWork): void {
+        DB::transaction(function () use ($editor, $book, $data, $canEditWork): void {
             if ($canEditWork) {
                 $book->work->update([
                     'title' => trim((string) ($data['title'] ?? '')),
@@ -31,10 +32,7 @@ class UpdateBook
                 ]);
             }
 
-            $book->update([
-                'condition' => $data['condition'] ?? null,
-                'note' => $data['note'] ?? null,
-            ]);
+            $book->update(['condition' => $data['condition'] ?? null, ...self::note($editor, $book, $data['note'] ?? null)]);
         });
     }
 
@@ -42,5 +40,19 @@ class UpdateBook
     public static function canEditWork(Book $book): bool
     {
         return $book->work->isbn === null;
+    }
+
+    /**
+     * La nota y quién la escribió (#223): si cambia, pasa a ser de quien la reescribe
+     *
+     * @return array{note: string|null, note_author_id?: int|null}
+     */
+    private static function note(User $editor, Book $book, ?string $note): array
+    {
+        if ($note === $book->note) {
+            return ['note' => $note];
+        }
+
+        return ['note' => $note, 'note_author_id' => $note === null ? null : $editor->id];
     }
 }

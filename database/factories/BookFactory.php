@@ -28,6 +28,7 @@ class BookFactory extends Factory
             'status' => BookStatus::OnShelf,
             'condition' => BookCondition::Good,
             'note' => null,
+            'note_author_id' => fn (array $attributes) => $attributes['note'] === null ? null : $attributes['registered_by'],
         ];
     }
 }

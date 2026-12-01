@@ -36,6 +36,7 @@ class RegisterBook
                 'condition' => $data['condition'] ?? null,
                 // En la web, TrimStrings y ConvertEmptyStringsToNull ya dejan una nota en blanco en null
                 'note' => $data['note'] ?? null,
+                'note_author_id' => isset($data['note']) ? $user->id : null,
             ]);
 
             $book->journalEntries()->create([

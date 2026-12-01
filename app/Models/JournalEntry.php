@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Models\Concerns\HasReports;
+use App\Models\Contracts\Reportable;
 use App\Privacy\PublicMoment;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Database\Eloquent\Model;
@@ -23,14 +25,15 @@ use Illuminate\Support\Facades\Gate;
  * @property string|null $claim_token_hash Para reclamarla con el enlace del email (#132)
  * @property Carbon|null $claim_expires_at
  * @property JournalEntryType $type
- * @property string|null $body Al liberar, la pista para encontrarlo
+ * @property string|null $body Al liberar, la pista para encontrarlo; al capturar, el comentario. Se puede reportar (#223)
  * @property string|null $place_name
  * @property Point|null $location
  * @property LocationKind|null $location_kind
+ * @property-read Book $book
  */
-class JournalEntry extends Model
+class JournalEntry extends Model implements Reportable
 {
-    use SoftDeletes;
+    use HasReports, SoftDeletes;
 
     protected $guarded = ['id'];
 
@@ -51,6 +54,27 @@ class JournalEntry extends Model
         }
 
         return Gate::forUser($viewer)->allows('viewAuthor', $this) ? __('You') : __('A member');
+    }
+
+    public function reportRouteKey(): int
+    {
+        return $this->id;
+    }
+
+    public function reportRouteType(): string
+    {
+        return 'entry';
+    }
+
+    public function reportAuthorId(): ?int
+    {
+        return $this->user_id;
+    }
+
+    /** También si el libro se borró antes de enviar el aviso (en cola) */
+    public function reportedBook(): Book
+    {
+        return $this->book()->withTrashed()->firstOrFail();
     }
 
     /**

@@ -30,7 +30,7 @@
         <p class="text-[0.95rem] text-ink-soft">
             {{ $wasReleased ? __('Released') : __('Caught') }} · {{ $entry->moment()->label() }}@if ($isCity) · {{ __('we only know the city') }}@endif
         </p>
-        @if ($wasReleased && $entry->body)
+        @if ($wasReleased && $entry->body && ! $entry->isHidden())
             <p class="mt-1.5 font-serif italic leading-normal">{{ __('Hint') }}: «{{ $entry->body }}»</p>
         @endif
         @if ($journey->hasStarted())

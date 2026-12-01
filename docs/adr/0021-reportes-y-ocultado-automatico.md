@@ -39,3 +39,7 @@ Elegimos la **opción 2**:
 ## Referencias
 
 - RF-26 · ADR-0010 · #223 · [refinamiento de la v0.6.0](../notas/2026-11-30-refinamiento-v0.6.0.md)
+
+## Revisiones
+
+- **2026-12-01 (#223, PO):** reescribir un contenido reportado (la nota la puede reescribir quien tiene el libro) **no cambia su estado de moderación**. Si estaba oculto sigue oculto, y los reportes pendientes siguen contando, para que reescribir no sirva para esquivar el ocultado. Lo arregla un moderador desde el panel (restaurar o descartar).
