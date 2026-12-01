@@ -6,6 +6,7 @@ use App\Books\Zbid;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
 use Database\Factories\BookFactory;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * verdad, para que su código no vuelva a quedar libre.
  *
  * @property string $zbid Sin guion; para mostrarlo, code()->formatted()
+ * @property string $public_id ULID de la ficha pública (#230, ADR-0022): sin relación con el ZBID
  * @property int $work_id
  * @property int|null $registered_by
  * @property int|null $current_holder_id
@@ -31,6 +33,7 @@ class Book extends Model
     /** @use HasFactory<BookFactory> */
     use HasFactory;
 
+    use HasUlids;
     use SoftDeletes;
 
     public const NOTE_MAX = 280;
@@ -38,7 +41,20 @@ class Book extends Model
     /** Búsquedas y fichas por minuto e IP: los ZBID no se pueden ir probando (ADR-0015) */
     public const SEARCH_ATTEMPTS_PER_MINUTE = 30;
 
+    /** Limitador de la ficha pública (#230): el mismo número, con su propio contador */
+    public const PUBLIC_PAGE_LIMITER = 'public-book';
+
     protected $guarded = ['id'];
+
+    /**
+     * El ULID se genera solo al crear el ejemplar; la clave primaria sigue siendo el id
+     *
+     * @return list<string>
+     */
+    public function uniqueIds(): array
+    {
+        return ['public_id'];
+    }
 
     /** Un ZBID está ocupado aunque su ejemplar esté borrado: nunca se reutiliza (ADR-0015) */
     public static function zbidTaken(string $zbid): bool

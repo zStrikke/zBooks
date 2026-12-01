@@ -16,7 +16,8 @@
         </div>
         <p class="whitespace-pre-line leading-relaxed">{{ $review->body }}</p>
 
-        @if ($mine)
+        {{-- Corregir y borrar cuelgan del ZBID: en la ficha pública no se ofrecen (#230) --}}
+        @if ($mine && $actionable)
             {{-- Borrar es definitivo: «Borrar» solo enseña el aviso y se confirma ahí mismo --}}
             <div x-data="{ confirming: false }" class="flex flex-col gap-2">
                 <div x-show="! confirming" class="flex flex-wrap items-center gap-5">

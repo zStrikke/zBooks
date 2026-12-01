@@ -10,6 +10,7 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicBookController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
@@ -136,7 +137,18 @@ Route::get('/b/{zbid}/journey', [BookController::class, 'journey'])
     ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1', CanonicalZbid::class)
     ->name('books.journey');
 
-// Ficha del ejemplar: pública (la verá quien lo encuentre), con el mismo límite que el buscador
+// Ficha pública por identificador público (#230, ADR-0022): la de «Libros cerca», sin el
+// ZBID ni acciones. Mismo límite que el buscador, con su propio contador; un ULID no choca con /books/new ni /books/isbn.
+Route::prefix('/books/{book:public_id}')
+    ->where(['book' => '[0-9a-hjkmnp-tv-z]{26}'])
+    ->middleware('throttle:'.Book::PUBLIC_PAGE_LIMITER)
+    ->name('books.public.')
+    ->group(function () {
+        Route::get('/', [PublicBookController::class, 'show'])->name('show');
+        Route::get('/journey', [PublicBookController::class, 'journey'])->name('journey');
+    });
+
+// Ficha del ejemplar por ZBID, la del QR y el buscador: con el código, el ZBID y las acciones
 Route::get('/b/{zbid}', [BookController::class, 'show'])
     ->where('zbid', '[0-9A-Za-z -]{8,12}')
     ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1', CanonicalZbid::class)
