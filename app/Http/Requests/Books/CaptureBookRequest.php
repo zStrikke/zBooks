@@ -12,7 +12,8 @@ use Illuminate\Validation\Rule;
  * Capturar (#130, #131): cualquiera, con o sin cuenta. Que no lo tenga ya quien
  * captura es una regla de dominio y la comprueba CaptureBook. El antispam de los
  * invitados lee la petición (campo trampa y hora cifrada), así que se queda aquí,
- * en la capa HTTP, después de validar (#195): la API tendrá el suyo.
+ * en la capa HTTP, después de validar (#195): la API tendrá el suyo. Reserva un intento
+ * del máximo por libro; si la captura falla, BookController::capture lo devuelve (#205).
  */
 class CaptureBookRequest extends BookRequest
 {

@@ -16,7 +16,9 @@ use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
  *
  * - un campo trampa que una persona no ve y un bot rellena;
  * - un tiempo mínimo entre abrir el formulario y enviarlo;
- * - un máximo de capturas de invitados por libro y hora.
+ * - un máximo de capturas de invitados por libro y hora. Solo cuentan las que se
+ *   guardan (#205): check() reserva el intento de forma atómica, así que capturas a
+ *   la vez no se pasan del máximo, y refund() lo devuelve si la captura falla.
  */
 class GuestCaptureGuard
 {
@@ -28,6 +30,8 @@ class GuestCaptureGuard
     public const MIN_SECONDS = 3;
 
     public const PER_BOOK_PER_HOUR = 3;
+
+    private const DECAY_SECONDS = 3600;
 
     /** Lo que lleva el formulario para medir el tiempo: la hora de abrirlo, cifrada */
     public static function startedToken(): string
@@ -47,11 +51,23 @@ class GuestCaptureGuard
             ]);
         }
 
-        $key = 'guest-capture:'.$book->id;
-        if (RateLimiter::tooManyAttempts($key, self::PER_BOOK_PER_HOUR)) {
-            throw new TooManyRequestsHttpException(RateLimiter::availableIn($key));
+        // hit() suma y devuelve el total en un paso: dos peticiones a la vez no leen el mismo
+        if (RateLimiter::hit(self::key($book), self::DECAY_SECONDS) > self::PER_BOOK_PER_HOUR) {
+            RateLimiter::decrement(self::key($book), self::DECAY_SECONDS);
+
+            throw new TooManyRequestsHttpException(RateLimiter::availableIn(self::key($book)));
         }
-        RateLimiter::hit($key, 3600);
+    }
+
+    /** La captura reservada en check() no se ha guardado: el intento vuelve al libro */
+    public function refund(Book $book): void
+    {
+        RateLimiter::decrement(self::key($book), self::DECAY_SECONDS);
+    }
+
+    private static function key(Book $book): string
+    {
+        return 'guest-capture:'.$book->id;
     }
 
     private function tookLongEnough(Request $request): bool

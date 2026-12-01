@@ -10,6 +10,7 @@ use App\Actions\Books\ShowBook;
 use App\Actions\Books\ShowShelf;
 use App\Actions\Books\UpdateBook;
 use App\Enums\BookStatus;
+use App\Http\Antispam\GuestCaptureGuard;
 use App\Http\Requests\Books\CaptureBookRequest;
 use App\Http\Requests\Books\ReleaseBookRequest;
 use App\Http\Requests\Books\StoreBookRequest;
@@ -20,6 +21,7 @@ use App\Models\Work;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Throwable;
 
 /**
  * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109),
@@ -127,14 +129,21 @@ class BookController extends Controller
         ]);
     }
 
-    public function capture(CaptureBookRequest $request, CaptureBook $capturer): RedirectResponse
+    public function capture(CaptureBookRequest $request, CaptureBook $capturer, GuestCaptureGuard $guard): RedirectResponse
     {
         $book = $request->book();
         $user = $request->user();
-
         /** @var array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string, email?: string|null} $data */
         $data = $request->validated();
-        $entry = $capturer->capture($user instanceof User ? $user : null, $book, $data);
+        try {
+            $entry = $capturer->capture($user instanceof User ? $user : null, $book, $data);
+        } catch (Throwable $e) {
+            // El invitado reservó un intento del libro al pasar el antispam: si no se guarda, vuelve (#205)
+            if (! $user instanceof User) {
+                $guard->refund($book);
+            }
+            throw $e;
+        }
 
         return to_route('books.caught', $book->code()->formatted())
             ->with('captured', $entry->id)
