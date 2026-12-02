@@ -21,7 +21,7 @@ Se ejecutan desde la raíz del proyecto y corren dentro de Docker: no hace falta
 | `make artisan c="route:list"` | Cualquier comando de Artisan |
 | `make composer c="require foo/bar"` | Cualquier comando de Composer |
 | `make migrate` / `make fresh` | Migraciones / recrear la base con datos de prueba |
-| `make demo` | Demo de Barcelona: diez personas ficticias, casi cincuenta libros y todas las variantes del viaje y de «Libros cerca». Al acabar lista qué enseña cada persona (contraseña `demo-zbooks`). Se puede repetir; nunca en producción |
+| `make demo` | Demo de Barcelona: diez personas ficticias, casi cincuenta libros y todas las variantes del viaje y de «Libros cerca». Al acabar lista qué enseña cada persona (contraseña `demo-zbooks`). Borra **todos** los datos y empieza de cero (`migrate:fresh --seed`): solo para enseñarlo antes de tener datos de verdad. Nunca en producción |
 | `make logs s=app` | Logs de un servicio |
 | `make queue-restart` | Reinicia el worker de la cola (servicio `queue`) para que use el código nuevo. Los emails llegan a Mailpit: http://localhost:8025 |
 | `make psql` | Consola de PostgreSQL |

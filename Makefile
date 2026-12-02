@@ -122,8 +122,8 @@ migrate: ## Ejecuta las migraciones
 fresh: ## Recrea la base de datos con datos de prueba
 	$(EXEC) php artisan migrate:fresh --seed
 
-demo: ## Crea (o rehace) la demo de Barcelona: usuarios ficticios, libros, viajes y «Libros cerca» (nunca en producción)
-	$(EXEC) php artisan zbooks:demo
+demo: ## Borra todos los datos y crea la demo de Barcelona: usuarios ficticios, libros, viajes y «Libros cerca» (nunca en producción)
+	$(EXEC) php artisan zbooks:demo --fresh
 
 front: ## Arranca Vite en modo desarrollo
 	$(DC) --profile front up -d node

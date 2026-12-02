@@ -19,6 +19,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `make navegador`: los tests de navegador en local. La imagen trae Node y las dependencias de Chromium, que se descarga en un volumen; los tests usan los assets compilados aunque Vite esté en marcha. Con Node en la imagen, `make test` sin filtros vuelve a funcionar en local: antes fallaba al arrancar Playwright (#202).
 
 ### Changed
+- `make demo` borra todos los datos y crea la demo de cero (`zbooks:demo --fresh`, que hace `migrate:fresh --seed` después de comprobar que no es producción): solo sirve para enseñarlo antes de tener datos de verdad. Ya no falla cuando un libro tiene reseñas o reportes, y `DemoSeeder` deja de borrar la demo anterior a mano. `zbooks:demo` solo no duplica nada: si ya hay una demo, avisa y pide `make demo` (#245).
 - El estándar de estilo, escrito (#243): Pint con el preset `laravel` manda, coincide con PSR-12 en lo esencial sin ser PSR-12 estricto, y el autoload es PSR-4 (`CLAUDE.md` y `CONTRIBUTING.md`). Solo documentación.
 - Claude programa y prueba en local y para con un resumen antes de subir: review, commit, push y PR solo con el visto bueno del PO (`CLAUDE.md` y guía del desarrollador, #212).
 - Versión `0.6.0-dev`; cambios pendientes del análisis al día y lecciones del arranque de la v0.6.0 (#208).

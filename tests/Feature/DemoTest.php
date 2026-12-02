@@ -10,8 +10,8 @@ use Database\Seeders\DemoSeeder;
 
 /*
 | Datos de demostración en Barcelona (#34): `php artisan zbooks:demo` llena el
-| mapa, el viaje y «Libros cerca». Personas ficticias, nunca en producción y sin
-| duplicar nada si se ejecuta dos veces.
+| mapa, el viaje y «Libros cerca». Personas ficticias y nunca en producción. Solo
+| para enseñarlo antes de tener datos de verdad: cada vez empieza de cero (#245).
 */
 
 it('crea personas ficticias, muchos libros y una zona con libros cerca', function () {
@@ -58,23 +58,13 @@ it('reparte las fechas en los últimos meses, para ver franjas y fechas sin fran
         ->and($dates->max()->gt(now()->subDays(7)))->toBeTrue();
 });
 
-it('ejecutarlo dos veces no duplica nada', function () {
+it('si ya hay una demo, no la duplica: pide empezar de cero con make demo (#245)', function () {
     $this->artisan('zbooks:demo')->assertSuccessful();
     $counts = [User::count(), Work::count(), Book::count(), JournalEntry::count()];
 
-    $this->artisan('zbooks:demo')->assertSuccessful();
+    $this->artisan('zbooks:demo')->expectsOutputToContain('make demo')->assertFailed();
 
     expect([User::count(), Work::count(), Book::count(), JournalEntry::count()])->toBe($counts);
-});
-
-it('no toca los datos de verdad: solo rehace los de la demo', function () {
-    $real = User::factory()->create(['email' => 'real@example.com']);
-    $book = Book::factory()->for(Work::factory())->create(['registered_by' => $real->id, 'current_holder_id' => $real->id]);
-
-    $this->artisan('zbooks:demo')->assertSuccessful();
-    $this->artisan('zbooks:demo')->assertSuccessful();
-
-    expect($real->fresh())->not->toBeNull()->and($book->fresh())->not->toBeNull();
 });
 
 it('nunca en producción', function () {
@@ -83,4 +73,13 @@ it('nunca en producción', function () {
     $this->artisan('zbooks:demo')->assertFailed();
 
     expect(User::where('email', 'like', '%@'.DemoSeeder::DOMAIN)->count())->toBe(0);
+})->group('critico');
+
+it('en producción no borra nada, tampoco con --fresh (#245)', function () {
+    app()->detectEnvironment(fn () => 'production');
+    $user = User::factory()->create();
+
+    $this->artisan('zbooks:demo', ['--fresh' => true])->assertFailed();
+
+    expect($user->fresh())->not->toBeNull();
 })->group('critico');

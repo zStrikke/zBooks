@@ -11,7 +11,6 @@ use App\Enums\ZoneKind;
 use App\Enums\ZoneMode;
 use App\Enums\ZoneSource;
 use App\Models\Book;
-use App\Models\JournalEntry;
 use App\Models\User;
 use App\Models\Work;
 use Clickbar\Magellan\Data\Geometries\Point;
@@ -22,8 +21,8 @@ use Illuminate\Support\Facades\Hash;
 /**
  * Demo en Barcelona (#34, #191): personas ficticias, libros reales (título y autor)
  * y viajes por la ciudad y fuera de ella, con todas las variantes del mapa. La usa
- * `zbooks:demo`, nunca `db:seed`. Lo de la demo se reconoce por el dominio del
- * email y se rehace entero. Sin azar: sale igual cada vez.
+ * `zbooks:demo`, nunca `db:seed`, sobre la base de datos recién vaciada. Sin azar:
+ * sale igual cada vez.
  */
 class DemoSeeder extends Seeder
 {
@@ -53,7 +52,6 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        $this->clear();
         foreach (array_keys(self::GUIDE) as $username) {
             $this->users[substr($username, 5)] = $this->user($username);
         }
@@ -63,19 +61,6 @@ class DemoSeeder extends Seeder
         foreach (DemoBooks::all() as [$title, $author, $owner, $daysAgo, $steps]) {
             $this->book($title, $author, $owner, $daysAgo, $steps);
         }
-    }
-
-    /** Borra la demo anterior, en el orden que piden las claves foráneas */
-    private function clear(): void
-    {
-        $users = User::where('email', 'like', '%@'.self::DOMAIN)->pluck('id');
-        $books = Book::withTrashed()->whereIn('registered_by', $users)->pluck('id');
-        $works = Book::withTrashed()->whereIn('id', $books)->pluck('work_id');
-
-        JournalEntry::withTrashed()->whereIn('book_id', $books)->forceDelete();
-        Book::withTrashed()->whereIn('id', $books)->forceDelete();
-        Work::withTrashed()->whereIn('id', $works)->whereDoesntHave('books')->forceDelete();
-        User::whereIn('id', $users)->delete();
     }
 
     private function user(string $username): User
