@@ -19,6 +19,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `make navegador`: los tests de navegador en local. La imagen trae Node y las dependencias de Chromium, que se descarga en un volumen; los tests usan los assets compilados aunque Vite esté en marcha. Con Node en la imagen, `make test` sin filtros vuelve a funcionar en local: antes fallaba al arrancar Playwright (#202).
 
 ### Changed
+- `make demo` borra todos los datos y crea la demo de cero (`migrate:fresh --seed` y `zbooks:demo`): solo sirve para enseñarlo antes de tener datos de verdad. Ya no falla cuando un libro tiene reseñas o reportes, y `DemoSeeder` deja de borrar la demo anterior a mano. `zbooks:demo` solo no duplica nada: si ya hay una demo, avisa y pide `make demo` (#245).
 - El estándar de estilo, escrito (#243): Pint con el preset `laravel` manda, coincide con PSR-12 en lo esencial sin ser PSR-12 estricto, y el autoload es PSR-4 (`CLAUDE.md` y `CONTRIBUTING.md`). Solo documentación.
 - Claude programa y prueba en local y para con un resumen antes de subir: review, commit, push y PR solo con el visto bueno del PO (`CLAUDE.md` y guía del desarrollador, #212).
 - Versión `0.6.0-dev`; cambios pendientes del análisis al día y lecciones del arranque de la v0.6.0 (#208).
@@ -28,7 +29,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Capas escritas y comprobadas (#195, primera de cuatro PRs): ADR-0020 (controladores finos, Actions para los casos de uso, `app/Books` para el vocabulario del dominio y sin capa `Services`), tests de arquitectura (`app/Books` sin Actions, controladores sin avisos, `ClaimLinks` ni `DB`) y el buscador de ZBID, que era una closure de `routes/web.php`, ahora en `ZbidSearchController`. Mismo comportamiento.
 
 ### Fixed
-- `make demo` ya no falla si un libro de la demo tiene reseñas o reportes: al rehacerla se borran también (#245).
 - El máximo de capturas de invitados por libro (3 por hora) solo cuenta las capturas que se guardan: si una falla después del antispam, ya no gasta el intento (#205). `GuestCaptureGuard::check()` reserva el intento de forma atómica (capturas a la vez no se pasan del máximo) y `BookController::capture` lo devuelve con `refund()` si la captura falla.
 - `make front` ya no cambia `package-lock.json`: `package.json` lleva `"name": "zbooks"` y npm deja de usar el nombre de la carpeta del contenedor (`html`) (#214).
 - Las variables del `Makefile` (`c`, `s`, `destino`, `desde`, `ver`) ya no pueden ejecutar nada en el PC: un `|`, un `;`, un `*` o un `$(shell …)` van tal cual. En `c`, las comillas simples o dobles agrupan un argumento con espacios (`c='--filter="sin sesión"'`), una comilla sin cerrar para con error y el eco enseña los argumentos tal como llegan. `make test c="--filter=A|B"` ya funciona (#206).

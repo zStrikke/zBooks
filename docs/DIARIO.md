@@ -2307,16 +2307,18 @@ Retirar un libro deteriorado (#224), una vez fusionada esta PR.
 
 ---
 
-## [2026-12-02] #101 — La demo se rehace aunque tenga reseñas (#245)
+## [2026-12-02] #101 — La demo empieza de cero cada vez (#245)
 **Iteración:** 5 (v0.6.0)
 
 ### Hecho
 - **#242 y #244 fusionadas:** la #223 (reportar) queda cerrada y el estándar de estilo, escrito.
 - **Rama `tmp/demo-ngrok`** rehecha sobre el `master` actual, con sus dos commits temporales (proxy y email verificado), sin upstream para no subirla por error.
-- **#245:** al rehacer la demo, `make demo` fallaba con una reseña en uno de sus libros (clave foránea). `DemoSeeder::clear()` borra ahora también las reseñas de sus libros y los reportes de sus reseñas, comentarios y notas, que son polimórficos y no tienen clave foránea.
+- **#245:** al rehacer la demo, `make demo` fallaba con una reseña en uno de sus libros (clave foránea). Primer arreglo: borrar también reseñas y reportes en `DemoSeeder::clear()`; la code review encontró otro caso del mismo tipo (una obra compartida con un libro ya borrado).
+- **Decisión del PO:** la demo solo se usa para enseñarlo antes de tener datos de verdad, así que no hay nada que proteger. `make demo` hace `migrate:fresh --seed` y después `zbooks:demo`; `clear()` desaparece. El comando solo, si ya hay una demo, avisa y pide `make demo`.
 
 ### Aprendido
-- Cada tabla nueva que cuelga de un libro tiene que entrar en `DemoSeeder::clear()`. El test de la demo no lo veía porque la demo no crea reseñas.
+- `migrate:fresh` dentro del comando rompía los tests: abre otra conexión, se sale de la transacción de `RefreshDatabase` y los datos pasan de un test al siguiente. Por eso el borrado va en el `Makefile`.
+- Antes de afinar un caso límite, preguntar para qué se usa: aquí la respuesta quitaba el problema entero.
 
 ### Siguiente paso
-El PO revisa → `/code-review medium` y PR de la #245; después, retirar un libro deteriorado (#224).
+El PO fusiona la PR de la #245 → retirar un libro deteriorado (#224).
