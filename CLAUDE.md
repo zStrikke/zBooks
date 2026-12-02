@@ -56,6 +56,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
   - `app/Books` (y `app/Geo`, `app/Users`) es vocabulario del dominio: value objects, cálculos puros y adaptadores externos. Lo usan las Actions, nunca al revés (esto sí lo comprueba `tests/Arch`).
   - Sin capa `Services` y sin lógica en `routes/`.
   - Si algo no encaja, se decide con criterio y se explica en la PR; no hace falta apuntar excepciones.
+- **Estilo:** Pint con el preset `laravel` (`pint.json`) manda; es un estilo propio que coincide con PSR-12 en lo esencial, sin serlo al pie de la letra. Autoload PSR-4. No hay otro verificador de PSR.
 - **Calidad:** Pint, Larastan nivel 6, PHP Insights ≥ 90, Pest contra PostgreSQL + PostGIS (nunca SQLite). Funciones de 20 líneas como máximo; sin `empty()`.
 - **Privacidad del ciclo (ADR-0010):** en público nunca quién registró, liberó o capturó, ni la hora exacta.
 
