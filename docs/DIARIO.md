@@ -2376,4 +2376,4 @@ Visto bueno del PO → `/code-review medium`, PR de la #225 → imagen en la res
 - Clases nuevas de Tailwind en una vista → `make assets` (sin Vite en marcha no aparecen).
 
 ### Siguiente paso
-Visto bueno del PO → `/code-review medium`, PR de la #226 → cambiar o quitar la foto al corregir la reseña (#249, decidida por el PO al revisar la #226).
+Fusionar la #226 → imágenes en el diario (#217, la siguiente por decisión del PO; está en Post-MVP: hito, refinamiento corto y maqueta antes de programarla) → cambiar o quitar la foto al corregir la reseña (#249).
