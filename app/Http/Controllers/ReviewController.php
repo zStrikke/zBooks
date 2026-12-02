@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Books\CorrectReview;
 use App\Actions\Books\ReviewBook;
 use App\Http\Requests\Books\StoreReviewRequest;
 use App\Http\Requests\Books\UpdateReviewRequest;
@@ -50,11 +51,11 @@ class ReviewController extends Controller
         return view('books.review-edit', ['book' => $book, 'review' => $review]);
     }
 
-    public function update(UpdateReviewRequest $request): RedirectResponse
+    public function update(UpdateReviewRequest $request, CorrectReview $corrector): RedirectResponse
     {
-        /** @var array{rating: int|string, body: string} $data */
+        /** @var array{rating: int|string, body: string, photo?: UploadedFile|null, remove_photo?: bool|string|null} $data */
         $data = $request->validated();
-        $request->review()->update(['rating' => (int) $data['rating'], 'body' => trim($data['body'])]);
+        $corrector->correct($request->review(), $data);
 
         return $this->toBook($request->book(), self::UPDATED);
     }

@@ -9,7 +9,7 @@ use App\Rules\NoLinks;
 /**
  * Reseñar (#221): solo quien lo tiene en su estantería. Valoración de 1 a 5 y
  * un texto con una longitud mínima, sin enlaces (es público). La foto, opcional
- * (#226), solo al publicarla: corregir no la cambia.
+ * (#226); cambiarla o quitarla al corregir, en UpdateReviewRequest (#249).
  */
 class StoreReviewRequest extends BookRequest
 {
