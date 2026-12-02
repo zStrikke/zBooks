@@ -5,17 +5,22 @@ namespace App\Actions\Books;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Images\PhotoUpload;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * Liberar un libro (#129): su poseedor lo deja en un sitio público. Deja la
  * entrada «liberado» en el diario con el punto exacto, el nombre del sitio y una
  * pista (ADR-0018), y el libro se queda sin poseedor hasta que alguien lo capture.
+ * Con una foto opcional del sitio (#217), que sale en «Dónde está».
  */
 class ReleaseBook
 {
@@ -24,13 +29,30 @@ class ReleaseBook
     public const HINT_MAX = 280;
 
     /**
-     * @param  array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null}  $data  validado (ReleaseBookRequest)
+     * @param  array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null, photo?: UploadedFile|null}  $data  validado (ReleaseBookRequest)
      *
      * @throws AuthorizationException si ya no es su poseedor
+     * @throws ValidationException si la foto no se puede leer
      */
     public function release(User $user, Book $book, array $data): JournalEntry
     {
-        return DB::transaction(function () use ($user, $book, $data): JournalEntry {
+        // La foto, antes y fuera de la transacción; si no se libera, se borra
+        $photo = PhotoUpload::store($data['photo'] ?? null, 'journal');
+
+        try {
+            return $this->record($user, $book, $data, $photo);
+        } catch (Throwable $e) {
+            PhotoUpload::discard($photo);
+            throw $e;
+        }
+    }
+
+    /**
+     * @param  array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null}  $data
+     */
+    private function record(User $user, Book $book, array $data, ?string $photo): JournalEntry
+    {
+        return DB::transaction(function () use ($user, $book, $data, $photo): JournalEntry {
             // Bloquea la fila: dos liberaciones a la vez no pueden pisarse
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
@@ -44,6 +66,7 @@ class ReleaseBook
                 'user_id' => $user->id,
                 'type' => JournalEntryType::Released,
                 'body' => $hint === '' ? null : $hint,
+                'photo' => $photo,
                 'place_name' => trim($data['place_name']),
                 'location' => Point::makeGeodetic((float) $data['latitude'], (float) $data['longitude']),
                 'location_kind' => LocationKind::Point,

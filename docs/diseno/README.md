@@ -16,7 +16,7 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
-| [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido» | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.6.0) | #221–#226 · #230 |
+| [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0 y #217) | #221–#226 · #230 · #217 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
 | [v0.4.0](v0.4.0/) | Liberar, capturar con y sin cuenta, libro capturado, reclamar, ficha de un libro liberado o con solo la ciudad, Mis libros con «De viaje» y el email del aviso | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.4.0) | #129–#133 |
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
@@ -25,7 +25,7 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 ### v0.6.0
 
-Decisiones al validarlas (2026-11-30): reseñas firmadas «un lector» (el autor ve «tú»), editables 5 minutos y borradas con aviso («por el usuario» o «por un moderador»); reportar con motivo (ofensiva, spam, datos personales u otro); retirar lleva el libro a «Retirados» en Mis libros, desde donde se puede volver a liberar, y una captura también lo devuelve a circulación; sin ocultar libros desde el panel. Añadida después (#230): la ficha pública no enseña el ZBID ni ofrece acciones; capturar y demás se hacen desde la vista por ZBID (la del QR).
+Decisiones al validarlas (2026-11-30): reseñas firmadas «un lector» (el autor ve «tú»), editables 5 minutos y borradas con aviso («por el usuario» o «por un moderador»); reportar con motivo (ofensiva, spam, datos personales u otro); retirar lleva el libro a «Retirados» en Mis libros, desde donde se puede volver a liberar, y una captura también lo devuelve a circulación; sin ocultar libros desde el panel. Añadida después (#230): la ficha pública no enseña el ZBID ni ofrece acciones; capturar y demás se hacen desde la vista por ZBID (la del QR). Añadidas después (#217, aprobadas el 2026-12-02): foto al liberar y al capturar (con el aviso de privacidad si no se marca el punto), en el diario y en «Dónde está», y la foto ampliada al pulsar una miniatura; en el lienzo, filas «#217 · Fotos en el diario». Al programar la #226, el campo de la foto pasó a invitar a enseñar el ejemplar y a usar un botón con cámara.
 
 | Pantalla | Móvil | Escritorio | Issue |
 |---|---|---|---|
@@ -33,6 +33,10 @@ Decisiones al validarlas (2026-11-30): reseñas firmadas «un lector» (el autor
 | Ficha · tu reseña y reportar | [captura](v0.6.0/capturas/movil-reportar.png) · [html](v0.6.0/html/movil-reportar.html) | [captura](v0.6.0/capturas/escritorio-reportar.png) · [html](v0.6.0/html/escritorio-reportar.html) | #221 · #223 |
 | Retirado y perdido | [captura](v0.6.0/capturas/movil-retirado-perdido.png) · [html](v0.6.0/html/movil-retirado-perdido.html) | [captura](v0.6.0/capturas/escritorio-retirado-perdido.png) · [html](v0.6.0/html/escritorio-retirado-perdido.html) | #224 · #225 |
 | Ficha pública sin ZBID | [captura](v0.6.0/capturas/movil-ficha-publica.png) · [html](v0.6.0/html/movil-ficha-publica.html) | [captura](v0.6.0/capturas/escritorio-ficha-publica.png) · [html](v0.6.0/html/escritorio-ficha-publica.html) | #230 |
+| Liberar con foto | [captura](v0.6.0/capturas/movil-liberar-foto.png) · [html](v0.6.0/html/movil-liberar-foto.html) | [captura](v0.6.0/capturas/escritorio-liberar-foto.png) · [html](v0.6.0/html/escritorio-liberar-foto.html) | #217 |
+| Capturar con foto (móvil: me lo quedo, solo la ciudad; escritorio: ya lo he dejado) | [captura](v0.6.0/capturas/movil-capturar-foto.png) · [html](v0.6.0/html/movil-capturar-foto.html) | [captura](v0.6.0/capturas/escritorio-capturar-foto.png) · [html](v0.6.0/html/escritorio-capturar-foto.html) | #217 |
+| Ficha con fotos en el diario y en «Dónde está» | [captura](v0.6.0/capturas/movil-ficha-fotos.png) · [html](v0.6.0/html/movil-ficha-fotos.html) | [captura](v0.6.0/capturas/escritorio-ficha-fotos.png) · [html](v0.6.0/html/escritorio-ficha-fotos.html) | #217 |
+| Foto ampliada al pulsar una miniatura | [captura](v0.6.0/capturas/movil-foto-ampliada.png) · [html](v0.6.0/html/movil-foto-ampliada.html) | [captura](v0.6.0/capturas/escritorio-foto-ampliada.png) · [html](v0.6.0/html/escritorio-foto-ampliada.html) | #217 |
 
 ### v0.5.0
 

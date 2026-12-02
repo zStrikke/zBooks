@@ -2,16 +2,13 @@
 
 namespace App\Actions\Books;
 
-use App\Books\ReviewPhoto;
-use App\Images\UnreadableImage;
+use App\Images\PhotoUpload;
 use App\Models\Book;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -31,14 +28,12 @@ class ReviewBook
     public function review(User $user, Book $book, array $data): Review
     {
         // La foto se procesa antes, fuera de la transacción (es lo lento); si la reseña no se crea, se borra
-        $photo = self::storePhoto($data['photo'] ?? null);
+        $photo = PhotoUpload::store($data['photo'] ?? null, 'reviews');
 
         try {
             return DB::transaction(fn (): Review => $this->create($user, $book, [...$data, 'photo' => $photo]));
         } catch (Throwable $e) {
-            if ($photo !== null) {
-                Storage::disk(Review::PHOTO_DISK)->delete($photo);
-            }
+            PhotoUpload::discard($photo);
             throw $e;
         }
     }
@@ -66,24 +61,6 @@ class ReviewBook
             'body' => trim($data['body']),
             'photo' => $data['photo'],
         ]);
-    }
-
-    private static function storePhoto(?UploadedFile $file): ?string
-    {
-        if ($file === null) {
-            return null;
-        }
-
-        try {
-            $photo = ReviewPhoto::fromUpload($file);
-        } catch (UnreadableImage) {
-            throw ValidationException::withMessages(['photo' => __('This photo cannot be read. Try another one.')]);
-        }
-
-        $path = 'reviews/'.Str::random(40).'.webp';
-        Storage::disk(Review::PHOTO_DISK)->put($path, $photo);
-
-        return $path;
     }
 
     /** También cuenta una reseña borrada: una por persona y ejemplar */

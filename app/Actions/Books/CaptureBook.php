@@ -7,14 +7,17 @@ use App\Books\ClaimLinks;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Images\PhotoUpload;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
 use App\Notifications\BookCaught;
 use Clickbar\Magellan\Data\Geometries\Point;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * Capturar un libro (#130, diagrama 03): se puede en cualquier estado menos si
@@ -31,6 +34,9 @@ use Illuminate\Validation\ValidationException;
  * reclamarla (#132), que se usa y no se guarda. El antispam de los invitados va
  * antes, en la web (App\Http\Antispam\GuestCaptureGuard), que reserva un intento del
  * máximo por libro y lo devuelve si esto falla (#205): la API tendrá el suyo (#239).
+ *
+ * Un miembro verificado puede añadir una foto (#217): va con la entrada que dice dónde
+ * está ahora el libro, la captura si se lo queda y la liberación si ya lo ha dejado.
  */
 class CaptureBook
 {
@@ -41,29 +47,41 @@ class CaptureBook
     public const OUTCOMES = ['keep', 'left'];
 
     /**
-     * @param  array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string, email?: string|null}  $data  validado (CaptureBookRequest)
+     * @param  array{comment?: string|null, found: string, found_latitude?: numeric, found_longitude?: numeric, found_place?: string, outcome: string, left_latitude?: numeric, left_longitude?: numeric, left_place?: string, email?: string|null, photo?: UploadedFile|null}  $data  validado (CaptureBookRequest)
      *
-     * @throws ValidationException si ya es su poseedor
+     * @throws ValidationException si ya es su poseedor o la foto no se puede leer
      */
     public function capture(?User $user, Book $book, array $data): JournalEntry
     {
-        return DB::transaction(function () use ($user, $book, $data): JournalEntry {
+        // Solo miembros verificados; antes y fuera de la transacción, y se borra si no se captura
+        $photo = $user?->hasVerifiedEmail() ? PhotoUpload::store($data['photo'] ?? null, 'journal') : null;
+
+        try {
+            return $this->record($user, $book, $data, $photo);
+        } catch (Throwable $e) {
+            PhotoUpload::discard($photo);
+            throw $e;
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function record(?User $user, Book $book, array $data, ?string $photo): JournalEntry
+    {
+        $left = $data['outcome'] === 'left';
+
+        return DB::transaction(function () use ($user, $book, $data, $photo, $left): JournalEntry {
             // Como al liberar: una captura y una liberación a la vez no se pisan
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
             self::ensureNotHolder($user, $book);
 
             $previousHolder = $book->current_holder_id;
-            $caught = $book->journalEntries()->create([
-                'user_id' => $user?->id,
-                'by_guest' => $user === null,
-                'type' => JournalEntryType::Caught,
-                'body' => self::text($data['comment'] ?? null),
-                ...self::foundPlace($data),
-            ]);
+            $caught = $this->caught($user, $book, $data, $left ? null : $photo);
 
-            $released = $data['outcome'] === 'left'
-                ? $this->leave($user, $book, $data)
+            $released = $left
+                ? $this->leave($user, $book, $data, $photo)
                 : $this->keep($user, $book);
 
             self::notify($user, $book, $caught, $released, $previousHolder, $data);
@@ -73,16 +91,34 @@ class CaptureBook
     }
 
     /**
+     * La entrada «capturado», con el comentario y dónde lo encontró si lo cuenta
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function caught(?User $user, Book $book, array $data, ?string $photo): JournalEntry
+    {
+        return $book->journalEntries()->create([
+            'user_id' => $user?->id,
+            'by_guest' => $user === null,
+            'type' => JournalEntryType::Caught,
+            'body' => self::text($data['comment'] ?? null),
+            'photo' => $photo,
+            ...self::foundPlace($data),
+        ]);
+    }
+
+    /**
      * «Ya lo he dejado en otro sitio»: la liberación, con su punto exacto.
      *
      * @param  array<string, mixed>  $data
      */
-    private function leave(?User $user, Book $book, array $data): JournalEntry
+    private function leave(?User $user, Book $book, array $data, ?string $photo): JournalEntry
     {
         $released = $book->journalEntries()->create([
             'user_id' => $user?->id,
             'by_guest' => $user === null,
             'type' => JournalEntryType::Released,
+            'photo' => $photo,
             'place_name' => trim((string) $data['left_place']),
             'location' => Point::makeGeodetic((float) $data['left_latitude'], (float) $data['left_longitude']),
             'location_kind' => LocationKind::Point,

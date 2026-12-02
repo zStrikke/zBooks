@@ -1,7 +1,8 @@
 {{--
     Dónde está (#129, ADR-0018): la última entrada del diario con sitio. Con punto, una
     chincheta; con solo la ciudad (#130), un círculo. Siempre con el asterisco: alguien
-    puede haberlo movido sin contarlo. Nunca dice quién lo dejó.
+    puede haberlo movido sin contarlo. Nunca dice quién lo dejó. Si lo liberaron con
+    foto del sitio (#217), va junto a la pista.
 --}}
 @php
     use App\Enums\JournalEntryType;
@@ -32,6 +33,10 @@
         </p>
         @if ($wasReleased && $entry->body && ! $entry->isHidden())
             <p class="mt-1.5 font-serif italic leading-normal">{{ __('Hint') }}: «{{ $entry->body }}»</p>
+        @endif
+        {{-- La foto del sitio (#217), junto a la pista: ayuda a encontrarlo --}}
+        @if ($wasReleased && $entry->showsPhoto())
+            <div class="mt-1.5"><x-photo :url="route('entries.photo', $entry)" :title="$entry->photoTitle()" :alt="$entry->photoTitle()" :caption="$entry->body" /></div>
         @endif
         @if ($journey->hasStarted())
             <a href="{{ $journeyUrl }}" class="mt-3 self-start font-display font-semibold text-stamp underline hover:text-stamp-dark">{{ trans_choice('See its journey: :km:count stop|See its journey: :km:count stops', count($journey->stops), ['km' => $journey->totalLabel() ? $journey->totalLabel().', ' : '', 'count' => count($journey->stops)]) }} <span aria-hidden="true">→</span></a>
