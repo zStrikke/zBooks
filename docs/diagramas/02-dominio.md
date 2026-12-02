@@ -59,6 +59,7 @@ classDiagram
     class Review {
         +int rating
         +string body
+        +string photo
     }
 
     class Zone {

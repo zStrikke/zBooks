@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Reseña de un ejemplar (#221). Opinión del ejemplar encontrado, no de la obra:
@@ -20,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $user_id
  * @property int $rating De 1 a 5
  * @property string $body
+ * @property string|null $photo Ruta de la foto en PHOTO_DISK (#226)
  * @property Carbon $created_at
  * @property Carbon|null $deleted_at Borrada por su autor: queda el aviso y se conserva para moderar
  * @property Carbon|null $hidden_at Oculta por reportes o por un moderador (#223)
@@ -36,7 +38,26 @@ class Review extends Model implements Reportable
     /** Minutos que tiene el autor para corregirla */
     public const EDIT_MINUTES = 5;
 
+    /** Disco privado: la foto se sirve por ReviewPhotoController, solo mientras la reseña se ve */
+    public const PHOTO_DISK = 'local';
+
     protected $guarded = ['id'];
+
+    /** Borrarla definitivamente borra también su foto (el soft delete la conserva para moderar) */
+    protected static function booted(): void
+    {
+        static::forceDeleted(function (Review $review): void {
+            if ($review->photo !== null) {
+                Storage::disk(self::PHOTO_DISK)->delete($review->photo);
+            }
+        });
+    }
+
+    /** ¿Se enseña su foto? Con la reseña: ni borrada ni oculta */
+    public function showsPhoto(): bool
+    {
+        return $this->photo !== null && ! $this->trashed() && ! $this->isHidden();
+    }
 
     /** La reseña (sin borrar) que $user escribió de $book */
     public static function ownOf(User $user, Book $book): ?self

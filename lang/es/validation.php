@@ -50,6 +50,9 @@ return [
         'avatar' => [
             'max' => 'La foto no puede pesar más de 2 MB.',
         ],
+        'photo' => [
+            'max' => 'La foto no puede pesar más de 5 MB.',
+        ],
         'bio' => [
             'max' => 'La bio no puede tener más de :max caracteres.',
         ],
@@ -67,6 +70,7 @@ return [
         'author' => 'autor',
         'avatar' => 'avatar',
         'bio' => 'bio',
+        'photo' => 'foto',
         'condition' => 'estado',
         'current_password' => 'contraseña actual',
         'email' => 'email',

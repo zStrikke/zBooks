@@ -15,6 +15,12 @@
             <span class="text-sm text-ink-soft">{{ $mine ? $review->ageForAuthor() : $review->created_at->translatedFormat('M Y') }}</span>
         </div>
         <p class="whitespace-pre-line leading-relaxed">{{ $review->body }}</p>
+        @if ($review->showsPhoto())
+            {{-- Foto (#226): la miniatura abre la foto entera --}}
+            <a href="{{ route('reviews.photo', $review) }}" target="_blank" rel="noopener" class="w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp">
+                <img src="{{ route('reviews.photo', $review) }}" alt="{{ __('Photo of the review') }}" loading="lazy" class="h-[90px] w-[120px] rounded object-cover">
+            </a>
+        @endif
         @include('moderation.report', ['content' => $review, 'title' => __('Report this review')])
 
         {{-- Corregir y borrar cuelgan del ZBID: en la ficha pública no se ofrecen (#230) --}}

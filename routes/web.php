@@ -13,6 +13,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicBookController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\ReviewPhotoController;
 use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
 use App\Http\Middleware\CanonicalZbid;
@@ -167,6 +168,12 @@ Route::prefix('/books/{book:public_id}')
         Route::get('/', [PublicBookController::class, 'show'])->name('show');
         Route::get('/journey', [PublicBookController::class, 'journey'])->name('journey');
     });
+
+// Foto de una reseña (#226): pública mientras la reseña se ve (también en la ficha pública)
+Route::get('/reviews/{review}/photo', ReviewPhotoController::class)
+    ->whereNumber('review')
+    ->middleware('throttle:120,1')
+    ->name('reviews.photo');
 
 // Ficha del ejemplar por ZBID, la del QR y el buscador: con el código, el ZBID y las acciones
 Route::get('/b/{zbid}', [BookController::class, 'show'])
