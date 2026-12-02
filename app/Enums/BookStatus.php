@@ -4,8 +4,8 @@ namespace App\Enums;
 
 /**
  * Estado del ejemplar (diagrama 03): dice quién lo tiene; qué pasó y dónde lo
- * guarda el diario (ADR-0018). `Archived` es un libro retirado (#224);
- * `Lost` llega con la #225.
+ * guarda el diario (ADR-0018). `Archived` es un libro retirado (#224) y `Lost`,
+ * uno sin noticias en 12 meses (#225).
  */
 enum BookStatus: string
 {

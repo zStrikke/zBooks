@@ -39,6 +39,18 @@ services:
         condition: service_started
     restart: unless-stopped
 
+  # Ejecuta las tareas programadas (routes/console.php), como el perdido a los 12 meses (#225).
+  # Cada tarea arranca un proceso nuevo: no hace falta reiniciarlo al cambiar código
+  scheduler:
+    image: zbooks-app:dev
+    command: php artisan schedule:work
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      app:
+        condition: service_started
+    restart: unless-stopped
+
   web:
     image: nginx:1.27-alpine
     ports:

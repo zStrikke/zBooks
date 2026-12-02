@@ -620,5 +620,7 @@
     "Only you see this because you registered it and have it on your shelf.": "Solo lo ves tú porque lo registraste y lo tienes en tu estantería.",
     ":count retired|:count retired": ":count retirado|:count retirados",
     "To put one back into circulation, open it and release it.": "Para devolver uno a la circulación, ábrelo y libéralo.",
-    "Retired books": "Retirados"
+    "Retired books": "Retirados",
+    "A year without news.": "Un año sin noticias.",
+    ":count book marked as lost|:count books marked as lost": ":count libro dado por perdido|:count libros dados por perdidos"
 }

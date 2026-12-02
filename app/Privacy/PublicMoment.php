@@ -32,6 +32,12 @@ readonly class PublicMoment
         return new self($local, $isRecent ? DayPeriod::fromHour($local->hour) : null);
     }
 
+    /** Solo la fecha, aunque sea reciente: lo que no hizo nadie a una hora, como la marca «Perdido» (#225) */
+    public function withoutPeriod(): self
+    {
+        return new self($this->local, null);
+    }
+
     /** La fecha, sin hora: 2026-11-28 */
     public function on(): string
     {

@@ -2339,3 +2339,20 @@ El PO fusiona la PR de la #245 → retirar un libro deteriorado (#224).
 
 ### Siguiente paso
 Visto bueno del PO → `/code-review medium`, PR de la #224 → perdido a los 12 meses (#225).
+
+## [2026-12-02] #225 — Perdido a los 12 meses
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **#224 fusionada** (PR #247). `master` al día y `make post-pull`.
+- **Perdido (#225):** la Action `MarkLostBooks` y el comando `zbooks:mark-lost`, cada noche en `routes/console.php`. Un libro liberado o en manos de un invitado sin entradas en el diario en 12 meses pasa a `lost` con la marca final «Perdido» («Un año sin noticias.»), sin autor. Uno a uno, con el libro bloqueado, para que no pise una captura. Repetirla no hace nada nuevo. Migración para el tipo `lost` del diario.
+- **Decisión del PO (comentario en la issue):** también se pierde un libro en manos de un invitado (`caught`), porque nadie puede liberarlo desde la web. Nota del refinamiento y diagrama 03 al día.
+- La marca final es un parcial (`books.partials.final-mark`) para «Retirado» y «Perdido»; la captura tras cualquiera de las dos dice «Ha vuelto a aparecer». El «Perdido» lleva solo la fecha, como en la maqueta: la tarea corre de noche y la franja no diría nada (`PublicMoment::withoutPeriod()`).
+- **Servicio `scheduler` nuevo en Docker** (`schedule:work`): la nota del refinamiento decía que ya existía, pero no estaba. Guía del desarrollador al día.
+- Probado en Chrome: ficha de un libro de la demo con el diario envejecido 13 meses.
+
+### Aprendido
+- `make test c="--parallel"` no funciona en local (las bases de datos de los tests en paralelo): la suite va en serie.
+
+### Siguiente paso
+Visto bueno del PO → `/code-review medium`, PR de la #225 → imagen en la reseña (#226).
