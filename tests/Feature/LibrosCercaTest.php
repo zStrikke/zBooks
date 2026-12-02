@@ -66,15 +66,16 @@ it('lista los libros liberados dentro de la zona, del más cerca al más lejos, 
         ->assertSee('x-data="nearbyMap(', false);
 })->group('critico');
 
-it('solo los liberados: ni los de una estantería ni los que tiene un lector', function () {
+it('solo los liberados: ni los de una estantería, ni los que tiene un lector, ni los perdidos', function () {
     giveZone($this->ana);
     releasedNear($this->lucia, 'En una estantería', 0.5, status: BookStatus::OnShelf);
     releasedNear($this->lucia, 'En manos de un lector', 0.5, status: BookStatus::Caught);
+    releasedNear($this->lucia, 'Perdido hace tiempo', 0.5, status: BookStatus::Lost);
     releasedNear($this->lucia, 'Esperando lector', 0.5);
 
     $this->actingAs($this->ana)->get(route('books.nearby'))
         ->assertSeeText('Esperando lector')
-        ->assertDontSeeText(['En una estantería', 'En manos de un lector']);
+        ->assertDontSeeText(['En una estantería', 'En manos de un lector', 'Perdido hace tiempo']);
 })->group('critico');
 
 it('cuenta su última ubicación: si lo volvieron a dejar lejos, ya no sale', function () {

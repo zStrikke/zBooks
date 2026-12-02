@@ -39,16 +39,17 @@
                         <li @class(['flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5', 'bg-[#f6f4fd]' => $journalEntry->id >= $entry->id])>
                             <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
                             <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">
-                                {{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
+                                @if ($journalEntry->type->isFinalMark())
+                                    @include('books.partials.final-mark', ['entry' => $journalEntry])
+                                @else
+                                    {{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
+                                @endif
                                 @if ($journalEntry->id === $entry->id && $journalEntry->body)
                                     <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
                                 @endif
-                                @if ($journalEntry->type === App\Enums\JournalEntryType::Archived)
-                                    <span class="block text-[0.9375rem] text-ink-soft">{{ __('Out of circulation: end of the journey.') }}</span>
-                                @endif
                             </span>
-                            {{-- La marca «Retirado» (#224) va sin autor: diría quién lo registró (ADR-0010) --}}
-                            @unless ($journalEntry->type === App\Enums\JournalEntryType::Archived)
+                            {{-- Las marcas finales van sin autor (books.partials.final-mark) --}}
+                            @unless ($journalEntry->type->isFinalMark())
                                 <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
                             @endunless
                         </li>

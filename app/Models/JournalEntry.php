@@ -40,10 +40,15 @@ class JournalEntry extends Model implements Reportable
     /** El token para reclamarla nunca sale del servidor */
     protected $hidden = ['claim_token_hash'];
 
-    /** Cuándo pasó, como se puede enseñar en público: fecha y franja (ADR-0010) */
+    /**
+     * Cuándo pasó, como se puede enseñar en público: fecha y franja (ADR-0010). La
+     * marca «Perdido» (#225) la deja la tarea de cada noche: solo la fecha.
+     */
     public function moment(): PublicMoment
     {
-        return PublicMoment::of($this->created_at ?? now());
+        $moment = PublicMoment::of($this->created_at ?? now());
+
+        return $this->type === JournalEntryType::Lost ? $moment->withoutPeriod() : $moment;
     }
 
     /** Quién la escribió, como lo puede ver $viewer: «Tú», «Un usuario» o «Un invitado» (ADR-0010) */

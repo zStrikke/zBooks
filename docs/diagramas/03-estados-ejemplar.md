@@ -12,18 +12,21 @@ stateDiagram-v2
     ON_SHELF --> ARCHIVED : retirar (#224)
     ARCHIVED --> RELEASED : liberar
     CAUGHT --> ON_SHELF : reclamar (#132)
+    RELEASED --> LOST : 12 meses sin<br/>noticias (#225)
+    CAUGHT --> LOST : 12 meses sin<br/>noticias (#225)
 
     ON_SHELF --> capturar : capturar<br/>(otro)
     RELEASED --> capturar : capturar
     CAUGHT --> capturar : capturar
     ARCHIVED --> capturar : capturar<br/>(otro)
+    LOST --> capturar : capturar
 
     capturar --> ON_SHELF : usuario,<br/>me lo quedo
     capturar --> CAUGHT : invitado,<br/>me lo quedo
     capturar --> RELEASED : ya lo he dejado
 ```
 
-`ARCHIVED` (retirado) llega con la #224 (v0.6.0); `LOST` (perdido a los 12 meses) con la #225. Fuera: la liberación controlada.
+`ARCHIVED` (retirado, #224) y `LOST` (perdido a los 12 meses, #225) llegan con la v0.6.0. Fuera: la liberación controlada.
 
 ## La regla clave
 
@@ -60,6 +63,9 @@ Se cuentan las entradas «capturado» del diario. El estado de `books` es solo u
 ### 5. El libro que vuelve a casa (#224)
 Marcos recupera *La sombra del viento* y decide quedárselo. Como lo registró él y lo tiene en su estantería, lo retira de zBooks: `ARCHIVED`, y el diario termina con «Retirado». Lo encuentra en Mis libros, en «Retirados». Si cambia de idea, lo vuelve a liberar desde su ficha (`RELEASED`). Y si alguien encuentra el libro físico, lo captura igual: el viaje sigue tras la marca.
 
+### 6. El libro del que no se sabe nada (#225)
+Lucía libera *La sombra del viento* en la estación de Perpiñán. Pasa un año sin una sola entrada en su diario: la tarea de cada noche lo da por perdido (`LOST`), el diario termina con «Perdido · Un año sin noticias.» y deja de salir en «Libros cerca». Lo mismo si lo tenía un invitado (`CAUGHT`): nadie puede liberarlo desde la web. Meses después, alguien lo encuentra en Montpellier y lo captura: «Ha vuelto a aparecer: el viaje sigue.»
+
 ## Significado de cada estado
 
 | Estado | Quién lo tiene | Poseedor (`current_holder_id`) |
@@ -68,11 +74,13 @@ Marcos recupera *La sombra del viento* y decide quedárselo. Como lo registró �
 | `RELEASED` | Nadie: está en un sitio esperando | `null` |
 | `CAUGHT` | Alguien sin cuenta, que no sabemos quién es | `null` |
 | `ARCHIVED` | Retirado de zBooks por quien lo registró: fuera de circulación | Quien lo registró (y lo tenía), para que pueda volver a liberarlo |
+| `LOST` | Nadie sabe: 12 meses sin noticias estando liberado o con un invitado | `null` |
 
 ## Reglas
 
 - Solo el **poseedor actual** puede liberar desde su ficha (Policy), también un libro retirado.
 - **Retirar** (#224): solo quien lo registró y con el libro en su estantería; no puede retirar uno que tiene otra persona. Deja la marca final «Retirado» en el diario, sin autor visible (ADR-0010). Un libro retirado no sale en «Libros cerca», no está en la estantería y no se reseña.
+- **Perdido** (#225): automático, con la tarea programada de cada noche (`zbooks:mark-lost`). Un libro liberado o en manos de un invitado sin entradas en el diario en 12 meses. En la estantería de un usuario (o retirado) nunca se pierde. Deja la marca final «Perdido», sin autor y solo con la fecha. Repetirla no hace nada nuevo.
 - Capturar: cualquiera, con o sin cuenta, menos el poseedor actual.
 - Cada transición es una `JournalEntry`. El estado actual es una caché de la última entrada.
 
@@ -80,5 +88,4 @@ Marcos recupera *La sombra del viento* y decide quedárselo. Como lo registró �
 
 - [x] Se puede capturar en cualquier estado menos uno que tengo yo; al capturar se puede decir dónde se ha dejado (refinamiento de la v0.4.0).
 
-- [x] Un libro liberado se puede marcar como perdido tras **12 meses** sin actividad.
-- [x] Lo puede marcar el **registrador original**, aunque ya no sea el poseedor.
+- [x] Un libro liberado se da por perdido tras **12 meses** sin actividad. *Refinamiento de la v0.6.0:* es automático (ya no lo marca el registrador original). *#225:* también uno en manos de un invitado.

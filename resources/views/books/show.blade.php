@@ -22,7 +22,7 @@
     $justReleased = session('status') === BookController::RELEASED;
     $justRetired = $isHolder && session('status') === BookController::RETIRED;
     $retired = $book->status === App\Enums\BookStatus::Archived;
-    // El diario sigue tras la marca «Retirado» si alguien lo captura (#224)
+    // El diario sigue tras una marca final («Retirado», «Perdido») si alguien lo captura (#224, #225)
     $previousType = null;
     $catches = $entries->where('type', App\Enums\JournalEntryType::Caught)->count();
     $status = $isHolder ? $book->status->label() : $book->status->publicLabel();
@@ -174,20 +174,15 @@
                     <ol>
                         @foreach ($entries as $journalEntry)
                             @php
-                                $isRetirement = $journalEntry->type === App\Enums\JournalEntryType::Archived;
-                                $backAgain = $journalEntry->type === App\Enums\JournalEntryType::Caught && $previousType === App\Enums\JournalEntryType::Archived;
+                                $isFinalMark = $journalEntry->type->isFinalMark();
+                                $backAgain = $journalEntry->type === App\Enums\JournalEntryType::Caught && $previousType?->isFinalMark();
                                 $previousType = $journalEntry->type;
                             @endphp
                             <li id="entry-{{ $journalEntry->id }}" class="flex scroll-mt-6 flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
                                 <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
-                                @if ($isRetirement)
-                                    {{-- Marca final (#224): sin autor, que diría quién lo registró (ADR-0010) --}}
+                                @if ($isFinalMark)
                                     <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">
-                                        <span class="inline-flex items-center gap-1.5 rounded border-2 border-brick px-2 py-0.5 font-mono text-xs font-semibold text-brick">
-                                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8"/></svg>
-                                            {{ $journalEntry->type->label() }}
-                                        </span>
-                                        <span class="block text-[0.9375rem] text-ink-soft">{{ __('Out of circulation: end of the journey.') }}</span>
+                                        @include('books.partials.final-mark', ['entry' => $journalEntry])
                                     </span>
                                 @else
                                 <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif

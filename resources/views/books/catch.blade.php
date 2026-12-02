@@ -42,7 +42,11 @@
                     @foreach ($entries as $journalEntry)
                         <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 text-[0.95rem] last:border-b-0">
                             <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-1.5 py-px font-mono text-[0.6875rem] font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
-                            <span>{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif</span>
+                            @if ($journalEntry->type->isFinalMark())
+                                <span>@include('books.partials.final-mark', ['entry' => $journalEntry])</span>
+                            @else
+                                <span>{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif</span>
+                            @endif
                         </li>
                     @endforeach
                 </ol>
