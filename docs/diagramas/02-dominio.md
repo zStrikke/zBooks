@@ -53,6 +53,7 @@ classDiagram
     class JournalEntry {
         +JournalEntryType type
         +string body
+        +string photo
         +bool isAnonymous
     }
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Models\Concerns\HasPhoto;
 use App\Models\Concerns\HasReports;
 use App\Models\Contracts\Reportable;
 use App\Privacy\PublicMoment;
@@ -26,6 +27,7 @@ use Illuminate\Support\Facades\Gate;
  * @property Carbon|null $claim_expires_at
  * @property JournalEntryType $type
  * @property string|null $body Al liberar, la pista para encontrarlo; al capturar, el comentario. Se puede reportar (#223)
+ * @property string|null $photo Al liberar, del sitio; al capturar, dónde lo encontró (#217, HasPhoto)
  * @property string|null $place_name
  * @property Point|null $location
  * @property LocationKind|null $location_kind
@@ -33,7 +35,7 @@ use Illuminate\Support\Facades\Gate;
  */
 class JournalEntry extends Model implements Reportable
 {
-    use HasReports, SoftDeletes;
+    use HasPhoto, HasReports, SoftDeletes;
 
     protected $guarded = ['id'];
 
@@ -49,6 +51,14 @@ class JournalEntry extends Model implements Reportable
         $moment = PublicMoment::of($this->created_at ?? now());
 
         return $this->type === JournalEntryType::Lost ? $moment->withoutPeriod() : $moment;
+    }
+
+    /** Cómo se presenta su foto (#217): dónde lo dejaron o dónde lo encontraron, y cuándo */
+    public function photoTitle(): string
+    {
+        $where = $this->type === JournalEntryType::Released ? __('Where they left it') : __('Where they found it');
+
+        return $where.' · '.$this->moment()->label();
     }
 
     /** Quién la escribió, como lo puede ver $viewer: «Tú», «Un usuario» o «Un invitado» (ADR-0010) */

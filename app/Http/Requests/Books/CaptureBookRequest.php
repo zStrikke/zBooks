@@ -5,6 +5,7 @@ namespace App\Http\Requests\Books;
 use App\Actions\Books\CaptureBook;
 use App\Actions\Books\ReleaseBook;
 use App\Http\Antispam\GuestCaptureGuard;
+use App\Http\Requests\Concerns\AcceptsPhoto;
 use App\Rules\NoLinks;
 use Illuminate\Validation\Rule;
 
@@ -17,6 +18,8 @@ use Illuminate\Validation\Rule;
  */
 class CaptureBookRequest extends BookRequest
 {
+    use AcceptsPhoto;
+
     public function authorize(): bool
     {
         // Busca el libro antes de validar: si no existe, 404
@@ -38,13 +41,13 @@ class CaptureBookRequest extends BookRequest
      */
     public function rules(): array
     {
-        return self::rulesFor(guest: $this->user() === null);
+        return self::rulesFor(guest: $this->user() === null, photos: (bool) $this->user()?->hasVerifiedEmail());
     }
 
     /**
      * @return array<string, mixed>
      */
-    public static function rulesFor(bool $guest = true): array
+    public static function rulesFor(bool $guest = true, bool $photos = true): array
     {
         $place = ['string', 'max:'.ReleaseBook::PLACE_MAX, new NoLinks];
         $rules = [
@@ -57,6 +60,8 @@ class CaptureBookRequest extends BookRequest
             'left_latitude' => ['exclude_unless:outcome,left', 'required', 'numeric', 'between:-90,90'],
             'left_longitude' => ['exclude_unless:outcome,left', 'required', 'numeric', 'between:-180,180'],
             'left_place' => ['exclude_unless:outcome,left', 'required', ...$place],
+            // La foto (#217), solo de miembros verificados: a los demás se les ignora
+            'photo' => $photos ? self::photoRules() : ['exclude'],
         ];
 
         // El email para reclamarla (#132): solo un invitado que se lo queda. No se guarda.

@@ -112,7 +112,7 @@ it('publica la reseña con la foto y la ficha enseña la miniatura (#226)', func
         ->attach('photo', reviewPhotoFile())
         ->press('Publicar reseña')
         ->assertSee('Reseña publicada.')
-        ->assertVisible('img[alt="Foto de la reseña"]');
+        ->assertVisible('button[aria-label^="Ver la foto ampliada"] img');
 
     expect($book->reviews()->sole()->photo)->toStartWith('reviews/');
 });

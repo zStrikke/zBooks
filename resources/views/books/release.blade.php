@@ -23,7 +23,7 @@
             <x-zbid-ticket :zbid="$zbid" :label="$work->title" :stub="__('copy')" size="medium" class="lg:min-w-72" />
         </div>
 
-        <form method="POST" action="{{ route('books.release.store', $zbid) }}" class="mt-7 flex flex-col gap-8 lg:flex-row lg:items-start" novalidate>
+        <form method="POST" action="{{ route('books.release.store', $zbid) }}" enctype="multipart/form-data" class="mt-7 flex flex-col gap-8 lg:flex-row lg:items-start" novalidate>
             @csrf
 
             {{-- Mapa: en móvil, arriba --}}
@@ -55,6 +55,9 @@
                         <p id="hint-count" class="text-right text-sm text-ink-soft"><span x-text="n">{{ mb_strlen((string) old('hint', '')) }}</span> / {{ ReleaseBook::HINT_MAX }}</p>
                         @error('hint') <p id="hint-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
                     </div>
+
+                    {{-- Foto del sitio (#217): sale en «Dónde está», junto a la pista --}}
+                    @include('books.partials.photo-field', ['id' => 'release-photo', 'title' => __('Show where you leave it'), 'help' => __('A photo of the place helps the next reader find it.')])
 
                     <button type="submit" class="min-h-[3.25rem] rounded-lg bg-stamp px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Release the book') }}</button>
                     <p class="text-sm text-ink-soft">{{ __('It will leave your shelf and you will follow it in «Travelling», in My books.') }}</p>

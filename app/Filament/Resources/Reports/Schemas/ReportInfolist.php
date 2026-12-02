@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Reports\Schemas;
 use App\Filament\Resources\Books\BookResource;
 use App\Filament\Resources\Reports\Tables\ModerationActions;
 use App\Filament\Resources\Reports\Tables\ReportsTable;
+use App\Models\JournalEntry;
 use App\Models\Report;
 use App\Models\Review;
 use App\Models\User;
@@ -61,12 +62,16 @@ class ReportInfolist
         return $book !== null && ! $book->trashed() ? BookResource::getUrl('view', ['record' => $book]) : null;
     }
 
-    /** La foto de una reseña (#226): el moderador la ve aunque esté oculta */
+    /** La foto de una reseña (#226) o de una entrada del diario (#217): el moderador la ve aunque esté oculta */
     private static function photoUrl(Report $report): ?string
     {
-        $review = ModerationActions::content($report);
+        $content = ModerationActions::content($report);
 
-        return $review instanceof Review && $review->photo !== null ? route('reviews.photo', $review) : null;
+        return match (true) {
+            $content instanceof Review && $content->photo !== null => route('reviews.photo', $content),
+            $content instanceof JournalEntry && $content->photo !== null => route('entries.photo', $content),
+            default => null,
+        };
     }
 
     private static function author(Report $report): string

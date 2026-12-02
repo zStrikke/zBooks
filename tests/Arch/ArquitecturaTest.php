@@ -33,9 +33,10 @@ arch('los formularios propios se validan con Form Requests, no en las Actions (#
     ->not->toUse(Validator::class)
     ->ignoring('App\Actions\Fortify');
 
-arch('los Form Requests extienden de FormRequest')
+arch('los Form Requests extienden de FormRequest (sus traits, aparte)')
     ->expect('App\Http\Requests')
-    ->toExtend(FormRequest::class);
+    ->toExtend(FormRequest::class)
+    ->ignoring('App\Http\Requests\Concerns');
 
 // Capas (#195): directriz en CLAUDE.md; solo se comprueba la frontera de app/Books (#199)
 

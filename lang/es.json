@@ -631,5 +631,21 @@
     "Show us your copy": "Enséñanos tu ejemplar",
     "A photo of how it is: the cover, a dedication, a worn corner…": "Una foto de cómo está: la cubierta, una dedicatoria, una esquina gastada…",
     "Add a photo": "Añadir una foto",
-    "This photo cannot be read. Try another one.": "Esta foto no se puede leer. Prueba con otra."
+    "This photo cannot be read. Try another one.": "Esta foto no se puede leer. Prueba con otra.",
+    "Show where you leave it": "Enseña dónde lo dejas",
+    "A photo of the place helps the next reader find it.": "Una foto del sitio ayuda al siguiente lector a encontrarlo.",
+    "Show where you found it": "Enseña dónde lo encontraste",
+    "Show where you have left it": "Enseña dónde lo has dejado",
+    "A photo of the place: the bench, the café shelf…": "Una foto del sitio: el banco, la estantería del café…",
+    "A photo of the place helps someone else find it. It will appear in «Where it is».": "Una foto del sitio ayuda a que otra persona lo encuentre. Saldrá en «Dónde está».",
+    "<strong>Careful:</strong> you have chosen not to mark the exact spot, but the photo may show it. If you do not want it known, do not upload it.": "<strong>Ojo:</strong> has elegido no marcar el sitio exacto, pero la foto puede enseñarlo. Si no quieres que se sepa, no la subas.",
+    "Where they left it": "Dónde lo dejaron",
+    "Where they found it": "Dónde lo encontraron",
+    "See the photo enlarged: :title": "Ver la foto ampliada: :title",
+    "opens in a new tab": "se abre en una pestaña nueva",
+    "Close the photo": "Cerrar la foto",
+    "Photo hidden by a moderator": "Foto oculta por un moderador",
+    "Photo hidden because several people reported it": "Foto oculta porque varias personas la reportaron",
+    "Report this photo": "Reportar esta foto",
+    "We have hidden your photo in the journal of «:title».": "Hemos ocultado tu foto en el diario de «:title»."
 }

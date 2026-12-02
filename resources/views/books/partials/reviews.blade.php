@@ -48,7 +48,7 @@
             @csrf
             <p class="text-[0.9375rem] text-ink-soft">{!! __('It is on your shelf: tell us what you thought of <strong>this copy</strong>. It will be signed «a reader».') !!}</p>
             @include('books.partials.review-fields', ['review' => null])
-            @include('books.partials.review-photo-field')
+            @include('books.partials.photo-field', ['id' => 'review-photo', 'title' => __('Show us your copy'), 'help' => __('A photo of how it is: the cover, a dedication, a worn corner…')])
             <button type="submit" class="min-h-[3.25rem] rounded-lg bg-stamp px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Publish review') }}</button>
         </form>
     @endif

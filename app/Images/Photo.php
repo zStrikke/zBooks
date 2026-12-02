@@ -1,21 +1,22 @@
 <?php
 
-namespace App\Books;
+namespace App\Images;
 
-use App\Images\UploadedImage;
 use GdImage;
 use Illuminate\Http\UploadedFile;
 
 /**
- * Foto de una reseña (#226): entera, con su proporción, reducida para que el lado
- * largo no pase de MAX_SIDE (una pequeña no se amplía) y en WebP, sin EXIF.
+ * Foto de una reseña (#226) o del diario (#217): entera, con su proporción, reducida
+ * para que el lado largo no pase de MAX_SIDE (una pequeña no se amplía) y en WebP, sin EXIF.
  */
-class ReviewPhoto
+class Photo
 {
     public const MAX_SIDE = 1200;
 
     /**
      * @return string Bytes de la imagen WebP
+     *
+     * @throws UnreadableImage si GD no puede leerla
      */
     public static function fromUpload(UploadedFile $file): string
     {

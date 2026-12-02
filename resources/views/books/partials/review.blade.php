@@ -16,10 +16,8 @@
         </div>
         <p class="whitespace-pre-line leading-relaxed">{{ $review->body }}</p>
         @if ($review->showsPhoto())
-            {{-- Foto (#226): la miniatura abre la foto entera --}}
-            <a href="{{ route('reviews.photo', $review) }}" target="_blank" rel="noopener" class="w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp">
-                <img src="{{ route('reviews.photo', $review) }}" alt="{{ __('Photo of the review') }}" loading="lazy" class="h-[90px] w-[120px] rounded object-cover">
-            </a>
+            {{-- Foto (#226): la miniatura la abre ampliada (#217) --}}
+            <x-photo :url="route('reviews.photo', $review)" :title="__('Photo of the review')" :alt="__('Photo of the review')" />
         @endif
         @include('moderation.report', ['content' => $review, 'title' => __('Report this review')])
 

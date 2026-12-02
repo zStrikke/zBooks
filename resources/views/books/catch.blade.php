@@ -9,6 +9,7 @@
     use App\Actions\Books\CaptureBook;
     use App\Actions\Books\ReleaseBook;
     use App\Http\Antispam\GuestCaptureGuard;
+    use Illuminate\Support\Js;
 
     $isGuest = auth()->guest();
 
@@ -65,7 +66,7 @@
 
             @error('book') <p role="alert" class="rounded-lg border border-error/30 bg-error/5 px-4 py-3 font-semibold text-error">{{ $message }}</p> @enderror
 
-            <form method="POST" action="{{ route('books.catch.store', $zbid) }}" x-data="{ foundKind: @js($foundKind), outcome: @js($outcome) }"
+            <form method="POST" action="{{ route('books.catch.store', $zbid) }}" enctype="multipart/form-data" x-data="{ foundKind: @js($foundKind), outcome: @js($outcome) }"
                   x-init="$watch('outcome', (r) => { if (r === 'left') foundKind = 'none' })"
                   class="relative rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]" novalidate>
                 @csrf
@@ -176,6 +177,21 @@
                         @endif
                     </fieldset>
                     </div>
+
+                    @if (auth()->user()?->hasVerifiedEmail())
+                        {{-- Foto (#217), solo miembros verificados: va con la entrada que dice dónde está ahora el libro.
+                             Sin el punto exacto, avisa de que la foto puede enseñarlo (ADR-0010) --}}
+                        @include('books.partials.photo-field', [
+                            'id' => 'catch-photo',
+                            'title' => $outcome === 'left' ? __('Show where you have left it') : __('Show where you found it'),
+                            'titleExpr' => "outcome === 'left' ? ".Js::from(__('Show where you have left it'))." : ".Js::from(__('Show where you found it')),
+                            'help' => $outcome === 'left' ? __('A photo of the place helps someone else find it. It will appear in «Where it is».') : __('A photo of the place: the bench, the café shelf…'),
+                            'helpExpr' => "outcome === 'left' ? ".Js::from(__('A photo of the place helps someone else find it. It will appear in «Where it is».'))." : ".Js::from(__('A photo of the place: the bench, the café shelf…')),
+                            'notice' => __('<strong>Careful:</strong> you have chosen not to mark the exact spot, but the photo may show it. If you do not want it known, do not upload it.'),
+                            'noticeShow' => "outcome === 'keep' && foundKind !== 'point'",
+                            'noticeInitial' => $outcome === 'keep' && $foundKind !== 'point',
+                        ])
+                    @endif
 
                     @if ($isGuest)
                         {{-- Reclamarla después (#132): solo si se lo queda. El email se usa para enviar el enlace y no se guarda --}}

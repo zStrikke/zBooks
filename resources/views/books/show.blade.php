@@ -16,7 +16,7 @@
     $detailsUrl = $actionable ? route('books.show', $zbid) : route('books.public.show', $book->public_id);
     $journeyUrl = $actionable ? route('books.journey', $zbid) : route('books.public.journey', $book->public_id);
     // Lo que el visitante ya ha reportado de esta ficha (#223), en una sola consulta
-    $reported = App\Models\Report::keysReportedBy(auth()->user(), $book, ...$entries->whereNotNull('body')->all(), ...$reviews->all());
+    $reported = App\Models\Report::keysReportedBy(auth()->user(), $book, ...$entries->filter(fn ($e) => $e->body || $e->photo)->all(), ...$reviews->all());
     $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
     $justCorrected = $isHolder && session('status') === BookController::UPDATED;
     $justReleased = session('status') === BookController::RELEASED;
@@ -185,22 +185,31 @@
                                         @include('books.partials.final-mark', ['entry' => $journalEntry])
                                     </span>
                                 @else
-                                <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
+                                <div class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
                                     @if ($backAgain)
                                         <span class="block text-[0.9375rem] text-route">{{ __('It has turned up again: the journey goes on.') }}</span>
                                     @endif
-                                    {{-- El comentario de la entrada (al capturar, o la pista al liberar), que se puede reportar (#223) --}}
-                                    @if ($journalEntry->body && $journalEntry->isHidden())
+                                    {{-- El comentario de la entrada (al capturar, o la pista al liberar) y su foto (#217), que se pueden reportar (#223) --}}
+                                    @if (($journalEntry->body || $journalEntry->photo) && $journalEntry->isHidden())
                                         <em class="mt-1 flex items-center gap-2 text-sm text-ink-soft">
                                             <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3.2 4.3M6.1 6.1A13 13 0 0 0 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.2-.9"/></svg>
-                                            {{ $journalEntry->hiddenByModerator() ? __('Comment hidden by a moderator') : __('Comment hidden because several people reported it') }}
+                                            @if ($journalEntry->body)
+                                                {{ $journalEntry->hiddenByModerator() ? __('Comment hidden by a moderator') : __('Comment hidden because several people reported it') }}
+                                            @else
+                                                {{ $journalEntry->hiddenByModerator() ? __('Photo hidden by a moderator') : __('Photo hidden because several people reported it') }}
+                                            @endif
                                         </em>
                                         @include('moderation.flash', ['content' => $journalEntry])
-                                    @elseif ($journalEntry->body)
-                                        <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
-                                        @include('moderation.report', ['content' => $journalEntry, 'title' => __('Report this comment')])
+                                    @elseif ($journalEntry->body || $journalEntry->photo)
+                                        @if ($journalEntry->body)
+                                            <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
+                                        @endif
+                                        @if ($journalEntry->showsPhoto())
+                                            <div class="mt-2"><x-photo :url="route('entries.photo', $journalEntry)" :title="$journalEntry->photoTitle()" :alt="$journalEntry->photoTitle()" :caption="$journalEntry->body" /></div>
+                                        @endif
+                                        @include('moderation.report', ['content' => $journalEntry, 'title' => $journalEntry->body ? __('Report this comment') : __('Report this photo')])
                                     @endif
-                                </span>
+                                </div>
                                 <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
                                 @endif
                             </li>

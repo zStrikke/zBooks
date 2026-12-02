@@ -46,7 +46,8 @@ class ReportRequest extends FormRequest
 
         return match ($type) {
             'review' => Review::query()->findOrFail((int) $id),
-            'entry' => JournalEntry::query()->whereNotNull('body')->findOrFail((int) $id),
+            // Con algo que reportar: su texto o su foto (#217)
+            'entry' => JournalEntry::query()->where(fn ($q) => $q->whereNotNull('body')->orWhereNotNull('photo'))->findOrFail((int) $id),
             default => Book::query()->where('public_id', $id)->whereNotNull('note')->firstOrFail(),
         };
     }

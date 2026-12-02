@@ -54,7 +54,10 @@ class ContentHidden extends Notification implements ShouldQueue
     {
         return match ($this->content->reportRouteType()) {
             'review' => __('We have hidden your review of «:title».', ['title' => $title]),
-            'entry' => __('We have hidden your comment in the journal of «:title».', ['title' => $title]),
+            // Una entrada del diario con solo foto (#217): no hay comentario del que hablar
+            'entry' => $this->content->reportedText() === null
+                ? __('We have hidden your photo in the journal of «:title».', ['title' => $title])
+                : __('We have hidden your comment in the journal of «:title».', ['title' => $title]),
             default => __('We have hidden the note of «:title».', ['title' => $title]),
         };
     }
