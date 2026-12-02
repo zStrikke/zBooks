@@ -74,3 +74,12 @@ it('nunca en producción', function () {
 
     expect(User::where('email', 'like', '%@'.DemoSeeder::DOMAIN)->count())->toBe(0);
 })->group('critico');
+
+it('en producción no borra nada, tampoco con --fresh (#245)', function () {
+    app()->detectEnvironment(fn () => 'production');
+    $user = User::factory()->create();
+
+    $this->artisan('zbooks:demo', ['--fresh' => true])->assertFailed();
+
+    expect($user->fresh())->not->toBeNull();
+})->group('critico');
