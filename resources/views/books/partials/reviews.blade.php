@@ -2,14 +2,14 @@
     Reseñas del ejemplar en la ficha (#221). Diseño: docs/diseno/v0.6.0 (reseñar, tu reseña).
     Firmadas «un lector» y con el mes, nunca el nombre ni la hora (ADR-0010); su autor ve «Tú»,
     cuánto hace y, los primeros minutos, el enlace para corregirla. Las borradas dejan su aviso.
-    El formulario solo lo ve quien tiene el libro en su estantería y aún no lo ha reseñado.
+    El formulario solo lo ve quien tiene el libro en su estantería (no uno retirado, #224) y aún no lo ha reseñado.
     Arriba, la media de la obra con las reseñas de todos sus ejemplares (#222).
 --}}
 @php
     use App\Http\Controllers\ReviewController;
 
     $viewer = auth()->user();
-    $canReview = $isHolder && $viewer?->hasVerifiedEmail() && ! $reviews->contains(fn ($r) => $r->isBy($viewer));
+    $canReview = $isHolder && $book->isOnShelfOf($viewer) && $viewer->hasVerifiedEmail() && ! $reviews->contains(fn ($r) => $r->isBy($viewer));
     $flash = match (session('status')) {
         ReviewController::PUBLISHED => __('Review published.'),
         ReviewController::UPDATED => __('Review corrected.'),

@@ -48,6 +48,9 @@
     --color-catalog: #fffdf7;
     --color-catalog-border: #ddd5bf;
     --color-catalog-rule: #c2554b;
+    --color-brick: #8a3b32;
+    --color-brick-soft: #fbf3f1;
+    --color-brick-border: #d9c3bd;
 
     --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;

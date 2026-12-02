@@ -156,6 +156,24 @@ class Book extends Model implements Reportable
     }
 
     /**
+     * Si $user lo tiene en su estantería. Un libro retirado sigue siendo de su
+     * poseedor (para volver a liberarlo), pero ya no está en su estantería (#224).
+     */
+    public function isOnShelfOf(User $user): bool
+    {
+        return $this->current_holder_id === $user->id && $this->status !== BookStatus::Archived;
+    }
+
+    /**
+     * Retirarlo (#224): solo quien lo registró y con el libro en su estantería; no
+     * puede retirar uno que tiene otra persona.
+     */
+    public function isRetirableBy(User $user): bool
+    {
+        return $this->registered_by === $user->id && $this->isOnShelfOf($user);
+    }
+
+    /**
      * Dónde está, para la ficha (#129, ADR-0018): la última entrada con sitio, solo
      * si el libro está liberado o en manos de un lector. En la estantería de un
      * usuario no se dice dónde estuvo: llevaría hasta él.

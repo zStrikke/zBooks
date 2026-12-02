@@ -4,7 +4,8 @@ namespace App\Enums;
 
 /**
  * Estado del ejemplar (diagrama 03): dice quién lo tiene; qué pasó y dónde lo
- * guarda el diario (ADR-0018). `Lost` y `Archived` llegan después del MVP.
+ * guarda el diario (ADR-0018). `Archived` es un libro retirado (#224);
+ * `Lost` llega con la #225.
  */
 enum BookStatus: string
 {
@@ -34,7 +35,7 @@ enum BookStatus: string
             self::Released => __('Travelling'),
             self::Caught => __('Caught by a guest'),
             self::Lost => __('Lost'),
-            self::Archived => __('Archived'),
+            self::Archived => __('Retired'),
         };
     }
 }

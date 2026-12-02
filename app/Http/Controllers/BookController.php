@@ -6,6 +6,7 @@ use App\Actions\Books\CaptureBook;
 use App\Actions\Books\FindCaughtEntry;
 use App\Actions\Books\RegisterBook;
 use App\Actions\Books\ReleaseBook;
+use App\Actions\Books\RetireBook;
 use App\Actions\Books\ShowBook;
 use App\Actions\Books\ShowShelf;
 use App\Actions\Books\UpdateBook;
@@ -13,6 +14,7 @@ use App\Enums\BookStatus;
 use App\Http\Antispam\GuestCaptureGuard;
 use App\Http\Requests\Books\CaptureBookRequest;
 use App\Http\Requests\Books\ReleaseBookRequest;
+use App\Http\Requests\Books\RetireBookRequest;
 use App\Http\Requests\Books\StoreBookRequest;
 use App\Http\Requests\Books\UpdateBookRequest;
 use App\Models\Book;
@@ -25,7 +27,7 @@ use Throwable;
 
 /**
  * Libros: registrar uno (#108), Mis libros y la ficha del ejemplar (#109),
- * liberarlo (#129) y capturarlo, con o sin cuenta (#130, #131).
+ * liberarlo (#129), capturarlo, con o sin cuenta (#130, #131), y retirarlo (#224).
  * La ficha es pública, pero nunca dice quién lo registró ni quién lo tiene
  * (ADR-0010); su poseedor ve además la etiqueta y lo que puede hacer con él.
  *
@@ -40,6 +42,8 @@ class BookController extends Controller
     public const UPDATED = 'book-updated';
 
     public const RELEASED = 'book-released';
+
+    public const RETIRED = 'book-retired';
 
     public function index(Request $request, ShowShelf $shelf): View
     {
@@ -114,6 +118,22 @@ class BookController extends Controller
         $releaser->release($this->user($request), $book, $data);
 
         return to_route('books.show', $book->code()->formatted())->with('status', self::RELEASED);
+    }
+
+    /** Retirar (#224): la confirmación, solo para quien lo registró y lo tiene en su estantería */
+    public function retireForm(Request $request, Book $book): View
+    {
+        abort_unless($this->user($request)->can('retire', $book), 404);
+
+        return view('books.retire', ['book' => $book]);
+    }
+
+    public function retire(RetireBookRequest $request, RetireBook $retirer): RedirectResponse
+    {
+        $book = $request->book();
+        $retirer->retire($this->user($request), $book);
+
+        return to_route('books.show', $book->code()->formatted())->with('status', self::RETIRED);
     }
 
     /** Capturar (#130, #131): cualquiera, con o sin cuenta, menos quien ya lo tiene */
