@@ -3,6 +3,7 @@
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 
 /*
@@ -70,4 +71,48 @@ it('borrar pide confirmación en la propia reseña y avisa de que es definitivo'
         ->click('[data-confirm-delete]')
         ->assertSee('Reseña borrada por el usuario');
     expect($book->reviews()->count())->toBe(0);
+});
+
+/** Una foto JPEG de prueba en un fichero temporal */
+function reviewPhotoFile(): string
+{
+    $path = sys_get_temp_dir().'/resena-'.uniqid().'.jpg';
+    imagejpeg(imagecreatetruecolor(800, 600), $path);
+
+    return $path;
+}
+
+it('al elegir la foto la previsualiza, y «Quitar foto» la descarta (#226)', function () {
+    $marta = User::factory()->create();
+    $book = Book::factory()->create(['registered_by' => $marta->id, 'current_holder_id' => $marta->id]);
+    $this->actingAs($marta);
+
+    $page = visit('/b/'.$book->code()->formatted())
+        ->assertMissing('[data-photo-preview]')
+        ->attach('photo', reviewPhotoFile())
+        ->assertVisible('[data-photo-preview]');
+
+    expect($page->script("document.querySelector('[data-photo-preview]').src"))->toStartWith('blob:');
+
+    $page->press('Quitar foto')
+        ->assertMissing('[data-photo-preview]');
+
+    expect($page->script("document.querySelector('#review-photo').files.length"))->toBe(0);
+});
+
+it('publica la reseña con la foto y la ficha enseña la miniatura (#226)', function () {
+    Storage::fake('local');
+    $marta = User::factory()->create();
+    $book = Book::factory()->create(['registered_by' => $marta->id, 'current_holder_id' => $marta->id]);
+    $this->actingAs($marta);
+
+    visit('/b/'.$book->code()->formatted())
+        ->click('.star-rating label:nth-child(5)')
+        ->type('body', 'Lo encontré en un banco del parque y no pude parar de leerlo.')
+        ->attach('photo', reviewPhotoFile())
+        ->press('Publicar reseña')
+        ->assertSee('Reseña publicada.')
+        ->assertVisible('img[alt="Foto de la reseña"]');
+
+    expect($book->reviews()->sole()->photo)->toStartWith('reviews/');
 });

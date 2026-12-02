@@ -44,10 +44,11 @@
     @enderror
 
     @if ($canReview)
-        <form method="POST" action="{{ route('books.review.store', $zbid) }}" class="flex flex-col gap-3.5 border-b border-[#e3dcc6] bg-[#fbf6e8] px-4 py-4 lg:px-5" novalidate>
+        <form method="POST" action="{{ route('books.review.store', $zbid) }}" enctype="multipart/form-data" class="flex flex-col gap-3.5 border-b border-[#e3dcc6] bg-[#fbf6e8] px-4 py-4 lg:px-5" novalidate>
             @csrf
             <p class="text-[0.9375rem] text-ink-soft">{!! __('It is on your shelf: tell us what you thought of <strong>this copy</strong>. It will be signed «a reader».') !!}</p>
             @include('books.partials.review-fields', ['review' => null])
+            @include('books.partials.review-photo-field')
             <button type="submit" class="min-h-[3.25rem] rounded-lg bg-stamp px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('Publish review') }}</button>
         </form>
     @endif

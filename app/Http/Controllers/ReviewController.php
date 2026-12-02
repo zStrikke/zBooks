@@ -10,6 +10,7 @@ use App\Models\Review;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -29,7 +30,7 @@ class ReviewController extends Controller
     public function store(StoreReviewRequest $request, ReviewBook $reviewer): RedirectResponse
     {
         $book = $request->book();
-        /** @var array{rating: int|string, body: string} $data */
+        /** @var array{rating: int|string, body: string, photo?: UploadedFile|null} $data */
         $data = $request->validated();
         try {
             $reviewer->review($this->user($request), $book, $data);

@@ -6,7 +6,9 @@ use App\Filament\Resources\Books\BookResource;
 use App\Filament\Resources\Reports\Tables\ModerationActions;
 use App\Filament\Resources\Reports\Tables\ReportsTable;
 use App\Models\Report;
+use App\Models\Review;
 use App\Models\User;
+use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
@@ -27,6 +29,9 @@ class ReportInfolist
             TextEntry::make('status')->label(__('Status'))->badge()->state(fn (Report $record) => ReportsTable::status($record)),
             TextEntry::make('text')->label(__('Content'))->columnSpanFull()
                 ->state(fn (Report $record) => $record->content()?->reportedText() ?? '—'),
+            ImageEntry::make('photo')->label(__('Photo'))->columnSpanFull()->imageHeight(240)
+                ->state(fn (Report $record) => self::photoUrl($record))
+                ->visible(fn (Report $record) => self::photoUrl($record) !== null),
             TextEntry::make('author')->label(__('Author'))->state(fn (Report $record) => self::author($record)),
             TextEntry::make('book')->label(__('Book'))
                 ->state(fn (Report $record) => $record->content()?->reportedBook()->work->title)
@@ -54,6 +59,14 @@ class ReportInfolist
         $book = $report->content()?->reportedBook();
 
         return $book !== null && ! $book->trashed() ? BookResource::getUrl('view', ['record' => $book]) : null;
+    }
+
+    /** La foto de una reseña (#226): el moderador la ve aunque esté oculta */
+    private static function photoUrl(Report $report): ?string
+    {
+        $review = ModerationActions::content($report);
+
+        return $review instanceof Review && $review->photo !== null ? route('reviews.photo', $review) : null;
     }
 
     private static function author(Report $report): string

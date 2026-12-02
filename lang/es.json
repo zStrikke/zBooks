@@ -622,5 +622,14 @@
     "To put one back into circulation, open it and release it.": "Para devolver uno a la circulación, ábrelo y libéralo.",
     "Retired books": "Retirados",
     "A year without news.": "Un año sin noticias.",
-    ":count book marked as lost|:count books marked as lost": ":count libro dado por perdido|:count libros dados por perdidos"
+    ":count book marked as lost|:count books marked as lost": ":count libro dado por perdido|:count libros dados por perdidos",
+    "Photo": "Foto",
+    "(optional)": "(opcional)",
+    "No faces or personal details: no number plates, no addresses, no inside of a home. JPG, PNG or WebP, up to 5 MB.": "Sin caras ni datos personales: ni matrículas, ni direcciones, ni el interior de una casa. JPG, PNG o WebP, hasta 5 MB.",
+    "Photo of the review": "Foto de la reseña",
+    "Preview of your photo": "Vista previa de tu foto",
+    "Show us your copy": "Enséñanos tu ejemplar",
+    "A photo of how it is: the cover, a dedication, a worn corner…": "Una foto de cómo está: la cubierta, una dedicatoria, una esquina gastada…",
+    "Add a photo": "Añadir una foto",
+    "This photo cannot be read. Try another one.": "Esta foto no se puede leer. Prueba con otra."
 }
