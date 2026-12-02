@@ -16,7 +16,7 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
-| [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0 y #217) | #221–#226 · #230 · #217 |
+| [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217); cambiar o quitar la foto al corregir la reseña (#249) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0, #217 y #249) | #221–#226 · #230 · #217 · #249 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
 | [v0.4.0](v0.4.0/) | Liberar, capturar con y sin cuenta, libro capturado, reclamar, ficha de un libro liberado o con solo la ciudad, Mis libros con «De viaje» y el email del aviso | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.4.0) | #129–#133 |
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
@@ -37,6 +37,7 @@ Decisiones al validarlas (2026-11-30): reseñas firmadas «un lector» (el autor
 | Capturar con foto (móvil: me lo quedo, solo la ciudad; escritorio: ya lo he dejado) | [captura](v0.6.0/capturas/movil-capturar-foto.png) · [html](v0.6.0/html/movil-capturar-foto.html) | [captura](v0.6.0/capturas/escritorio-capturar-foto.png) · [html](v0.6.0/html/escritorio-capturar-foto.html) | #217 |
 | Ficha con fotos en el diario y en «Dónde está» | [captura](v0.6.0/capturas/movil-ficha-fotos.png) · [html](v0.6.0/html/movil-ficha-fotos.html) | [captura](v0.6.0/capturas/escritorio-ficha-fotos.png) · [html](v0.6.0/html/escritorio-ficha-fotos.html) | #217 |
 | Foto ampliada al pulsar una miniatura | [captura](v0.6.0/capturas/movil-foto-ampliada.png) · [html](v0.6.0/html/movil-foto-ampliada.html) | [captura](v0.6.0/capturas/escritorio-foto-ampliada.png) · [html](v0.6.0/html/escritorio-foto-ampliada.html) | #217 |
+| Corregir tu reseña con foto (móvil: la foto actual; escritorio: quitada, se puede deshacer) | [captura](v0.6.0/capturas/movil-corregir-resena.png) · [html](v0.6.0/html/movil-corregir-resena.html) | [captura](v0.6.0/capturas/escritorio-corregir-resena.png) · [html](v0.6.0/html/escritorio-corregir-resena.html) | #249 |
 
 ### v0.5.0
 

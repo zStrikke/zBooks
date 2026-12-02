@@ -116,3 +116,32 @@ it('publica la reseña con la foto y la ficha enseña la miniatura (#226)', func
 
     expect($book->reviews()->sole()->photo)->toStartWith('reviews/');
 });
+
+it('al corregir, «Quitar foto» se puede deshacer y solo la quita al guardar (#249)', function () {
+    Storage::fake('local');
+    Storage::disk('local')->put('reviews/actual.webp', (string) file_get_contents(reviewPhotoFile()));
+    $marta = User::factory()->create();
+    $book = Book::factory()->create(['registered_by' => $marta->id, 'current_holder_id' => $marta->id]);
+    $book->reviews()->create(['user_id' => $marta->id, 'rating' => 4, 'photo' => 'reviews/actual.webp',
+        'body' => 'Lo encontré con una esquina mojada, pero me atrapó desde la primera página.']);
+    $this->actingAs($marta);
+
+    $page = visit('/b/'.$book->code()->formatted().'/review/edit')
+        ->assertVisible('[data-photo-current]')
+        ->assertMissing('[data-photo-removed]')
+        ->press('Quitar foto')
+        ->assertMissing('[data-photo-current]')
+        ->assertSee('La foto se quitará al guardar los cambios.')
+        ->assertSee('Añadir una foto')
+        ->press('Deshacer')
+        ->assertVisible('[data-photo-current]')
+        ->assertSee('Cambiar foto');
+    expect($book->reviews()->sole()->photo)->toBe('reviews/actual.webp');
+
+    $page->press('Quitar foto')
+        ->press('Guardar cambios')
+        ->assertSee('Reseña corregida.');
+
+    expect($book->reviews()->sole()->photo)->toBeNull();
+    Storage::disk('local')->assertMissing('reviews/actual.webp');
+});

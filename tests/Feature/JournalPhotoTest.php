@@ -228,7 +228,7 @@ it('la foto de la reseña se abre ampliada, con un enlace para verla en una pest
     $this->actingAs($this->member)->post("/b/{$zbid}/review", [
         'rating' => 5, 'body' => 'Lo encontré en un banco del parque y no pude parar de leerlo.', 'photo' => photo(),
     ]);
-    $url = route('reviews.photo', Review::sole());
+    $url = e(Review::sole()->photoUrl());
 
     $this->get(route('books.public.show', $this->book->public_id))
         ->assertSee('<dialog', false)

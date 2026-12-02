@@ -100,6 +100,15 @@ class Review extends Model implements Reportable
     }
 
     /**
+     * La dirección de su foto. Cambia con la foto (#249): PhotoController deja que el
+     * navegador la guarde unos minutos y, al corregirla, no debe enseñar la anterior.
+     */
+    public function photoUrl(): string
+    {
+        return route('reviews.photo', ['review' => $this, 'v' => hash('xxh3', (string) $this->photo)]);
+    }
+
+    /**
      * @return BelongsTo<Book, $this>
      */
     public function book(): BelongsTo

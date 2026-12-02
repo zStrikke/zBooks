@@ -17,7 +17,7 @@
         <p class="whitespace-pre-line leading-relaxed">{{ $review->body }}</p>
         @if ($review->showsPhoto())
             {{-- Foto (#226): la miniatura la abre ampliada (#217) --}}
-            <x-photo :url="route('reviews.photo', $review)" :title="__('Photo of the review')" :alt="__('Photo of the review')" />
+            <x-photo :url="$review->photoUrl()" :title="__('Photo of the review')" :alt="__('Photo of the review')" />
         @endif
         @include('moderation.report', ['content' => $review, 'title' => __('Report this review')])
 

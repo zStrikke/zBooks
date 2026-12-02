@@ -68,7 +68,7 @@ class ReportInfolist
         $content = ModerationActions::content($report);
 
         return match (true) {
-            $content instanceof Review && $content->photo !== null => route('reviews.photo', $content),
+            $content instanceof Review && $content->photo !== null => $content->photoUrl(),
             $content instanceof JournalEntry && $content->photo !== null => route('entries.photo', $content),
             default => null,
         };

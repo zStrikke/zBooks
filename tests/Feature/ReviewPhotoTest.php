@@ -110,9 +110,9 @@ it('si ya lo había reseñado, la foto no se queda en el disco', function () {
 
 it('la ficha enseña la foto y cualquiera puede verla, también sin cuenta', function () {
     $review = reviewWithPhoto();
-    $url = route('reviews.photo', $review);
+    $url = $review->photoUrl();
 
-    $this->get(route('books.public.show', $this->book->public_id))->assertSee($url, false);
+    $this->get(route('books.public.show', $this->book->public_id))->assertSee(e($url), false);
     $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/webp');
 });
 
@@ -156,16 +156,6 @@ it('al borrar la reseña definitivamente, la foto se borra del disco', function 
     $review->forceDelete();
 
     Storage::disk(Review::PHOTO_DISK)->assertMissing($review->photo);
-});
-
-it('corregir la reseña no toca la foto', function () {
-    $review = reviewWithPhoto();
-
-    $this->actingAs($this->reader)->patch("/b/{$this->zbid}/review", ['rating' => 3, 'body' => str_repeat('Corregida. ', 4)])
-        ->assertSessionHasNoErrors();
-
-    expect($review->fresh()->photo)->toBe($review->photo);
-    Storage::disk(Review::PHOTO_DISK)->assertExists($review->photo);
 });
 
 it('en el panel, el moderador ve la foto de la reseña reportada', function () {
