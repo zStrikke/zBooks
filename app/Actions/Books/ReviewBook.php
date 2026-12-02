@@ -27,7 +27,8 @@ class ReviewBook
             // Bloquea la fila: no se reseña un libro que se está liberando a la vez
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
-            if ($book->current_holder_id !== $user->id) {
+            // Retirado (#224), aunque siga siendo su poseedor, ya no está en su estantería
+            if (! $book->isOnShelfOf($user)) {
                 throw new AuthorizationException;
             }
 

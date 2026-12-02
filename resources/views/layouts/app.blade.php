@@ -22,7 +22,7 @@
     @include('partials.header')
 
     {{-- Los avisos de Mi cuenta (#17) llegan como códigos y se muestran junto a su formulario --}}
-    @if (session('status') && ! in_array(session('status'), ['profile-updated', 'avatar-removed', 'password-updated', 'zone-updated', 'zone-removed', 'zone-activated', 'zone-deactivated', 'book-registered', 'book-updated', 'book-released', 'notices-updated', 'capture-claimed', 'review-published', 'review-updated', 'review-deleted'], true))
+    @if (session('status') && ! in_array(session('status'), ['profile-updated', 'avatar-removed', 'password-updated', 'zone-updated', 'zone-removed', 'zone-activated', 'zone-deactivated', 'book-registered', 'book-updated', 'book-released', 'book-retired', 'notices-updated', 'capture-claimed', 'review-published', 'review-updated', 'review-deleted'], true))
         <div role="status" class="border-b border-route/30 bg-route/10">
             <p class="mx-auto max-w-6xl px-4 py-3 font-display font-semibold text-route sm:px-6">{{ session('status') }}</p>
         </div>

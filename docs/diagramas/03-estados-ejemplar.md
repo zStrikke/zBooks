@@ -9,18 +9,21 @@ stateDiagram-v2
 
     [*] --> ON_SHELF : registrar
     ON_SHELF --> RELEASED : liberar
+    ON_SHELF --> ARCHIVED : retirar (#224)
+    ARCHIVED --> RELEASED : liberar
     CAUGHT --> ON_SHELF : reclamar (#132)
 
     ON_SHELF --> capturar : capturar<br/>(otro)
     RELEASED --> capturar : capturar
     CAUGHT --> capturar : capturar
+    ARCHIVED --> capturar : capturar<br/>(otro)
 
     capturar --> ON_SHELF : usuario,<br/>me lo quedo
     capturar --> CAUGHT : invitado,<br/>me lo quedo
     capturar --> RELEASED : ya lo he dejado
 ```
 
-Fuera del MVP: `LOST` (marcar perdido), `ARCHIVED` (archivar) y la liberación controlada.
+`ARCHIVED` (retirado) llega con la #224 (v0.6.0); `LOST` (perdido a los 12 meses) con la #225. Fuera: la liberación controlada.
 
 ## La regla clave
 
@@ -54,6 +57,9 @@ Marcos termina el libro y lo deja en una cafetería sin decir nada: sigue en su 
 ### 4. Cuántas veces lo han capturado
 Se cuentan las entradas «capturado» del diario. El estado de `books` es solo un atajo para saber quién lo tiene ahora.
 
+### 5. El libro que vuelve a casa (#224)
+Marcos recupera *La sombra del viento* y decide quedárselo. Como lo registró él y lo tiene en su estantería, lo retira de zBooks: `ARCHIVED`, y el diario termina con «Retirado». Lo encuentra en Mis libros, en «Retirados». Si cambia de idea, lo vuelve a liberar desde su ficha (`RELEASED`). Y si alguien encuentra el libro físico, lo captura igual: el viaje sigue tras la marca.
+
 ## Significado de cada estado
 
 | Estado | Quién lo tiene | Poseedor (`current_holder_id`) |
@@ -61,10 +67,12 @@ Se cuentan las entradas «capturado» del diario. El estado de `books` es solo u
 | `ON_SHELF` | Un usuario conocido | El usuario |
 | `RELEASED` | Nadie: está en un sitio esperando | `null` |
 | `CAUGHT` | Alguien sin cuenta, que no sabemos quién es | `null` |
+| `ARCHIVED` | Retirado de zBooks por quien lo registró: fuera de circulación | Quien lo registró (y lo tenía), para que pueda volver a liberarlo |
 
 ## Reglas
 
-- Solo el **poseedor actual** puede liberar desde su ficha (Policy).
+- Solo el **poseedor actual** puede liberar desde su ficha (Policy), también un libro retirado.
+- **Retirar** (#224): solo quien lo registró y con el libro en su estantería; no puede retirar uno que tiene otra persona. Deja la marca final «Retirado» en el diario, sin autor visible (ADR-0010). Un libro retirado no sale en «Libros cerca», no está en la estantería y no se reseña.
 - Capturar: cualquiera, con o sin cuenta, menos el poseedor actual.
 - Cada transición es una `JournalEntry`. El estado actual es una caché de la última entrada.
 

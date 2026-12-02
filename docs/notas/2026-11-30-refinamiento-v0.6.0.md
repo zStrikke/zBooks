@@ -43,7 +43,7 @@ Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamie
 2. **Reportar** («reportar», no «denunciar»): solo miembros verificados. Al llegar al umbral, se oculta solo («Oculto por acumulación de reportes»), en notas, comentarios del diario y reseñas. Lo restaurado por un moderador ya no se oculta solo. ADR-0021.
 3. **Sin cuenta, solo un comentario de texto en el diario:** ni reseñas, ni reportes, ni imágenes.
 4. **Imagen en la reseña:** una, opcional, con aviso de no enseñar caras; queda ligada a la cuenta. Última historia: si no llega, se aplaza.
-5. **Perdido** es automático: libro liberado sin entradas en el diario en 12 meses. **Retirado** (deteriorado) solo lo marca quien lo registró, y solo si lo tiene en su estantería: no puede archivar un libro que tiene otra persona y le toca ir a buscarlo.
+5. **Perdido** es automático: libro liberado sin entradas en el diario en 12 meses. **Retirado** solo lo marca quien lo registró, y solo si lo tiene en su estantería: no puede archivar un libro que tiene otra persona y le toca ir a buscarlo. *Actualizado al programar la #224:* no hace falta que esté estropeado; lo saca de circulación cuando quiera, porque si un libro se estropea o se pierde nadie lo va a decir.
 6. **Capturar siempre funciona**, también un libro perdido o retirado: vuelve a `caught` y el viaje sigue tras la marca. Registrar el mismo libro físico otra vez es un ejemplar nuevo.
 7. **Retirar se deshace** liberándolo desde «Retirados» en Mis libros, o con una captura.
 8. **Roles del panel:** moderador y admin ven reportes, usuarios y libros; solo el admin asigna roles, toca la configuración y ve las zonas. Nadie suspende cuentas en esta versión.

@@ -20,6 +20,10 @@
     $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
     $justCorrected = $isHolder && session('status') === BookController::UPDATED;
     $justReleased = session('status') === BookController::RELEASED;
+    $justRetired = $isHolder && session('status') === BookController::RETIRED;
+    $retired = $book->status === App\Enums\BookStatus::Archived;
+    // El diario sigue tras la marca «Retirado» si alguien lo captura (#224)
+    $previousType = null;
     $catches = $entries->where('type', App\Enums\JournalEntryType::Caught)->count();
     $status = $isHolder ? $book->status->label() : $book->status->publicLabel();
     $dt = 'font-display text-[0.8125rem] font-semibold text-ink-soft';
@@ -46,6 +50,12 @@
         @if ($justReleased)
             <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
                 ✓ {{ __('Released! Its journey starts now: you will follow it in «Travelling», in My books.') }}
+            </p>
+        @endif
+
+        @if ($justRetired)
+            <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
+                ✓ {{ __('Retired. You will find it in «Retired», in My books.') }}
             </p>
         @endif
 
@@ -163,9 +173,27 @@
                     </div>
                     <ol>
                         @foreach ($entries as $journalEntry)
+                            @php
+                                $isRetirement = $journalEntry->type === App\Enums\JournalEntryType::Archived;
+                                $backAgain = $journalEntry->type === App\Enums\JournalEntryType::Caught && $previousType === App\Enums\JournalEntryType::Archived;
+                                $previousType = $journalEntry->type;
+                            @endphp
                             <li id="entry-{{ $journalEntry->id }}" class="flex scroll-mt-6 flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#e3dcc6] px-4 py-3 last:border-b-0 lg:px-5">
                                 <span class="-rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $journalEntry->moment()->label() }}</span>
+                                @if ($isRetirement)
+                                    {{-- Marca final (#224): sin autor, que diría quién lo registró (ADR-0010) --}}
+                                    <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">
+                                        <span class="inline-flex items-center gap-1.5 rounded border-2 border-brick px-2 py-0.5 font-mono text-xs font-semibold text-brick">
+                                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8"/></svg>
+                                            {{ $journalEntry->type->label() }}
+                                        </span>
+                                        <span class="block text-[0.9375rem] text-ink-soft">{{ __('Out of circulation: end of the journey.') }}</span>
+                                    </span>
+                                @else
                                 <span class="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">{{ $journalEntry->type->label() }}@if ($journalEntry->place_name) <span class="text-ink-soft">· {{ $journalEntry->place_name }}</span>@endif
+                                    @if ($backAgain)
+                                        <span class="block text-[0.9375rem] text-route">{{ __('It has turned up again: the journey goes on.') }}</span>
+                                    @endif
                                     {{-- El comentario de la entrada (al capturar, o la pista al liberar), que se puede reportar (#223) --}}
                                     @if ($journalEntry->body && $journalEntry->isHidden())
                                         <em class="mt-1 flex items-center gap-2 text-sm text-ink-soft">
@@ -179,6 +207,7 @@
                                     @endif
                                 </span>
                                 <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
+                                @endif
                             </li>
                         @endforeach
                     </ol>
@@ -189,8 +218,16 @@
                     <div class="flex flex-wrap items-center gap-4">
                         <a href="{{ route('books.release', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg bg-stamp px-5 font-display font-bold text-white hover:bg-stamp-dark">{{ __('Release') }}</a>
                         <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg border-2 border-ink px-5 font-display font-bold hover:bg-white">{{ __('Correct its details') }}</a>
-                        <p class="text-ink-soft">{{ __('When you release it, its journey will start here.') }}</p>
+                        <p class="text-ink-soft">{{ $retired ? __('You can release it again whenever you like.') : __('When you release it, its journey will start here.') }}</p>
                     </div>
+                    @can('retire', $book)
+                        <section aria-labelledby="retire" class="flex flex-col gap-2.5 rounded-[10px] border border-brick-border bg-brick-soft p-5">
+                            <h2 id="retire" class="font-display text-lg font-extrabold">{{ __('Retire it from zBooks') }}</h2>
+                            <p class="text-[0.9375rem] leading-relaxed">{{ __('If you want to take it out of circulation, retire it: its journal ends here and it stops showing in «Nearby books». You can release it again from My books whenever you like.') }}</p>
+                            <a href="{{ route('books.retire', $zbid) }}" class="inline-flex min-h-12 items-center self-start rounded-lg border-2 border-brick bg-white px-5 font-display font-bold text-brick">{{ __('Retire this book') }}</a>
+                            <p class="text-sm text-ink-soft">{{ __('Only you see this because you registered it and have it on your shelf.') }}</p>
+                        </section>
+                    @endcan
                 @elseif (! $actionable)
                     @include('books.partials.in-hand', ['headingId' => 'in-hand-mobile', 'class' => 'flex lg:hidden'])
                 @else

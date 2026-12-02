@@ -19,6 +19,12 @@ class BookPolicy
         return $book->current_holder_id === $user->id;
     }
 
+    /** Retirarlo (#224): quien lo registró, con el libro en su estantería */
+    public function retire(User $user, Book $book): bool
+    {
+        return $book->isRetirableBy($user);
+    }
+
     /** Panel: la lista de libros la ven moderadores y admins */
     public function viewAny(User $user): bool
     {

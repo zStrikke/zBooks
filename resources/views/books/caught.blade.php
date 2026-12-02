@@ -43,8 +43,14 @@
                                 @if ($journalEntry->id === $entry->id && $journalEntry->body)
                                     <em class="block text-ink-soft">«{{ $journalEntry->body }}»</em>
                                 @endif
+                                @if ($journalEntry->type === App\Enums\JournalEntryType::Archived)
+                                    <span class="block text-[0.9375rem] text-ink-soft">{{ __('Out of circulation: end of the journey.') }}</span>
+                                @endif
                             </span>
-                            <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
+                            {{-- La marca «Retirado» (#224) va sin autor: diría quién lo registró (ADR-0010) --}}
+                            @unless ($journalEntry->type === App\Enums\JournalEntryType::Archived)
+                                <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
+                            @endunless
                         </li>
                     @endforeach
                 </ol>

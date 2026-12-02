@@ -66,7 +66,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
 });
 
-// Libros (#108, #109), liberar (#129) y reseñar (#221)
+// Libros (#108, #109), liberar (#129), retirar (#224) y reseñar (#221)
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/nearby', NearbyController::class)->name('books.nearby');
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
@@ -82,6 +82,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->where('zbid', '[0-9A-Za-z -]{8,12}')
         ->middleware('throttle:30,1')
         ->name('books.release.store');
+    Route::get('/b/{zbid}/retire', [BookController::class, 'retireForm'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->name('books.retire');
+    Route::post('/b/{zbid}/retire', [BookController::class, 'retire'])
+        ->where('zbid', '[0-9A-Za-z -]{8,12}')
+        ->middleware('throttle:30,1')
+        ->name('books.retire.store');
     Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
 
     // Reportar una reseña, un comentario del diario o la nota de un libro, y retirarlo (#223).
