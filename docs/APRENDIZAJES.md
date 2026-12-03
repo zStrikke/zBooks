@@ -25,7 +25,7 @@ Y para cerrar: como mucho **tres acciones**, concretas y con responsable. Las qu
 8. **¿Qué pantallas hay que diseñar (en móvil y en escritorio) y qué servicios externos intervienen?**
 9. **¿Cabe en una iteración con un ritmo que deje revisar bien?**
 10. **¿Qué pasa en el mundo real sin que la web se entere?** Un libro se mueve aunque nadie lo marque: el modelo tiene que aguantarlo (refinamiento de la v0.4.0).
-11. **¿De dónde sale hoy cada dato que va a enseñar una pantalla?** Si ningún formulario lo guarda, la historia no tiene con qué funcionar (retro de la v0.5.0, #173).
+11. **¿De dónde sale hoy cada dato que va a enseñar una pantalla, y qué pieza del sistema lo hace funcionar?** Comprobado en el código, no de memoria. Si ningún formulario guarda el dato o la pieza no existe, la historia no tiene con qué funcionar (retro de la v0.5.0, #173; retro de la v0.6.0: el `scheduler` que la nota daba por hecho, #225).
 
 ## Lecciones
 
@@ -42,6 +42,9 @@ Entre paréntesis, la versión en la que salieron.
 - **Lo básico del objeto central primero:** en zBooks, la búsqueda por ISBN acabó siendo la fuente de la verdad y se había dejado para el final. (v0.3.0)
 - **Un estado responde a una sola pregunta.** El del libro es «¿quién lo tiene?»; el sitio y el tiempo van en el diario. Mezclarlos complicó el modelo hasta que se separó. (v0.4.0)
 - **Una historia sin datos de dónde salir no es una historia:** «sin especificar por tu zona» (#173) salió del MVP al llegar a ella, porque ningún libro liberado tiene solo la ciudad. (v0.5.0)
+- **La privacidad del ciclo se repasa en cada dato nuevo que se enseña junto al libro:** una reseña firmada con el nombre revelaría quién tuvo el ejemplar (ADR-0010, #221). (v0.6.0)
+- **Cada historia se repasa contra todos los estados del modelo**, no solo el habitual: «perdido» se pensó para el libro liberado y también le pasa al que tiene un invitado (#225). (v0.6.0)
+- **Antes de afinar un caso límite, preguntar para qué se usa:** la demo solo sirve para enseñarlo, y empezar de cero cada vez quitó el problema entero (#245). (v0.6.0)
 - **Simplificar el caso raro antes de construirlo:** el invitado que reclama su captura solo puede hacerlo mientras tiene el libro. Cubrir todos los caminos costaba más de lo que aportaba. (v0.4.0)
 
 ### Proceso
@@ -56,6 +59,7 @@ Entre paréntesis, la versión en la que salieron.
 - **Probar en local lo que se toca y dejar la suite entera a la CI**, salvo en cambios transversales. (v0.4.0)
 - **Autonomía después de un buen refinamiento:** con las maquetas recorridas con un caso real, una PR por historia y parando en cada una, la iteración avanzó sin trabajo tirado. Solo hubo que parar para una decisión (#173). (v0.5.0)
 - **Una vía corta para las ideas espontáneas** (plantilla «Propuesta»): se proponen, se revisan y, si encajan, entran en un hito. No se cuelan en la iteración en curso. (v0.5.0)
+- **Una idea que entra a mitad de iteración pasa por un refinamiento corto en su issue y por sus maquetas**, como cualquier historia: las fotos en el diario (#217) entraron así sin descarrilar nada. (v0.6.0)
 - **Una regla que necesita excepciones desde el primer día es una directriz:** se escribe como tal y se cuida en la revisión, no con un test lleno de excepciones (ADR-0020, retirado). (v0.6.0)
 - **Antes de programar una propuesta aprobada, releer sus comentarios:** la revisión puede haber cambiado el plan de la descripción. (v0.6.0)
 
@@ -70,6 +74,8 @@ Entre paréntesis, la versión en la que salieron.
 - **Un renombrado automático se comprueba ejecutando el código, no compilándolo:** el script de la #163 rompió una ruta, un ancla y los mapas, y ni `vite build` ni `node --check` lo vieron. Lo vieron la CI, el PO y el primer test de navegador. (v0.5.0)
 - **Un test de navegador para lo que pinta JavaScript:** cazó a la primera un mapa roto que ningún test de PHP podía ver (#167). (v0.5.0)
 - **Un `return` silencioso esconde fallos.** Cuando algo «no hace nada» y no hay error, buscar los retornos tempranos. Y los tests de PHP no ven el JavaScript (#164). (v0.4.0)
+- **Un dato que es prueba de posesión se busca en todo el HTML que sale, no solo donde se pinta:** el ZBID estaba también en la cabecera del diario y en varios enlaces (#230). (v0.6.0)
+- **Mirar en el navegador lo que cambia en pantalla:** dos claves de aviso salieron en crudo y solo se vieron ahí (#221, #224). Lo que se repite pasa a una herramienta o a un arreglo de raíz (#259). (v0.6.0)
 - **Una revisión automática antes de abrir la PR** (`/code-review`) cazó lo que se había escapado: permisos con comodín y una variable del `Makefile` que podía ejecutar comandos en el PC (#202, #206). (v0.6.0)
 
 ### Entorno
