@@ -43,9 +43,13 @@ class BookController extends Controller
         return view('books.index', $shelf->for($this->user($request)));
     }
 
-    public function create(): View
+    public function create(Request $request, RegisterBook $registerBook): View
     {
-        return view('books.create', ['languages' => Work::languageNames()]);
+        return view('books.create', [
+            'languages' => Work::languageNames(),
+            'registeredToday' => $registerBook->registeredToday($this->user($request)),
+            'dailyLimit' => RegisterBook::dailyLimit(),
+        ]);
     }
 
     public function store(StoreBookRequest $request, RegisterBook $registerBook): RedirectResponse
