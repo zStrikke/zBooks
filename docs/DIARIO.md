@@ -2484,10 +2484,10 @@ Borrador de Claude a partir del diario, repasado pregunta a pregunta con el PO.
 
 6. **¿Qué sobra o falta?**
    - **Funciona:** `/code-review medium`, programar en la terminal del PO con Docker, `make status`, Xdebug, los tests de navegador y el refinamiento corto en la issue (#217).
-   - **Falta:** la protección de `master` (la API sigue respondiendo 404), los tests en paralelo en local, shellcheck, afinar la CI (#179, #215) y comprobar en el código las piezas que da por hechas el refinamiento.
+   - **Falta:** los tests en paralelo en local, shellcheck, afinar la CI (#179, #215) y comprobar en el código las piezas que da por hechas el refinamiento.
 
 ### Decisiones (acciones para la v0.7.0)
-- **PO:** activar la protección de `master`.
+- **Corregido:** `master` ya estaba protegida con un ruleset (borrado, force-push, PR y CI obligatorias). La comprobación de `CLAUDE.md` solo ve la protección clásica y por eso respondía 404; se cambia en la #262.
 - **Claude:** la pregunta 11 del refinamiento cubre datos y piezas del sistema, comprobados en el código (ya en Aprendizajes).
 - **Claude:** la #259 como primera tarea de la v0.7.0.
 
