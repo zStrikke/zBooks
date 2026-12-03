@@ -16,12 +16,24 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
+| [v0.7.0](v0.7.0/) | Perfil con la ficha de socio apaisada (anverso y reverso con giro), repercusiones, nivel e insignias; ficha con repercusión, aviso de nivel y «Me ha servido»/👍; tope de 3 libros al día al registrar | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.0) | #82 · #264 · #265 · #268–#271 |
 | [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217); cambiar o quitar la foto al corregir la reseña (#249) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0, #217 y #249) | #221–#226 · #230 · #217 · #249 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
 | [v0.4.0](v0.4.0/) | Liberar, capturar con y sin cuenta, libro capturado, reclamar, ficha de un libro liberado o con solo la ciudad, Mis libros con «De viaje» y el email del aviso | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.4.0) | #129–#133 |
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
 | [v0.2.0](v0.2.0/) | Registro, iniciar sesión, verificar email, perfil público, Mi cuenta y Mi zona (móvil y escritorio) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (privado: hay que compartirlo para que otros lo vean) | #10, #11, #16, #17, #18 |
 
+
+### v0.7.0
+
+Decisiones al validarlas (2026-12-03): de las tres opciones de ficha apaisada se elige la C (anverso con la identidad, el nivel y la bio; reverso «Registro de insignias» con «zBooks» y los sellos fechados por mes), que gira en 3D con un botón (sin animación con «reducir movimiento»); debajo, «Lo que han provocado tus libros», «Tu nivel» (barra y escalera) y la vitrina de insignias, solo las conseguidas. Las opciones A y B se quedan en el lienzo como referencia. «Me ha servido» en reseñas y 👍 en comentarios usan el mismo icono; en tu propia reseña solo se ve a cuántos les ha servido.
+
+| Pantalla | Móvil | Escritorio | Issue |
+|---|---|---|---|
+| Perfil · anverso | [captura](v0.7.0/capturas/movil-perfil.png) · [html](v0.7.0/html/movil-perfil.html) | [captura](v0.7.0/capturas/escritorio-perfil.png) · [html](v0.7.0/html/escritorio-perfil.html) | #82 · #268 · #269 · #270 |
+| Perfil · reverso (insignias) | [captura](v0.7.0/capturas/movil-perfil-reverso.png) · [html](v0.7.0/html/movil-perfil-reverso.html) | [captura](v0.7.0/capturas/escritorio-perfil-reverso.png) · [html](v0.7.0/html/escritorio-perfil-reverso.html) | #82 · #269 |
+| Ficha con repercusión, aviso de nivel y likes | [captura](v0.7.0/capturas/movil-ficha.png) · [html](v0.7.0/html/movil-ficha.html) | [captura](v0.7.0/capturas/escritorio-ficha.png) · [html](v0.7.0/html/escritorio-ficha.html) | #268 · #270 · #271 |
+| Registrar (móvil: cuántos te quedan; escritorio: al llegar al tope) | [captura](v0.7.0/capturas/movil-registrar.png) · [html](v0.7.0/html/movil-registrar.html) | [captura](v0.7.0/capturas/escritorio-registrar.png) · [html](v0.7.0/html/escritorio-registrar.html) | #265 |
 
 ### v0.6.0
 
