@@ -1,6 +1,6 @@
 # 05 · Secuencia: otorgar puntos e insignias
 
-Se dispara con cualquier evento de dominio que puntúa (`BookRegistered`, `BookReleased`, `BookCaught`, `CaptureClaimed`, `ReviewPublished`, `ReviewRemoved`). La Action lo lanza después de su transacción y termina; lo demás va en la cola (ADR-0023). Ejemplo con `BookCaught`.
+Se dispara con cualquier evento de dominio que puntúa (`BookRegistered`, `BookReleased`, `BookCaught`, `CaptureClaimed`, `ReviewPublished`, `ReviewRemoved`, `ReviewRestored`). La Action lo lanza después de su transacción y termina; lo demás va en la cola (ADR-0023). Ejemplo con `BookCaught`.
 
 ```mermaid
 sequenceDiagram
@@ -54,7 +54,7 @@ El worker guarda la transacción de Marcos y, justo antes de terminar, se reinic
 Un invitado captura otro libro de Lucía. No hay puntos para nadie ni cuenta como lector. Semanas después crea su cuenta y reclama la captura: `ClaimCapture` lanza `CaptureClaimed`, y entonces él recibe +2 y Lucía +5.
 
 ### 4. Una reseña borrada
-Marcos reseña el libro (+2) y luego la borra. `ReviewRemoved` añade una transacción de −2 (`review_removed:{review}`). Nada se edita: el libro de cuentas guarda las dos.
+Marcos reseña el libro (+2) y luego la borra. `ReviewRemoved` añade una transacción de −2 (`review_removed:{review}:1`). Nada se edita: el libro de cuentas guarda las dos. Si en vez de borrarla la hubieran ocultado y un moderador la restaurase, `ReviewRestored` le devolvería los 2 (`review_restored:{review}:1`).
 
 ## Puntos clave
 

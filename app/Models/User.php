@@ -148,6 +148,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'email_verified_at' => 'datetime',
             'privacy_accepted_at' => 'datetime',
             'notify_catches' => 'boolean',
+            'points_total' => 'integer',
             'password' => 'hashed',
         ];
     }

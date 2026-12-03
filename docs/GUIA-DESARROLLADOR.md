@@ -177,7 +177,7 @@ Resumen
 | `database/migrations/` | `make migrate` | Tablas o columnas nuevas |
 | `database/seeders/`, `database/factories/` | `make fresh`, solo si quieres los datos de prueba nuevos | Borra los datos de desarrollo |
 | `.env.example` | Copia a tu `.env` las variables nuevas | Tu `.env` no está en Git |
-| `app/` | `make queue-restart` | El worker de la cola carga el código al arrancar |
+| `app/`, `config/` o `lang/` | `make queue-restart` | El worker de la cola carga el código, la configuración y las traducciones al arrancar |
 
 `make post-pull` los ejecuta en el orden de la tabla. Si tras eso algo falla, sigue con [Arreglar errores](#arreglar-errores).
 
