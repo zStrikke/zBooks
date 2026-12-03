@@ -1,59 +1,64 @@
 # 05 · Secuencia: otorgar puntos e insignias
 
-Se dispara con cualquier evento de dominio que puntúa (`BookRegistered`, `BookReleased`, `BookCaught`, `ReviewPublished`, `EventAttendanceConfirmed`…). Ejemplo con `BookCaught`.
+Se dispara con cualquier evento de dominio que puntúa (`BookRegistered`, `BookReleased`, `BookCaught`, `CaptureClaimed`, `ReviewPublished`, `ReviewRemoved`). La Action lo lanza después de su transacción y termina; lo demás va en la cola (ADR-0023). Ejemplo con `BookCaught`.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant EV as Event bus
-    participant Q as Worker (Horizon)
+    participant AC as CaptureBook<br/>(Action)
+    participant Q as Cola<br/>(Redis, contenedor queue)
     participant AP as AwardPoints<br/>(Listener)
-    participant R as PointRules<br/>(config)
+    participant R as Reglas<br/>(config/)
     participant DB as PostgreSQL
     participant CB as CheckBadges<br/>(Listener)
-    participant N as Notificaciones
+    participant N as notifications
 
-    EV->>Q: BookCaught(book, catcher)
+    AC->>Q: BookCaught(entry) tras el commit
     Q->>AP: handle()
     AP->>R: reglas para "book_caught"
-    R-->>AP: catcher +2 (1/ejemplar), registrador +5
-
-    loop por cada beneficiario
-        AP->>DB: ¿supera límite diario o ya puntuado?
-        alt dentro del límite
-            AP->>DB: INSERT point_transactions
-            AP->>DB: UPDATE users.points_total / level
-        else límite alcanzado
-            AP-->>AP: se ignora (se registra en log)
+    R-->>AP: quien captura +2 (1/ejemplar), quien lo registró +5
+    alt captura de un invitado
+        AP-->>AP: nada hasta CaptureClaimed
+    else captura de un miembro
+        loop por cada beneficiario
+            AP->>DB: INSERT point_transactions (idempotency_key única)
+            alt la clave ya existe (reintento o ya puntuado)
+                AP-->>AP: se omite
+            else nueva
+                AP->>DB: UPDATE users.points_total
+            end
         end
     end
 
-    AP->>EV: dispatch PointsAwarded
-    EV->>Q: CheckBadges
+    AP->>Q: PointsAwarded
     Q->>CB: handle()
-    CB->>DB: evaluar reglas de insignias
+    CB->>DB: evaluar insignias y nivel
     opt insignia nueva
         CB->>DB: INSERT user_badges
-        CB->>N: "¡Has ganado la insignia Trotamundos!"
+        CB->>N: «Has conseguido Trotamundos»
     end
     opt sube de nivel
-        CB->>N: "¡Ahora eres Bibliotecario!"
+        CB->>N: «Ahora eres Liberador»
     end
 ```
 
 ## Casos típicos relatados
 
 ### 1. Una captura que da insignia
-Marcos captura en Lisboa un libro de Lucía. El evento `BookCaught` llega al worker (pasos 1–2) y las reglas devuelven dos beneficiarios (pasos 3–4). Marcos no había capturado nunca ese ejemplar: +2. Lucía recibe +5, porque los puntos importantes van a quien hizo circular el libro (pasos 5–7). Después, `CheckBadges` comprueba las insignias (pasos 9–14). Con Portugal, el libro de Lucía ya ha pasado por 5 países, así que gana la insignia **Trotamundos** y recibe una notificación.
+Marcos captura en Lisboa un libro de Lucía. `CaptureBook` guarda la entrada del diario y, tras el commit, lanza `BookCaught` (paso 1). En la cola, las reglas devuelven dos beneficiarios (pasos 2–4). Marcos no había capturado nunca ese ejemplar: +2. Lucía recibe +5, porque los puntos importantes van a quien hizo circular el libro. Después, `CheckBadges` comprueba las insignias: con Lisboa, el libro de Lucía pasa de 1.000 km y gana **Trotamundos**. El aviso le sale la próxima vez que carga una página.
 
 ### 2. El worker se cae a mitad
-El worker guarda la transacción de Marcos y, justo antes de terminar, se reinicia el contenedor. Horizon reintenta el trabajo desde el principio. Al intentar insertar de nuevo los puntos de Marcos, la `idempotency_key` (`book_caught:{book}:{user}`) ya existe y la inserción se omite. Los puntos de Lucía, que no llegaron a guardarse, se guardan ahora. Resultado: cada uno tiene sus puntos una sola vez.
+El worker guarda la transacción de Marcos y, justo antes de terminar, se reinicia el contenedor. La cola reintenta el trabajo desde el principio. Al insertar de nuevo los puntos de Marcos, la `idempotency_key` (`book_caught:{book}:{user}`) ya existe y se omite. Los de Lucía, que no llegaron a guardarse, se guardan ahora. Cada uno tiene sus puntos una sola vez.
 
-### 3. Inventariar una biblioteca entera
-Carlos se da de alta y registra 25 libros en una tarde para inventariar su biblioteca. Los 10 primeros le dan +1 cada uno. A partir del undécimo, el límite diario está alcanzado (pasos 5 y 8): el libro se registra igual, pero no puntúa y queda anotado en el log. Así se premia participar sin incentivar el registro masivo de libros que nunca circularán.
+### 3. Una captura de invitado
+Un invitado captura otro libro de Lucía. No hay puntos para nadie ni cuenta como lector. Semanas después crea su cuenta y reclama la captura: `ClaimCapture` lanza `CaptureClaimed`, y entonces él recibe +2 y Lucía +5.
+
+### 4. Una reseña borrada
+Marcos reseña el libro (+2) y luego la borra. `ReviewRemoved` añade una transacción de −2 (`review_removed:{review}`). Nada se edita: el libro de cuentas guarda las dos.
 
 ## Puntos clave
 
-- **Idempotencia:** si el worker reintenta el trabajo, no se duplican puntos (clave única por acción + sujeto + usuario).
+- **Idempotencia:** si el worker reintenta el trabajo, no se duplican puntos (clave única por acción + sujeto + usuario). La misma clave hace que liberar y capturar puntúen una sola vez por ejemplar.
 - **Libro de cuentas inmutable:** nunca se edita una transacción; las correcciones son transacciones negativas.
-- **Rankings:** no se calculan aquí sino con una tarea programada que agrega `point_transactions` del mes.
+- **Sin límites diarios:** el tope es de registro (3 libros al día, #265), no de puntos.
+- **Sin rankings** en la v0.7.0 (#273).

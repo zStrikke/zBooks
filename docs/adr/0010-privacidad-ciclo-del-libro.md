@@ -72,6 +72,10 @@ El perfil sigue enseñando solo cifras: cerrarlo es una capa más, no sustituye 
 
 La hora exacta es la de la entrada del diario (`journal_entries.created_at`, UTC): no hacen falta `released_at` ni `caught_at` (ADR-0018). «Un invitado» llega con la captura sin cuenta (#131). Un test recorre la ficha y Mis libros y falla si aparece una hora o un autor ajeno.
 
+## Revisión 2026-12-03 (refinamiento de la v0.7.0, #263)
+
+**Gamificación.** Las insignias no dicen qué libro las dio ni el día exacto, solo el mes: *Rescatador* el mismo día que una captura «de un usuario» en el diario delataría quién la hizo. Los puntos solo los ve su dueño; los amigos (#37) verán nivel, insignias y repercusiones. La ficha del libro enseña su repercusión («Ha llegado a 3 lectores · 412 km»), que ya se deducía del diario. Los likes solo enseñan el número, nunca quién.
+
 ## Referencias
 
 - Issues #33 y #37 · Épicas #21 y #27 · Historia #16 (perfil) · #93 (perfil solo para el miembro y sus amigos)
