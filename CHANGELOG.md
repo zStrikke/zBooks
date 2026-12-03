@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- Registrar como mucho 3 libros al día (#265): cuenta los que has registrado tú desde la medianoche en hora de Madrid, para todo el mundo (también admin y moderadores). Al llegar al tope, el formulario lo dice antes de enviarlo («Puedes registrar hasta 3 libros al día. Ya llevas 3 hoy. Vuelve mañana: lo que has escrito se queda aquí.») y, si se envía igual, no se registra y no se pierde lo escrito. Con alguno ya registrado hoy, dice cuántos te quedan. El tope está en `config/zbooks.php` (`books.daily_limit`) y dos envíos a la vez no se cuelan con el último hueco.
 - Refinamiento de la v0.7.0, gamificación (#263): nota en `docs/notas/2026-12-03-refinamiento-v0.7.0.md`, ADR-0023 (efectos secundarios con eventos de dominio y listeners en cola), ADR-0004 y ADR-0010 revisados y diagrama 05 al día. Versión `0.7.0-dev`.
 - Maquetas de la v0.7.0 (#264) en `docs/diseno/v0.7.0`: perfil con la ficha de socio apaisada (anverso y reverso), ficha con repercusión, aviso de nivel y likes, y el tope de 3 libros al día al registrar.
 

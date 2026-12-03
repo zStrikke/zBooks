@@ -650,5 +650,9 @@
     "Photo hidden by a moderator": "Foto oculta por un moderador",
     "Photo hidden because several people reported it": "Foto oculta porque varias personas la reportaron",
     "Report this photo": "Reportar esta foto",
-    "We have hidden your photo in the journal of «:title».": "Hemos ocultado tu foto en el diario de «:title»."
+    "We have hidden your photo in the journal of «:title».": "Hemos ocultado tu foto en el diario de «:title».",
+    "You can register up to :count book a day.|You can register up to :count books a day.": "Puedes registrar hasta :count libro al día.|Puedes registrar hasta :count libros al día.",
+    "You have registered :count today. Come back tomorrow: what you have written stays here.": "Ya llevas :count hoy. Vuelve mañana: lo que has escrito se queda aquí.",
+    "Today you can register :count more book.|Today you can register :count more books.": "Hoy puedes registrar :count libro más.|Hoy puedes registrar :count libros más.",
+    "You have registered :count today. Come back tomorrow.": "Ya llevas :count hoy. Vuelve mañana."
 }

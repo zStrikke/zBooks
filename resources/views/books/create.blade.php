@@ -124,6 +124,24 @@
 
                     @include('books.partials.fields', ['values' => ['title' => '', 'author' => '', 'language' => 'es', 'condition' => BookCondition::Good->value, 'note' => '']])
 
+                    {{-- Tope de libros al día (#265): cuántos te quedan o, al llegar, que vuelvas mañana --}}
+                    @if ($registeredToday >= $dailyLimit || $errors->has('daily_limit'))
+                        <div role="alert" class="flex items-start gap-3 rounded-lg border-2 border-brick bg-[#fbeeec] px-4 py-3.5 text-[#5e241e] sm:max-w-md">
+                            <svg class="mt-0.5 size-5.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            <div>
+                                <p class="font-display text-[1.0625rem] font-extrabold">{{ trans_choice('You can register up to :count book a day.|You can register up to :count books a day.', $dailyLimit) }}</p>
+                                <p class="mt-1 text-[0.95rem] leading-normal">{{ $errors->has('daily_limit')
+                                    ? __('You have registered :count today. Come back tomorrow: what you have written stays here.', ['count' => $registeredToday])
+                                    : __('You have registered :count today. Come back tomorrow.', ['count' => $registeredToday]) }}</p>
+                            </div>
+                        </div>
+                    @elseif ($registeredToday > 0)
+                        <p class="flex items-center gap-2 text-[0.95rem] text-ink-soft">
+                            <svg class="size-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            {{ trans_choice('Today you can register :count more book.|Today you can register :count more books.', $dailyLimit - $registeredToday) }}
+                        </p>
+                    @endif
+
                     <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
                         <button type="submit" class="min-h-12 rounded-lg bg-stamp px-6 font-display text-base font-bold text-white hover:bg-stamp-dark">{{ __('Register and get its ZBID') }}</button>
                         <a href="{{ route('home') }}" class="self-center font-display text-[0.95rem] font-semibold text-stamp underline">{{ __('Cancel') }}</a>

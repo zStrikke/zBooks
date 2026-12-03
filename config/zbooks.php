@@ -40,6 +40,14 @@ return [
     ],
 
     /*
+    | Libros (#265): nadie registra más de estos al día (día natural, hora de Madrid),
+    | para que no se llene de libros que no existen ni se inflen los puntos.
+    */
+    'books' => [
+        'daily_limit' => 3,
+    ],
+
+    /*
     | Open Library (#111): datos de un libro por su ISBN, desde el servidor.
     */
     'open_library' => [
