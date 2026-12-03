@@ -21,8 +21,9 @@
 
     @include('partials.header')
 
-    {{-- Los avisos de Mi cuenta (#17) llegan como códigos y se muestran junto a su formulario --}}
-    @if (session('status') && ! in_array(session('status'), ['profile-updated', 'avatar-removed', 'password-updated', 'zone-updated', 'zone-removed', 'zone-activated', 'zone-deactivated', 'book-registered', 'book-updated', 'book-released', 'book-retired', 'notices-updated', 'capture-claimed', 'review-published', 'review-updated', 'review-deleted'], true))
+    {{-- La banda solo pinta frases ya traducidas (#259). Los códigos (`book-retired`, `password-updated`…)
+         los enseña cada página junto a su formulario; uno que nadie recoja, o una clave sin traducir (`passwords.sent`), no sale en crudo. --}}
+    @if (is_string(session('status')) && ! preg_match('/^[a-z0-9]+([._-][a-z0-9]+)*$/', session('status')))
         <div role="status" class="border-b border-route/30 bg-route/10">
             <p class="mx-auto max-w-6xl px-4 py-3 font-display font-semibold text-route sm:px-6">{{ session('status') }}</p>
         </div>

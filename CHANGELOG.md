@@ -12,6 +12,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `CLAUDE.md` comprueba la protección de `master` con `rules/branches/master`, que ve el ruleset. La API de la protección clásica respondía 404 aunque `master` estaba protegida (#262).
 - `CLAUDE.md` más corto: fuera lo que ya dicen `CONTRIBUTING.md`, el hook de pre-push y el ruleset de `master`, sin perder ninguna regla (#263).
 
+### Fixed
+- La banda de avisos del layout ya no enseña en crudo un código de estado que no conoce (`review-published` en la #221, `book-retired` en la #224): pinta solo las frases ya traducidas, sin lista fija de códigos que mantener (#259).
+
 ## [0.6.0] - 2026-12-03
 
 **Panel de administración y reseñas:** la plataforma ya se puede moderar (panel Filament, reportes con ocultado automático) y los libros tienen opiniones (reseñas por ejemplar con foto y la media de la obra). Además, el ciclo tiene final: un libro se puede retirar y se da por perdido tras un año sin noticias.
