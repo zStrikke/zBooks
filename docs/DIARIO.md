@@ -2409,3 +2409,14 @@ Visto bueno del PO → `/code-review medium`, PR de la #217 → cambiar o quitar
 ### Siguiente paso
 Visto bueno del PO → `/code-review medium` y PR de la #249. Con ella se cierra el hito v0.6.0.
 
+## [2026-12-03] #253 — Nota: perspectivas de usuario y de negocio
+**Iteración:** 5 (v0.6.0)
+
+### Hecho
+- **#249 fusionada** (PR #252): el hito v0.6.0 queda sin historias pendientes.
+- **Ejercicio con el PO:** qué ve bien, mal y qué añadiría cada tipo de usuario, y el punto de vista de administración, fundador y comerciales. Guardado como nota en `docs/notas/2026-12-03-perspectivas-usuarios.md`.
+- Antes de escribirla, comprobado en el código: el QR de la etiqueta ya existe, pero lleva a la ficha (`/c/{ZBID}`) y no a capturar; las fotos ya se guardan sin EXIF; «Libros cerca» pide cuenta.
+- **Tres propuestas** en *Post-MVP · sin ordenar*, enlazadas desde la nota: del QR a capturar en un toque (#254), «Libros cerca» sin cuenta (#255) y compartir el viaje en una tarjeta (#256).
+
+### Siguiente paso
+Visto bueno del PO → PR de la #253. Después, cerrar la v0.6.0 (release y retro) y refinar la v0.7.0, con la nota como referencia.
