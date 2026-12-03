@@ -45,6 +45,14 @@ Elegimos un **libro de cuentas inmutable** (`point_transactions`) con un total c
 - **Invitados:** su captura no da puntos a nadie hasta que la reclama al crear su cuenta (`CaptureClaimed`).
 - Los puntos llegan por eventos de dominio y listeners en cola (ADR-0023). Los valores viven en `config/` hasta la iteración del panel (#273). Sin rankings en esta versión.
 
+## Revisión 2026-12-04 (al programarlo, #267)
+
+- **Restaurar devuelve los puntos:** si un moderador restaura una reseña oculta, un movimiento positivo compensa el negativo (`ReviewRestored`).
+- **Una reseña se cuadra con su estado, no con el evento:** publicarla, quitarla o restaurarla releen la reseña bajo bloqueo y apuntan la diferencia entre lo que suma y lo que debe sumar (lo que dio al publicarse si se ve; si no, 0). Así da igual el orden de la cola, los reintentos o que cambie la configuración, y oculta y luego borrada resta una sola vez. Cada vuelta lleva su clave (`review_removed:{review}:{n}`, `review_restored:{review}:{n}`).
+- **El +5 de quien registró el libro, una vez por lector** (`own_book_caught:{book}:{lector}`): cada persona distinta que lo captura cuenta una vez.
+- **Capturar un libro que registraste tú no da puntos**, ni los +2 ni los +5: quien lo registró no cuenta como lector.
+- **Capturar y dejarlo en otro sitio** suma capturar y liberar.
+
 ## Referencias
 
 - RF-27 a RF-31, RNF-09.

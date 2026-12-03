@@ -2,7 +2,9 @@
 
 namespace App\Actions\Moderation;
 
+use App\Events\ReviewRestored;
 use App\Models\Contracts\Reportable;
+use App\Models\Review;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
@@ -23,8 +25,12 @@ class RestoreContent
 
         DB::transaction(function () use ($content): void {
             $content = $content->newQuery()->lockForUpdate()->findOrFail($content->getKey());
+            $wasHidden = $content->isHidden();
             $content->unhide();
             $content->resolveReports();
+            if ($wasHidden && $content instanceof Review) {
+                ReviewRestored::dispatch($content);
+            }
         });
     }
 }

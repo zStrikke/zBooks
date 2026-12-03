@@ -38,7 +38,7 @@ REGLAS=(
     "Dependencias de PHP;^composer\.(json|lock)$;make composer c=install;auto"
     "Front (dependencias, CSS o JS);^(package(-lock)?\.json$|resources/(css|js)/|vite\.config\.js$);make assets;auto"
     "Migraciones;^database/migrations/;make migrate;auto"
-    "Código de la app;^app/;make queue-restart;auto"
+    "Código de la app, configuración o traducciones (el worker los lee al arrancar);^(app|config|lang)/;make queue-restart;auto"
     "Seeders y factories;^database/(seeders|factories)/;make fresh (borra los datos de desarrollo): ejecútalo tú si quieres los datos de prueba nuevos;aviso"
     "Variables de entorno;^\.env\.example$;compara tu .env con .env.example y añade las variables nuevas;aviso"
 )

@@ -48,6 +48,20 @@ return [
     ],
 
     /*
+    | Puntos (#267, ADR-0004): lo que vale cada acción. Liberar y capturar puntúan una
+    | vez por ejemplar y persona, sin límites diarios (el tope es de registro). Una
+    | reseña borrada u ocultada resta lo que dio. Hasta la iteración del panel (#273).
+    */
+    'points' => [
+        'book_registered' => 1,
+        'book_released' => 3,
+        'book_caught' => 2,
+        // A quien lo registró, cuando lo captura otra persona (una vez por lector)
+        'own_book_caught' => 5,
+        'review_published' => 2,
+    ],
+
+    /*
     | Open Library (#111): datos de un libro por su ISBN, desde el servidor.
     */
     'open_library' => [

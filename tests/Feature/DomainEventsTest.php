@@ -8,6 +8,7 @@ use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\ReviewBook;
 use App\Actions\Moderation\HideContent;
 use App\Actions\Moderation\ReportContent;
+use App\Actions\Moderation\RestoreContent;
 use App\Enums\ReportReason;
 use App\Enums\Role;
 use App\Events\BookCaught;
@@ -16,6 +17,7 @@ use App\Events\BookReleased;
 use App\Events\CaptureClaimed;
 use App\Events\ReviewPublished;
 use App\Events\ReviewRemoved;
+use App\Events\ReviewRestored;
 use App\Models\Book;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -28,7 +30,7 @@ use Illuminate\Support\Facades\Notification;
 */
 
 beforeEach(function () {
-    Event::fake([BookRegistered::class, BookReleased::class, BookCaught::class, CaptureClaimed::class, ReviewPublished::class, ReviewRemoved::class]);
+    Event::fake([BookRegistered::class, BookReleased::class, BookCaught::class, CaptureClaimed::class, ReviewPublished::class, ReviewRemoved::class, ReviewRestored::class]);
     Notification::fake();
     $this->lucia = User::factory()->create();
     $this->book = Book::factory()->create(['registered_by' => $this->lucia->id]);
@@ -148,6 +150,17 @@ describe('reseñas', function () {
 
         expect($this->review->fresh()->isHidden())->toBeTrue();
         Event::assertDispatchedTimes(ReviewRemoved::class, 1);
+    });
+
+    it('restaurarla lanza ReviewRestored, y solo si estaba oculta', function () {
+        $moderator = User::factory()->withRole(Role::Moderator)->create();
+
+        app(RestoreContent::class)->restore($moderator, $this->review);
+        Event::assertNotDispatched(ReviewRestored::class);
+
+        app(HideContent::class)->hide($moderator, $this->review);
+        app(RestoreContent::class)->restore($moderator, $this->review->fresh());
+        Event::assertDispatched(ReviewRestored::class, fn (ReviewRestored $e) => $e->review->is($this->review));
     });
 
     it('ocultar otra cosa que no es una reseña no lanza ReviewRemoved', function () {
