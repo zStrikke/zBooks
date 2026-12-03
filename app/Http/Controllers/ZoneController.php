@@ -6,6 +6,7 @@ use App\Actions\Zones\SetHomeZone;
 use App\Geo\Nominatim;
 use App\Http\Requests\Account\UpdateZoneRequest;
 use App\Models\User;
+use App\View\Components\Notice;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,21 +16,13 @@ use Illuminate\Http\Request;
  */
 class ZoneController extends Controller
 {
-    public const UPDATED = 'zone-updated';
-
-    public const REMOVED = 'zone-removed';
-
-    public const ACTIVATED = 'zone-activated';
-
-    public const DEACTIVATED = 'zone-deactivated';
-
     public function update(UpdateZoneRequest $request, SetHomeZone $action): RedirectResponse
     {
         /** @var array{latitude: numeric, longitude: numeric, radius_m: numeric, source: string} $data */
         $data = $request->validated();
         $action->set($this->user($request), $data);
 
-        return redirect(route('account').'#zone')->with('status', self::UPDATED);
+        return redirect(route('account').'#zone')->with(Notice::at('zone', __('Zone saved')));
     }
 
     /**
@@ -44,14 +37,14 @@ class ZoneController extends Controller
             return redirect(route('account').'#zone');
         }
 
-        return back()->with('status', $active ? self::ACTIVATED : self::DEACTIVATED);
+        return back()->with(Notice::at('zone-toggle', $active ? __('Zone turned on') : __('Zone turned off')));
     }
 
     public function destroy(Request $request, SetHomeZone $action): RedirectResponse
     {
         $action->remove($this->user($request));
 
-        return redirect(route('account').'#zone')->with('status', self::REMOVED);
+        return redirect(route('account').'#zone')->with(Notice::at('zone', __('Zone removed')));
     }
 
     public function search(Request $request, Nominatim $nominatim): JsonResponse

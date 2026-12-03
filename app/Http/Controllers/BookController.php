@@ -20,6 +20,7 @@ use App\Http\Requests\Books\UpdateBookRequest;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
+use App\View\Components\Notice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -37,14 +38,6 @@ use Throwable;
  */
 class BookController extends Controller
 {
-    public const REGISTERED = 'book-registered';
-
-    public const UPDATED = 'book-updated';
-
-    public const RELEASED = 'book-released';
-
-    public const RETIRED = 'book-retired';
-
     public function index(Request $request, ShowShelf $shelf): View
     {
         return view('books.index', $shelf->for($this->user($request)));
@@ -61,7 +54,7 @@ class BookController extends Controller
         $data = $request->validated();
         $book = $registerBook->register($this->user($request), $data);
 
-        return to_route('books.show', $book->code()->formatted())->with('status', self::REGISTERED);
+        return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Registered! This is its ZBID: write it down or keep its label.')));
     }
 
     public function show(Request $request, Book $book, ShowBook $page): View
@@ -99,7 +92,7 @@ class BookController extends Controller
         $data = $request->validated();
         $updater->update($this->user($request), $book, $data);
 
-        return to_route('books.show', $book->code()->formatted())->with('status', self::UPDATED);
+        return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Details corrected.')));
     }
 
     /** Liberar (#129): solo su poseedor */
@@ -117,7 +110,7 @@ class BookController extends Controller
         $data = $request->validated();
         $releaser->release($this->user($request), $book, $data);
 
-        return to_route('books.show', $book->code()->formatted())->with('status', self::RELEASED);
+        return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Released! Its journey starts now: you will follow it in «Travelling», in My books.')));
     }
 
     /** Retirar (#224): la confirmación, solo para quien lo registró y lo tiene en su estantería */
@@ -133,7 +126,7 @@ class BookController extends Controller
         $book = $request->book();
         $retirer->retire($this->user($request), $book);
 
-        return to_route('books.show', $book->code()->formatted())->with('status', self::RETIRED);
+        return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Retired. You will find it in «Retired», in My books.')));
     }
 
     /** Capturar (#130, #131): cualquiera, con o sin cuenta, menos quien ya lo tiene */

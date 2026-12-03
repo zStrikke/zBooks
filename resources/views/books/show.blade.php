@@ -8,8 +8,6 @@
     por su identificador público, sin el ZBID en ninguna parte y sin acciones (docs/diseno/v0.6.0).
 --}}
 @php
-    use App\Http\Controllers\BookController;
-
     $work = $book->work;
     // En la pública, ni rastro del ZBID: ni en el HTML ni en los enlaces
     $zbid = $actionable ? $book->code()->formatted() : null;
@@ -17,10 +15,6 @@
     $journeyUrl = $actionable ? route('books.journey', $zbid) : route('books.public.journey', $book->public_id);
     // Lo que el visitante ya ha reportado de esta ficha (#223), en una sola consulta
     $reported = App\Models\Report::keysReportedBy(auth()->user(), $book, ...$entries->filter(fn ($e) => $e->body || $e->photo)->all(), ...$reviews->all());
-    $justRegistered = $isHolder && session('status') === BookController::REGISTERED;
-    $justCorrected = $isHolder && session('status') === BookController::UPDATED;
-    $justReleased = session('status') === BookController::RELEASED;
-    $justRetired = $isHolder && session('status') === BookController::RETIRED;
     $retired = $book->status === App\Enums\BookStatus::Archived;
     // El diario sigue tras una marca final («Retirado», «Perdido») si alguien lo captura (#224, #225)
     $previousType = null;
@@ -37,33 +31,8 @@
             <p class="mb-4 font-display text-[0.95rem] text-ink-soft"><a href="{{ route('books.index') }}" class="text-stamp underline">{{ __('My books') }}</a> <span aria-hidden="true">›</span> {{ $work->title }}</p>
         @endif
 
-        @if ($justCorrected)
-            <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">✓ {{ __('Details corrected.') }}</p>
-        @endif
-
-        @if (session('status') === App\Http\Controllers\ClaimController::CLAIMED)
-            <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
-                ✓ {{ __('The catch is yours, and the book is on your shelf.') }}
-            </p>
-        @endif
-
-        @if ($justReleased)
-            <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
-                ✓ {{ __('Released! Its journey starts now: you will follow it in «Travelling», in My books.') }}
-            </p>
-        @endif
-
-        @if ($justRetired)
-            <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
-                ✓ {{ __('Retired. You will find it in «Retired», in My books.') }}
-            </p>
-        @endif
-
-        @if ($justRegistered)
-            <p role="status" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route">
-                {{ __('Registered! This is its ZBID: write it down or keep its label.') }}
-            </p>
-        @endif
+        {{-- Avisos tras registrar, corregir, liberar, retirar o reclamar (#276) --}}
+        <x-notice at="book" class="mb-6 rounded-lg border border-route/30 bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route" />
 
         <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
             {{-- Columna izquierda: tapa y etiqueta (poseedor), ticket del ZBID buscado (resto) o, en la pública, «¿Lo tienes en la mano?» --}}

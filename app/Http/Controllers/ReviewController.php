@@ -9,6 +9,7 @@ use App\Http\Requests\Books\UpdateReviewRequest;
 use App\Models\Book;
 use App\Models\Review;
 use App\Models\User;
+use App\View\Components\Notice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -22,12 +23,6 @@ use Illuminate\View\View;
  */
 class ReviewController extends Controller
 {
-    public const PUBLISHED = 'review-published';
-
-    public const UPDATED = 'review-updated';
-
-    public const DELETED = 'review-deleted';
-
     public function store(StoreReviewRequest $request, ReviewBook $reviewer): RedirectResponse
     {
         $book = $request->book();
@@ -40,7 +35,7 @@ class ReviewController extends Controller
             throw $e->redirectTo($this->bookUrl($book));
         }
 
-        return $this->toBook($book, self::PUBLISHED);
+        return $this->toBook($book, __('Review published.'));
     }
 
     public function edit(Request $request, Book $book): View
@@ -57,7 +52,7 @@ class ReviewController extends Controller
         $data = $request->validated();
         $corrector->correct($request->review(), $data);
 
-        return $this->toBook($request->book(), self::UPDATED);
+        return $this->toBook($request->book(), __('Review corrected.'));
     }
 
     /** Borrarla cuando quiera: queda «Reseña borrada por el usuario» y se conserva para moderar */
@@ -67,7 +62,7 @@ class ReviewController extends Controller
         Gate::authorize('delete', $review);
         $review->delete();
 
-        return $this->toBook($book, self::DELETED);
+        return $this->toBook($book, __('Review deleted.'));
     }
 
     private function ownReview(Request $request, Book $book): Review
@@ -78,9 +73,9 @@ class ReviewController extends Controller
         return $review;
     }
 
-    private function toBook(Book $book, string $status): RedirectResponse
+    private function toBook(Book $book, string $notice): RedirectResponse
     {
-        return redirect($this->bookUrl($book))->with('status', $status);
+        return redirect($this->bookUrl($book))->with(Notice::at('reviews', $notice));
     }
 
     private function bookUrl(Book $book): string

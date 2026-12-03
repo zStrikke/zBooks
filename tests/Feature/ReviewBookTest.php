@@ -183,7 +183,8 @@ it('al liberar el libro, la reseña se queda y el autor aún puede borrarla', fu
 it('el aviso de reseña publicada sale solo dentro de las reseñas', function () {
     postReview($this->reader, $this->book);
 
-    $this->actingAs($this->reader)->get("/b/{$this->zbid}")
-        ->assertDontSee('review-published')
+    $response = $this->actingAs($this->reader)->get("/b/{$this->zbid}")
+        ->assertDontSee('data-banner', false)
         ->assertSeeText(['Reseña publicada.', 'ahora mismo']);
+    seenOnce($response, 'Reseña publicada.');
 });

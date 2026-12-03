@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 /*
@@ -33,4 +34,12 @@ pest()->extend(TestCase::class)
 function failedFields(array $rules, array $data): array
 {
     return array_keys(Validator::make($data, $rules)->errors()->messages());
+}
+
+/** El texto sale exactamente una vez en la página (avisos, #276) */
+function seenOnce(TestResponse $response, string $text): TestResponse
+{
+    expect(substr_count($response->getContent(), $text))->toBe(1);
+
+    return $response;
 }

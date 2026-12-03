@@ -76,7 +76,7 @@ describe('acceso', function () {
 
 describe('retirar', function () {
     it('pasa a archivado y el diario termina con la marca «Retirado»', function () {
-        retireBook($this->lucia)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'book-retired');
+        retireBook($this->lucia)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('notice', ['at' => 'book', 'text' => __('Retired. You will find it in «Retired», in My books.')]);
 
         $book = $this->book->fresh();
         $entry = $book->journalEntries()->latest('id')->first();
