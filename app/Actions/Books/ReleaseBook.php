@@ -5,6 +5,7 @@ namespace App\Actions\Books;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Events\BookReleased;
 use App\Images\PhotoUpload;
 use App\Models\Book;
 use App\Models\JournalEntry;
@@ -48,18 +49,27 @@ class ReleaseBook
     }
 
     /**
+     * Bloquea la fila (dos liberaciones a la vez no pueden pisarse) y comprueba que lo tiene
+     *
+     * @throws AuthorizationException
+     */
+    private static function lockHeldBy(User $user, Book $book): Book
+    {
+        $book = Book::query()->lockForUpdate()->findOrFail($book->id);
+        if ($book->current_holder_id !== $user->id) {
+            throw new AuthorizationException;
+        }
+
+        return $book;
+    }
+
+    /**
      * @param  array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null}  $data
      */
     private function record(User $user, Book $book, array $data, ?string $photo): JournalEntry
     {
         return DB::transaction(function () use ($user, $book, $data, $photo): JournalEntry {
-            // Bloquea la fila: dos liberaciones a la vez no pueden pisarse
-            $book = Book::query()->lockForUpdate()->findOrFail($book->id);
-
-            if ($book->current_holder_id !== $user->id) {
-                throw new AuthorizationException;
-            }
-
+            $book = self::lockHeldBy($user, $book);
             $hint = trim((string) ($data['hint'] ?? ''));
 
             $entry = $book->journalEntries()->create([
@@ -73,6 +83,7 @@ class ReleaseBook
             ]);
 
             $book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+            BookReleased::dispatch($entry);
 
             return $entry;
         });

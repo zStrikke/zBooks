@@ -2,7 +2,9 @@
 
 namespace App\Actions\Moderation;
 
+use App\Events\ReviewRemoved;
 use App\Models\Contracts\Reportable;
+use App\Models\Review;
 use App\Models\User;
 use App\Notifications\ContentHidden;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -34,8 +36,17 @@ class HideContent
             $content->hide($moderator);
             $content->resolveReports();
             if (! $wasHidden) {
-                User::find($content->reportAuthorId())?->notify(new ContentHidden($content, byModerator: true));
+                self::announce($content);
             }
         });
+    }
+
+    /** Se acaba de ocultar: el aviso a su autor y, si es una reseña, ReviewRemoved (#266) */
+    private static function announce(Model&Reportable $content): void
+    {
+        User::find($content->reportAuthorId())?->notify(new ContentHidden($content, byModerator: true));
+        if ($content instanceof Review) {
+            ReviewRemoved::dispatch($content);
+        }
     }
 }

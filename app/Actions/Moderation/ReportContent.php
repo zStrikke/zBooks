@@ -3,8 +3,10 @@
 namespace App\Actions\Moderation;
 
 use App\Enums\ReportReason;
+use App\Events\ReviewRemoved;
 use App\Models\Contracts\Reportable;
 use App\Models\Report;
+use App\Models\Review;
 use App\Models\User;
 use App\Notifications\ContentHidden;
 use App\Settings\ModerationSettings;
@@ -54,5 +56,8 @@ class ReportContent
         $content->hide();
         $author = User::find($content->reportAuthorId());
         $author?->notify(new ContentHidden($content));
+        if ($content instanceof Review) {
+            ReviewRemoved::dispatch($content);
+        }
     }
 }

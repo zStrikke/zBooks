@@ -2,6 +2,7 @@
 
 namespace App\Actions\Books;
 
+use App\Events\ReviewPublished;
 use App\Images\PhotoUpload;
 use App\Models\Book;
 use App\Models\Review;
@@ -43,7 +44,28 @@ class ReviewBook
      */
     private function create(User $user, Book $book, array $data): Review
     {
-        // Bloquea la fila: no se reseña un libro que se está liberando a la vez
+        $book = self::lockReviewable($user, $book);
+
+        $review = $book->reviews()->create([
+            'user_id' => $user->id,
+            'rating' => (int) $data['rating'],
+            'body' => trim($data['body']),
+            'photo' => $data['photo'],
+        ]);
+        ReviewPublished::dispatch($review);
+
+        return $review;
+    }
+
+    /**
+     * Bloquea la fila (no se reseña un libro que se está liberando a la vez) y comprueba
+     * que lo tiene en su estantería y no lo ha reseñado ya.
+     *
+     * @throws AuthorizationException
+     * @throws ValidationException
+     */
+    private static function lockReviewable(User $user, Book $book): Book
+    {
         $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
         // Retirado (#224), aunque siga siendo su poseedor, ya no está en su estantería
@@ -55,12 +77,7 @@ class ReviewBook
             throw ValidationException::withMessages(['review' => __('You have already reviewed this copy.')]);
         }
 
-        return $book->reviews()->create([
-            'user_id' => $user->id,
-            'rating' => (int) $data['rating'],
-            'body' => trim($data['body']),
-            'photo' => $data['photo'],
-        ]);
+        return $book;
     }
 
     /** También cuenta una reseña borrada: una por persona y ejemplar */
