@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Books\CorrectReview;
+use App\Actions\Books\DeleteReview;
 use App\Actions\Books\ReviewBook;
 use App\Http\Requests\Books\StoreReviewRequest;
 use App\Http\Requests\Books\UpdateReviewRequest;
@@ -56,11 +57,11 @@ class ReviewController extends Controller
     }
 
     /** Borrarla cuando quiera: queda «Reseña borrada por el usuario» y se conserva para moderar */
-    public function destroy(Request $request, Book $book): RedirectResponse
+    public function destroy(Request $request, Book $book, DeleteReview $deleter): RedirectResponse
     {
         $review = $this->ownReview($request, $book);
         Gate::authorize('delete', $review);
-        $review->delete();
+        $deleter->delete($review);
 
         return $this->toBook($book, __('Review deleted.'));
     }

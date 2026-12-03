@@ -7,6 +7,8 @@ use App\Books\ClaimLinks;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Events\BookCaught as Caught;
+use App\Events\BookReleased;
 use App\Images\PhotoUpload;
 use App\Models\Book;
 use App\Models\JournalEntry;
@@ -84,7 +86,7 @@ class CaptureBook
                 ? $this->leave($user, $book, $data, $photo)
                 : $this->keep($user, $book);
 
-            self::notify($user, $book, $caught, $released, $previousHolder, $data);
+            self::announce($user, $book, $caught, $released, $previousHolder, $data);
 
             return $caught;
         });
@@ -177,15 +179,16 @@ class CaptureBook
 
     /**
      * Los avisos de la captura: a quien lo registró, lo liberó o lo tenía (#133) y,
-     * a un invitado que se lo queda, el enlace para reclamarla (#132). Los dos van
-     * en cola y solo salen si la transacción termina bien (afterCommit).
+     * a un invitado que se lo queda, el enlace para reclamarla (#132); y sus eventos
+     * de dominio (#266). Todo sale solo si la transacción termina bien (afterCommit).
      *
      * @param  array<string, mixed>  $data
      */
-    private static function notify(?User $user, Book $book, JournalEntry $caught, ?JournalEntry $released, ?int $previousHolder, array $data): void
+    private static function announce(?User $user, Book $book, JournalEntry $caught, ?JournalEntry $released, ?int $previousHolder, array $data): void
     {
         Notification::send(CatchRecipients::for($book, $caught, $previousHolder), new BookCaught($caught, $released));
         self::sendClaimLink($user, $caught, $data);
+        self::dispatchEvents($caught, $released);
     }
 
     /**
@@ -199,6 +202,15 @@ class CaptureBook
         $email = trim((string) ($data['email'] ?? ''));
         if ($user === null && $data['outcome'] === 'keep' && $email !== '') {
             ClaimLinks::send($caught, $email);
+        }
+    }
+
+    /** Eventos de dominio (ADR-0023): la captura y, si ya lo ha dejado, la liberación */
+    private static function dispatchEvents(JournalEntry $caught, ?JournalEntry $released): void
+    {
+        Caught::dispatch($caught);
+        if ($released !== null) {
+            BookReleased::dispatch($released);
         }
     }
 

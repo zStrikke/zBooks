@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Validator;
@@ -43,3 +44,7 @@ arch('los Form Requests extienden de FormRequest (sus traits, aparte)')
 arch('app/Books es vocabulario del dominio: no llama a las Actions (#195)')
     ->expect('App\Books')
     ->not->toUse('App\Actions');
+
+arch('los eventos de dominio se lanzan tras el commit, nunca dentro de la transacción (#266, ADR-0023)')
+    ->expect('App\Events')
+    ->toImplement(ShouldDispatchAfterCommit::class);

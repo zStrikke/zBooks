@@ -7,6 +7,7 @@ use App\Books\OpenLibrary;
 use App\Books\ZbidGenerator;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
+use App\Events\BookRegistered;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
@@ -38,6 +39,7 @@ class RegisterBook
                 'user_id' => $user->id,
                 'type' => JournalEntryType::Registered,
             ]);
+            BookRegistered::dispatch($book);
 
             return $book;
         });

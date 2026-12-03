@@ -3,6 +3,7 @@
 namespace App\Actions\Books;
 
 use App\Enums\BookStatus;
+use App\Events\CaptureClaimed;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\User;
@@ -44,6 +45,7 @@ class ClaimCapture
                 'claim_expires_at' => null,
             ])->save();
             $caught->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id]);
+            CaptureClaimed::dispatch($caught);
 
             return true;
         });
