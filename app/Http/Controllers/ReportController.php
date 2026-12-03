@@ -8,6 +8,7 @@ use App\Http\Requests\Moderation\ReportRequest;
 use App\Http\Requests\Moderation\StoreReportRequest;
 use App\Models\Contracts\Reportable;
 use App\Models\User;
+use App\View\Components\Notice;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 
@@ -17,16 +18,12 @@ use Illuminate\Http\RedirectResponse;
  */
 class ReportController extends Controller
 {
-    public const SENT = 'report-sent';
-
-    public const WITHDRAWN = 'report-withdrawn';
-
     public function store(StoreReportRequest $request, ReportContent $reporter): RedirectResponse
     {
         $content = $request->content();
         $reporter->report($this->user($request), $content, $request->reason());
 
-        return $this->back($content, self::SENT);
+        return $this->back($content, __('Thanks: a moderator will review it if more people report it.'));
     }
 
     public function destroy(ReportRequest $request, WithdrawReport $withdrawer): RedirectResponse
@@ -34,15 +31,15 @@ class ReportController extends Controller
         $content = $request->content();
         $withdrawer->withdraw($this->user($request), $content);
 
-        return $this->back($content, self::WITHDRAWN);
+        return $this->back($content, __('Report withdrawn.'));
     }
 
     /** A la ficha de donde venía, en el contenido; el aviso sale junto a él */
-    private function back(Model&Reportable $content, string $status): RedirectResponse
+    private function back(Model&Reportable $content, string $notice): RedirectResponse
     {
         $anchor = $content->reportRouteType().'-'.$content->getKey();
 
-        return redirect(url()->previous().'#'.$anchor)->with('report', [$status, $anchor]);
+        return redirect(url()->previous().'#'.$anchor)->with(Notice::at($anchor, $notice));
     }
 
     private function user(ReportRequest $request): User

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Users\UpdateProfile;
 use App\Http\Requests\Account\UpdateProfileRequest;
 use App\Models\User;
+use App\View\Components\Notice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -16,10 +17,6 @@ use Illuminate\View\View;
  */
 class AccountController extends Controller
 {
-    public const PROFILE_UPDATED = 'profile-updated';
-
-    public const AVATAR_REMOVED = 'avatar-removed';
-
     public function show(Request $request): View
     {
         return view('account.show', ['user' => $this->user($request)]);
@@ -31,14 +28,14 @@ class AccountController extends Controller
         $data = $request->validated();
         $updater->update($this->user($request), $data);
 
-        return to_route('account')->with('status', self::PROFILE_UPDATED);
+        return to_route('account')->with(Notice::at('profile', __('Profile saved')));
     }
 
     public function destroyAvatar(Request $request, UpdateProfile $updater): RedirectResponse
     {
         $updater->removeAvatar($this->user($request));
 
-        return to_route('account')->with('status', self::AVATAR_REMOVED);
+        return to_route('account')->with(Notice::at('profile', __('Photo removed')));
     }
 
     private function user(Request $request): User

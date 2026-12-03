@@ -123,7 +123,7 @@ describe('el enlace', function () {
         $token = guestCaptureWithEmail();
         $ana = User::factory()->create(['username' => 'ana_ya_socia']);
 
-        claimCapture($ana, $token)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'capture-claimed');
+        claimCapture($ana, $token)->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('notice', ['at' => 'book', 'text' => __('The catch is yours, and the book is on your shelf.')]);
 
         $entry = JournalEntry::where('type', JournalEntryType::Caught)->first();
         expect($entry->user_id)->toBe($ana->id)

@@ -21,13 +21,13 @@
 
     @include('partials.header')
 
-    {{-- La banda solo pinta frases ya traducidas (#259). Los códigos (`book-retired`, `password-updated`…)
-         los enseña cada página junto a su formulario; uno que nadie recoja, o una clave sin traducir (`passwords.sent`), no sale en crudo. --}}
-    @if (is_string(session('status')) && ! preg_match('/^[a-z0-9]+([._-][a-z0-9]+)*$/', session('status')))
-        <div role="status" class="border-b border-route/30 bg-route/10">
-            <p class="mx-auto max-w-6xl px-4 py-3 font-display font-semibold text-route sm:px-6">{{ session('status') }}</p>
+    {{-- La banda (#259, #276): las frases que manda Fortify y los avisos que ninguna página ha
+         enseñado en su sitio. Un código (`password-updated`) o una clave sin traducir nunca salen en crudo. --}}
+    @foreach (App\View\Components\Notice::banner() as $banner)
+        <div role="status" data-banner class="border-b border-route/30 bg-route/10">
+            <p class="mx-auto max-w-6xl px-4 py-3 font-display font-semibold text-route sm:px-6">{{ $banner }}</p>
         </div>
-    @endif
+    @endforeach
 
     @auth
         @unless (auth()->user()->hasVerifiedEmail() || request()->routeIs('verification.notice'))

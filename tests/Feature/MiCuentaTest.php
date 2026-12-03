@@ -74,7 +74,7 @@ describe('perfil', function () {
             ->followingRedirects()
             ->patch('/account/profile', ['bio' => 'Hola'])
             ->assertSeeText('✓ Perfil guardado')
-            ->assertDontSee('profile-updated');
+            ->assertDontSee('data-banner', false);
     });
 });
 
@@ -173,6 +173,6 @@ describe('contraseña', function () {
                 'password_confirmation' => 'una-contraseña-nueva',
             ])
             ->assertSeeText('✓ Contraseña cambiada')
-            ->assertDontSee('password-updated');
+            ->assertDontSee('data-banner', false);
     });
 });

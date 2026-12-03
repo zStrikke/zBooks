@@ -67,7 +67,7 @@ describe('acceso', function () {
 
 describe('liberar', function () {
     it('deja la entrada «liberado» con el punto exacto y el libro sin poseedor', function () {
-        releaseBook()->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('status', 'book-released');
+        releaseBook()->assertRedirect(route('books.show', $this->zbid))->assertSessionHas('notice', ['at' => 'book', 'text' => __('Released! Its journey starts now: you will follow it in «Travelling», in My books.')]);
 
         $book = $this->book->fresh();
         $entry = $book->journalEntries()->latest('id')->first();

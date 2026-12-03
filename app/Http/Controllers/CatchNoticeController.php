@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\View\Components\Notice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,8 +15,6 @@ use Illuminate\View\View;
  */
 class CatchNoticeController extends Controller
 {
-    public const UPDATED = 'notices-updated';
-
     public function confirmOff(User $user): View
     {
         return view('notices.off', ['user' => $user, 'done' => false]);
@@ -36,6 +35,6 @@ class CatchNoticeController extends Controller
 
         $user->forceFill(['notify_catches' => $request->boolean('notify_catches')])->save();
 
-        return to_route('account')->withFragment('notices')->with('status', self::UPDATED);
+        return to_route('account')->withFragment('notices')->with(Notice::at('notices', __('Notices saved')));
     }
 }

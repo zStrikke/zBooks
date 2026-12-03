@@ -65,7 +65,7 @@ describe('corregir', function () {
 
         $this->actingAs($this->user)->followingRedirects()->patch("/b/{$this->zbid}", correctedData())
             ->assertSeeText('Datos corregidos.')
-            ->assertDontSee('book-updated');
+            ->assertDontSee('data-banner', false);
     });
 
     it('el ZBID no cambia aunque se intente', function () {

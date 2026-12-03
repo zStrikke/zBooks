@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Books\ClaimCapture;
 use App\Books\ClaimLinks;
 use App\Models\User;
+use App\View\Components\Notice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -16,8 +17,6 @@ use Illuminate\View\View;
  */
 class ClaimController extends Controller
 {
-    public const CLAIMED = 'capture-claimed';
-
     public function show(Request $request, string $token): View
     {
         $entry = ClaimLinks::find($token);
@@ -51,6 +50,6 @@ class ClaimController extends Controller
             return to_route('claims.show', $token);
         }
 
-        return to_route('books.show', $zbid)->with('status', self::CLAIMED);
+        return to_route('books.show', $zbid)->with(Notice::at('book', __('The catch is yours, and the book is on your shelf.')));
     }
 }

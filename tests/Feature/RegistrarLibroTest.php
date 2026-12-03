@@ -79,7 +79,7 @@ describe('registrar', function () {
         $response->assertRedirect("/b/{$zbid}");
         $this->actingAs($this->user)->followingRedirects()->post('/books', bookData(['title' => 'Otro']))
             ->assertSeeText(['¡Registrado!', 'Otro', 'En tu estantería'])
-            ->assertDontSee('book-registered');
+            ->assertDontSee('data-banner', false);
         $this->actingAs($this->user)->get("/b/{$zbid}")->assertSee($zbid);
     });
 

@@ -6,16 +6,8 @@
     Arriba, la media de la obra con las reseñas de todos sus ejemplares (#222).
 --}}
 @php
-    use App\Http\Controllers\ReviewController;
-
     $viewer = auth()->user();
     $canReview = $isHolder && $book->isOnShelfOf($viewer) && $viewer->hasVerifiedEmail() && ! $reviews->contains(fn ($r) => $r->isBy($viewer));
-    $flash = match (session('status')) {
-        ReviewController::PUBLISHED => __('Review published.'),
-        ReviewController::UPDATED => __('Review corrected.'),
-        ReviewController::DELETED => __('Review deleted.'),
-        default => null,
-    };
 @endphp
 
 <section id="reviews" aria-labelledby="reviews-title" class="scroll-mt-6 overflow-hidden rounded-md border border-catalog-border bg-catalog shadow-[0_1px_0_#e9e2cc]">
@@ -35,9 +27,7 @@
         @endif
     </div>
 
-    @if ($flash)
-        <p role="status" class="border-b border-[#e3dcc6] bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route lg:px-5">✓ {{ $flash }}</p>
-    @endif
+    <x-notice at="reviews" class="border-b border-[#e3dcc6] bg-[#e6f2ef] px-4 py-3 font-display font-semibold text-route lg:px-5" />
 
     @error('review')
         <p role="alert" class="border-b border-[#e3dcc6] bg-[#fbe9e6] px-4 py-3 font-display font-semibold text-[#8a3b32] lg:px-5">{{ $message }}</p>

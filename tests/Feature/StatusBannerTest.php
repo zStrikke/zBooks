@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\BookController;
 use Laravel\Fortify\Fortify;
 
 /*
@@ -25,5 +24,5 @@ it('no pinta en crudo un código de estado que no conoce', function (string $cod
     'de Fortify' => Fortify::PASSWORD_UPDATED,
     'una clave sin traducir' => 'passwords.missing',
     'con guion bajo' => 'thing_done',
-    'de zBooks' => BookController::RETIRED,
+    'de los de antes' => 'book-retired',
 ]);

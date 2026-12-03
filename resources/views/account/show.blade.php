@@ -1,12 +1,8 @@
 {{-- Mi cuenta (#17) y Mi zona (#18). Diseño: docs/diseno/v0.2.0 (Mi cuenta, Mi zona) --}}
 @php
     use App\Actions\Users\UpdateProfile;
-    use App\Http\Controllers\AccountController;
-    use App\Http\Controllers\ZoneController;
     use App\Models\UserZone;
-    use Laravel\Fortify\Fortify;
 
-    $status = session('status');
     $profileError = $errors->updateProfile;
     $passwordError = $errors->updatePassword;
     $zoneError = $errors->updateZone;
@@ -91,9 +87,7 @@
 
                     <div class="flex flex-wrap items-center gap-4">
                         <button type="submit" class="h-12 rounded-lg bg-stamp px-5.5 font-bold text-white hover:bg-stamp-dark">{{ __('Save profile') }}</button>
-                        @if (in_array($status, [AccountController::PROFILE_UPDATED, AccountController::AVATAR_REMOVED], true))
-                            <p role="status" class="font-display font-semibold text-route">✓ {{ $status === AccountController::AVATAR_REMOVED ? __('Photo removed') : __('Profile saved') }}</p>
-                        @endif
+                        <x-notice at="profile" class="font-display font-semibold text-route" />
                     </div>
                 </form>
 
@@ -146,15 +140,13 @@
 
                 <div class="flex flex-wrap items-center gap-4">
                     <button type="submit" class="h-12 rounded-lg bg-stamp px-5.5 font-bold text-white hover:bg-stamp-dark">{{ __('Change password') }}</button>
-                    @if ($status === Fortify::PASSWORD_UPDATED)
-                        <p role="status" x-data x-init="$el.scrollIntoView({ block: 'center' })" class="font-display font-semibold text-route">✓ {{ __('Password changed') }}</p>
-                    @endif
+                    <x-notice at="password" x-data x-init="$el.scrollIntoView({ block: 'center' })" class="font-display font-semibold text-route" />
                 </div>
             </form>
         </section>
 
         {{-- Mi zona (#18): el punto se redondea a ~250 m en el navegador (para enseñarlo) y en el servidor (para guardarlo) --}}
-        <section id="zone" aria-labelledby="zone-title" @if ($zoneError->any() || in_array($status, [ZoneController::UPDATED, ZoneController::REMOVED], true)) x-data x-init="$el.scrollIntoView()" @endif
+        <section id="zone" aria-labelledby="zone-title" @if ($zoneError->any()) x-data x-init="$el.scrollIntoView()" @endif
                  class="flex scroll-mt-6 flex-col gap-4.5 rounded-[14px] border border-line bg-white p-5 lg:col-start-2 lg:p-8">
             <div>
                 <h2 id="zone-title" class="text-2xl font-extrabold">{{ __('My zone') }}</h2>
@@ -166,9 +158,7 @@
                 <div class="flex flex-col gap-1 rounded-lg border border-line px-3.5 py-3">
                     <x-zone-toggle :zone="$zone" :label="__('Use my zone')" id="zone-toggle-account" class="font-display font-semibold" />
                     <p class="text-sm text-ink-soft">{{ $zone->is_active ? __('Books nearby and alerts use it.') : __('It is kept, but books nearby and alerts do not use it until you turn it back on.') }}</p>
-                    @if (in_array($status, [ZoneController::ACTIVATED, ZoneController::DEACTIVATED], true))
-                        <p role="status" class="text-sm font-semibold text-route">✓ {{ $status === ZoneController::ACTIVATED ? __('Zone turned on') : __('Zone turned off') }}</p>
-                    @endif
+                    <x-notice at="zone-toggle" class="text-sm font-semibold text-route" />
                 </div>
             @endif
 
@@ -273,9 +263,7 @@
                         @if ($zone)
                             <button type="submit" form="remove-zone-form" class="font-display text-[0.95rem] font-semibold text-error underline">{{ __('Remove zone') }}</button>
                         @endif
-                        @if (in_array($status, [ZoneController::UPDATED, ZoneController::REMOVED], true))
-                            <p role="status" class="font-display font-semibold text-route">✓ {{ $status === ZoneController::UPDATED ? __('Zone saved') : __('Zone removed') }}</p>
-                        @endif
+                        <x-notice at="zone" class="font-display font-semibold text-route" />
                     </div>
                 </form>
             </div>
@@ -285,8 +273,6 @@
                     @csrf
                     @method('DELETE')
                 </form>
-            @elseif ($status === ZoneController::REMOVED)
-                <p role="status" class="font-display font-semibold text-route">✓ {{ __('Zone removed') }}</p>
             @endif
         </section>
 
@@ -304,9 +290,7 @@
                     </span>
                 </label>
                 <button type="submit" class="self-start rounded-lg border-2 border-ink px-5 py-2.5 font-display font-bold hover:bg-paper">{{ __('Save') }}</button>
-                @if ($status === App\Http\Controllers\CatchNoticeController::UPDATED)
-                    <p role="status" class="font-display font-semibold text-route">✓ {{ __('Notices saved') }}</p>
-                @endif
+                <x-notice at="notices" class="font-display font-semibold text-route" />
             </form>
         </section>
     </div>

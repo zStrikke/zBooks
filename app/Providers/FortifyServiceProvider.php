@@ -8,11 +8,13 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Http\Responses\EmailVerificationNotificationSentResponse;
 use App\Http\Responses\FailedPasswordResetLinkRequestResponse;
+use App\Http\Responses\PasswordUpdateResponse;
 use App\Http\Responses\RegisterResponse;
 use App\Http\Responses\VerifyEmailResponse;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Contracts\EmailVerificationNotificationSentResponse as VerificationSentContract;
 use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse as FailedResetLinkContract;
+use Laravel\Fortify\Contracts\PasswordUpdateResponse as PasswordUpdateContract;
 use Laravel\Fortify\Contracts\RegisterResponse as RegisterResponseContract;
 use Laravel\Fortify\Contracts\VerifyEmailResponse as VerifyEmailResponseContract;
 use Laravel\Fortify\Fortify;
@@ -29,6 +31,7 @@ class FortifyServiceProvider extends ServiceProvider
         $this->app->singleton(VerifyEmailResponseContract::class, VerifyEmailResponse::class);
         $this->app->singleton(VerificationSentContract::class, EmailVerificationNotificationSentResponse::class);
         $this->app->bind(FailedResetLinkContract::class, FailedPasswordResetLinkRequestResponse::class);
+        $this->app->singleton(PasswordUpdateContract::class, PasswordUpdateResponse::class);
     }
 
     public function boot(): void
