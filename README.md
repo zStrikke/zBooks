@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.5.0](https://github.com/zStrikke/zBooks/releases/tag/v0.5.0)** publicada: **el MVP**. El viaje de cada libro en un mapa con sus km, «Libros cerca» de tu zona y una demo de Barcelona (`make demo`). En curso: **iteración 5** (v0.6.0, panel de administración y reseñas), con la arquitectura ya ordenada (#195).
+🟢 **[v0.6.0](https://github.com/zStrikke/zBooks/releases/tag/v0.6.0)** publicada: **panel de administración y reseñas**. Panel Filament con moderación de reportes, reseñas por ejemplar con foto y la media de la obra, fotos en el diario, retirar un libro y perdido a los 12 meses. Siguiente: **iteración 6** (v0.7.0, gamificación).
 
 ## Stack
 
@@ -100,7 +100,8 @@ Los tests usan su propia base, `zbooks_testing`: nunca tocan los datos de desarr
 | 0.3.0 | Libros, ZBID y etiquetas |
 | 0.4.0 | Liberar, capturar y diario |
 | **0.5.0** | **MVP:** mapa del viaje con km, «Libros cerca» y datos de demo |
-| 0.6.0 – 0.10.0 | Admin, reseñas, gamificación, blog, canales, eventos, importación Goodreads |
+| 0.6.0 | Panel de administración, reportes y reseñas |
+| 0.7.0 – 0.10.0 | Gamificación, blog, canales, eventos, importación Goodreads |
 | **1.0.0** | Producción |
 
 ## API

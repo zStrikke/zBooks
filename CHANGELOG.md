@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-03
+
+**Panel de administración y reseñas:** la plataforma ya se puede moderar (panel Filament, reportes con ocultado automático) y los libros tienen opiniones (reseñas por ejemplar con foto y la media de la obra). Además, el ciclo tiene final: un libro se puede retirar y se da por perdido tras un año sin noticias.
+
 ### Added
 - Nota de perspectivas de usuario y de negocio (#253): qué ve bien, mal y qué añadiría cada tipo de usuario (por edad, entusiastas, curiosos, escépticos, detractores) y qué podrían sacar de zBooks administración, fundador y comerciales, en `docs/notas/2026-12-03-perspectivas-usuarios.md`. De ella salen tres propuestas en Post-MVP: del QR a capturar (#254), «Libros cerca» sin cuenta (#255) y compartir el viaje (#256).
 - Cambiar o quitar la foto al corregir la reseña (#249): en «Corregir tu reseña», durante los mismos 5 minutos, se ve la foto actual con «Cambiar foto» y «Quitar foto», o «Añadir una foto» si no tenía. Quitarla no borra nada hasta guardar: avisa de que se quitará y se puede deshacer. Mismas reglas que al publicarla; la anterior se borra del disco al guardar, y si la nueva no vale, la reseña se queda como estaba.
@@ -192,7 +196,8 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/zStrikke/zBooks/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zStrikke/zBooks/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/zStrikke/zBooks/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/zStrikke/zBooks/compare/v0.2.0...v0.3.0
