@@ -26,19 +26,20 @@ sequenceDiagram
                 AP-->>AP: se omite
             else nueva
                 AP->>DB: UPDATE users.points_total
+                opt sube de nivel (RaiseLevel)
+                    AP->>DB: UPDATE users.level
+                    AP->>N: «Ahora eres Liberador»
+                end
             end
         end
     end
 
     AP->>Q: PointsAwarded
     Q->>CB: handle()
-    CB->>DB: evaluar insignias y nivel
+    CB->>DB: evaluar insignias
     opt insignia nueva
         CB->>DB: INSERT user_badges
         CB->>N: «Has conseguido Trotamundos»
-    end
-    opt sube de nivel
-        CB->>N: «Ahora eres Liberador»
     end
 ```
 
@@ -62,3 +63,4 @@ Marcos reseña el libro (+2) y luego la borra. `ReviewRemoved` añade una transa
 - **Libro de cuentas inmutable:** nunca se edita una transacción; las correcciones son transacciones negativas.
 - **Sin límites diarios:** el tope es de registro (3 libros al día, #265), no de puntos.
 - **Sin rankings** en la v0.7.0 (#273).
+- **El nivel** se sube en la misma transacción que los puntos (#268) y solo sube: se guarda el más alto alcanzado (`users.level`). El aviso sale al cargar la siguiente página y se borra al verlo.

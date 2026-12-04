@@ -21,6 +21,9 @@
 
     @include('partials.header')
 
+    {{-- Logros (#268): sale al cargar la página siguiente a conseguirlo --}}
+    <x-achievement-banner />
+
     {{-- La banda (#259, #276): las frases que manda Fortify y los avisos que ninguna página ha
          enseñado en su sitio. Un código (`password-updated`) o una clave sin traducir nunca salen en crudo. --}}
     @foreach (App\View\Components\Notice::banner() as $banner)
