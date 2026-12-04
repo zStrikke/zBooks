@@ -74,6 +74,26 @@
                         <span class="{{ $stampClasses }}">{{ $status }}</span>
                     </div>
                     <p class="mt-1.5 text-lg italic text-ink-soft lg:text-xl">{{ $work->author }}</p>
+                    {{-- Su repercusión (#270): a cuántos lectores ha llegado y cuánto ha viajado, sin decir quién --}}
+                    @if ($readers > 0 || $journey->km > 0)
+                        <p class="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-display text-[0.95rem] font-bold lg:text-[1.0625rem]">
+                            @if ($readers > 0)
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="size-5 text-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20v-1.5a4.5 4.5 0 0 0-3-4.2"/></svg>
+                                    {{ trans_choice('It has reached :count reader|It has reached :count readers', $readers) }}
+                                </span>
+                            @endif
+                            @if ($readers > 0 && $journey->km > 0)
+                                <span class="text-line-strong" aria-hidden="true">·</span>
+                            @endif
+                            @if ($journey->km > 0)
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="size-5 text-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>
+                                    {{ $journey->totalLabel() }}
+                                </span>
+                            @endif
+                        </p>
+                    @endif
                     <dl class="mt-5 flex flex-wrap gap-x-10 gap-y-3">
                         @if ($isHolder)
                             <div><dt class="{{ $dt }}">ZBID</dt><dd class="font-mono font-semibold tracking-wider">{{ $zbid }}</dd></div>

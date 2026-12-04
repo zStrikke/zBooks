@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Books\MeasureImpact;
 use App\Models\User;
 use App\Users\ProfileStats;
 use Illuminate\Contracts\View\View;
@@ -21,7 +22,7 @@ class ProfileController extends Controller
      * Quien no puede verlo recibe un 404, como si no existiera, y la comprobación
      * va antes de la redirección: así no sirve para averiguar qué usernames existen.
      */
-    public function show(Request $request, string $username): View|RedirectResponse
+    public function show(Request $request, string $username, MeasureImpact $impact): View|RedirectResponse
     {
         $user = User::whereRaw('lower(username) = ?', [mb_strtolower($username)])->first();
 
@@ -34,6 +35,9 @@ class ProfileController extends Controller
         return view('profile.show', [
             'user' => $user,
             'stats' => ProfileStats::for($user),
+            'impact' => $impact->forUser($user),
+            // Su dueño lee «tus libros»; un amigo (#37), «sus libros»
+            'own' => $user->is($request->user()),
         ]);
     }
 }

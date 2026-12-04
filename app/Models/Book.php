@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Books\Zbid;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
+use App\Enums\JournalEntryType;
 use App\Models\Concerns\HasReports;
 use App\Models\Contracts\Reportable;
 use Database\Factories\BookFactory;
@@ -133,6 +134,20 @@ class Book extends Model implements Reportable
     public function journalEntries(): HasMany
     {
         return $this->hasMany(JournalEntry::class);
+    }
+
+    /**
+     * Lectores (#270): cada persona distinta con cuenta que lo ha capturado. No cuenta
+     * quien lo registró, ni un invitado hasta que reclama su captura.
+     */
+    public function readersCount(): int
+    {
+        return $this->journalEntries()
+            ->where('type', JournalEntryType::Caught)
+            ->whereNotNull('user_id')
+            ->when($this->registered_by !== null, fn ($q) => $q->where('user_id', '!=', $this->registered_by))
+            ->distinct()
+            ->count('user_id');
     }
 
     /**

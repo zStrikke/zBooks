@@ -676,5 +676,12 @@
     "Neighbour": "Vecino",
     "Chronicler": "Cronista",
     "and": "y",
-    "You have earned the badge :names.|You have earned the badges :names.": "Has conseguido la insignia :names.|Has conseguido las insignias :names."
+    "You have earned the badge :names.|You have earned the badges :names.": "Has conseguido la insignia :names.|Has conseguido las insignias :names.",
+    "It has reached :count reader|It has reached :count readers": "Ha llegado a :count lector|Ha llegado a :count lectores",
+    "What your books have brought about": "Lo que han provocado tus libros",
+    "reader your books have reached|readers your books have reached": "lector al que han llegado tus libros|lectores a los que han llegado tus libros",
+    "travelled between them all": "que han viajado entre todos",
+    "still in circulation now|still in circulation now": "sigue en circulación ahora|siguen en circulación ahora",
+    "What their books have brought about": "Lo que han provocado sus libros",
+    "reader their books have reached|readers their books have reached": "lector al que han llegado sus libros|lectores a los que han llegado sus libros"
 }
