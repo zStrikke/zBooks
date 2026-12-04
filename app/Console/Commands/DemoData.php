@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
+use Throwable;
 
 /**
  * Datos de demostración en Barcelona (#34). Separado de `db:seed` y nunca en
@@ -31,10 +31,32 @@ class DemoData extends Command
             $this->call('migrate:fresh', ['--seed' => true, '--force' => true]);
         }
 
-        DB::transaction(fn () => $this->call('db:seed', ['--class' => DemoSeeder::class, '--force' => true]));
+        try {
+            $this->seed();
+        } catch (Throwable $e) {
+            $this->components->error('La demo se ha quedado a medias. `make demo` borra todos los datos y la crea de cero.');
+
+            throw $e;
+        }
         $this->guide();
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Sin una transacción alrededor: los eventos de dominio esperarían a confirmarla y
+     * saldrían todos al final, con la hora de ahora. Y en síncrono, sin la cola (#272),
+     * solo mientras dura. Si falla, lo que ya estuviera creado se queda.
+     */
+    private function seed(): void
+    {
+        $queue = config('queue.default');
+        config(['queue.default' => 'sync']);
+        try {
+            $this->call('db:seed', ['--class' => DemoSeeder::class, '--force' => true]);
+        } finally {
+            config(['queue.default' => $queue]);
+        }
     }
 
     /** Por qué no se crea: nunca en producción (antes de borrar nada) ni encima de otra demo */

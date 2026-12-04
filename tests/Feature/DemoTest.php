@@ -2,11 +2,18 @@
 
 use App\Actions\Books\FindNearbyBooks;
 use App\Actions\Books\TraceJourney;
+use App\Actions\Gamification\BadgeCriteria;
+use App\Enums\Badge;
+use App\Enums\JournalEntryType;
+use App\Enums\Level;
 use App\Models\Book;
 use App\Models\JournalEntry;
+use App\Models\PointTransaction;
 use App\Models\User;
+use App\Models\UserBadge;
 use App\Models\Work;
 use Database\Seeders\DemoSeeder;
+use Illuminate\Support\Carbon;
 
 /*
 | Datos de demostración en Barcelona (#34): `php artisan zbooks:demo` llena el
@@ -83,3 +90,50 @@ it('en producción no borra nada, tampoco con --fresh (#245)', function () {
 
     expect($user->fresh())->not->toBeNull();
 })->group('critico');
+
+describe('con gamificación (#272)', function () {
+    beforeEach(function () {
+        // Fuera de los tests, la cola es Redis: si la demo no lanzara los eventos en síncrono, se perderían
+        config(['queue.default' => 'null']);
+        $this->artisan('zbooks:demo')->assertSuccessful();
+        $this->demo = User::where('email', 'like', '%@'.DemoSeeder::DOMAIN)->get();
+    });
+
+    it('cada persona tiene los puntos de su historia y el nivel que le toca', function () {
+        foreach ($this->demo as $user) {
+            expect($user->points_total)->toBe((int) PointTransaction::where('user_id', $user->id)->sum('points'))
+                ->and($user->level)->toBe(Level::for($user->points_total));
+        }
+
+        expect($this->demo->sum('points_total'))->toBeGreaterThan(0)
+            ->and($this->demo->pluck('level')->unique()->count())->toBeGreaterThan(1);
+    });
+
+    it('quien ha liberado tiene «Primer vuelo», con la fecha de su primera liberación', function () {
+        $oriol = $this->demo->firstWhere('username', 'demo_oriol');
+        $first = JournalEntry::where('user_id', $oriol->id)->where('type', JournalEntryType::Released)->min('created_at');
+
+        expect($oriol->badges()->where('badge', Badge::FirstFlight)->value('earned_at'))->toEqual(Carbon::parse($first));
+    });
+
+    it('las insignias salen de las mismas reglas que en la web', function () {
+        foreach ($this->demo as $user) {
+            foreach ($user->badges()->pluck('badge') as $badge) {
+                expect(app(BadgeCriteria::class)->meets($user, $badge))->toBeTrue();
+            }
+        }
+
+        expect(UserBadge::count())->toBeGreaterThan(count(DemoSeeder::GUIDE));
+    });
+
+    it('la cola síncrona dura solo lo que la demo', function () {
+        expect(config('queue.default'))->toBe('null');
+    });
+
+    it('un invitado no da puntos: solo los lectores con cuenta', function () {
+        $guestCatches = JournalEntry::where('by_guest', true)->where('type', JournalEntryType::Caught)->pluck('id');
+
+        expect($guestCatches)->not->toBeEmpty()
+            ->and(PointTransaction::where('subject_type', 'journal_entry')->whereIn('subject_id', $guestCatches)->exists())->toBeFalse();
+    });
+});
