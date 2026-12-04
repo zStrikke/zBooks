@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
@@ -90,6 +91,12 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
         $second = preg_match('/[A-Z]/', $rest, $m) === 1 ? $m[0] : mb_substr($rest, 0, 1);
 
         return mb_strtoupper(mb_substr($this->username, 0, 1).$second);
+    }
+
+    /** La URL de su foto, o null si no tiene (entonces se enseñan las iniciales) */
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? Storage::url($this->avatar) : null;
     }
 
     /**

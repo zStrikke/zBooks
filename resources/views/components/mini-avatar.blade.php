@@ -2,7 +2,7 @@
 @props(['user'])
 
 @if ($user->avatar)
-    <img src="{{ Storage::url($user->avatar) }}" alt="" {{ $attributes->class('size-10 shrink-0 rounded-full object-cover') }}>
+    <img src="{{ $user->avatarUrl() }}" alt="" {{ $attributes->class('size-10 shrink-0 rounded-full object-cover') }}>
 @else
     <span aria-hidden="true" {{ $attributes->class('flex size-10 shrink-0 items-center justify-center rounded-full bg-label font-display text-sm font-extrabold text-ink') }}>{{ $user->initials() }}</span>
 @endif

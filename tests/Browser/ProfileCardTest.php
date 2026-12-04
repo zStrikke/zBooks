@@ -32,3 +32,12 @@ it('da la vuelta a la ficha y vuelve al anverso', function () {
         ->click('button[aria-pressed]')
         ->assertAttribute('[aria-label="Ficha de socio, anverso"]', 'aria-hidden', 'false');
 });
+
+it('la vista previa de Mi cuenta es la ficha apaisada y cambia mientras se escribe la bio (#285)', function () {
+    $this->actingAs(User::factory()->create(['username' => 'zstrikke']));
+
+    visit('/account')
+        ->assertSee('Ficha de socio')
+        ->type('bio', 'Dejo libros en Gràcia.')
+        ->assertSee('«Dejo libros en Gràcia.»');
+});
