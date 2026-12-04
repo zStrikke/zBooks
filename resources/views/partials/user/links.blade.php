@@ -3,7 +3,7 @@
 @php
     $currentUser = auth()->user();
     $comingSoon = [
-        [__('Friends'), '0.10.0', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 6'],
+        [__('Friends'), config('zbooks.coming_soon.friends'), 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 6'],
     ];
     $rowClasses = 'flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left hover:bg-paper focus:bg-paper focus:outline-none';
 @endphp
@@ -25,10 +25,10 @@
         {{ __('Register a book') }}
     </a>
     @foreach ($comingSoon as [$text, $version, $icon])
-        <span class="{{ $rowClasses }} cursor-not-allowed text-ink-soft/60 hover:bg-transparent" title="{{ __('Available in version :version', ['version' => $version]) }}">
+        <span class="{{ $rowClasses }} cursor-not-allowed text-ink-soft/60 hover:bg-transparent" title="{{ $version ? __('Available in version :version', ['version' => $version]) : __('Coming soon') }}">
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icon }}"/></svg>
             {{ $text }}
-            <span class="ml-auto font-mono text-xs">v{{ $version }}</span>
+            <span class="ml-auto font-mono text-xs">{{ $version ? 'v'.$version : __('coming soon') }}</span>
         </span>
     @endforeach
 </nav>

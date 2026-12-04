@@ -1,14 +1,15 @@
 {{--
     Notificaciones (#95): la campana de la cabecera, junto al avatar. De momento
-    solo enseña los tipos que llegarán, desactivados con su versión (épica #22).
+    solo enseña los tipos que llegarán, desactivados con su versión o «próximamente»
+    (config/zbooks.php, coming_soon, #297).
 --}}
 @php
     $types = [
-        [__('Private messages'), null, 'M4 6h16v12H4zM4 7l8 6 8-6'],
-        [__('Your books, caught'), '0.5.0', 'M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM9 10l2 2 4-4'],
-        [__('Books released near you'), '0.5.0', 'M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
-        [__('Events'), '0.9.0', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
-        [__('Friend requests'), '0.10.0', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M19 8v6M16 11h6'],
+        [__('Private messages'), config('zbooks.coming_soon.private_messages'), 'M4 6h16v12H4zM4 7l8 6 8-6'],
+        [__('Your books, caught'), config('zbooks.coming_soon.books_caught'), 'M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM9 10l2 2 4-4'],
+        [__('Books released near you'), config('zbooks.coming_soon.books_nearby'), 'M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
+        [__('Events'), config('zbooks.coming_soon.events'), 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
+        [__('Friend requests'), config('zbooks.coming_soon.friend_requests'), 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M19 8v6M16 11h6'],
     ];
 @endphp
 
@@ -29,11 +30,11 @@
                     title="{{ $version ? __('Available in version :version', ['version' => $version]) : __('Coming soon') }}">
                     <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                     {{ $text }}
-                    <span class="ml-auto shrink-0 font-mono text-xs">{{ $version ? 'v'.$version : __('soon') }}</span>
+                    <span class="ml-auto shrink-0 font-mono text-xs">{{ $version ? 'v'.$version : __('coming soon') }}</span>
                 </li>
             @endforeach
         </ul>
         <hr class="mx-3 border-line">
-        <p class="px-3 pb-2 pt-3 text-sm leading-snug text-ink-soft">{{ __('Notifications arrive with the MVP (v0.5.0): you will know when someone catches one of your books.') }}</p>
+        <p class="px-3 pb-2 pt-3 text-sm leading-snug text-ink-soft">{{ __('For now we email you when someone catches one of your books, if you have notices turned on. Notifications here will come later.') }}</p>
     </div>
 </div>

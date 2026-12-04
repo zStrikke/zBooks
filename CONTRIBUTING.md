@@ -88,16 +88,16 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
 - Título con formato de commit convencional.
 - Cuerpo con la plantilla: qué cambia, `Closes #nº`, cómo probarlo y la checklist de la DoD.
 - **Un refactor grande puede ir en varias PRs pequeñas** de la misma issue: cada una lleva `Part of #nº` (la última, `Closes #nº`) y la issue, una lista «Seguimiento» con las PRs, que se marcan al fusionarse.
-- **Comentarios en las líneas clave (retro de la v0.7.0):** al abrir la PR, Claude comenta en el diff las pocas líneas que merecen atención, cada una con su etiqueta y qué pasaría si estuviera mal:
+- **Comentarios etiquetados (retro de la v0.7.0):** lo que vale la pena mirar, marcado según cuánto dura:
 
-  | Etiqueta | Para qué |
-  |---|---|
-  | 🔴 **Must see** | Privacidad, permisos, dinero o datos que se pierden: si está mal, hace daño |
-  | 🟠 **Should see** | Una regla de dominio o un caso límite que conviene confirmar |
-  | 🔵 **Why this way** | Una decisión con alternativas descartadas, y por qué |
-  | 🟢 **Good for learning** | Algo de Laravel, PostGIS o del patrón que vale la pena conocer |
+  | Etiqueta | Dónde | Para qué |
+  |---|---|---|
+  | 🔴 **Must see** | En el diff de la PR | Privacidad, permisos, dinero o datos que se pierden: si está mal, hace daño |
+  | 🟠 **Should see** | En el diff de la PR | Una regla de dominio o un caso límite que conviene confirmar |
+  | **Why this way** | En un comentario del código (`Why this way: …`) | Una decisión con alternativas descartadas, y por qué |
+  | **Good for learning** | En un comentario del código (`Good for learning: …`) | Algo de Laravel, PostGIS o del patrón que vale la pena conocer |
 
-  Las PRs que cambian una pantalla llevan capturas, en móvil y escritorio.
+  Los del código se quedan para siempre y se encuentran con `grep -rn "Why this way\|Good for learning"`; los de la PR solo tienen sentido mientras se revisa. Cada comentario de la PR dice qué pasaría si estuviera mal. Las PRs que cambian una pantalla llevan capturas, en móvil y escritorio.
 - El PO revisa y comenta en las líneas concretas. Claude responde en el mismo hilo y sube los cambios a la misma rama.
 - Se fusiona cuando el PO aprueba y la CI está en verde.
 
