@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.6.0](https://github.com/zStrikke/zBooks/releases/tag/v0.6.0)** publicada: **panel de administración y reseñas**. Panel Filament con moderación de reportes, reseñas por ejemplar con foto y la media de la obra, fotos en el diario, retirar un libro y perdido a los 12 meses. Siguiente: **iteración 6** (v0.7.0, gamificación).
+🟢 **[v0.7.0](https://github.com/zStrikke/zBooks/releases/tag/v0.7.0)** publicada: **gamificación**. Puntos, niveles e insignias por hacer circular libros, perfil con la ficha de socio apaisada, «Lo que han provocado tus libros» y «Me ha servido» en las reseñas. Siguiente: **v0.7.x** (consolidación: pulir lo que ya hay) y después la **v0.8.0** (blog y páginas públicas).
 
 ## Stack
 
@@ -101,7 +101,8 @@ Los tests usan su propia base, `zbooks_testing`: nunca tocan los datos de desarr
 | 0.4.0 | Liberar, capturar y diario |
 | **0.5.0** | **MVP:** mapa del viaje con km, «Libros cerca» y datos de demo |
 | 0.6.0 | Panel de administración, reportes y reseñas |
-| 0.7.0 – 0.10.0 | Gamificación, blog, canales, eventos, importación Goodreads |
+| 0.7.0 | Gamificación: puntos, niveles, insignias y la ficha de socio |
+| 0.8.0 – 0.10.0 | Blog y páginas públicas, eventos, importación Goodreads y social |
 | **1.0.0** | Producción |
 
 ## API

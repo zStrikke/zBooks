@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
+**Gamificación:** lo que han provocado tus libros en otras personas, a la vista. Puntos, niveles e insignias por hacer circular libros, en un perfil con la ficha de socio apaisada, y «Me ha servido» en las reseñas. Debajo, eventos de dominio y listeners en cola (ADR-0023), y un tope de 3 libros registrados al día.
+
 ### Added
 - «Me ha servido» en las reseñas y 👍 en los comentarios del diario (#271): un botón Livewire que cambia sin recargar, uno por persona y contenido, que se puede quitar. Solo miembros verificados, nunca en lo propio ni en lo oculto o borrado (los likes se conservan, pero no se ven). Solo se ve el número, nunca quién; su autor ve «Le ha servido a N personas» y sin sesión solo sale el número. Sin puntos. En el perfil, «Tus reseñas han ayudado a N personas» (personas distintas, sin las reseñas ocultas o borradas). Hechos a mano: tabla `likes` polimórfica, la Action `ToggleLike` y su evento `LikeToggled`.
 - Perfil con la ficha de socio apaisada (#82), según las maquetas de la v0.7.0: el anverso lleva la foto, el nombre, el nivel («Liberador · nivel 3»), la bio, el número de socio y la firma; el reverso, el «Registro de insignias» con cada sello fechado por mes. Gira en 3D con el botón «Dar la vuelta: tus insignias», sin animación con «reducir movimiento», y la cara oculta no la lee el lector de pantalla. Debajo, «Lo que han provocado tus libros», «Tu nivel» (puntos hacia el siguiente, barra y escalera; los puntos, solo para su dueño) y la vitrina con las insignias conseguidas, sin libro ni día (ADR-0010). Las cifras de registrados, liberados y capturados se quedan, bajo la ficha. Sale el hueco del blog.
@@ -17,6 +21,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Maquetas de la v0.7.0 (#264) en `docs/diseno/v0.7.0`: perfil con la ficha de socio apaisada (anverso y reverso), ficha con repercusión, aviso de nivel y likes, y el tope de 3 libros al día al registrar.
 
 ### Changed
+- Retro de la v0.7.0 (#301): cada PR lleva comentarios en las líneas clave del diff, con su etiqueta (🔴 Must see, 🟠 Should see, 🔵 Why this way, 🟢 Good for learning), y capturas si cambia una pantalla; antes de cada cierre, un recorrido por la web entera, y después de la release, un hito de consolidación `vX.Y.x` (`CONTRIBUTING.md` §5 y §6).
 - `make demo` deja a cada persona con los puntos, el nivel y las insignias de su historia (#272): recorre los pasos de todos los libros en orden de fecha, con el reloj en cada uno, y lanza sus eventos de dominio en síncrono, sin la cola. Salen de las mismas reglas que en la web y cada insignia lleva el día en que se consiguió; al entrar, cada persona ve el aviso de su nivel y sus insignias. Sin la transacción que envolvía la demo: los eventos esperarían a confirmarla.
 - La vista previa de Mi cuenta enseña el anverso de la ficha apaisada, el mismo del perfil, y sigue cambiando mientras se escribe la bio o se elige la foto (#285). La ficha mide su contenedor (`@container`) y no la pantalla, así que sirve a cualquier tamaño; el borde dorado de la foto ya no sale recortado.
 - `make post-pull` reinicia el worker de la cola también si cambian `config/` o `lang/`, que lee al arrancar: por ejemplo, los valores de los puntos (#267).
@@ -219,7 +224,8 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/zStrikke/zBooks/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zStrikke/zBooks/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zStrikke/zBooks/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/zStrikke/zBooks/compare/v0.3.0...v0.4.0

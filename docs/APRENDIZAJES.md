@@ -62,6 +62,8 @@ Entre paréntesis, la versión en la que salieron.
 - **Una idea que entra a mitad de iteración pasa por un refinamiento corto en su issue y por sus maquetas**, como cualquier historia: las fotos en el diario (#217) entraron así sin descarrilar nada. (v0.6.0)
 - **Una regla que necesita excepciones desde el primer día es una directriz:** se escribe como tal y se cuida en la revisión, no con un test lleno de excepciones (ADR-0020, retirado). (v0.6.0)
 - **Antes de programar una propuesta aprobada, releer sus comentarios:** la revisión puede haber cambiado el plan de la descripción. (v0.6.0)
+- **Una decisión que deja algo a medias se enseña con el resultado completo delante:** cambiar `/u/` a `/user/` dejando `/b/` y `/c/` se decidió, se programó y se descartó al verlo junto (#286). (v0.7.0)
+- **Después de cada release, un hito de consolidación (`v0.X.x`):** al recorrer la web con la iteración terminada salen detalles de UX que no son de ninguna historia; mezclarlos en la siguiente iteración la desdibuja. (v0.7.0)
 
 ### Calidad
 
@@ -76,6 +78,9 @@ Entre paréntesis, la versión en la que salieron.
 - **Un `return` silencioso esconde fallos.** Cuando algo «no hace nada» y no hay error, buscar los retornos tempranos. Y los tests de PHP no ven el JavaScript (#164). (v0.4.0)
 - **Un dato que es prueba de posesión se busca en todo el HTML que sale, no solo donde se pinta:** el ZBID estaba también en la cabecera del diario y en varios enlaces (#230). (v0.6.0)
 - **Mirar en el navegador lo que cambia en pantalla:** dos claves de aviso salieron en crudo y solo se vieron ahí (#221, #224). Lo que se repite pasa a una herramienta o a un arreglo de raíz (#259). (v0.6.0)
+- **Los efectos secundarios, con eventos de dominio:** puntos, niveles e insignias se colgaron de los eventos sin tocar las Actions, y la demo los lanza por el mismo camino que la web, así que no puede mentir (ADR-0023, #272). (v0.7.0)
+- **Un evento `ShouldDispatchAfterCommit` dentro de una transacción grande espera a que termine:** la demo envuelta en una transacción sacaba todos los eventos al final y con la hora de ahora (#272). (v0.7.0)
+- **Fusionar confiando en las pruebas en local no es revisar:** la retro de la v0.7.0 lo destapó con 13 PRs en 14 horas. Revisar tiene que costar poco: comentarios etiquetados en las líneas clave y capturas (`CONTRIBUTING.md` §5). (v0.7.0)
 - **Una revisión automática antes de abrir la PR** (`/code-review`) cazó lo que se había escapado: permisos con comodín y una variable del `Makefile` que podía ejecutar comandos en el PC (#202, #206). (v0.6.0)
 
 ### Entorno
