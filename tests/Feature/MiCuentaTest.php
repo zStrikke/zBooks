@@ -35,6 +35,18 @@ describe('acceso', function () {
             ->assertSee('Nº '.$this->user->memberNumber());
     });
 
+    it('la vista previa es el anverso de la ficha apaisada, el mismo del perfil (#285)', function () {
+        $this->actingAs($this->user)->get('/account')
+            ->assertSeeTextInOrder(['Así te ven', 'Ficha de socio', 'zStrikke', 'Lector · nivel 1', 'Nº '.$this->user->memberNumber()])
+            ->assertSee('SOCIO APROBADO', false);
+    });
+
+    it('la bio y la foto de la vista previa cambian mientras se escribe', function () {
+        $this->actingAs($this->user)->get('/account')
+            ->assertSee('x-text="\'«\' + bio.trim() + \'»\'"', false)
+            ->assertSee(':src="avatarUrl"', false);
+    });
+
     it('la cabecera enlaza a Mi cuenta', function () {
         $this->actingAs($this->user)->get('/')->assertSee(route('account'), false);
     });

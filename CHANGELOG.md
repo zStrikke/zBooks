@@ -17,6 +17,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Maquetas de la v0.7.0 (#264) en `docs/diseno/v0.7.0`: perfil con la ficha de socio apaisada (anverso y reverso), ficha con repercusión, aviso de nivel y likes, y el tope de 3 libros al día al registrar.
 
 ### Changed
+- La vista previa de Mi cuenta enseña el anverso de la ficha apaisada, el mismo del perfil, y sigue cambiando mientras se escribe la bio o se elige la foto (#285). La ficha mide su contenedor (`@container`) y no la pantalla, así que sirve a cualquier tamaño; el borde dorado de la foto ya no sale recortado.
 - `make post-pull` reinicia el worker de la cola también si cambian `config/` o `lang/`, que lee al arrancar: por ejemplo, los valores de los puntos (#267).
 - Avisos tras una acción con el componente `<x-notice at="…">` (#276): el controlador manda la frase ya traducida y dónde va (`->with(Notice::at('book', …))`) y la página solo marca el sitio. Fuera las 17 constantes de estado de los controladores y sus comparaciones en las vistas. Si la página no tiene ese sitio, el aviso sale en la banda de arriba en lugar de perderse: por ejemplo, apagar la zona desde el menú de usuario ya se confirma. El cambio de contraseña usa una respuesta propia de Fortify con el mismo aviso. «Zona quitada» salía dos veces y ahora sale una, y «¡Registrado!» lleva el ✓ como los demás.
 - `CLAUDE.md` comprueba la protección de `master` con `rules/branches/master`, que ve el ruleset. La API de la protección clásica respondía 404 aunque `master` estaba protegida (#262).

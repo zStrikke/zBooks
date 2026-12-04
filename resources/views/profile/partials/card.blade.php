@@ -9,7 +9,7 @@
              :class="flipped && '[transform:rotateY(180deg)]'">
             <section aria-label="{{ __('Member file, front') }}" :aria-hidden="flipped ? 'true' : 'false'"
                      class="absolute inset-0 [backface-visibility:hidden]">
-                @include('profile.partials.card-front')
+                <x-member-card :user="$user" />
             </section>
             <section aria-label="{{ __('Member file, back: badge register') }}" :aria-hidden="flipped ? 'false' : 'true'" aria-hidden="true"
                      class="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">

@@ -27,10 +27,10 @@
         {{-- Perfil + vista previa comparten el estado de Alpine: la ficha cambia mientras se escribe --}}
         <div x-data="{
                 bio: @js(old('bio', $user->bio ?? '')),
-                avatarUrl: @js($user->avatar ? Storage::url($user->avatar) : null),
+                avatarUrl: @js($user->avatarUrl()),
                 choose(event) {
                     const file = event.target.files[0];
-                    if (file) this.avatarUrl = URL.createObjectURL(file);
+                    if (file) { if (this.avatarUrl?.startsWith('blob:')) URL.revokeObjectURL(this.avatarUrl); this.avatarUrl = URL.createObjectURL(file); }
                 },
              }"
              class="contents">
@@ -48,7 +48,7 @@
                     @method('PATCH')
 
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-                        <img x-show="avatarUrl" :src="avatarUrl" src="{{ $user->avatar ? Storage::url($user->avatar) : '' }}" @style(['display: none' => ! $user->avatar])
+                        <img x-show="avatarUrl" :src="avatarUrl" src="{{ $user->avatarUrl() ?? '' }}" @style(['display: none' => ! $user->avatar])
                              alt="{{ __('Your avatar') }}" class="size-22 shrink-0 rounded-full object-cover">
                         <div x-show="! avatarUrl" @style(['display: none' => (bool) $user->avatar]) aria-hidden="true"
                              class="flex size-22 shrink-0 items-center justify-center rounded-full bg-label font-display text-[2rem] font-extrabold">
@@ -106,7 +106,10 @@
                     <h2 id="preview-title" class="text-xl font-extrabold">{{ __('How others see you') }}</h2>
                     <p class="text-sm text-ink-soft">{{ __('It updates as you type.') }}</p>
                 </div>
-                <x-member-card :user="$user" live class="w-full max-w-100" />
+                {{-- El anverso de la ficha apaisada del perfil (#285), en vivo --}}
+                <div class="aspect-[1.587] w-full max-w-100">
+                    <x-member-card :user="$user" live />
+                </div>
             </section>
         </div>
 
