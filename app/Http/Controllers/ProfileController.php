@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Books\MeasureImpact;
 use App\Models\User;
+use App\Users\LevelProgress;
 use App\Users\ProfileStats;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -36,6 +37,9 @@ class ProfileController extends Controller
             'user' => $user,
             'stats' => ProfileStats::for($user),
             'impact' => $impact->forUser($user),
+            // Solo las conseguidas, por orden; de la fecha, la vista enseña el mes (ADR-0010)
+            'badges' => $user->badges()->orderBy('earned_at')->orderBy('id')->get(),
+            'progress' => LevelProgress::for($user),
             // Su dueño lee «tus libros»; un amigo (#37), «sus libros»
             'own' => $user->is($request->user()),
         ]);
