@@ -63,6 +63,25 @@ class JourneyGeometry
         return [$line, (float) $row->km];
     }
 
+    /**
+     * Los km del viaje de cada libro que registró alguien, en una sola consulta: para las
+     * insignias (#269). Los libros con menos de dos paradas con sitio no salen.
+     *
+     * @return list<float>
+     */
+    public function kmOfBooksRegisteredBy(int $userId): array
+    {
+        $rows = DB::select(
+            'SELECT ST_Length(ST_MakeLine(e.location::geometry ORDER BY e.id)::geography) / 1000 AS km
+               FROM journal_entries e JOIN books b ON b.id = e.book_id
+              WHERE b.registered_by = ? AND e.location IS NOT NULL AND e.deleted_at IS NULL AND e.type IN (?, ?)
+              GROUP BY e.book_id HAVING COUNT(*) >= 2',
+            [$userId, ...array_map(fn (JournalEntryType $t): string => $t->value, self::STOP_TYPES)],
+        );
+
+        return array_map(fn (object $r): float => (float) $r->km, $rows);
+    }
+
     /** @return list<int|string> */
     private function bindings(Book $book): array
     {

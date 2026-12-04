@@ -663,5 +663,18 @@
     "Global librarian": "Bibliotecario global",
     "Now you are :level.": "Ahora eres :level.",
     "See your card": "Ver tu ficha",
-    "Close the notice": "Cerrar el aviso"
+    "Close the notice": "Cerrar el aviso",
+    "First flight": "Primer vuelo",
+    "First catch": "Primera captura",
+    "Hunter": "Cazador",
+    "Globetrotter": "Trotamundos",
+    "Marathon": "Maratón",
+    "Critic": "Crítico",
+    "Relay": "Relevo",
+    "Rescuer": "Rescatador",
+    "Godparent": "Padrino",
+    "Neighbour": "Vecino",
+    "Chronicler": "Cronista",
+    "and": "y",
+    "You have earned the badge :names.|You have earned the badges :names.": "Has conseguido la insignia :names.|Has conseguido las insignias :names."
 }

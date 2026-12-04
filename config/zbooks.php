@@ -75,6 +75,21 @@ return [
     ],
 
     /*
+    | Insignias (#269): cuánto hace falta para cada una. Las que no salen aquí se
+    | consiguen a la primera (Primer vuelo, Primera captura, Rescatador).
+    */
+    'badges' => [
+        'hunter' => 10,          // capturas de libros de otros
+        'globetrotter' => 1000,  // más de estos km, un libro que registraste
+        'marathon' => 5000,      // más de estos km, sumando los libros que registraste
+        'critic' => 10,          // reseñas que se ven
+        'relay' => 30,           // días como mucho entre capturarlo y volver a liberarlo
+        'godparent' => 5,        // lectores de un libro que registraste
+        'neighbour' => 6,        // libros que liberas dentro de tu zona
+        'chronicler' => 10,      // entradas del diario que escribes con texto
+    ],
+
+    /*
     | Open Library (#111): datos de un libro por su ISBN, desde el servidor.
     */
     'open_library' => [
