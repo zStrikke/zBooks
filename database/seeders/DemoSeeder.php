@@ -10,19 +10,29 @@ use App\Enums\LocationKind;
 use App\Enums\ZoneKind;
 use App\Enums\ZoneMode;
 use App\Enums\ZoneSource;
+use App\Events\BookCaught;
+use App\Events\BookRegistered;
+use App\Events\BookReleased;
 use App\Models\Book;
+use App\Models\JournalEntry;
 use App\Models\User;
 use App\Models\Work;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use LogicException;
 
 /**
  * Demo en Barcelona (#34, #191): personas ficticias, libros reales (título y autor)
  * y viajes por la ciudad y fuera de ella, con todas las variantes del mapa. La usa
  * `zbooks:demo`, nunca `db:seed`, sobre la base de datos recién vaciada. Sin azar:
  * sale igual cada vez.
+ *
+ * Puntos, niveles e insignias (#272): la historia de todos los libros se vive en orden,
+ * con el reloj en la fecha de cada paso, lanzando sus eventos de dominio como la web.
+ * Así salen de las mismas reglas, y cada insignia lleva el día en que se consiguió.
  */
 class DemoSeeder extends Seeder
 {
@@ -40,13 +50,16 @@ class DemoSeeder extends Seeder
         'demo_marcos' => '«Libros cerca» con la zona apagada.',
         'demo_lucia' => '«Libros cerca» sin zona. En «De viaje», «La sombra del viento»: el viaje de la maqueta, hasta Perpiñán.',
         'demo_laia' => 'En «De viaje», «La vuelta al mundo en 80 días»: hasta París.',
-        'demo_sergi' => 'En «De viaje», «El nombre de la rosa»: tres paradas sin sitio seguidas.',
+        'demo_sergi' => 'En «De viaje», «El nombre de la rosa»: tres paradas sin sitio seguidas. Su perfil es el de más puntos, con tres insignias.',
         'demo_nuria' => 'En «De viaje», «Los pilares de la Tierra»: paradas de solo la ciudad seguidas, ahora en manos de un lector.',
         'demo_oriol' => 'En «De viaje», «Demian»: empieza por una parada sin sitio.',
     ];
 
     /** @var array<string, User> */
     private array $users = [];
+
+    /** @var list<array{at: Carbon, book: Book, entry: array<string, mixed>}> lo que pasó, de todos los libros */
+    private array $history = [];
 
     public function __construct(private ZbidGenerator $zbids) {}
 
@@ -61,6 +74,7 @@ class DemoSeeder extends Seeder
         foreach (DemoBooks::all() as [$title, $author, $owner, $daysAgo, $steps]) {
             $this->book($title, $author, $owner, $daysAgo, $steps);
         }
+        $this->replay();
     }
 
     private function user(string $username): User
@@ -97,10 +111,39 @@ class DemoSeeder extends Seeder
             'created_at' => $registered,
             ...$this->state($owner, $steps),
         ]);
-        $book->journalEntries()->create(['user_id' => $this->users[$owner]->id, 'type' => JournalEntryType::Registered, 'created_at' => $registered]);
+        $this->history[] = ['at' => $registered, 'book' => $book, 'entry' => ['user_id' => $this->users[$owner]->id, 'type' => JournalEntryType::Registered]];
         foreach ($steps as $step) {
-            $book->journalEntries()->create($this->entry($step));
+            $this->history[] = ['at' => $this->at($step['days'], $step['hour']), 'book' => $book, 'entry' => $this->entry($step)];
         }
+    }
+
+    /**
+     * Cada paso, en orden de fecha y con el reloj en ella: su entrada del diario y su
+     * evento, en una transacción propia para que el evento salga al confirmarla. La cola
+     * es síncrona (`zbooks:demo`): los puntos y las insignias están al acabar.
+     */
+    private function replay(): void
+    {
+        usort($this->history, fn (array $a, array $b) => $a['at'] <=> $b['at']);
+        try {
+            foreach ($this->history as ['at' => $at, 'book' => $book, 'entry' => $entry]) {
+                Carbon::setTestNow($at);
+                DB::transaction(fn () => $this->happen($book->journalEntries()->create([...$entry, 'created_at' => $at])));
+            }
+        } finally {
+            Carbon::setTestNow();
+        }
+    }
+
+    /** El evento de cada paso; uno que la web no lanza (perdido, retirado) rompe la demo */
+    private function happen(JournalEntry $entry): void
+    {
+        match ($entry->type) {
+            JournalEntryType::Registered => BookRegistered::dispatch($entry->book),
+            JournalEntryType::Released => BookReleased::dispatch($entry),
+            JournalEntryType::Caught => BookCaught::dispatch($entry),
+            default => throw new LogicException("La demo no sabe lanzar un paso «{$entry->type->value}»."),
+        };
     }
 
     /**
@@ -137,7 +180,6 @@ class DemoSeeder extends Seeder
             'place_name' => $place === null ? null : DemoPlaces::ALL[$place][0],
             'location' => $place === null ? null : $this->point($place),
             'location_kind' => $place === null ? null : ($step['kind'] ?? LocationKind::Point),
-            'created_at' => $this->at($step['days'], $step['hour']),
         ];
     }
 
