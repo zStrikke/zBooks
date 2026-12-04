@@ -34,9 +34,9 @@ sequenceDiagram
         end
     end
 
-    AP->>Q: PointsAwarded
+    Note over Q,CB: el mismo BookCaught, en otro trabajo de la cola
     Q->>CB: handle()
-    CB->>DB: evaluar insignias
+    CB->>DB: evaluar insignias (diario, km, reseñas, zona)
     opt insignia nueva
         CB->>DB: INSERT user_badges
         CB->>N: «Has conseguido Trotamundos»
@@ -46,7 +46,7 @@ sequenceDiagram
 ## Casos típicos relatados
 
 ### 1. Una captura que da insignia
-Marcos captura en Lisboa un libro de Lucía. `CaptureBook` guarda la entrada del diario y, tras el commit, lanza `BookCaught` (paso 1). En la cola, las reglas devuelven dos beneficiarios (pasos 2–4). Marcos no había capturado nunca ese ejemplar: +2. Lucía recibe +5, porque los puntos importantes van a quien hizo circular el libro. Después, `CheckBadges` comprueba las insignias: con Lisboa, el libro de Lucía pasa de 1.000 km y gana **Trotamundos**. El aviso le sale la próxima vez que carga una página.
+Marcos captura en Lisboa un libro de Lucía. `CaptureBook` guarda la entrada del diario y, tras el commit, lanza `BookCaught` (paso 1). En la cola, las reglas devuelven dos beneficiarios (pasos 2–4). Marcos no había capturado nunca ese ejemplar: +2. Lucía recibe +5, porque los puntos importantes van a quien hizo circular el libro. En otro trabajo de la cola, `CheckBadges` comprueba las insignias con el mismo evento: con Lisboa, el libro de Lucía pasa de 1.000 km y gana **Trotamundos**. El aviso le sale la próxima vez que carga una página.
 
 ### 2. El worker se cae a mitad
 El worker guarda la transacción de Marcos y, justo antes de terminar, se reinicia el contenedor. La cola reintenta el trabajo desde el principio. Al insertar de nuevo los puntos de Marcos, la `idempotency_key` (`book_caught:{book}:{user}`) ya existe y se omite. Los de Lucía, que no llegaron a guardarse, se guardan ahora. Cada uno tiene sus puntos una sola vez.

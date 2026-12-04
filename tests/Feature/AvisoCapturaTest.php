@@ -49,7 +49,7 @@ it('avisa a quien lo registró y a quien lo liberó por última vez, nunca a qui
 
     Notification::assertSentTo([$this->lucia, $this->ana], BookCaught::class);
     Notification::assertNotSentTo($this->marcos, BookCaught::class);
-    Notification::assertCount(2);
+    Notification::assertSentTimes(BookCaught::class, 2);
 })->group('critico');
 
 it('también avisa a quien lo tenía en su estantería, sin repetir a nadie', function () {
@@ -58,7 +58,7 @@ it('también avisa a quien lo tenía en su estantería, sin repetir a nadie', fu
     captureBy($this->marcos);
 
     Notification::assertSentToTimes($this->lucia, BookCaught::class, 1);
-    Notification::assertCount(2);
+    Notification::assertSentTimes(BookCaught::class, 2);
 });
 
 it('si quien lo captura es quien lo registró, no se avisa a sí mismo', function () {

@@ -103,6 +103,16 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     }
 
     /**
+     * Sus insignias (#269), para siempre
+     *
+     * @return HasMany<UserBadge, $this>
+     */
+    public function badges(): HasMany
+    {
+        return $this->hasMany(UserBadge::class);
+    }
+
+    /**
      * Libros que tiene ahora en su estantería (#109): Mis libros.
      *
      * @return HasMany<Book, $this>
