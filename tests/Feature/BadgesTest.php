@@ -1,11 +1,8 @@
 <?php
 
-use App\Actions\Books\CaptureBook;
 use App\Actions\Books\ClaimCapture;
 use App\Actions\Books\DeleteReview;
 use App\Actions\Books\MarkLostBooks;
-use App\Actions\Books\RegisterBook;
-use App\Actions\Books\ReleaseBook;
 use App\Actions\Books\ReviewBook;
 use App\Actions\Moderation\HideContent;
 use App\Actions\Moderation\RestoreContent;
@@ -16,8 +13,6 @@ use App\Enums\ZoneKind;
 use App\Enums\ZoneMode;
 use App\Enums\ZoneSource;
 use App\Listeners\CheckBadges;
-use App\Models\Book;
-use App\Models\JournalEntry;
 use App\Models\User;
 use App\Models\UserBadge;
 use App\Notifications\BadgeEarned;
@@ -34,27 +29,6 @@ beforeEach(function () {
     $this->marcos = User::factory()->create();
     $this->book = newBook($this->lucia);
 });
-
-function newBook(User $by): Book
-{
-    return app(RegisterBook::class)->register($by, ['title' => 'Rayuela', 'author' => 'Julio Cortázar']);
-}
-
-function releaseAt(Book $book, User $by, float $lat = 41.4036, float $lon = 2.1744, ?string $hint = null): void
-{
-    app(ReleaseBook::class)->release($by, $book->fresh(), ['latitude' => $lat, 'longitude' => $lon, 'place_name' => 'Un banco', 'hint' => $hint]);
-}
-
-function catchIt(Book $book, ?User $by, array $data = []): JournalEntry
-{
-    return app(CaptureBook::class)->capture($by, $book->fresh(), ['found' => 'none', 'outcome' => 'keep', ...$data]);
-}
-
-/** Lisboa: a algo más de 1.000 km en línea recta de Barcelona */
-function inLisbon(): array
-{
-    return ['found' => 'point', 'found_latitude' => 38.7223, 'found_longitude' => -9.1393, 'found_place' => 'Alfama'];
-}
 
 function badges(User $user): array
 {

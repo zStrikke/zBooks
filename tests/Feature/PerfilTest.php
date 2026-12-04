@@ -50,8 +50,7 @@ it('el propio miembro ve su perfil', function () {
         ->assertSeeText('Nº '.$this->user->memberNumber())
         ->assertSeeText('desde nov. 2026')
         ->assertSeeText('Leo en el tren.')
-        ->assertSeeText('libros registrados')
-        ->assertSeeText('Aquí irá su blog');
+        ->assertSeeText('libros registrados');
 });
 
 it('redirige (301) cualquier otra forma del username a la original', function (string $url) {

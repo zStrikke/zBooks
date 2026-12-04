@@ -6,7 +6,6 @@ use App\Actions\Books\MeasureImpact;
 use App\Actions\Books\RetireBook;
 use App\Books\Impact;
 use App\Models\User;
-use App\Users\ProfileStats;
 
 /*
 | Lo que han provocado tus libros (#270): lectores, km y cuántos siguen en
@@ -75,10 +74,7 @@ it('un libro borrado no cuenta', function () {
 });
 
 it('un amigo lee «sus libros», no «tus libros»', function () {
-    app()->setLocale('es');
-    $view = view('profile.show', ['user' => $this->lucia, 'stats' => ProfileStats::for($this->lucia), 'impact' => impact($this->lucia), 'own' => false])->render();
-
-    expect($view)->toContain('Lo que han provocado sus libros')->not->toContain('tus libros');
+    expect(profileSeenByOther($this->lucia))->toContain('Lo que han provocado sus libros')->not->toContain('tus libros');
 });
 
 it('los km suman el viaje de todos tus libros', function () {

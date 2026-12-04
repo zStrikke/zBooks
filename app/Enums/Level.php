@@ -34,6 +34,18 @@ enum Level: string
         return (int) config("zbooks.levels.{$this->value}");
     }
 
+    /** El número del nivel, desde 1: «Liberador · nivel 3» */
+    public function number(): int
+    {
+        return $this->rank() + 1;
+    }
+
+    /** El siguiente nivel, o null en el más alto */
+    public function next(): ?self
+    {
+        return self::cases()[$this->rank() + 1] ?? null;
+    }
+
     public function isAbove(self $other): bool
     {
         return $this->rank() > $other->rank();
