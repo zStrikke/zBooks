@@ -704,5 +704,13 @@
     "Badges": "Insignias",
     ":count earned|:count earned": ":count conseguida|:count conseguidas",
     "You have no badges yet. The first one comes when you release your first book.": "Aún no tienes insignias. La primera llega al liberar tu primer libro.",
-    "and :count more in the showcase|and :count more in the showcase": "y :count más en la vitrina|y :count más en la vitrina"
+    "and :count more in the showcase|and :count more in the showcase": "y :count más en la vitrina|y :count más en la vitrina",
+    "Helpful to me · :count": "Me ha servido · :count",
+    "Helpful to you · :count": "Te ha servido · :count",
+    "I like this comment, :count": "Me gusta este comentario, :count",
+    "You like this comment, :count": "Te gusta este comentario, :count",
+    "It has helped :count person|It has helped :count people": "Le ha servido a :count persona|Le ha servido a :count personas",
+    ":count person likes this comment|:count people like this comment": "A :count persona le gusta este comentario|A :count personas les gusta este comentario",
+    "Only the number of people who marked it is shown, never who.": "Solo se ve cuántas personas lo han marcado, nunca quiénes.",
+    "Your reviews have helped :count person.|Your reviews have helped :count people.": "Tus reseñas han ayudado a :count persona.|Tus reseñas han ayudado a :count personas."
 }

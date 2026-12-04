@@ -196,7 +196,13 @@
                                         @if ($journalEntry->showsPhoto())
                                             <div class="mt-2"><x-photo :url="route('entries.photo', $journalEntry)" :title="$journalEntry->photoTitle()" :alt="$journalEntry->photoTitle()" :caption="$journalEntry->body" /></div>
                                         @endif
-                                        @include('moderation.report', ['content' => $journalEntry, 'title' => $journalEntry->body ? __('Report this comment') : __('Report this photo')])
+                                        <span class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                                            @if ($journalEntry->isLikeable())
+                                                {{-- 👍 en los comentarios (#271): solo el número, nunca quién --}}
+                                                <livewire:like-button :content="$journalEntry" :count="(int) $journalEntry->likes_count" :liked="(bool) $journalEntry->liked" :key="'like-entry-'.$journalEntry->id" />
+                                            @endif
+                                            @include('moderation.report', ['content' => $journalEntry, 'title' => $journalEntry->body ? __('Report this comment') : __('Report this photo')])
+                                        </span>
                                     @endif
                                 </div>
                                 <span class="ml-auto text-ink-soft sm:ml-0">{{ $journalEntry->authorFor(auth()->user()) }}</span>
@@ -205,6 +211,12 @@
                         @endforeach
                     </ol>
                 </section>
+                @if ($entries->contains(fn ($entry) => $entry->isLikeable()) || $reviews->contains(fn ($review) => $review->isLikeable()))
+                <p class="-mt-4 flex items-center gap-2 text-[0.9375rem] text-ink-soft">
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    {{ __('Only the number of people who marked it is shown, never who.') }}
+                </p>
+                @endif
                 @endif
 
                 @if ($isHolder)

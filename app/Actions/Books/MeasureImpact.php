@@ -8,6 +8,7 @@ use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
 use App\Models\Book;
+use App\Models\Review;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
@@ -29,7 +30,20 @@ class MeasureImpact
             km: array_sum($this->geometry->kmOfBooksRegisteredBy($user->id)),
             inCirculation: $this->inCirculation($user),
             approximate: $this->approximate($user),
+            helped: $this->helped($user),
         );
+    }
+
+    /** Personas distintas que han marcado «Me ha servido» en sus reseñas que se ven (#271) */
+    private function helped(User $user): int
+    {
+        return DB::table('likes as l')
+            ->join('reviews as r', fn ($join) => $join->on('r.id', '=', 'l.likeable_id')->where('l.likeable_type', (new Review)->getMorphClass()))
+            ->where('r.user_id', $user->id)
+            ->whereNull('r.deleted_at')
+            ->whereNull('r.hidden_at')
+            ->distinct()
+            ->count('l.user_id');
     }
 
     /** Alguna parada de sus libros es de solo la ciudad */

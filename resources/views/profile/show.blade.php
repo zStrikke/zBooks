@@ -29,20 +29,26 @@
             @include('profile.partials.level')
         </div>
 
-        {{-- En escritorio, una fila con lo que han provocado sus libros y la nota; en móvil, cada cosa en su sitio (contents) --}}
-        <div class="contents lg:col-span-2 lg:row-start-2 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-10">
-            <div class="order-1 lg:order-none">
+        {{-- En escritorio, una fila con lo que han provocado sus libros y, al lado, a cuántos han ayudado sus
+             reseñas y la nota; en móvil, cada cosa en el orden de la maqueta (contents) --}}
+        <div class="contents lg:col-span-2 lg:row-start-2 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:content-start lg:gap-x-10 lg:gap-y-4">
+            <div class="order-1 lg:order-none lg:row-span-2">
                 @include('profile.partials.impact')
             </div>
 
-            @if ($own)
-                <p class="order-4 flex gap-3 text-[0.9375rem] leading-normal text-ink-soft lg:order-none lg:mt-14">
-                    <svg class="mt-1 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                    <span>{{ __('Only you see your points. Your friends will see your level, your badges and what your books have brought about, never which ones or where.') }}</span>
+            @if ($own && $impact->helped > 0)
+                {{-- «Me ha servido» en sus reseñas (#271), solo para su dueño: a otra persona le serviría
+                     para averiguar quién escribió una reseña firmada «Un lector» (ADR-0010) --}}
+                <p class="order-1 flex items-center gap-3 rounded-[10px] border border-catalog-border bg-catalog px-4 py-3.5 lg:order-none lg:col-start-2 lg:mt-14">
+                    <svg class="size-5.5 shrink-0 text-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg>
+                    <span>{{ trans_choice('Your reviews have helped :count person.|Your reviews have helped :count people.', $impact->helped) }}</span>
                 </p>
-            @else
-                <p class="order-4 text-[0.9375rem] leading-normal text-ink-soft lg:order-none lg:mt-14">{{ __('For privacy, the profile shows numbers, never which books or where each member lives.') }}</p>
             @endif
+
+            <p @class(['order-4 flex gap-3 text-[0.9375rem] leading-normal text-ink-soft lg:order-none lg:col-start-2', 'lg:mt-14' => ! $own || $impact->helped === 0])>
+                <svg class="mt-1 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <span>{{ $own ? __('Only you see your points. Your friends will see your level, your badges and what your books have brought about, never which ones or where.') : __('For privacy, the profile shows numbers, never which books or where each member lives.') }}</span>
+            </p>
         </div>
 
         <div class="order-3 lg:order-none lg:col-span-2 lg:row-start-3">

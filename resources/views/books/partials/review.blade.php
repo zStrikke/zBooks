@@ -19,7 +19,11 @@
             {{-- Foto (#226): la miniatura la abre ampliada (#217) --}}
             <x-photo :url="$review->photoUrl()" :title="__('Photo of the review')" :alt="__('Photo of the review')" />
         @endif
-        @include('moderation.report', ['content' => $review, 'title' => __('Report this review')])
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {{-- «Me ha servido» (#271): solo el número, nunca quién --}}
+            <livewire:like-button :content="$review" :count="(int) $review->likes_count" :liked="(bool) $review->liked" :key="'like-review-'.$review->id" />
+            @include('moderation.report', ['content' => $review, 'title' => __('Report this review')])
+        </div>
 
         {{-- Corregir y borrar cuelgan del ZBID: en la ficha pública no se ofrecen (#230) --}}
         @if ($mine && $actionable)
