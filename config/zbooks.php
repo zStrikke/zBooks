@@ -62,6 +62,19 @@ return [
     ],
 
     /*
+    | Niveles (#268): desde cuántos puntos se llega a cada uno. Un nivel conseguido
+    | no se pierde aunque luego bajen los puntos.
+    */
+    'levels' => [
+        'reader' => 0,
+        'regular_reader' => 15,
+        'liberator' => 50,
+        'book_hunter' => 120,
+        'librarian' => 250,
+        'global_librarian' => 500,
+    ],
+
+    /*
     | Open Library (#111): datos de un libro por su ISBN, desde el servidor.
     */
     'open_library' => [

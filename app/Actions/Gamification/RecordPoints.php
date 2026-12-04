@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\DB;
  */
 class RecordPoints
 {
+    public function __construct(private RaiseLevel $levels = new RaiseLevel) {}
+
     /**
      * @param  int|null  $points  lo que vale; si no se dice, lo de la configuración
      * @return bool false si esa clave ya estaba apuntada
@@ -38,6 +40,7 @@ class RecordPoints
             ]);
             if ($inserted === 1) {
                 User::query()->whereKey($userId)->increment('points_total', $points);
+                $this->levels->raise($userId);
             }
 
             return $inserted === 1;

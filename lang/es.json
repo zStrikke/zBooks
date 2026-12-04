@@ -654,5 +654,14 @@
     "You can register up to :count book a day.|You can register up to :count books a day.": "Puedes registrar hasta :count libro al día.|Puedes registrar hasta :count libros al día.",
     "You have registered :count today. Come back tomorrow: what you have written stays here.": "Ya llevas :count hoy. Vuelve mañana: lo que has escrito se queda aquí.",
     "Today you can register :count more book.|Today you can register :count more books.": "Hoy puedes registrar :count libro más.|Hoy puedes registrar :count libros más.",
-    "You have registered :count today. Come back tomorrow.": "Ya llevas :count hoy. Vuelve mañana."
+    "You have registered :count today. Come back tomorrow.": "Ya llevas :count hoy. Vuelve mañana.",
+    "Reader": "Lector",
+    "Regular reader": "Lector habitual",
+    "Liberator": "Liberador",
+    "Book hunter": "Cazador de libros",
+    "Librarian": "Bibliotecario",
+    "Global librarian": "Bibliotecario global",
+    "Now you are :level.": "Ahora eres :level.",
+    "See your card": "Ver tu ficha",
+    "Close the notice": "Cerrar el aviso"
 }

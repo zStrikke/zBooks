@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\JournalEntryType;
+use App\Enums\Level;
 use App\Enums\Role;
 use App\Enums\ZoneKind;
 use App\Notifications\ResetPassword;
@@ -23,12 +24,19 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
+/**
+ * @property int $points_total total de puntos, cacheado del libro de cuentas (#267)
+ * @property Level $level el nivel más alto alcanzado (#268)
+ */
 #[Fillable(['username', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasLocalePreference, HasName, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
+
+    /** Los mismos valores por defecto que la base de datos, también antes de recargar */
+    protected $attributes = ['points_total' => 0, 'level' => 'reader'];
 
     /** Modera zBooks: moderador o admin (#220) */
     public function canModerate(): bool
@@ -149,6 +157,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'privacy_accepted_at' => 'datetime',
             'notify_catches' => 'boolean',
             'points_total' => 'integer',
+            'level' => Level::class,
             'password' => 'hashed',
         ];
     }
