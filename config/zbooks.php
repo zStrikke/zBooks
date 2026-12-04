@@ -22,6 +22,24 @@ return [
     ],
 
     /*
+    | Lo que aún no existe y sale desactivado en la cabecera, la campana y el menú (#297).
+    | Una versión solo cuando la funcionalidad tiene issue en ese hito; si no, null
+    | («próximamente»).
+    |
+    | Why this way: en un solo sitio, para que un test compruebe que ninguna es una
+    | versión ya publicada (la v0.5.0 se quedó anunciando cosas que no llegaron).
+    */
+    'coming_soon' => [
+        'private_messages' => null,
+        'books_caught' => null,      // la campana de verdad, #298
+        'books_nearby' => null,
+        'events' => '0.9.0',
+        'friend_requests' => '0.10.0', // #37
+        'friends' => '0.10.0',         // #37
+        'zones' => null,             // zonas ZBZ, fuera del MVP
+    ],
+
+    /*
     | Mapa de Mi zona (#18). Las teselas de OpenStreetMap valen para desarrollo
     | y la demo; su política no admite tráfico de producción (ADR-0014).
     */

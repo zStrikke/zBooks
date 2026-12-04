@@ -24,7 +24,7 @@
         <nav aria-label="{{ __('Main') }}" class="hidden items-center gap-6 text-[0.95rem] font-medium lg:flex">
             <a href="{{ route('books.nearby') }}" @if (request()->routeIs('books.nearby')) aria-current="page" @endif
                @class(['hover:text-stamp', 'border-b-2 border-stamp text-ink' => request()->routeIs('books.nearby')])>{{ __('Books nearby') }}</a>
-            <span class="cursor-not-allowed text-ink-soft/60" title="{{ __('Available in version :version', ['version' => '0.5.0']) }}">{{ __('Zones') }}</span>
+            <span class="cursor-not-allowed text-ink-soft/60" title="{{ config('zbooks.coming_soon.zones') ? __('Available in version :version', ['version' => config('zbooks.coming_soon.zones')]) : __('Coming soon') }}">{{ __('Zones') }}</span>
         </nav>
 
         <form action="{{ route('zbid.search') }}" method="GET" role="search" class="ml-auto hidden md:block">
@@ -90,7 +90,7 @@
 
             <nav aria-label="{{ __('Main (mobile)') }}" class="flex flex-col px-2 py-2">
                 <a href="{{ route('books.nearby') }}" @if (request()->routeIs('books.nearby')) aria-current="page" @endif class="flex items-center rounded-md px-3 py-2.5 hover:bg-paper-deep">{{ __('Books nearby') }}</a>
-                <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">v0.5.0</span></span>
+                <span class="flex items-center rounded-md px-3 py-2.5 text-ink-soft/60">{{ __('Zones') }}<span class="ml-auto font-mono text-xs">{{ config('zbooks.coming_soon.zones') ? 'v'.config('zbooks.coming_soon.zones') : __('coming soon') }}</span></span>
             </nav>
 
             <form action="{{ route('zbid.search') }}" method="GET" role="search" class="px-5 pb-4 md:hidden">

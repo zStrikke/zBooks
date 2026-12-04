@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Changed
+- Comentarios etiquetados (#297): «Why this way» y «Good for learning» van en el código, como comentarios permanentes; «Must see» y «Should see», en el diff de la PR (`CONTRIBUTING.md` §5). Versión `0.7.1-dev` (consolidación v0.7.x).
+
+### Fixed
+- La cabecera, la campana y el menú ya no anuncian versiones que han salido sin traer lo anunciado (#297). «Capturas de tus libros», «Libros liberados cerca» y «Zonas» dicen «próximamente», como «Mensajes privados» (antes «pronto»), y el pie de la campana dice que de momento avisamos por email (si los avisos están activados). Las versiones anunciadas están en `config/zbooks.php` (`coming_soon`) y un test falla si alguna es igual o anterior a la última publicada en el CHANGELOG.
+
 ## [0.7.0] - 2026-12-04
 
 **Gamificación:** lo que han provocado tus libros en otras personas, a la vista. Puntos, niveles e insignias por hacer circular libros, en un perfil con la ficha de socio apaisada, y «Me ha servido» en las reseñas. Debajo, eventos de dominio y listeners en cola (ADR-0023), y un tope de 3 libros registrados al día.

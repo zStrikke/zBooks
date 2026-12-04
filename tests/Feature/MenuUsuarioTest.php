@@ -65,12 +65,31 @@ it('la campana abre las notificaciones, todas desactivadas hasta que lleguen', f
         ->assertSee('aria-controls="notifications-menu"', false)
         ->assertSeeInOrder([
             'Tus notificaciones',
-            'Mensajes privados', 'pronto',
-            'Capturas de tus libros', 'v0.5.0',
-            'Libros liberados cerca', 'v0.5.0',
+            'Mensajes privados', 'próximamente',
+            'Capturas de tus libros', 'próximamente',
+            'Libros liberados cerca', 'próximamente',
             'Eventos', 'v0.9.0',
             'Solicitudes de amistad', 'v0.10.0',
+            'De momento te avisamos por email cuando capturan uno de tus libros, si tienes los avisos activados.',
         ]);
+});
+
+it('no anuncia ninguna versión que ya haya salido (#297)', function () {
+    // La última publicada, del CHANGELOG: lo que se anuncia tiene que ser posterior
+    preg_match('/^## \[(\d+\.\d+\.\d+)\]/m', (string) file_get_contents(base_path('CHANGELOG.md')), $match);
+
+    foreach (array_filter(config('zbooks.coming_soon')) as $feature => $version) {
+        expect(version_compare($version, $match[1], '>'))->toBeTrue("«{$feature}» anuncia la v{$version}, que ya ha salido");
+    }
+
+    // Y en la página, por si alguna se escribe a mano en una vista en lugar de en la config
+    $html = $this->actingAs($this->user)->get('/')->assertSeeText('Zonas')->getContent();
+    preg_match_all('/(?:\bv|versión )(\d+\.\d+\.\d+)/u', (string) $html, $shown);
+
+    expect($shown[1])->toContain('0.9.0');
+    foreach ($shown[1] as $version) {
+        expect(version_compare($version, $match[1], '>'))->toBeTrue("La página anuncia la v{$version}, que ya ha salido");
+    }
 });
 
 it('sin sesión no hay campana', function () {
