@@ -15,6 +15,8 @@ readonly class Impact
         public int $inCirculation,
         // Alguna parada es de solo la ciudad: los km son aproximados, como en el viaje de cada libro
         public bool $approximate = false,
+        // Personas distintas a las que les han servido sus reseñas que se ven (#271)
+        public int $helped = 0,
     ) {}
 
     /** «1.240 km» o «≈ 1.240 km», como el viaje de la ficha */

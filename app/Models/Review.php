@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasLikes;
 use App\Models\Concerns\HasPhoto;
 use App\Models\Concerns\HasReports;
+use App\Models\Contracts\Likeable;
 use App\Models\Contracts\Reportable;
 use Database\Factories\ReviewFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,10 +28,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $deleted_at Borrada por su autor: queda el aviso y se conserva para moderar
  * @property Carbon|null $hidden_at Oculta por reportes o por un moderador (#223)
  */
-class Review extends Model implements Reportable
+class Review extends Model implements Likeable, Reportable
 {
     /** @use HasFactory<ReviewFactory> */
-    use HasFactory, HasPhoto, HasReports, SoftDeletes;
+    use HasFactory, HasLikes, HasPhoto, HasReports, SoftDeletes;
 
     public const BODY_MIN = 30;
 
@@ -86,6 +88,12 @@ class Review extends Model implements Reportable
     public function reportAuthorId(): ?int
     {
         return $this->user_id;
+    }
+
+    /** «Me ha servido» (#271): mientras se ve, ni borrada ni oculta */
+    public function isLikeable(): bool
+    {
+        return ! $this->trashed() && ! $this->isHidden();
     }
 
     public function reportedText(): ?string

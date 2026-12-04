@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Books\ShowBook;
 use App\Models\Book;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -13,22 +14,22 @@ use Illuminate\View\View;
  */
 class PublicBookController extends Controller
 {
-    public function show(Book $book, ShowBook $page): View
+    public function show(Request $request, Book $book, ShowBook $page): View
     {
-        return $this->page($book, 'details', $page);
+        return $this->page($request, $book, 'details', $page);
     }
 
-    public function journey(Book $book, ShowBook $page): View
+    public function journey(Request $request, Book $book, ShowBook $page): View
     {
-        return $this->page($book, 'journey', $page);
+        return $this->page($request, $book, 'journey', $page);
     }
 
-    private function page(Book $book, string $tab, ShowBook $page): View
+    private function page(Request $request, Book $book, string $tab, ShowBook $page): View
     {
         return view('books.show', [
             'book' => $book,
             'tab' => $tab,
-            ...$page->show($book, withReviews: $tab === 'details'),
+            ...$page->show($book, withReviews: $tab === 'details', viewer: $request->user()),
             'isHolder' => false,
             'actionable' => false,
         ]);

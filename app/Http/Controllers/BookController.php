@@ -200,7 +200,7 @@ class BookController extends Controller
         return view('books.show', [
             'book' => $book,
             'tab' => $tab,
-            ...$page->show($book, withReviews: $tab === 'details'),
+            ...$page->show($book, withReviews: $tab === 'details', viewer: $request->user()),
             'isHolder' => $request->user()?->can('manage', $book) ?? false,
             // Por ZBID: quien llega tiene el código, así que ve el ZBID y las acciones (#230)
             'actionable' => true,

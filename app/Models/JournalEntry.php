@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
+use App\Models\Concerns\HasLikes;
 use App\Models\Concerns\HasPhoto;
 use App\Models\Concerns\HasReports;
+use App\Models\Contracts\Likeable;
 use App\Models\Contracts\Reportable;
 use App\Privacy\PublicMoment;
 use Clickbar\Magellan\Data\Geometries\Point;
@@ -33,9 +35,9 @@ use Illuminate\Support\Facades\Gate;
  * @property LocationKind|null $location_kind
  * @property-read Book $book
  */
-class JournalEntry extends Model implements Reportable
+class JournalEntry extends Model implements Likeable, Reportable
 {
-    use HasPhoto, HasReports, SoftDeletes;
+    use HasLikes, HasPhoto, HasReports, SoftDeletes;
 
     protected $guarded = ['id'];
 
@@ -84,6 +86,12 @@ class JournalEntry extends Model implements Reportable
     public function reportAuthorId(): ?int
     {
         return $this->user_id;
+    }
+
+    /** 👍 (#271): un comentario que se ve; una entrada sin texto no tiene qué marcar */
+    public function isLikeable(): bool
+    {
+        return filled($this->body) && ! $this->trashed() && ! $this->isHidden();
     }
 
     public function reportedText(): ?string
