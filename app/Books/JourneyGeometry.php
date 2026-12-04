@@ -74,7 +74,7 @@ class JourneyGeometry
         $rows = DB::select(
             'SELECT ST_Length(ST_MakeLine(e.location::geometry ORDER BY e.id)::geography) / 1000 AS km
                FROM journal_entries e JOIN books b ON b.id = e.book_id
-              WHERE b.registered_by = ? AND e.location IS NOT NULL AND e.deleted_at IS NULL AND e.type IN (?, ?)
+              WHERE b.registered_by = ? AND b.deleted_at IS NULL AND e.location IS NOT NULL AND e.deleted_at IS NULL AND e.type IN (?, ?)
               GROUP BY e.book_id HAVING COUNT(*) >= 2',
             [$userId, ...array_map(fn (JournalEntryType $t): string => $t->value, self::STOP_TYPES)],
         );

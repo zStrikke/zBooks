@@ -20,7 +20,7 @@ class ShowBook
     public function __construct(private TraceJourney $tracer, private RateWork $rater) {}
 
     /**
-     * @return array{entries: Collection<int, JournalEntry>, whereabouts: JournalEntry|null, journey: Journey, reviews: Collection<int, Review>, rating: WorkRating|null}
+     * @return array{entries: Collection<int, JournalEntry>, whereabouts: JournalEntry|null, journey: Journey, readers: int, reviews: Collection<int, Review>, rating: WorkRating|null}
      */
     public function show(Book $book, bool $withReviews = true): array
     {
@@ -28,6 +28,8 @@ class ShowBook
             'entries' => $book->journalEntries()->oldest('id')->get(),
             'whereabouts' => $book->whereabouts(),
             'journey' => $this->tracer->trace($book),
+            // A cuántos lectores ha llegado (#270), sin decir quién
+            'readers' => $book->readersCount(),
             // La pestaña «Viaje» no las enseña: ni se cargan ni se calcula la media
             'reviews' => $withReviews ? $book->reviews()->withTrashed()->latest('id')->get() : new Collection,
             'rating' => $withReviews ? $this->rater->rate($book->work) : null,
