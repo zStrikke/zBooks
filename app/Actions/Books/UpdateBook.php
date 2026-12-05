@@ -4,27 +4,32 @@ namespace App\Actions\Books;
 
 use App\Models\Book;
 use App\Models\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Corregir los datos de un libro (#110, ADR-0017). El ZBID no cambia nunca.
+ * Editar un libro (#110, #291, ADR-0024). El ZBID no cambia nunca.
  *
- * El ISBN manda: si la obra tiene ISBN, su título, autor e idioma son los de esa
- * obra para cada uno de sus ejemplares y aquí no se tocan; solo se corrigen el
- * estado y la nota del ejemplar. Sin ISBN, cada ejemplar tiene su propia obra y
- * se pueden corregir también sus datos.
+ * Cada dato tiene una única fuente de verdad: con ISBN, el título, el autor y el
+ * idioma son los de la API y no se tocan; sin ISBN, los corrige quien lo registró
+ * en los primeros minutos, igual que la nota (que es del ejemplar). El estado lo
+ * cambia quien lo tiene, siempre.
  */
 class UpdateBook
 {
+    private const WORK_FIELDS = ['title', 'author', 'language'];
+
     /**
      * @param  array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null}  $data  validado (UpdateBookRequest)
      */
     public function update(User $editor, Book $book, array $data): void
     {
-        $canEditWork = self::canEditWork($book);
+        // Why this way: lo que $editor no puede cambiar se descarta aquí aunque llegue;
+        // la Form Request ya lo ha dejado fuera, pero la regla de dominio vive en la Action.
+        $data = Arr::only($data, self::editableFields($editor, $book));
 
-        DB::transaction(function () use ($editor, $book, $data, $canEditWork): void {
-            if ($canEditWork) {
+        DB::transaction(function () use ($editor, $book, $data): void {
+            if (Arr::hasAny($data, self::WORK_FIELDS)) {
                 $book->work->update([
                     'title' => trim((string) ($data['title'] ?? '')),
                     'author' => trim((string) ($data['author'] ?? '')),
@@ -32,14 +37,28 @@ class UpdateBook
                 ]);
             }
 
-            $book->update(['condition' => $data['condition'] ?? null, ...self::note($editor, $book, $data['note'] ?? null)]);
+            $book->update([
+                ...Arr::only($data, ['condition']),
+                ...(array_key_exists('note', $data) ? self::note($editor, $book, $data['note']) : []),
+            ]);
         });
     }
 
-    /** Los datos de la obra solo se corrigen si no tiene ISBN (entonces es solo de este ejemplar) */
-    public static function canEditWork(Book $book): bool
+    /**
+     * Lo que $editor puede cambiar ahora de $book
+     *
+     * @return list<string>
+     */
+    public static function editableFields(User $editor, Book $book): array
     {
-        return $book->work->isbn === null;
+        $correctable = $book->isCorrectableBy($editor);
+        $work = $correctable && $book->work->isbn === null ? self::WORK_FIELDS : [];
+
+        return [
+            ...$work,
+            ...($correctable ? ['note'] : []),
+            ...($book->current_holder_id === $editor->id ? ['condition'] : []),
+        ];
     }
 
     /**

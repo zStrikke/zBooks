@@ -38,22 +38,22 @@ describe('registrar', function () {
 });
 
 describe('corregir', function () {
-    it('sin ISBN se corrigen también los datos de la obra', function () {
-        $rules = UpdateBookRequest::rulesFor(canEditWork: true);
+    it('quien puede corregirlo todo valida también los datos de la obra', function () {
+        $rules = UpdateBookRequest::rulesFor();
 
         expect(array_keys($rules))->toEqualCanonicalizing(['title', 'author', 'language', 'condition', 'note'])
             ->and(failedFields($rules, ['title' => '', 'author' => 'Cortázar']))->toBe(['title']);
     });
 
-    it('con ISBN solo el estado y la nota: lo demás ni se valida', function () {
-        $rules = UpdateBookRequest::rulesFor(canEditWork: false);
+    it('solo se valida lo que se puede cambiar: lo demás ni se valida', function () {
+        $rules = UpdateBookRequest::rulesFor(['condition', 'note']);
 
         expect(array_keys($rules))->toEqualCanonicalizing(['condition', 'note'])
             ->and(failedFields($rules, ['title' => str_repeat('a', 300), 'note' => 'Bien']))->toBe([]);
     });
 
     it('el ISBN no se corrige nunca', function () {
-        expect(UpdateBookRequest::rulesFor(canEditWork: true))->not->toHaveKey('isbn');
+        expect(UpdateBookRequest::rulesFor())->not->toHaveKey('isbn');
     });
 });
 

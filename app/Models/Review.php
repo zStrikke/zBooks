@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEditWindow;
 use App\Models\Concerns\HasLikes;
 use App\Models\Concerns\HasPhoto;
 use App\Models\Concerns\HasReports;
@@ -31,7 +32,7 @@ use Illuminate\Support\Carbon;
 class Review extends Model implements Likeable, Reportable
 {
     /** @use HasFactory<ReviewFactory> */
-    use HasFactory, HasLikes, HasPhoto, HasReports, SoftDeletes;
+    use HasEditWindow, HasFactory, HasLikes, HasPhoto, HasReports, SoftDeletes;
 
     public const BODY_MIN = 30;
 
@@ -56,15 +57,7 @@ class Review extends Model implements Likeable, Reportable
     /** ¿Aún está en los minutos para corregirla? */
     public function isEditable(): bool
     {
-        return ! $this->trashed() && $this->created_at->gt(now()->subMinutes(self::EDIT_MINUTES));
-    }
-
-    /** Minutos que le quedan para corregirla (redondeando hacia arriba) */
-    public function minutesLeftToEdit(): int
-    {
-        $seconds = now()->diffInSeconds($this->created_at->addMinutes(self::EDIT_MINUTES), false);
-
-        return max(0, (int) ceil($seconds / 60));
+        return ! $this->trashed() && $this->isWithinEditWindow();
     }
 
     /** Cuánto hace, para su autor: «ahora mismo» el primer minuto y luego «hace 3 min» */

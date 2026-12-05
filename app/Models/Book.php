@@ -6,6 +6,7 @@ use App\Books\Zbid;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
+use App\Models\Concerns\HasEditWindow;
 use App\Models\Concerns\HasReports;
 use App\Models\Contracts\Reportable;
 use Database\Factories\BookFactory;
@@ -29,11 +30,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property BookStatus $status
  * @property BookCondition|null $condition
  * @property string|null $note Pública: la ve quien lo encuentre, sin nombre. Se puede reportar (#223)
- * @property int|null $note_author_id Quien escribió la nota: al registrarlo, o quien lo tiene si la reescribe
+ * @property int|null $note_author_id Quien escribió la nota: quien lo registró (la corrige en los EDIT_MINUTES, #291). Antes de ADR-0024, también quien lo tenía si la reescribía
  * @property-read Work $work
  */
 class Book extends Model implements Reportable
 {
+    use HasEditWindow;
+
     /** @use HasFactory<BookFactory> */
     use HasFactory;
 
@@ -42,6 +45,9 @@ class Book extends Model implements Reportable
     use SoftDeletes;
 
     public const NOTE_MAX = 280;
+
+    /** Minutos que tiene quien lo registró para corregir sus datos (#291) */
+    public const EDIT_MINUTES = 5;
 
     /** Búsquedas y fichas por minuto e IP: los ZBID no se pueden ir probando (ADR-0015) */
     public const SEARCH_ATTEMPTS_PER_MINUTE = 30;
@@ -200,6 +206,15 @@ class Book extends Model implements Reportable
     public function isCaughtBy(User $user): bool
     {
         return $this->registered_by !== $user->id && $this->isOnShelfOf($user);
+    }
+
+    /**
+     * Corregir sus datos (#291, ADR-0024): solo quien lo registró y en los EDIT_MINUTES
+     * siguientes, lo tenga o no. Con ISBN, de los datos solo la nota (UpdateBook).
+     */
+    public function isCorrectableBy(User $user): bool
+    {
+        return $this->registered_by === $user->id && $this->isWithinEditWindow();
     }
 
     /**

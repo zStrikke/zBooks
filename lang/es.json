@@ -81,7 +81,6 @@
     "Fill in its card and we will give you its ZBID, the code that will travel with it all the way.": "Rellena su ficha y te daremos su ZBID, el código que lo acompañará en todo su viaje.",
     "Find details": "Buscar datos",
     "First time here?": "¿Primera vez aquí?",
-    "Fix whatever was wrong when you registered it. Its ZBID stays the same, so its label is still valid.": "Arregla lo que quedó mal al registrarlo. Su ZBID no cambia, así que su etiqueta sigue valiendo.",
     "For privacy, the profile shows numbers, never which books or where each member lives.": "Por privacidad, el perfil muestra cifras, nunca qué libros ni dónde vive cada miembro.",
     "Forgot it?": "¿La has olvidado?",
     "Forgot your password?": "¿Has olvidado tu contraseña?",
@@ -343,7 +342,6 @@
     "Travel card": "Tarjeta de viaje",
     "Travelling": "De viaje",
     "Type the code on the label inside it.": "Escribe el código de la etiqueta que lleva dentro.",
-    "Update its condition or its note. Its ZBID stays the same, so its label is still valid.": "Actualiza su estado o su nota. Su ZBID no cambia, así que su etiqueta sigue valiendo.",
     "Use my location": "Usar mi ubicación",
     "Use my zone": "Usar mi zona",
     "Used": "Usado",
@@ -718,5 +716,15 @@
     "See in the list": "Ver en la lista",
     "Click a number to see its book in the list. You can also go through them with the Tab key.": "Pulsa un número para ver su libro en la lista. También puedes recorrerlos con el tabulador.",
     "Tap a number to see which book it is.": "Toca un número para ver qué libro es.",
-    "Marked on the map": "Marcado en el mapa"
+    "Marked on the map": "Marcado en el mapa",
+    "Change its condition": "Cambiar el estado",
+    "You have :count minute left|You have :count minutes left": "Te queda :count minuto|Te quedan :count minutos",
+    "You have just registered it: fix any typo in the title, the author, the language or the note. After :minutes minutes, they can no longer be changed.": "Acabas de registrarlo: corrige cualquier errata del título, el autor, el idioma o la nota. Pasados :minutes minutos, ya no se podrán cambiar.",
+    "You have just registered it: fix any typo in the note. After :minutes minutes, it can no longer be changed.": "Acabas de registrarlo: corrige cualquier errata de la nota. Pasados :minutes minutos, ya no se podrá cambiar.",
+    "Tell the next reader what condition the copy is in. Its ZBID stays the same, so its label is still valid.": "Cuéntale al siguiente lector cómo está el ejemplar. Su ZBID no cambia, así que la etiqueta sigue valiendo.",
+    "How the copy is now. Whoever has it can change it.": "Cómo está el ejemplar ahora. Lo puede cambiar quien lo tenga.",
+    "Save the condition": "Guardar el estado",
+    "These details can no longer be changed here.": "Estos datos ya no se cambian aquí.",
+    "The :minutes minutes to correct its details have passed. You can still change its condition.": "Ya han pasado los :minutes minutos para corregir sus datos. El estado sí puedes cambiarlo.",
+    "Condition saved.": "Estado guardado."
 }

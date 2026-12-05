@@ -6,7 +6,7 @@ tipo: diagrama
 
 ← Índice, notación y dónde está cada Action: [Clases por flujo](../10-clases-por-flujo.md)
 
-Registrar crea la obra (o la reutiliza si el ISBN ya existe, [ADR-0017](../../adr/0017-obra-y-ejemplar-el-isbn-manda.md)), el ejemplar con su ZBID y la primera entrada del diario, como mucho 3 al día. Mis libros reparte los ejemplares en «En tu estantería», «De viaje» y «Retirados». Corregir y retirar son del poseedor; retirar, además, solo de quien lo registró.
+Registrar crea la obra (o la reutiliza si el ISBN ya existe, [ADR-0017](../../adr/0017-obra-y-ejemplar-el-isbn-manda.md)), el ejemplar con su ZBID y la primera entrada del diario, como mucho 3 al día. Mis libros reparte los ejemplares en «En tu estantería», «De viaje» y «Retirados». Los datos los corrige quien lo registró, en los 5 minutos siguientes (con ISBN, solo la nota), y el estado lo cambia el poseedor ([ADR-0024](../../adr/0024-editar-un-libro-una-fuente-de-verdad.md)). Retirar es del poseedor que lo registró.
 
 ```mermaid
 classDiagram
@@ -28,7 +28,7 @@ classDiagram
     }
     class UpdateBookRequest {
         <<FormRequest>>
-        holderOnly()
+        after() avisa si pasaron los 5 minutos
     }
     class RetireBookRequest {
         <<FormRequest>>
@@ -36,6 +36,8 @@ classDiagram
     class BookPolicy {
         <<Policy>>
         +manage(user, book) bool
+        +correct(user, book) bool
+        +edit(user, book) bool
         +retire(user, book) bool
     }
 
@@ -68,7 +70,16 @@ classDiagram
     class UpdateBook {
         <<Action>>
         +update(editor, book, data)
-        +canEditWork(book) bool
+        +editableFields(editor, book) list
+    }
+    class Book {
+        <<Model>>
+        +isCorrectableBy(user) bool
+    }
+    class HasEditWindow {
+        <<trait>>
+        +isWithinEditWindow() bool
+        +minutesLeftToEdit() int
     }
     class ShowShelf {
         <<Action>>
@@ -83,7 +94,11 @@ classDiagram
     BookController ..> UpdateBookRequest : valida y autoriza
     BookController ..> RetireBookRequest : valida y autoriza
     BookController ..> BookPolicy : autoriza los GET
-    UpdateBookRequest ..> BookPolicy : manage
+    UpdateBookRequest ..> BookPolicy : edit
+    UpdateBookRequest ..> UpdateBook : editableFields
+    BookPolicy ..> Book : isCorrectableBy
+    UpdateBook ..> Book : isCorrectableBy
+    Book ..|> HasEditWindow
     RetireBookRequest ..> BookPolicy : retire
     BookController --> RegisterBook : create y store
     BookController --> UpdateBook : update

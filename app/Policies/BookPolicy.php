@@ -6,8 +6,9 @@ use App\Models\Book;
 use App\Models\User;
 
 /**
- * Qué puede hacer cada miembro con un ejemplar. Solo el poseedor actual lo
- * gestiona (diagrama 03): ver su etiqueta, corregirlo, liberarlo.
+ * Qué puede hacer cada miembro con un ejemplar. El poseedor actual lo gestiona
+ * (diagrama 03): ver su etiqueta, cambiar su estado, liberarlo. Sus datos los
+ * corrige quien lo registró, y solo en los primeros minutos (#291, ADR-0024).
  *
  * En el panel (#220), los libros son solo lectura: el contenido se modera con
  * los reportes (#223).
@@ -17,6 +18,18 @@ class BookPolicy
     public function manage(User $user, Book $book): bool
     {
         return $book->current_holder_id === $user->id;
+    }
+
+    /** Corregir sus datos (#291): quien lo registró, en los 5 minutos siguientes */
+    public function correct(User $user, Book $book): bool
+    {
+        return $book->isCorrectableBy($user);
+    }
+
+    /** Entrar en «Corregir datos» o «Cambiar el estado»: quien pueda una de las dos */
+    public function edit(User $user, Book $book): bool
+    {
+        return $this->correct($user, $book) || $this->manage($user, $book);
     }
 
     /** Retirarlo (#224): quien lo registró, con el libro en su estantería */

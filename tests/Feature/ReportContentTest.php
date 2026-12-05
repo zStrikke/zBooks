@@ -212,21 +212,17 @@ it('el email al autor dice qué se ha ocultado y enlaza a la ficha pública, sin
     });
 });
 
-it('el autor de la nota es quien la escribió, también si la reescribió quien tiene el libro', function () {
+it('quien tiene el libro ya no reescribe la nota (#291): sigue siendo de quien la escribió', function () {
     $holder = User::factory()->create();
     $this->book->update(['current_holder_id' => $holder->id, 'status' => BookStatus::OnShelf]);
     $this->actingAs($holder)->patch(route('books.update', $this->book->code()->formatted()), [
-        'title' => $this->book->work->title, 'author' => $this->book->work->author,
         'condition' => 'good', 'note' => 'Una nota nueva, escrita por quien lo tiene ahora.',
-    ])->assertSessionHasNoErrors();
+    ])->assertSessionHasErrors('window');
 
-    // Ya no es de quien lo registró: él sí puede reportarla, y quien la reescribió no
-    reportContent($holder, 'note', $this->book->public_id)->assertForbidden();
-    reportContent($this->author, 'note', $this->book->public_id)->assertRedirect();
-    reportedBy(2, 'note', $this->book->public_id);
-
-    Notification::assertSentTo($holder, ContentHidden::class);
-    Notification::assertNotSentTo($this->author, ContentHidden::class);
+    // Sigue siendo de quien lo registró: quien lo tiene ahora sí puede reportarla
+    reportContent($this->author, 'note', $this->book->public_id)->assertForbidden();
+    reportContent($holder, 'note', $this->book->public_id)->assertRedirect();
+    expect($this->book->fresh()->note)->toBe('Para quien necesite perderse un rato.');
 });
 
 it('una nota oculta no sale en la etiqueta para imprimir ni en su vista previa', function () {

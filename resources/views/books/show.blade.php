@@ -222,7 +222,7 @@
                 @if ($isHolder)
                     <div class="flex flex-wrap items-center gap-4">
                         <a href="{{ route('books.release', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg bg-stamp px-5 font-display font-bold text-white hover:bg-stamp-dark">{{ __('Release') }}</a>
-                        <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg border-2 border-ink px-5 font-display font-bold hover:bg-white">{{ __('Correct its details') }}</a>
+                        <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center rounded-lg border-2 border-ink px-5 font-display font-bold hover:bg-white">{{ auth()->user()?->can('correct', $book) ? __('Correct its details') : __('Change its condition') }}</a>
                         <p class="text-ink-soft">{{ $retired ? __('You can release it again whenever you like.') : __('When you release it, its journey will start here.') }}</p>
                     </div>
                     @can('retire', $book)
@@ -243,6 +243,13 @@
                         </div>
                         <a href="{{ route('books.catch', $zbid) }}" class="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center rounded-lg bg-stamp px-6 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark">{{ __('I have found it') }}</a>
                     </section>
+                @endif
+
+                @if (! $isHolder && $actionable)
+                    @can('correct', $book)
+                        {{-- Lo registró y ya no lo tiene, pero aún está en los 5 minutos (#291) --}}
+                        <a href="{{ route('books.edit', $zbid) }}" class="inline-flex min-h-12 items-center self-start rounded-lg border-2 border-ink px-5 font-display font-bold hover:bg-white">{{ __('Correct its details') }}</a>
+                    @endcan
                 @endif
 
                 <p class="flex items-start gap-2.5 text-[0.95rem] text-ink-soft">
