@@ -81,12 +81,13 @@ class BookController extends Controller
         return to_route('books.show', $book->code()->formatted());
     }
 
-    /** Corregir los datos (#110): solo su poseedor */
+    /** «Corregir datos» o «Cambiar el estado» (#110, #291): según lo que pueda cambiar */
     public function edit(Request $request, Book $book): View
     {
-        abort_unless($this->user($request)->can('manage', $book), 404);
+        $user = $this->user($request);
+        abort_unless($user->can('edit', $book), 404);
 
-        return view('books.edit', ['book' => $book, 'languages' => Work::languageNames()]);
+        return view('books.edit', ['book' => $book, 'fields' => UpdateBook::editableFields($user, $book), 'languages' => Work::languageNames()]);
     }
 
     public function update(UpdateBookRequest $request, UpdateBook $updater): RedirectResponse
@@ -94,9 +95,11 @@ class BookController extends Controller
         $book = $request->book();
         /** @var array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null} $data */
         $data = $request->validated();
-        $updater->update($this->user($request), $book, $data);
+        $user = $this->user($request);
+        $notice = $user->can('correct', $book) ? __('Details corrected.') : __('Condition saved.');
+        $updater->update($user, $book, $data);
 
-        return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Details corrected.')));
+        return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', $notice));
     }
 
     /** Liberar (#129): solo su poseedor */

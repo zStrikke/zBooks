@@ -46,6 +46,7 @@ Motivos del PO: el ISBN es la fuente de la verdad, y dejar libertad en el títul
 ## Revisiones
 
 - **2026-11-28 (#111):** lo que llega de Open Library al registrar una obra nueva con ISBN también manda: se bloquea en el formulario, y el servidor guarda los datos de Open Library aunque se envíe otra cosa. Solo si Open Library no tiene el ISBN, o no responde, valen los datos escritos.
+- **2026-12-05 (#291):** quién edita lo decide ahora [ADR-0024](0024-editar-un-libro-una-fuente-de-verdad.md). Sin ISBN, los datos de la obra y la nota ya no los corrige el poseedor: solo quien lo registró, en los 5 minutos siguientes. El estado sigue siendo del poseedor.
 
 ## Referencias
 

@@ -42,3 +42,4 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 | [0021](0021-reportes-y-ocultado-automatico.md) | Reportes con ocultado automático al llegar a un umbral | Aceptado | 2026-11-30 |
 | [0022](0022-identificador-publico-y-codigo-de-posesion.md) | Identificador público del ejemplar, separado del ZBID | Aceptado | 2026-12-01 |
 | [0023](0023-eventos-de-dominio-y-listeners-en-cola.md) | Efectos secundarios con eventos de dominio y listeners en cola | Aceptado | 2026-12-03 |
+| [0024](0024-editar-un-libro-una-fuente-de-verdad.md) | Editar un libro: cada dato tiene una única fuente de verdad | Aceptado | 2026-12-05 |

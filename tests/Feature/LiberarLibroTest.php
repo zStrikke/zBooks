@@ -118,6 +118,9 @@ describe('después de liberarlo', function () {
     })->group('critico');
 
     it('quien lo liberó ya no es su poseedor: ve la ficha pública y el aviso de liberado', function () {
+        // Pasados los 5 minutos para corregir sus datos (#291), que no dependen de tenerlo
+        $this->travel(6)->minutes();
+
         $this->actingAs($this->user)->get('/b/'.$this->zbid)
             ->assertSeeText('¡Liberado!')
             ->assertDontSeeText(['Su etiqueta', 'Corregir datos']);

@@ -1,7 +1,8 @@
 {{--
     Campos de la ficha de un libro (#108, #110): los comparten registrar y corregir.
     $values trae lo que hay ahora (vacío al registrar); old() manda si el formulario volvió con errores.
-    $withWork = false quita título, autor e idioma: con ISBN no se corrigen (ADR-0017).
+    $withWork = false quita título, autor e idioma; $withNote y $withCondition, la nota y el estado:
+    al editar solo salen los que se pueden cambiar (#291, ADR-0024). $conditionHelp, opcional.
 --}}
 @php
     use App\Enums\BookCondition;
@@ -36,7 +37,8 @@
 </div>
 @endif
 
-<fieldset>
+@if ($withCondition ?? true)
+<fieldset @isset($conditionHelp) aria-describedby="condition-help" @endisset>
     <legend class="mb-2 font-display text-[0.95rem] font-semibold">{{ __('Condition') }}</legend>
     <div class="flex flex-wrap gap-2.5">
         @foreach (BookCondition::cases() as $case)
@@ -46,8 +48,12 @@
             </label>
         @endforeach
     </div>
+    @isset($conditionHelp) <p id="condition-help" class="mt-1.5 text-sm text-ink-soft">{{ $conditionHelp }}</p> @endisset
     @error('condition') <p class="mt-1.5 text-sm font-semibold text-error">{{ $message }}</p> @enderror
 </fieldset>
+@endif
+
+@if ($withNote ?? true)
 
 <div x-data="{ note: @js((string) old('note', $values['note'])) }" class="flex flex-col gap-1.5">
     <label for="note" class="text-[0.95rem] font-semibold">{{ __('Note') }} <span class="font-normal text-ink-soft">({{ __('optional') }})</span></label>
@@ -61,3 +67,4 @@
     </p>
     @error('note') <p id="note-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
 </div>
+@endif
