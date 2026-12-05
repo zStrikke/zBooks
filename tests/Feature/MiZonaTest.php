@@ -5,6 +5,7 @@ use App\Enums\ZoneSource;
 use App\Models\User;
 use App\Models\UserZone;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -206,14 +207,54 @@ describe('buscador de direcciones', function () {
             ->assertJson(['message' => 'Demasiadas búsquedas. Prueba de nuevo en un momento.']);
     })->group('critico');
 
-    it('con menos de 3 letras no busca, y si Nominatim falla devuelve una lista vacía', function () {
-        Http::fake(['nominatim.openstreetmap.org/*' => Http::response('error', 500)]);
+    it('con menos de 3 letras no busca', function () {
+        Http::fake();
 
         $this->actingAs($this->user)->getJson('/account/zone/search?q=ab')->assertExactJson(['results' => []]);
         Http::assertNothingSent();
-
-        $this->actingAs($this->user)->getJson('/account/zone/search?q=Gràcia')->assertExactJson(['results' => []]);
     });
+
+    it('si Nominatim falla, pide probar en un momento y no guarda el fallo en caché', function (int $status) {
+        Http::fake(['nominatim.openstreetmap.org/*' => Http::sequence()
+            ->push('error', $status)
+            ->push([['display_name' => 'Gràcia, Barcelona', 'lat' => '41.4031', 'lon' => '2.1567']])]);
+
+        $this->actingAs($this->user)->getJson('/account/zone/search?q=Gràcia')
+            ->assertStatus(429)
+            ->assertJson(['message' => 'Demasiadas búsquedas. Prueba de nuevo en un momento.']);
+        $this->travel(31)->seconds();
+        RateLimiter::clear('nominatim');
+
+        $this->actingAs($this->user)->getJson('/account/zone/search?q=Gràcia')
+            ->assertOk()
+            ->assertJsonPath('results.0.name', 'Gràcia, Barcelona');
+    })->with([503, 429, 403]);
+
+    it('tras un fallo, deja 30 segundos sin preguntar a Nominatim', function () {
+        Http::fake(['nominatim.openstreetmap.org/*' => Http::response('error', 503)]);
+
+        $this->actingAs($this->user)->getJson('/account/zone/search?q=Gràcia')->assertStatus(429);
+        RateLimiter::clear('nominatim');
+        $this->actingAs($this->user)->getJson('/account/zone/search?q=Sants')->assertStatus(429);
+
+        Http::assertSentCount(1);
+    });
+
+    it('un timeout o una respuesta que no es una lista de sitios piden probar en un momento, nunca un error 500', function (string $url, Closure $reply) {
+        Http::fake(['nominatim.openstreetmap.org/*' => $reply]);
+
+        $this->actingAs($this->user)->getJson($url)
+            ->assertStatus(429)
+            ->assertJson(['message' => 'Demasiadas búsquedas. Prueba de nuevo en un momento.']);
+    })->with([
+        'Mi zona' => '/account/zone/search?q=Gràcia',
+        'sitio al liberar' => '/places/search?q=Gràcia',
+        'ciudad al capturar' => '/places/cities?q=Girona',
+    ])->with([
+        'timeout' => fn () => fn () => throw new ConnectionException('timeout'),
+        'objeto en vez de lista' => fn () => fn () => Http::response(['error' => 'Unable to geocode']),
+        'sitio sin coordenadas' => fn () => fn () => Http::response([['display_name' => 'Gràcia']]),
+    ]);
 
     it('pide sesión', function () {
         $this->getJson('/account/zone/search?q=Gràcia')->assertUnauthorized();

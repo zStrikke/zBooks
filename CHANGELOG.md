@@ -20,6 +20,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Comentarios etiquetados (#297): «Why this way» y «Good for learning» van en el código, como comentarios permanentes; «Must see» y «Should see», en el diff de la PR (`CONTRIBUTING.md` §5). Versión `0.7.1-dev` (consolidación v0.7.x).
 
 ### Fixed
+- Buscadores de sitio (Mi zona, liberar y capturar) cuando Nominatim falla (#316): un error ya no se guarda en caché 7 días como «sin resultados», y un timeout o una respuesta que no es una lista de sitios ya no dan un error 500. En todos los casos se pide probar en un momento, como con el límite propio, y durante 30 segundos no se vuelve a preguntar a Nominatim. El límite de una búsqueda por segundo se comprueba y se suma en un solo paso, para que dos a la vez no pasen las dos.
 - La cabecera, la campana y el menú ya no anuncian versiones que han salido sin traer lo anunciado (#297). «Capturas de tus libros», «Libros liberados cerca» y «Zonas» dicen «próximamente», como «Mensajes privados» (antes «pronto»), y el pie de la campana dice que de momento avisamos por email (si los avisos están activados). Las versiones anunciadas están en `config/zbooks.php` (`coming_soon`) y un test falla si alguna es igual o anterior a la última publicada en el CHANGELOG.
 
 ### Removed
