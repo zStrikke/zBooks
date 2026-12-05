@@ -171,12 +171,35 @@ class Book extends Model implements Reportable
     }
 
     /**
+     * La última captura (#294): en Mis libros, dónde y cuándo lo capturaste. Quien lo tiene
+     * tras capturarlo es siempre el autor de la última, porque capturar cambia de manos.
+     *
+     * @return HasOne<JournalEntry, $this>
+     */
+    public function latestCatch(): HasOne
+    {
+        return $this->hasOne(JournalEntry::class)->ofMany(
+            ['id' => 'max'],
+            fn ($query) => $query->where('type', JournalEntryType::Caught),
+        );
+    }
+
+    /**
      * Si $user lo tiene en su estantería. Un libro retirado sigue siendo de su
      * poseedor (para volver a liberarlo), pero ya no está en su estantería (#224).
      */
     public function isOnShelfOf(User $user): bool
     {
         return $this->current_holder_id === $user->id && $this->status !== BookStatus::Archived;
+    }
+
+    /**
+     * Lo capturó y lo tiene, sin haberlo registrado (#294): el sello «Capturado por ti» de
+     * Mis libros. Sale de su estantería al liberarlo; los que registró se quedan siempre.
+     */
+    public function isCaughtBy(User $user): bool
+    {
+        return $this->registered_by !== $user->id && $this->isOnShelfOf($user);
     }
 
     /**

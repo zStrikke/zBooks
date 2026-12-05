@@ -19,7 +19,7 @@ class ShowShelf
     public function for(User $user): array
     {
         // Un libro retirado sigue siendo de su poseedor, pero ya no está en su estantería
-        [$retired, $books] = $user->heldBooks()->with('work')->latest('id')->get()
+        [$retired, $books] = $user->heldBooks()->with(['work', 'latestCatch'])->latest('id')->get()
             ->partition(fn (Book $book): bool => $book->status === BookStatus::Archived);
 
         return [
