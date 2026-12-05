@@ -2867,7 +2867,12 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
   - `add_level_to_users_table` usa `App\Enums\Level`, en contra de la propia guía. No se toca (ya está en `master`); queda como ejemplo en la guía.
   - #308 corregida: `user_zones.user_id` ya tiene índice (el parcial de la zona habitual); se añade que borrar una cuenta (#218) recorrerá las tablas sin índice en sus claves hacia `users`.
   - Menor, sin issue: `reports.reason`, `point_transactions.action`, `user_badges.badge` y `users.level` no tienen `CHECK`, a diferencia de los demás enums de texto.
+- **Revisión de las vistas Blade:**
+  - Bien: los `{!! !!}` son SVG propios o traducciones con lo variable pasado por `e()`; las vistas públicas no dicen quién registró ni quién tiene un libro (ADR-0010); la nota oculta no sale en la etiqueta; imágenes con `alt`, botones de icono con texto para el lector de pantalla.
+  - #317: Mi zona se consulta dos veces en cada página con sesión (el resumen de usuario se incluye en el menú y en el panel de móvil), la ficha llama a `Report::keysReportedBy()` desde la vista y `AchievementBanner` borra los avisos al pintar la página (un GET con efectos).
+  - #234 (cursor de manita): comentario con una regla de CSS base, porque Tailwind v4 ya no pone `cursor: pointer` en los botones y solo 7 de 57 lo llevan.
+  - Menor, sin issue: hay unos 70 SVG en línea y algunos se repiten (el candado, 6 veces); un componente de iconos los dejaría en un sitio.
 
 ### Siguiente paso
-Revisión de las migraciones. Después, #316, #309 y #308 en la terminal, y #294 y #295; los diagramas (#312), desde el chat.
+Fusionar esta PR. Después, #316, #309 y #308 en la terminal, y #294 y #295; los diagramas (#312), desde el chat.
 
