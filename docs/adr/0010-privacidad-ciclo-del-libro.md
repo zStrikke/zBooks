@@ -86,4 +86,4 @@ La hora exacta es la de la entrada del diario (`journal_entries.created_at`, UTC
 ## Referencias
 
 - Issues #33 y #37 · Épicas #21 y #27 · Historia #16 (perfil) · #93 (perfil solo para el miembro y sus amigos)
-- [Revisión de la planificación](../notas/2026-10-31-revision-planificacion.md), punto 4
+- [Revisión de la planificación](../proceso/notas/2026-10-31-revision-planificacion.md), punto 4

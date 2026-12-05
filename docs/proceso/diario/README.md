@@ -1,7 +1,7 @@
 # Diario de desarrollo — zBooks
 
 > Equipo: Yo (product owner + dev) y Claude (dev + arquitecto).
-> Una nota por sesión de trabajo. Las decisiones importantes se registran además como ADR en [`adr/`](../adr/README.md).
+> Una nota por sesión de trabajo. Las decisiones importantes se registran además como ADR en [`adr/`](../../adr/README.md).
 
 ## Cómo se escribe una sesión
 

@@ -45,7 +45,7 @@ Unas restricciones `CHECK` aseguran que el sitio va entero (punto, tipo y nombre
 
 ## Referencias
 
-- #129 · #130 · diagramas 03 y 06 · [Refinamiento de la v0.4.0](../notas/2026-11-28-refinamiento-v0.4.0.md)
+- #129 · #130 · diagramas 03 y 06 · [Refinamiento de la v0.4.0](../proceso/notas/2026-11-28-refinamiento-v0.4.0.md)
 
 ## Revisión 2026-11-29
 

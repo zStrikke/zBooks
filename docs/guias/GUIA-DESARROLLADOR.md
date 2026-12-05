@@ -118,7 +118,7 @@ Tarda lo que los tests más Insights (un par de minutos). Las PRs las cuenta con
 | Abrir un PR | `.github/pull_request_template.md`: la checklist de terminado |
 | Saber qué comprueba la CI | `.github/workflows/ci.yml` |
 | Apuntar tu cambio | [`CHANGELOG.md`](../../CHANGELOG.md), sección `Unreleased` |
-| Contar la sesión | [`docs/diario/`](../diario/README.md), una nota por sesión con la plantilla del README |
+| Contar la sesión | [`docs/proceso/diario/`](../proceso/diario/README.md), una nota por sesión con la plantilla del README |
 | Tomar una decisión importante | [`docs/adr/`](../adr/): índice y `0000-plantilla.md` |
 | Cambia el alcance, un requisito o el plan | [`docs/analisis/cambios-pendientes.md`](../analisis/cambios-pendientes.md) |
 | Cambia el diseño (tablas, clases, flujos) | [`docs/diagramas/`](../diagramas/), en el mismo PR |
@@ -362,7 +362,7 @@ Si un enum de PHP refleja datos de referencia (como `App\Enums\Role`), un test c
 
 **¿Dónde apunto lo que he hecho?**
 - **CHANGELOG:** una línea en `Unreleased` por cada cambio visible.
-- **Diario:** una entrada por sesión de trabajo, una nota en `docs/diario/` con la plantilla de su README.
+- **Diario:** una entrada por sesión de trabajo, una nota en `docs/proceso/diario/` con la plantilla de su README.
 - **Análisis funcional:** si cambia el alcance, un requisito o el plan, una línea en `docs/analisis/cambios-pendientes.md`.
 
 ## 5. Trabajar con Claude
@@ -386,7 +386,7 @@ Si en la app de escritorio sale código, se queda en una propuesta o una issue, 
 **Claude Code en la terminal, preparado para el proyecto** (#202)
 - **Laravel Boost** (dependencia de desarrollo): servidor MCP con el que Claude consulta el esquema de la base de datos, los logs, el último error y la documentación de Laravel de las versiones instaladas. Se lanza dentro de Docker (`.mcp.json`), así que **necesita `make up`**; `/mcp` dice si está conectado. El plugin «laravel-boost» de Claude Code queda desactivado en este proyecto porque busca `php` en el PC, y PHP vive en Docker.
 - **Permisos compartidos** (`.claude/settings.json`): sin preguntar, `make test`, `make lint`, `make analyse`, `make check` y las herramientas de lectura de Boost. Lo que escribe o sube (`git push`, `gh pr create`, migraciones) sigue preguntando. Los permisos personales van en `.claude/settings.local.json`, que no se sube.
-- **Al empezar cada sesión**, un hook (`scripts/claude-session-start.sh`) le pasa a Claude la rama, los cambios sin commitear, la PR abierta, si el entorno está parado y la última nota de `docs/diario/`. Basta con «sigue».
+- **Al empezar cada sesión**, un hook (`scripts/claude-session-start.sh`) le pasa a Claude la rama, los cambios sin commitear, la PR abierta, si el entorno está parado y la última nota de `docs/proceso/diario/`. Basta con «sigue».
 - **Barra de estado** (`scripts/claude-statusline.sh`): modelo · rama · PR abierta · entorno, siempre a la vista.
 - **Antes de abrir cada PR, `/code-review medium`** sobre el diff: Claude corrige lo confirmado antes de abrirla.
 - **Comandos del PO en la sesión:** `! make up` ejecuta el comando en la terminal de Claude, y Claude ve el resultado.

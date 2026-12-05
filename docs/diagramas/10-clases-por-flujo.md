@@ -22,7 +22,7 @@ Solo salen los métodos que importan para el flujo. Los modelos (`Book`, `Journa
 |---|---|
 | 1 | [Cuenta, Mi zona y perfil](clases-por-flujo/01-cuenta-mi-zona-y-perfil.md) |
 | 2 | [Registrar un libro y Mis libros](clases-por-flujo/02-registrar-un-libro-y-mis-libros.md) |
-| 3 | [Liberar, capturar y reclamar](clases-por-flujo/03-liberar-capturar-y-reclamar.md) |
+| 3 | [Liberar, capturar y reclamar](../modulos/viaje.md#diagrama-de-clases) |
 | 4 | [Ver un libro y Libros cerca](clases-por-flujo/04-ver-un-libro-y-libros-cerca.md) |
 | 5 | [Reseñas y «Me ha servido»](clases-por-flujo/05-resenas-y-me-ha-servido.md) |
 | 6 | [Moderación](clases-por-flujo/06-moderacion.md) |
@@ -32,17 +32,17 @@ Solo salen los métodos que importan para el flujo. Los modelos (`Book`, `Journa
 
 | Action | Flujo | Quién la llama |
 |---|---|---|
-| `Books\CaptureBook` | [3](clases-por-flujo/03-liberar-capturar-y-reclamar.md) | `BookController::capture` |
-| `Books\ClaimCapture` | [3](clases-por-flujo/03-liberar-capturar-y-reclamar.md) | `ClaimController` |
+| `Books\CaptureBook` | [3](../modulos/viaje.md#diagrama-de-clases) | `BookController::capture` |
+| `Books\ClaimCapture` | [3](../modulos/viaje.md#diagrama-de-clases) | `ClaimController` |
 | `Books\CorrectReview` | [5](clases-por-flujo/05-resenas-y-me-ha-servido.md) | `ReviewController::update` |
 | `Books\DeleteReview` | [5](clases-por-flujo/05-resenas-y-me-ha-servido.md) | `ReviewController::destroy` |
-| `Books\FindCaughtEntry` | [3](clases-por-flujo/03-liberar-capturar-y-reclamar.md) | `BookController::caught` |
+| `Books\FindCaughtEntry` | [3](../modulos/viaje.md#diagrama-de-clases) | `BookController::caught` |
 | `Books\FindNearbyBooks` | [4](clases-por-flujo/04-ver-un-libro-y-libros-cerca.md) | `NearbyController` |
-| `Books\MarkLostBooks` | [3](clases-por-flujo/03-liberar-capturar-y-reclamar.md) | Comando `zbooks:mark-lost` (cada día) |
+| `Books\MarkLostBooks` | [3](../modulos/viaje.md#diagrama-de-clases) | Comando `zbooks:mark-lost` (cada día) |
 | `Books\MeasureImpact` | [1](clases-por-flujo/01-cuenta-mi-zona-y-perfil.md) | `ProfileController::show` |
 | `Books\RateWork` | [4](clases-por-flujo/04-ver-un-libro-y-libros-cerca.md) | `ShowBook` |
 | `Books\RegisterBook` | [2](clases-por-flujo/02-registrar-un-libro-y-mis-libros.md) | `BookController::create` y `store` |
-| `Books\ReleaseBook` | [3](clases-por-flujo/03-liberar-capturar-y-reclamar.md) | `BookController::release` |
+| `Books\ReleaseBook` | [3](../modulos/viaje.md#diagrama-de-clases) | `BookController::release` |
 | `Books\RetireBook` | [2](clases-por-flujo/02-registrar-un-libro-y-mis-libros.md) | `BookController::retire` |
 | `Books\ReviewBook` | [5](clases-por-flujo/05-resenas-y-me-ha-servido.md) | `ReviewController::store` |
 | `Books\ShowBook` | [4](clases-por-flujo/04-ver-un-libro-y-libros-cerca.md) | `BookController::show` y `journey`, `PublicBookController` |

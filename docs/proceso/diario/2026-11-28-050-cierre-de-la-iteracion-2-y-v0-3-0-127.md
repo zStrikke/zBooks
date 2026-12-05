@@ -20,10 +20,10 @@ iteracion: "2 (v0.3.0)"
   - panel del proyecto (`make panel`).
 - 332 tests; 82 casos marcados como críticos (seguridad, privacidad y datos).
 - CHANGELOG `[0.3.0]`, versión `0.3.0`, README y `cambios-pendientes.md` al día.
-- **[Aprendizajes](../guias/APRENDIZAJES.md)** (#125): preguntas para la retro y lecciones. Ahora también **preguntas para empezar un refinamiento**.
+- **[Aprendizajes](../APRENDIZAJES.md)** (#125): preguntas para la retro y lecciones. Ahora también **preguntas para empezar un refinamiento**.
 
 ## Retro de la iteración 2
-Con las preguntas de [Aprendizajes](../guias/APRENDIZAJES.md#preguntas-para-una-retro). PO y Claude.
+Con las preguntas de [Aprendizajes](../APRENDIZAJES.md#preguntas-para-una-retro). PO y Claude.
 
 1. **¿Funcionaron las acciones de la retro anterior?** Sí.
    - **PO:** se centró en no añadir lo que complica; lo que quedaba cojo sí entró. El panel fue un capricho para probar.
@@ -45,7 +45,7 @@ Con las preguntas de [Aprendizajes](../guias/APRENDIZAJES.md#preguntas-para-una-
 ## Decisiones (acciones para la v0.4.0)
 - **Revisar con calma lo que importa:** cada PR lleva una sección **«Dónde mirar con calma»** con las 1-3 cosas de más riesgo (privacidad, datos, decisiones). Así la confianza tiene dónde apoyarse, sin revisar todo con el mismo detalle. Si el ritmo no deja revisar, se baja.
 - **Claude no sube nada a una PR ya «lista para revisar»:** comprueba antes que sigue abierta; si no, abre otra desde master.
-- **Preguntas al empezar cada refinamiento** ([Aprendizajes](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento)), entre ellas qué es de la obra y qué del ejemplar, y qué es básico y lo estamos dando por hecho.
+- **Preguntas al empezar cada refinamiento** ([Aprendizajes](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento)), entre ellas qué es de la obra y qué del ejemplar, y qué es básico y lo estamos dando por hecho.
 
 ## Pendiente
 - **Análisis funcional v1.6:** se aplazó al refinamiento de la v0.3.0 y sigue sin hacerse. `cambios-pendientes.md` está al día; se publica en el refinamiento de la v0.4.0.

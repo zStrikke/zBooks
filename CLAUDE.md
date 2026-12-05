@@ -11,9 +11,9 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 
 ## Antes de empezar
 
-1. La última nota de [`docs/diario/`](docs/diario/README.md) dice dónde lo dejamos (en Claude Code llega sola al empezar).
+1. La última nota de [`docs/proceso/diario/`](docs/proceso/diario/README.md) dice dónde lo dejamos (en Claude Code llega sola al empezar).
 2. Normas completas: [`CONTRIBUTING.md`](CONTRIBUTING.md).
-3. Alcance: [nota del MVP](docs/notas/2026-11-28-alcance-mvp.md) y [análisis funcional](docs/analisis/analisis-funcional.md). Pregunta filtro: *¿esto ayuda a que un libro llegue a su siguiente lector?*
+3. Alcance: [nota del MVP](docs/proceso/notas/2026-11-28-alcance-mvp.md) y [análisis funcional](docs/analisis/analisis-funcional.md). Pregunta filtro: *¿esto ayuda a que un libro llegue a su siguiente lector?*
 
 ## Idioma
 
@@ -57,7 +57,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 
 ## Al terminar una sesión
 
-Una nota nueva en `docs/diario/` con «Hecho» y «Siguiente paso».
+Una nota nueva en `docs/proceso/diario/` con «Hecho» y «Siguiente paso».
 
 ## Se aplica por herramienta, no por memoria
 

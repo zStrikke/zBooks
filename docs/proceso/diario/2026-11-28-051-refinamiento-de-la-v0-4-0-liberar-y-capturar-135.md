@@ -9,7 +9,7 @@ iteracion: "3 (v0.4.0)"
 
 **Iteración:** 3 (v0.4.0)  ·  **Refinamiento**
 
-Primero con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Respuestas en las [notas del refinamiento](../notas/2026-11-28-refinamiento-v0.4.0.md).
+Primero con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Respuestas en las [notas del refinamiento](../notas/2026-11-28-refinamiento-v0.4.0.md).
 
 ## Hecho
 - Historias de la épica #21:

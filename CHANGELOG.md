@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- Documentación técnica centrada en el código (#327): [glosario](docs/glosario.md) del dominio en español ↔ el código en inglés, [capas](docs/arquitectura/capas.md) (por dónde pasa una petición y qué vigilan los tests), [plantilla de nota de módulo](docs/modulos/_plantilla.md) y la nota piloto del [módulo Viaje](docs/modulos/viaje.md) (liberar, capturar, reclamar y perdidos), que recoge su diagrama de clases. La plantilla de PR recuerda actualizar la nota del módulo y el glosario.
 - `docs/` como bóveda de Obsidian (#322): ajustes compartidos en `docs/.obsidian/app.json` (enlaces Markdown relativos, adjuntos en `_adjuntos/`, carpetas `html/` de las maquetas excluidas), portada `docs/Inicio.md` y frontmatter en diario, notas, ADRs y diagramas de flujo para filtrarlos.
 - Libros cerca: el punto del mapa unido a su fila (#295). Los puntos son botones, en el orden de la lista y con nombre («3. La sombra del viento, a 0,5 km»), que se alcanzan con el tabulador y se pulsan con Intro o espacio. Al pulsar uno, crece con anillo dorado y su fila se resalta («Marcado en el mapa»). En escritorio la lista, que ahora se desplaza por dentro, va hasta la fila; en móvil sale un globo con el título, la distancia y «Ver en la lista». Pasar el ratón o el foco por una fila resalta su punto. Bajo el mapa, una ayuda dice que los números se pueden pulsar.
 - Diagramas de clases por flujo (#312) en `docs/diagramas/10-clases-por-flujo.md`: cuenta y perfil, registrar y Mis libros, liberar, capturar y reclamar, ver un libro y Libros cerca, reseñas y likes, moderación, y gamificación. Entre los siete salen las 33 Actions, con una tabla de dónde está cada una y quién la llama. Las PRs que añaden o cambian clases llevan un `classDiagram` con esas clases en la descripción (plantilla de PR, `CONTRIBUTING.md` §5 y `CLAUDE.md`).
@@ -12,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Maquetas de la consolidación v0.7.x (#294, #295) en `docs/diseno/v0.7.x`: en Mis libros, el sello «Capturado por ti» en los libros que capturaste sin haberlos registrado (se marca la excepción; la issue pedía marcar los registrados); en Libros cerca, el punto del mapa unido a su fila (al pulsarlo, al pasar por la fila y, en móvil, un globo con «Ver en la lista»). Desde aquí, el logo actual y la campana en la cabecera.
 
 ### Changed
+- Diario, notas y aprendizajes pasan a `docs/proceso/` (#327): son la historia del proyecto, no la referencia técnica. El hook de inicio de Claude lee `docs/proceso/diario/`. `docs/Inicio.md` se reorganiza en torno al código.
 - El diario pasa de `docs/DIARIO.md` a una nota por sesión en `docs/diario/` (#322); el hook de inicio de Claude lee la última. Las clases por flujo, una nota por flujo en `docs/diagramas/clases-por-flujo/`. Las guías, a `docs/guias/`; las herramientas del PDF del análisis, a `scripts/analisis/`; las capturas de la v0.1.0, a `docs/diseno/v0.1.0/`.
 - `make analisis` genera el PDF del análisis en un contenedor temporal con pandoc y Chromium (`scripts/analisis/Dockerfile`), sin instalar nada en el PC (#325).
 - El interruptor de Mi zona va sin texto, solo el switch (#292), en el menú del perfil, el panel de móvil y Mi cuenta. Salen «activa» y «apagada» y sus claves de `lang/es.json`. El lector de pantalla sigue anunciando «Mi zona, interruptor, activado» (`role="switch"`, `aria-checked` y `aria-labelledby`). Sin zona guardada sigue diciendo «elígela».
@@ -176,7 +178,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Tablas `works`, `books` y `journal_entries`, con borrado lógico: un ZBID nunca vuelve a quedar libre. Estados del ejemplar, estados físicos y tipos de entrada del diario como enums, y restricciones en la base de datos (#108).
 - ZBID con el formato del ADR-0015: `App\Books\Zbid` lee el código como lo escriba una persona (sin distinguir mayúsculas, sin guiones ni espacios, O como 0 e I o L como 1) y `App\Books\ZbidGenerator` genera códigos aleatorios con `random_int`, reintentando si alguno ya existe. El buscador de la cabecera y la portada lo usa: muestra el código con su guion o avisa si lo escrito no es un ZBID, sin repetirlo en la página (#107).
 - Maquetas de la v0.3.0 (registrar libro, Mis libros con y sin libros, ficha del ejemplar del poseedor y pública, y la hoja de etiquetas A4) en `docs/diseno/v0.3.0` (#108, #109, #32).
-- ADR-0015 (formato del ZBID, aceptado) y [alcance del MVP](docs/notas/2026-11-28-alcance-mvp.md) de la v0.3.0 a la v0.5.0 (#106).
+- ADR-0015 (formato del ZBID, aceptado) y [alcance del MVP](docs/proceso/notas/2026-11-28-alcance-mvp.md) de la v0.3.0 a la v0.5.0 (#106).
 
 ## [0.2.0] - 2026-11-28
 
