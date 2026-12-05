@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Changed
 - El interruptor de Mi zona va sin texto, solo el switch (#292), en el menú del perfil, el panel de móvil y Mi cuenta. Salen «activa» y «apagada» y sus claves de `lang/es.json`. El lector de pantalla sigue anunciando «Mi zona, interruptor, activado» (`role="switch"`, `aria-checked` y `aria-labelledby`). Sin zona guardada sigue diciendo «elígela».
+- Guía del desarrollador: tres reglas para las migraciones (la fecha del nombre decide el orden y hay migraciones con fecha futura, sin usar clases de la app y un `CHECK` para cada enum de texto).
 - Primeros comentarios etiquetados en el código, con fin didáctico y sin cambiar nada de lo que hace: 30 «Why this way» y «Good for learning» en los flujos principales (registrar, liberar, capturar y reclamar, puntos y niveles, Libros cerca y viaje con PostGIS, moderación, likes y privacidad). Se encuentran con `grep -rn "Why this way\|Good for learning" app`.
 - Comentarios etiquetados (#297): «Why this way» y «Good for learning» van en el código, como comentarios permanentes; «Must see» y «Should see», en el diff de la PR (`CONTRIBUTING.md` §5). Versión `0.7.1-dev` (consolidación v0.7.x).
 

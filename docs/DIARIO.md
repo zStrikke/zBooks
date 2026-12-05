@@ -2857,8 +2857,17 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
 ### Hecho
 - **30 comentarios «Why this way» y «Good for learning»** en 20 ficheros: decisiones (bloquear la fila del usuario para el tope diario, la foto fuera de la transacción, la Policy frente a la comprobación bajo bloqueo, cuadrar los puntos de una reseña por estado, el nivel guardado, el ZBID aleatorio, la hora pública en franja, la rejilla de la zona en metros, el token de reclamar con hash) y técnicas (`lockForUpdate`, `insertOrIgnore` con clave de idempotencia, `increment` atómico, `ShouldDispatchAfterCommit`, `SerializesModels` y `deleteWhenMissingModels`, `handle…()` con el descubrimiento de eventos, `DISTINCT ON`, `LAG`, `ST_MakeLine` con geography, `chunkById`, `#[Locked]` de Livewire, `Crypt` con MAC).
 - **Sin issue:** es didáctico y no cambia lo que hace la app (acordado con el PO).
-- **Visto al revisar, sin tocar:** Libros cerca no usa el índice GiST (filtra después de `DISTINCT ON`; queda dicho en el comentario); `RegisterBook` consulta Open Library dentro de la transacción, con el usuario bloqueado hasta 4 s; el límite del botón de likes comprueba y suma en dos pasos.
+- **Revisión de `app/` (modelos, consultas, controladores y el resto), sin tocar el código:** lo encontrado queda en issues.
+  - v0.7.x: índices que faltan en las claves foráneas (#308), Open Library fuera de la transacción al registrar (#309), modo estricto fuera de producción (#310), controladores con `#[CurrentUser]`, `Route::pattern` y límites con nombre (#311), diagramas de clases por flujo (#312) y el bug de Nominatim, que guarda un error en caché 7 días y da 500 con un timeout (#316).
+  - Backlog: partir `BookController` (#313, Propuesta), la última ubicación en `books` para que Libros cerca use el índice GiST (#314) y colas con prioridades, reintentos y backoff (#315).
+  - Menor, sin issue: el límite del botón de likes comprueba y suma en dos pasos.
+- **Revisión de las migraciones:**
+  - Bien: `CHECK` en estados, tipos y ZBID; el índice único parcial de la zona habitual; `lower(username)` único; añadir `public_id` en tres pasos (columna nula, relleno por lotes, `NOT NULL` y único); los `down()` que deshacen también los datos.
+  - Hay migraciones con fecha futura (`2026_12_06` a `2026_12_09`): una nueva con la fecha de hoy iría delante. La regla, en la guía del desarrollador.
+  - `add_level_to_users_table` usa `App\Enums\Level`, en contra de la propia guía. No se toca (ya está en `master`); queda como ejemplo en la guía.
+  - #308 corregida: `user_zones.user_id` ya tiene índice (el parcial de la zona habitual); se añade que borrar una cuenta (#218) recorrerá las tablas sin índice en sus claves hacia `users`.
+  - Menor, sin issue: `reports.reason`, `point_transactions.action`, `user_badges.badge` y `users.level` no tienen `CHECK`, a diferencia de los demás enums de texto.
 
 ### Siguiente paso
-Issue y PR de los diagramas de clases por flujo (`docs/diagramas/10-clases-por-flujo.md`). Después, #294 y #295 en la terminal.
+Revisión de las migraciones. Después, #316, #309 y #308 en la terminal, y #294 y #295; los diagramas (#312), desde el chat.
 
