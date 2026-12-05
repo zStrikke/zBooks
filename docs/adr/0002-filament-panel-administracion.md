@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 2
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0002: Panel de administración con Filament en lugar de AdminLTE
 
 - **Estado:** Aceptado

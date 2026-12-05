@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 16
+estado: aceptado
+fecha: 2026-11-28
+---
+
 # ADR-0016: La etiqueta es una página para imprimir; el PDF lo hace el navegador
 
 - **Estado:** Aceptado

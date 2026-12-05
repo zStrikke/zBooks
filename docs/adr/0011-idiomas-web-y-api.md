@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 11
+estado: aceptado
+fecha: 2026-11-01
+---
+
 # ADR-0011: Idiomas: código y API en inglés, web en el idioma de cada usuario
 
 - **Estado:** Aceptado

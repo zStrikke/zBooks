@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 7
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0007: API REST versionada construida junto a cada funcionalidad
 
 - **Estado:** Aceptado

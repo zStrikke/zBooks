@@ -5,12 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- `docs/` como bóveda de Obsidian (#322): ajustes compartidos en `docs/.obsidian/app.json` (enlaces Markdown relativos, adjuntos en `_adjuntos/`, carpetas `html/` de las maquetas excluidas), portada `docs/Inicio.md` y frontmatter en diario, notas, ADRs y diagramas de flujo para filtrarlos.
 - Libros cerca: el punto del mapa unido a su fila (#295). Los puntos son botones, en el orden de la lista y con nombre («3. La sombra del viento, a 0,5 km»), que se alcanzan con el tabulador y se pulsan con Intro o espacio. Al pulsar uno, crece con anillo dorado y su fila se resalta («Marcado en el mapa»). En escritorio la lista, que ahora se desplaza por dentro, va hasta la fila; en móvil sale un globo con el título, la distancia y «Ver en la lista». Pasar el ratón o el foco por una fila resalta su punto. Bajo el mapa, una ayuda dice que los números se pueden pulsar.
 - Diagramas de clases por flujo (#312) en `docs/diagramas/10-clases-por-flujo.md`: cuenta y perfil, registrar y Mis libros, liberar, capturar y reclamar, ver un libro y Libros cerca, reseñas y likes, moderación, y gamificación. Entre los siete salen las 33 Actions, con una tabla de dónde está cada una y quién la llama. Las PRs que añaden o cambian clases llevan un `classDiagram` con esas clases en la descripción (plantilla de PR, `CONTRIBUTING.md` §5 y `CLAUDE.md`).
 - Sello «Capturado por ti» en Mis libros (#294): en «En tu estantería», los libros que capturaste sin haberlos registrado llevan un sello redondo junto al título (verde y dorado, con una mano que sostiene un libro). Debajo, el autor y dónde lo capturaste, y en escritorio la fecha. En móvil el sello va sin texto: el texto queda para el lector de pantalla y una leyenda arriba lo explica. Los que registraste tú no llevan sello, estén donde estén. Solo en Mis libros, nunca en la ficha pública (ADR-0010).
 - Maquetas de la consolidación v0.7.x (#294, #295) en `docs/diseno/v0.7.x`: en Mis libros, el sello «Capturado por ti» en los libros que capturaste sin haberlos registrado (se marca la excepción; la issue pedía marcar los registrados); en Libros cerca, el punto del mapa unido a su fila (al pulsarlo, al pasar por la fila y, en móvil, un globo con «Ver en la lista»). Desde aquí, el logo actual y la campana en la cabecera.
 
 ### Changed
+- El diario pasa de `docs/DIARIO.md` a una nota por sesión en `docs/diario/` (#322); el hook de inicio de Claude lee la última. Las clases por flujo, una nota por flujo en `docs/diagramas/clases-por-flujo/`. Las guías, a `docs/guias/`; las herramientas del PDF del análisis, a `scripts/analisis/`; las capturas de la v0.1.0, a `docs/diseno/v0.1.0/`.
 - El interruptor de Mi zona va sin texto, solo el switch (#292), en el menú del perfil, el panel de móvil y Mi cuenta. Salen «activa» y «apagada» y sus claves de `lang/es.json`. El lector de pantalla sigue anunciando «Mi zona, interruptor, activado» (`role="switch"`, `aria-checked` y `aria-labelledby`). Sin zona guardada sigue diciendo «elígela».
 - Guía del desarrollador: tres reglas para las migraciones (la fecha del nombre decide el orden y hay migraciones con fecha futura, sin usar clases de la app y un `CHECK` para cada enum de texto).
 - Primeros comentarios etiquetados en el código, con fin didáctico y sin cambiar nada de lo que hace: 30 «Why this way» y «Good for learning» en los flujos principales (registrar, liberar, capturar y reclamar, puntos y niveles, Libros cerca y viaje con PostGIS, moderación, likes y privacidad). Se encuentran con `grep -rn "Why this way\|Good for learning" app`.
@@ -18,6 +20,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Fixed
 - La cabecera, la campana y el menú ya no anuncian versiones que han salido sin traer lo anunciado (#297). «Capturas de tus libros», «Libros liberados cerca» y «Zonas» dicen «próximamente», como «Mensajes privados» (antes «pronto»), y el pie de la campana dice que de momento avisamos por email (si los avisos están activados). Las versiones anunciadas están en `config/zbooks.php` (`coming_soon`) y un test falla si alguna es igual o anterior a la última publicada en el CHANGELOG.
+
+### Removed
+- PDFs del análisis funcional v1.4 y v1.5 (quedan en el historial de git) (#322).
 
 ## [0.7.0] - 2026-12-04
 

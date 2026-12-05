@@ -1,3 +1,8 @@
+---
+tipo: nota
+fecha: 2026-11-28
+---
+
 # Alcance del MVP (v0.3.0 a v0.5.0)
 
 Refinamiento del 2026-11-28 (#106), tras la retro de la v0.2.0 (diario #041). Las reglas generales están en [CONTRIBUTING §1](../../CONTRIBUTING.md#alcance-de-una-iteración).

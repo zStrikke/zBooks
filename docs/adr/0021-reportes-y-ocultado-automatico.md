@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 21
+estado: aceptado
+fecha: 2026-11-30
+---
+
 # ADR-0021: Reportes con ocultado automático al llegar a un umbral
 
 - **Estado:** Aceptado (2026-11-30, PO)

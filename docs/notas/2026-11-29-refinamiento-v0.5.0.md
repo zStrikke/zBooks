@@ -1,6 +1,11 @@
+---
+tipo: nota
+fecha: 2026-11-29
+---
+
 # Refinamiento de la v0.5.0: el viaje y libros cerca
 
-Refinamiento del 2026-11-29 (#169), con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #22. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
+Refinamiento del 2026-11-29 (#169), con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #22. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
 
 ## Las preguntas
 

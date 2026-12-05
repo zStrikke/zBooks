@@ -8,7 +8,7 @@ Closes #
 
 <!-- Si la PR añade o cambia clases o sus relaciones: un classDiagram pequeño con solo las
      de esta PR, marcando <<nueva>> o <<cambia>>. Si no, «No aplica».
-     Si cambia un flujo, actualiza también docs/diagramas/10-clases-por-flujo.md. -->
+     Si cambia un flujo, actualiza también la nota de ese flujo en docs/diagramas/clases-por-flujo/. -->
 
 ```mermaid
 classDiagram

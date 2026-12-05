@@ -81,10 +81,10 @@ Los tests usan su propia base, `zbooks_testing`: nunca tocan los datos de desarr
 
 | Documento | Descripción |
 |---|---|
-| [Análisis funcional v1.5](docs/analisis/zBooks_Analisis_Funcional_v1.5.pdf) | Requisitos, modelo de datos, stack y planificación ([fuente](docs/analisis/analisis-funcional.md), [versiones](docs/analisis/)) |
+| [Análisis funcional v1.6](docs/analisis/zBooks_Analisis_Funcional_v1.6.pdf) | Requisitos, modelo de datos, stack y planificación ([fuente](docs/analisis/analisis-funcional.md), [versiones](docs/analisis/)) |
 | [Notas](docs/notas/) | Revisiones de la planificación y cierres de iteración |
-| [Ayuda: issues y tablero](docs/AYUDA-ISSUES-Y-TABLERO.md) | Issues, tarjetas, etiquetas y flujos, con lo automático y lo manual |
-| [Diario de desarrollo](docs/DIARIO.md) | Una entrada por sesión de trabajo |
+| [Ayuda: issues y tablero](docs/guias/AYUDA-ISSUES-Y-TABLERO.md) | Issues, tarjetas, etiquetas y flujos, con lo automático y lo manual |
+| [Diario de desarrollo](docs/diario/README.md) | Una nota por sesión de trabajo |
 | [ADRs](docs/adr/) | Decisiones de arquitectura |
 | [Diagramas](docs/diagramas/) | UML y ER en Mermaid |
 | [Diseño](docs/diseno/) | Maquetas de las pantallas por versión |
@@ -115,7 +115,7 @@ Cada funcionalidad se expone también en una API REST versionada (`/api/v1`), pe
 
 ## Cómo trabajamos
 
-Guía completa en [CONTRIBUTING.md](CONTRIBUTING.md) y día a día en la [guía del desarrollador](docs/GUIA-DESARROLLADOR.md) (comandos, flujo y casos frecuentes). Resumen:
+Guía completa en [CONTRIBUTING.md](CONTRIBUTING.md) y día a día en la [guía del desarrollador](docs/guias/GUIA-DESARROLLADOR.md) (comandos, flujo y casos frecuentes). Resumen:
 
 - Historias de usuario como issues y tablero en GitHub Projects.
 - Una rama por issue (`feature/…`, `fix/…`) y fusión mediante pull request.

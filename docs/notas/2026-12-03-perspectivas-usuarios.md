@@ -1,3 +1,8 @@
+---
+tipo: nota
+fecha: 2026-12-03
+---
+
 # Perspectivas de usuario y de negocio
 
 Ejercicio del 2026-12-03 (#253): ponerse en la piel de distintos tipos de usuario y de quien gestionaría o haría crecer zBooks. Parte de la v0.6.0-dev y de la demo de Barcelona (`make demo`). Sirve de referencia para refinar las próximas iteraciones; no es un compromiso de alcance. La pregunta filtro sigue mandando: *¿esto ayuda a que un libro llegue a su siguiente lector?* ([alcance del MVP](2026-11-28-alcance-mvp.md)).

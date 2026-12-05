@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 8
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0008: Autenticación con sesión en la web y tokens Sanctum en la API
 
 - **Estado:** Aceptado

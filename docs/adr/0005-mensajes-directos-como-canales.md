@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 5
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0005: Mensajes directos como canales privados de dos miembros
 
 - **Estado:** Aceptado

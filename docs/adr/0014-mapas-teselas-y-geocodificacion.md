@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 14
+estado: aceptado
+fecha: 2026-11-05
+---
+
 # ADR-0014: Mapas: Leaflet, teselas de OpenStreetMap y Nominatim desde el servidor
 
 - **Estado:** Aceptado

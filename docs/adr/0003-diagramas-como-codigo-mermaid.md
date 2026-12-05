@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 3
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0003: Diagramas como código con Mermaid
 
 - **Estado:** Aceptado

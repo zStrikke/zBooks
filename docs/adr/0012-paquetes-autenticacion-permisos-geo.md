@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 12
+estado: aceptado
+fecha: 2026-11-01
+---
+
 # ADR-0012: Paquetes de la v0.2.0: Fortify, laravel-permission y laravel-magellan
 
 - **Estado:** Aceptado

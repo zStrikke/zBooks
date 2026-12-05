@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 4
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0004: Puntos de gamificación como transacciones inmutables
 
 - **Estado:** Aceptado

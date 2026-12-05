@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 13
+estado: aceptado
+fecha: 2026-11-01
+---
+
 # ADR-0013: Zonas de usuario: radio o área, con la precisión que elija cada persona
 
 - **Estado:** Aceptado

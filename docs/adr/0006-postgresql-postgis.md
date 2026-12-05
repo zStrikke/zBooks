@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 6
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0006: PostgreSQL + PostGIS en lugar de MySQL
 
 - **Estado:** Aceptado
