@@ -16,7 +16,7 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
-| [v0.7.x](v0.7.x/) | Consolidación: sello «Capturado por ti» en Mis libros; punto del mapa ↔ fila en Libros cerca (seleccionar, foco de teclado y globo en móvil) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.7.x) | #294 · #295 |
+| [v0.7.x](v0.7.x/) | Consolidación: sello «Capturado por ti» en Mis libros; punto del mapa ↔ fila en Libros cerca (seleccionar, foco de teclado y globo en móvil); editar un libro (datos en 5 minutos, solo el estado y reportar un error) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.x y #291) | #294 · #295 · #291 |
 | [v0.7.0](v0.7.0/) | Perfil con la ficha de socio apaisada (anverso y reverso con giro), repercusiones, nivel e insignias; ficha con repercusión, aviso de nivel y «Me ha servido»/👍; tope de 3 libros al día al registrar | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.0) | #82 · #264 · #265 · #268–#271 |
 | [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217); cambiar o quitar la foto al corregir la reseña (#249) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0, #217 y #249) | #221–#226 · #230 · #217 · #249 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
@@ -29,11 +29,16 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 Decisiones al validarlas (2026-12-05): en Mis libros se marca la excepción, no la regla: el sello redondo «Capturado por ti» (mano con un libro, verde y dorado como el registro de insignias) solo sale en los libros que capturaste y no registraste tú, que solo pueden estar en «En tu estantería»; los que registraste siguen siempre en Mis libros, sin sello. En móvil el sello es solo icono, con texto para el lector de pantalla y una leyenda arriba. En Libros cerca, los puntos del mapa son botones (en el orden de la lista, con nombre «3. Título, a 450 m»); al pulsar uno se agranda con anillo dorado y su fila se resalta (fondo, filo dorado y «Marcado en el mapa») y la lista se desplaza hasta ella; pasar el ratón o el foco por una fila resalta su punto; en móvil, un globo con título, distancia y «Ver en la lista». Distancias reales de Gràcia y fechas en franja. A partir de aquí, el logo nuevo y la campana en la cabecera.
 
+Editar un libro (#291, aprobadas el 2026-12-05): los datos (título, autor, idioma y nota) solo los corrige quien registró un libro sin ISBN, en los 5 minutos siguientes, con una pastilla «Te quedan N minutos»; con ISBN, el título, el autor y el idioma vienen de la API y no se editan, pero la nota sí, en esos 5 minutos. El estado lo cambia quien tenga el libro, en cualquier momento («Cambiar el estado»), y los datos se ven sin campos, con un enlace para reportar un error. En la ficha, «Reportar un error» abre un panel con el motivo fijo («datos erróneos») y un texto obligatorio para explicar qué falla; lo revisa un moderador.
+
 | Pantalla | Móvil | Escritorio | Issue |
 |---|---|---|---|
 | Mis libros con el sello «Capturado por ti» | [captura](v0.7.x/capturas/movil-mis-libros.png) · [html](v0.7.x/html/movil-mis-libros.html) | [captura](v0.7.x/capturas/escritorio-mis-libros.png) · [html](v0.7.x/html/escritorio-mis-libros.html) | #294 |
 | Libros cerca: punto pulsado y su fila (móvil: globo con «Ver en la lista») | [captura](v0.7.x/capturas/movil-libros-cerca-globo.png) · [html](v0.7.x/html/movil-libros-cerca-globo.html) | [captura](v0.7.x/capturas/escritorio-libros-cerca-seleccion.png) · [html](v0.7.x/html/escritorio-libros-cerca-seleccion.html) | #295 |
 | Libros cerca: foco de teclado en una fila resalta su punto | — | [captura](v0.7.x/capturas/escritorio-libros-cerca-foco.png) · [html](v0.7.x/html/escritorio-libros-cerca-foco.html) | #295 |
+| Corregir datos: quien lo registró, sin ISBN, en los 5 minutos | [captura](v0.7.x/capturas/movil-editar-datos.png) · [html](v0.7.x/html/movil-editar-datos.html) | [captura](v0.7.x/capturas/escritorio-editar-datos.png) · [html](v0.7.x/html/escritorio-editar-datos.html) | #291 |
+| Cambiar el estado: el poseedor (los datos, sin campos) | [captura](v0.7.x/capturas/movil-editar-estado.png) · [html](v0.7.x/html/movil-editar-estado.html) | [captura](v0.7.x/capturas/escritorio-editar-estado.png) · [html](v0.7.x/html/escritorio-editar-estado.html) | #291 |
+| Ficha: reportar un error en los datos | [captura](v0.7.x/capturas/movil-reportar-datos.png) · [html](v0.7.x/html/movil-reportar-datos.html) | [captura](v0.7.x/capturas/escritorio-reportar-datos.png) · [html](v0.7.x/html/escritorio-reportar-datos.html) | #291 |
 
 ### v0.7.0
 
