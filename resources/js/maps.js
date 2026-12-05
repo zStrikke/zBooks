@@ -341,16 +341,115 @@ function drawSingle(L, map, stop, config) {
 
 // Libros cerca (#172): el radio de Mi zona, su centro y los libros numerados como en la lista
 export function nearbyMap(config) {
+    const markers = new Map();
+    let L = null;
+    let map = null;
+
     return {
+        selected: null,
+        lit: null,
+        hovered: null,
+        focused: null,
+
         async init() {
-            const { L, map } = await createMap(this.$refs.map, config, { dragging: !isTouch() });
+            ({ L, map } = await createMap(this.$refs.map, config, { dragging: !isTouch() }));
             const zone = L.circle(config.center, { radius: config.radius, color: STAMP_COLOR, weight: 2.5, fillOpacity: 0.1 }).addTo(map);
             const dot = '<span style="display:block;width:16px;height:16px;border-radius:9999px;border:2px dashed #4c3ba0;background:#ece9f8"></span>';
-            L.marker(config.center, { icon: L.divIcon({ className: '', html: dot, iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false }).addTo(map);
-            config.books.forEach((book) => {
-                L.marker([book.lat, book.lon], { icon: stopIcon(L, { ...book, kind: 'point' }), keyboard: false }).addTo(map);
-            });
+            L.marker(config.center, { icon: L.divIcon({ className: '', html: dot, iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false, interactive: false }).addTo(map);
+            config.books.forEach((book) => this.addMarker(book));
             map.fitBounds(zone.getBounds(), { padding: [16, 16], animate: false });
+            // Lo que pasó en las filas mientras Leaflet cargaba también se pinta
+            this.mark(null, this.selected, 'nearby-marker--selected');
+            this.mark(null, this.lit, 'nearby-marker--lit');
+            this.$watch('selected', (now, before) => this.mark(before, now, 'nearby-marker--selected'));
+            this.$watch('lit', (now, before) => this.mark(before, now, 'nearby-marker--lit'));
+        },
+
+        // Good for learning: se añaden en el orden de la lista, así el tabulador los recorre 1, 2, 3…
+        // Leaflet les da tabindex y role="button", pero un div no se pulsa con el teclado como un
+        // <button>: Intro y espacio se escuchan a mano.
+        addMarker(book) {
+            const marker = L.marker([book.lat, book.lon], { icon: stopIcon(L, { ...book, kind: 'point' }) }).addTo(map);
+            const element = marker.getElement();
+            element.setAttribute('aria-label', book.label);
+            element.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.select(book);
+                }
+            });
+            marker.on('click', () => this.select(book));
+            markers.set(book.number, marker);
+        },
+
+        // Why this way: en escritorio la lista está al lado y se desplaza hasta la fila; en móvil
+        // está debajo y desplazarse sacaría el mapa de la vista, así que sale un globo.
+        select(book) {
+            this.selected = book.number;
+            if (window.matchMedia('(min-width: 1024px)').matches) {
+                // Un globo abierto en móvil antes de ensanchar la ventana ya no pinta nada aquí
+                map.closePopup();
+                this.row(book.number).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            } else {
+                // Sin bindPopup: un globo atado al punto seguiría abriéndose al pasar a escritorio
+                L.popup({ offset: [0, -10] }).setLatLng(markers.get(book.number).getLatLng()).setContent(this.balloon(book)).openOn(map);
+            }
+        },
+
+        // Ratón y foco por separado: al sacar el ratón de una fila, sigue resaltada la que tiene el foco.
+        // Why this way: un toque no manda mouseleave hasta tocar otra cosa, así que solo cuenta el ratón.
+        hover(number, event) {
+            if (event.pointerType === 'touch') {
+                return;
+            }
+            this.hovered = number;
+            this.lit = this.hovered ?? this.focused;
+        },
+
+        focus(number) {
+            this.focused = number;
+            this.lit = this.hovered ?? this.focused;
+        },
+
+        mark(before, now, css) {
+            markers.get(before)?.getElement()?.classList.remove(css);
+            markers.get(now)?.getElement()?.classList.add(css);
+            [before, now].forEach((number) => markers.get(number)?.setZIndexOffset(this.layer(number)));
+        },
+
+        // El marcado siempre encima; el resaltado, encima del resto
+        layer(number) {
+            if (number === this.selected) {
+                return 1000;
+            }
+
+            return number === this.lit ? 500 : 0;
+        },
+
+        row(number) {
+            return this.$root.querySelector(`[data-nearby-row="${number}"]`);
+        },
+
+        // El globo se monta con nodos y textContent: el título lo escribe quien registró el libro
+        balloon(book) {
+            const box = document.createElement('div');
+            box.className = 'flex flex-col gap-1.5 pr-4';
+            // div y no p: Leaflet da a los p del globo un margen grande
+            const title = Object.assign(document.createElement('div'), { className: 'font-display text-base font-bold leading-snug text-ink', textContent: `${book.number}. ${book.title}` });
+            const distance = Object.assign(document.createElement('div'), { className: 'font-mono text-sm font-semibold text-stamp', textContent: book.distance });
+            const link = Object.assign(document.createElement('button'), { type: 'button', className: 'mt-1 min-h-11 self-start font-display text-base font-semibold text-stamp underline', textContent: `${config.seeInList} ↓` });
+            link.dataset.seeInList = '';
+            link.addEventListener('click', () => this.seeInList(book.number));
+            box.append(title, distance, link);
+
+            return box;
+        },
+
+        seeInList(number) {
+            map.closePopup();
+            const row = this.row(number);
+            row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            row.querySelector('a').focus({ preventScroll: true });
         },
     };
 }

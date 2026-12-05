@@ -50,18 +50,36 @@
                 <a href="{{ route('account') }}#zone" class="{{ $secondary }} min-h-11">{{ __('Change zone') }}</a>
             </div>
 
-            <div class="flex flex-col gap-6 lg:flex-row-reverse lg:items-start">
-                <div class="lg:sticky lg:top-6 lg:min-w-0 lg:flex-1"
-                     x-data="nearbyMap(@js([
-                        'center' => [$zone->location->getLatitude(), $zone->location->getLongitude()],
-                        'radius' => $zone->radius_m,
-                        'books' => array_map(fn ($b, $i) => ['number' => $i + 1, 'lat' => $b->latitude, 'lon' => $b->longitude], $books, array_keys($books)),
-                        'zoom' => 13,
-                        'tiles' => config('zbooks.map.tiles'),
-                        'attribution' => config('zbooks.map.attribution'),
-                     ]))">
-                    <div x-ref="map" class="h-80 overflow-hidden rounded-md border border-catalog-border lg:h-[38rem]" role="img"
+            {{--
+                Punto ↔ fila (#295): pulsar un punto marca su fila (en escritorio la trae a la vista; en
+                móvil abre un globo con «Ver en la lista») y el ratón o el foco en una fila resaltan su punto.
+                Diseño: docs/diseno/v0.7.x.
+            --}}
+            <div class="flex flex-col gap-6 lg:flex-row-reverse lg:items-start"
+                 x-data="nearbyMap(@js([
+                    'center' => [$zone->location->getLatitude(), $zone->location->getLongitude()],
+                    'radius' => $zone->radius_m,
+                    'books' => array_map(fn ($b, $i) => [
+                        'number' => $i + 1, 'lat' => $b->latitude, 'lon' => $b->longitude,
+                        'title' => $b->book->work->title,
+                        'distance' => Journey::kmLabel($b->distanceKm, true),
+                        'label' => __(':number. :title, :distance away', ['number' => $i + 1, 'title' => $b->book->work->title, 'distance' => Journey::kmLabel($b->distanceKm, false)]),
+                    ], $books, array_keys($books)),
+                    'seeInList' => __('See in the list'),
+                    'zoom' => 13,
+                    'tiles' => config('zbooks.map.tiles'),
+                    'attribution' => config('zbooks.map.attribution'),
+                 ]))">
+                <div class="lg:sticky lg:top-6 lg:min-w-0 lg:flex-1">
+                    <div x-ref="map" class="h-80 overflow-hidden rounded-md border border-catalog-border lg:h-[38rem]" role="group"
                          aria-label="{{ trans_choice('Map of your zone with :count book|Map of your zone with :count books', count($books), ['count' => count($books)]) }}"></div>
+                    @if ($books)
+                        <p class="mt-2.5 flex items-start gap-2 text-[0.95rem] text-ink-soft">
+                            <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                            <span class="hidden lg:inline">{{ __('Click a number to see its book in the list. You can also go through them with the Tab key.') }}</span>
+                            <span class="lg:hidden">{{ __('Tap a number to see which book it is.') }}</span>
+                        </p>
+                    @endif
                 </div>
 
                 <div class="flex flex-col gap-6 lg:w-[29rem] lg:shrink-0">
@@ -71,11 +89,16 @@
                                 <h2 id="nearby-list" class="text-lg font-extrabold">{{ __('Books released in your zone') }}</h2>
                                 <p class="text-[0.95rem] text-ink-soft">{{ trans_choice(':count book, nearest first|:count books, nearest first', count($books), ['count' => count($books)]) }}</p>
                             </div>
-                            <ol>
+                            <ol data-nearby-list class="lg:max-h-[33rem] lg:overflow-y-auto">
                                 @foreach ($books as $i => $nearby)
                                     @php($work = $nearby->book->work)
-                                    <li class="flex gap-3 border-b border-[#e3dcc6] px-4 py-3.5 last:border-b-0 lg:px-5">
-                                        <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-stamp font-display text-sm font-bold text-white" aria-hidden="true">{{ $i + 1 }}</span>
+                                    @php($n = $i + 1)
+                                    <li data-nearby-row="{{ $n }}" :data-selected="selected === {{ $n }}"
+                                        @pointerenter="hover({{ $n }}, $event)" @pointerleave="hover(null, $event)" @focusin="focus({{ $n }})" @focusout="focus(null)"
+                                        class="flex scroll-mt-4 gap-3 border-b border-[#e3dcc6] px-4 py-3.5 transition-colors last:border-b-0 lg:px-5"
+                                        :class="{ 'bg-cardstock/60 shadow-[inset_5px_0_0_var(--color-gilt)]': selected === {{ $n }}, 'bg-cardstock/25': selected !== {{ $n }} && lit === {{ $n }} }">
+                                        <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-stamp font-display text-sm font-bold text-white" aria-hidden="true"
+                                              :class="(selected === {{ $n }} || lit === {{ $n }}) && 'ring-2 ring-gilt ring-offset-1'">{{ $n }}</span>
                                         <div class="flex min-w-0 flex-1 flex-col gap-0.5">
                                             <div class="flex items-baseline justify-between gap-3">
                                                 <a href="{{ route('books.public.show', $nearby->book->public_id) }}" class="font-serif text-lg font-semibold leading-snug hover:text-stamp hover:underline">{{ $work->title }}</a>
@@ -84,6 +107,7 @@
                                             <p class="font-serif italic text-ink-soft">{{ $work->author }}</p>
                                             <p>{{ $nearby->placeName }}</p>
                                             <span class="mt-1 self-start -rotate-2 whitespace-nowrap rounded border-2 border-stamp px-2 py-0.5 font-mono text-xs font-semibold text-stamp">{{ $nearby->moment->label() }}</span>
+                                            <p x-show="selected === {{ $n }}" x-cloak class="mt-1.5 font-mono text-xs font-semibold text-cardstock-ink">{{ __('Marked on the map') }}</p>
                                         </div>
                                     </li>
                                 @endforeach

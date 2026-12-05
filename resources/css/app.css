@@ -134,3 +134,21 @@
         animation: none !important;
     }
 }
+
+/* Libros cerca (#295): el punto marcado (pulsado) crece con anillo dorado; el resaltado
+   (ratón o foco en su fila), solo el anillo. Diseño: docs/diseno/v0.7.x */
+.leaflet-marker-icon .journey-stop {
+    transition: transform 150ms, box-shadow 150ms;
+}
+.nearby-marker--lit .journey-stop {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--color-gilt);
+}
+.nearby-marker--selected .journey-stop {
+    transform: scale(1.45);
+    box-shadow: 0 0 0 2px var(--color-gilt), 0 0 0 9px color-mix(in srgb, var(--color-gilt) 35%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+    .leaflet-marker-icon .journey-stop {
+        transition: none;
+    }
+}
