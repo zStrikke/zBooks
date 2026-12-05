@@ -15,7 +15,7 @@ iteracion: "3 (v0.4.0)"
 - Issue #167 (prueba de los mapas en el navegador) y #163 (código en inglés y Form Requests) en la v0.5.0.
 
 ## Retro de la iteración 3
-Con las preguntas de [Aprendizajes](../guias/APRENDIZAJES.md#preguntas-para-una-retro). Propuesta de Claude; el PO está de acuerdo y añade lo suyo.
+Con las preguntas de [Aprendizajes](../APRENDIZAJES.md#preguntas-para-una-retro). Propuesta de Claude; el PO está de acuerdo y añade lo suyo.
 
 1. **¿Funcionaron las acciones de la retro anterior?** En parte.
    - «Dónde mirar con calma» va en todas las PRs.

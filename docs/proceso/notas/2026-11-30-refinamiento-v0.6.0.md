@@ -5,7 +5,7 @@ fecha: 2026-11-30
 
 # Refinamiento de la v0.6.0: panel, reportes y reseñas
 
-Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #23. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
+Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #23. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
 
 ## Las preguntas
 
@@ -61,7 +61,7 @@ Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamie
 - Nuevas en Post-MVP: #217 (imágenes en el diario) y #218 (borrar la cuenta).
 - Diagramas 02 (ER: reseñas, reportes, configuración) y 03 (estados `lost` y `archived`): se actualizan con sus historias.
 
-**8. Pantallas y servicios externos.** Maquetas en [`docs/diseno/v0.6.0`](../diseno/README.md) (#227), aprobadas el 2026-11-30: ficha con media y reseñas, reseñar con foto, reportar (con motivo) y ocultado, retirar y marcas del diario. Al validarlas: retirar se deshace liberándolo desde «Retirados» en Mis libros, y no se ocultan libros desde el panel (solo lectura). El panel no lleva maquetas (aspecto de Filament). Servicios: ninguno nuevo. *Al programar la #225:* el scheduler no existía en Docker; se añade el servicio `scheduler`.
+**8. Pantallas y servicios externos.** Maquetas en [`docs/diseno/v0.6.0`](../../diseno/README.md) (#227), aprobadas el 2026-11-30: ficha con media y reseñas, reseñar con foto, reportar (con motivo) y ocultado, retirar y marcas del diario. Al validarlas: retirar se deshace liberándolo desde «Retirados» en Mis libros, y no se ocultan libros desde el panel (solo lectura). El panel no lleva maquetas (aspecto de Filament). Servicios: ninguno nuevo. *Al programar la #225:* el scheduler no existía en Docker; se añade el servicio `scheduler`.
 
 **9. ¿Cabe con buen ritmo?** Siete historias, dos más que la v0.5.0. Orden: panel → reseñas → media → reportes → retirar → perdido → imagen. Si no llega, caen por el final: la imagen y luego el perdido automático.
 

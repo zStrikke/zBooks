@@ -81,10 +81,11 @@ Los tests usan su propia base, `zbooks_testing`: nunca tocan los datos de desarr
 
 | Documento | Descripción |
 |---|---|
+| [Documentación técnica](docs/Inicio.md) | Portada de `docs/`: [glosario](docs/glosario.md), [capas](docs/arquitectura/capas.md) y una nota por [módulo](docs/modulos/viaje.md) del código |
 | [Análisis funcional v1.6](docs/analisis/zBooks_Analisis_Funcional_v1.6.pdf) | Requisitos, modelo de datos, stack y planificación ([fuente](docs/analisis/analisis-funcional.md), [versiones](docs/analisis/)) |
-| [Notas](docs/notas/) | Revisiones de la planificación y cierres de iteración |
+| [Notas](docs/proceso/notas/) | Revisiones de la planificación y cierres de iteración |
 | [Ayuda: issues y tablero](docs/guias/AYUDA-ISSUES-Y-TABLERO.md) | Issues, tarjetas, etiquetas y flujos, con lo automático y lo manual |
-| [Diario de desarrollo](docs/diario/README.md) | Una nota por sesión de trabajo |
+| [Diario de desarrollo](docs/proceso/diario/README.md) | Una nota por sesión de trabajo |
 | [ADRs](docs/adr/) | Decisiones de arquitectura |
 | [Diagramas](docs/diagramas/) | UML y ER en Mermaid |
 | [Diseño](docs/diseno/) | Maquetas de las pantallas por versión |

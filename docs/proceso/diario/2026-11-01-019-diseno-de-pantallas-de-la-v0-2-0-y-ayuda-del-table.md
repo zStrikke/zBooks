@@ -15,7 +15,7 @@ Diseñar las pantallas de acceso y perfil antes de programarlas, y aclarar cómo
 ## Hecho
 - **Lienzo de diseño** con registro, login, verificación de email y perfil público, en móvil y escritorio.
 - **`docs/diseno/`:** capturas PNG y HTML estático de cada pantalla, con un README de cómo se trabaja el diseño.
-- **[Ayuda: issues y tablero](../guias/AYUDA-ISSUES-Y-TABLERO.md)** (#56): piezas, etiquetas, convenciones, flujos automáticos y ejemplos.
+- **[Ayuda: issues y tablero](../../guias/AYUDA-ISSUES-Y-TABLERO.md)** (#56): piezas, etiquetas, convenciones, flujos automáticos y ejemplos.
 - El username conserva sus mayúsculas al mostrarse (#10).
 
 ## Decisiones

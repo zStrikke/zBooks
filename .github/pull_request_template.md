@@ -8,7 +8,8 @@ Closes #
 
 <!-- Si la PR añade o cambia clases o sus relaciones: un classDiagram pequeño con solo las
      de esta PR, marcando <<nueva>> o <<cambia>>. Si no, «No aplica».
-     Si cambia un flujo, actualiza también la nota de ese flujo en docs/diagramas/clases-por-flujo/. -->
+     Si cambia un flujo, actualiza también su diagrama en la nota del módulo (docs/modulos/)
+     o, si aún no tiene, en docs/diagramas/clases-por-flujo/. -->
 
 ```mermaid
 classDiagram
@@ -26,4 +27,5 @@ classDiagram
 - [ ] Si toca la API: endpoints documentados en `/docs/api` con tests de contrato
 - [ ] Pint, Larastan y CI en verde
 - [ ] Funciona en móvil y escritorio; textos traducibles
+- [ ] Nota del módulo (`docs/modulos/`) y glosario al día si cambia el código de un módulo o una palabra del dominio
 - [ ] Diagramas, ADR, CHANGELOG y diario actualizados si aplica

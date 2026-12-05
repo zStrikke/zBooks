@@ -5,7 +5,7 @@ fecha: 2026-11-28
 
 # Refinamiento de la v0.4.0: liberar y capturar
 
-Refinamiento del 2026-11-28 (#135), con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #21. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
+Refinamiento del 2026-11-28 (#135), con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #21. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
 
 ## Las preguntas
 
@@ -55,7 +55,7 @@ La obra no cambia en todo el ciclo: liberar y capturar son del ejemplar.
    - **Dónde estuvo:** al liberar, un punto obligatorio; al capturar, opcional (ciudad o punto).
    - Al capturar, **«¿Qué haces con él?»**: *me lo quedo* o *ya lo he dejado en otro sitio* (se guarda también «liberado», con su punto). Así un invitado también puede liberar.
    - Si nadie cuenta nada, no se inventan entradas: el mapa del viaje une los sitios conocidos por orden.
-   - [Diagrama 03](../diagramas/03-estados-ejemplar.md) rehecho.
+   - [Diagrama 03](../../diagramas/03-estados-ejemplar.md) rehecho.
 6. **Al validar las maquetas:**
    - «No decirlo» como tercera opción de dónde se encontró;
    - cada ubicación lleva un asterisco: es la última registrada, alguien puede haberlo movido;

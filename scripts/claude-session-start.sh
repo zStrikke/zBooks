@@ -26,8 +26,8 @@ fi
 
 # La última entrada del diario: dónde lo dejamos y el siguiente paso
 echo
-# (una nota por sesión en docs/diario/, #322: el nombre empieza por la fecha y el número)
-last=$(ls docs/diario/2*.md 2>/dev/null | sort | tail -n 1)
+# (una nota por sesión en docs/proceso/diario/, #322: el nombre empieza por la fecha y el número)
+last=$(ls docs/proceso/diario/2*.md 2>/dev/null | sort | tail -n 1)
 echo "## Última sesión del diario: ${last:-ninguna}"
 echo
 [ -n "$last" ] && cat "$last"

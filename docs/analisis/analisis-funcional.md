@@ -523,7 +523,7 @@ Equipo: el autor (product owner y desarrollador) y Claude (desarrollador y arqui
 | Commits convencionales | feat:, fix:, docs:, refactor:, test:, chore: |
 | SemVer + CHANGELOG | Una versión menor por iteración (0.1.0 … 0.5.0 = MVP … 1.0.0), con etiqueta y release en GitHub. |
 | ADRs | docs/adr/NNNN-titulo.md: contexto, decisión, consecuencias. |
-| Diario de desarrollo | docs/diario/: una nota por sesión. |
+| Diario de desarrollo | docs/proceso/diario/: una nota por sesión. |
 | Retrospectiva | Al cerrar cada iteración: qué fue bien, qué fue mal, qué mejoramos. |
 | Análisis funcional | Versión nueva de este documento al cerrar una iteración con cambios relevantes. Entre versiones, los cambios se acumulan en `docs/analisis/cambios-pendientes.md`. |
 | Entornos | Local (Docker), preproducción y producción. La preproducción usa copias anonimizadas de producción. |

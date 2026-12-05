@@ -45,7 +45,7 @@ Elegimos la **opción 2**:
 
 ## Referencias
 
-- RF-26 · ADR-0010 · #223 · [refinamiento de la v0.6.0](../notas/2026-11-30-refinamiento-v0.6.0.md)
+- RF-26 · ADR-0010 · #223 · [refinamiento de la v0.6.0](../proceso/notas/2026-11-30-refinamiento-v0.6.0.md)
 
 ## Revisiones
 

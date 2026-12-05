@@ -15,7 +15,7 @@ Cerrar la v0.1.0 y revisar el estado del proyecto antes de la iteración 1.
 ## Hecho
 - **#46:** la CI pasa a `ubuntu-24.04` fijo y a acciones con Node 24, y Dependabot vigila sus versiones.
 - **[Análisis del cierre](../notas/2026-11-01-cierre-iteracion-0.md)** de issues, diario y estado.
-- **[Análisis funcional v1.5](../analisis/analisis-funcional.md)**, con la página «Cambios en la versión 1.5». La fuente pasa a Markdown (`analisis-funcional.md`) y `make analisis` genera el PDF.
+- **[Análisis funcional v1.5](../../analisis/analisis-funcional.md)**, con la página «Cambios en la versión 1.5». La fuente pasa a Markdown (`analisis-funcional.md`) y `make analisis` genera el PDF.
 - Backlog al día: títulos de #5 y #6, cambio de alcance en la épica #27 y issues nuevas #48 (RGPD mínimo, v0.2.0) y #49 (logs y errores a Slack, v1.0.0).
 - Diario #002 cerrado.
 - Versión `0.1.0` en `config/app.php`, CHANGELOG con su sección, etiqueta `v0.1.0` y release en GitHub.

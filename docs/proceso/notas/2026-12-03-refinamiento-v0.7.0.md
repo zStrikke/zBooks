@@ -5,7 +5,7 @@ fecha: 2026-12-03
 
 # Refinamiento de la v0.7.0: gamificación
 
-Refinamiento del 2026-12-03 (#263), con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #24. Contexto: [perspectivas de usuario](2026-12-03-perspectivas-usuarios.md).
+Refinamiento del 2026-12-03 (#263), con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #24. Contexto: [perspectivas de usuario](2026-12-03-perspectivas-usuarios.md).
 
 **Principio de la iteración:** la gamificación es la sal de zBooks, lo que la hace sentir viva. Enseña **repercusiones en otras personas**, con el libro en el centro; los puntos y el nivel acompañan.
 

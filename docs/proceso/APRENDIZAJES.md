@@ -1,6 +1,6 @@
 # Aprendizajes
 
-Lo que vamos aprendiendo en zBooks y queremos llevarnos a futuros proyectos. Sale de las retrospectivas (en el [diario](../diario/README.md)) y se repasa al empezar cada una.
+Lo que vamos aprendiendo en zBooks y queremos llevarnos a futuros proyectos. Sale de las retrospectivas (en el [diario](diario/README.md)) y se repasa al empezar cada una.
 
 ## Preguntas para una retro
 

@@ -1,6 +1,6 @@
 # 03 · Estados del ejemplar (`BookStatus`)
 
-> **El estado dice quién tiene el libro; el diario guarda qué pasó y dónde.** Refinamiento de la v0.4.0 ([notas](../notas/2026-11-28-refinamiento-v0.4.0.md)).
+> **El estado dice quién tiene el libro; el diario guarda qué pasó y dónde.** Refinamiento de la v0.4.0 ([notas](../proceso/notas/2026-11-28-refinamiento-v0.4.0.md)).
 
 ```mermaid
 stateDiagram-v2

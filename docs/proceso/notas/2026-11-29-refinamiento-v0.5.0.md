@@ -5,7 +5,7 @@ fecha: 2026-11-29
 
 # Refinamiento de la v0.5.0: el viaje y libros cerca
 
-Refinamiento del 2026-11-29 (#169), con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #22. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
+Refinamiento del 2026-11-29 (#169), con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #22. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
 
 ## Las preguntas
 
@@ -60,7 +60,7 @@ El aviso por email ya salió en la v0.4.0 (#133).
 - Ficha con pestañas y pestaña «Viaje» (con los estados: una parada, lo tiene un lector y sin viaje);
 - «Libros cerca»: lista y mapa, zona apagada, sin zona, sin libros, y la lista «sin especificar».
 
-Maquetas en [`docs/diseno/v0.5.0`](../diseno/README.md), aprobadas el 2026-11-29 tras recorrerlas con un caso real: Marta libera el libro en la Ciutadella; un lector sin cuenta lo encuentra en Girona (solo la ciudad) y se lo queda; otro lo captura sin decir dónde; acaba en la estación de Perpinyà; y un miembro de Gràcia ve en «Libros cerca» cuatro libros con punto y dos «sin especificar».
+Maquetas en [`docs/diseno/v0.5.0`](../../diseno/README.md), aprobadas el 2026-11-29 tras recorrerlas con un caso real: Marta libera el libro en la Ciutadella; un lector sin cuenta lo encuentra en Girona (solo la ciudad) y se lo queda; otro lo captura sin decir dónde; acaba en la estación de Perpinyà; y un miembro de Gràcia ve en «Libros cerca» cuatro libros con punto y dos «sin especificar».
 
 Servicios: ninguno nuevo (OpenStreetMap y Leaflet; PostGIS: `ST_MakeLine`, `ST_Length`, `ST_DWithin`).
 
