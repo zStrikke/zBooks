@@ -10,8 +10,9 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 /**
- * Enlaces para reclamar una captura hecha sin cuenta (#132). El email no se
- * guarda: se usa una vez para enviar el enlace y solo queda el hash del token.
+ * Enlaces para reclamar una captura hecha sin cuenta (#132). Why this way: el email
+ * no se guarda: se usa una vez para enviar el enlace y solo queda el hash del token,
+ * como en el «olvidé mi contraseña»: quien lea la base de datos no puede reclamar nada.
  * El enlace caduca a los 30 días y sirve una sola vez.
  *
  * El enlace lleva además el email cifrado (#155), para que el registro salga
@@ -49,7 +50,12 @@ class ClaimLinks
         return Crypt::encryptString($email);
     }
 
-    /** El email del enlace, si es auténtico; si lo han tocado, nada */
+    /**
+     * El email del enlace, si es auténtico; si lo han tocado, nada
+     *
+     * Good for learning: Crypt cifra con AES y firma con un MAC, así que un valor
+     * manipulado no se descifra a otra cosa: lanza DecryptException.
+     */
     public static function emailFromLink(mixed $sealed): ?string
     {
         if (! is_string($sealed) || $sealed === '') {

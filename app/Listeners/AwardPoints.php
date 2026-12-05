@@ -22,11 +22,19 @@ use Illuminate\Support\Facades\DB;
  */
 class AwardPoints implements ShouldQueue
 {
-    /** Si el ejemplar o la reseña ya no existen, no hay nada que puntuar */
+    /**
+     * Si el ejemplar o la reseña ya no existen, no hay nada que puntuar
+     *
+     * Good for learning: el evento viaja a la cola con SerializesModels, que guarda solo el
+     * id de cada modelo y lo vuelve a cargar al ejecutarse. Si entre medias se borró, el job
+     * fallaría con ModelNotFoundException; así se descarta sin más.
+     */
     public bool $deleteWhenMissingModels = true;
 
     public function __construct(private RecordPoints $points = new RecordPoints) {}
 
+    // Good for learning: con el descubrimiento de eventos, Laravel registra cada método
+    // handle…() para el evento de su parámetro: un listener puede escuchar varios eventos.
     public function handleBookRegistered(BookRegistered $event): void
     {
         $book = $event->book;

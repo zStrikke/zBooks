@@ -28,6 +28,9 @@ class MarkLostBooks
     public function markLost(): int
     {
         $lost = 0;
+        // Good for learning: chunkById pagina por id (WHERE id > último) y no con OFFSET, como
+        // chunk(). Si las filas cambian mientras se recorren (aquí dejan de ser candidatas),
+        // con OFFSET se saltarían algunas; por id, no.
         self::quiet()->select('id')->chunkById(500, function ($books) use (&$lost): void {
             foreach ($books as $book) {
                 $lost += (int) $this->lose($book->id);
@@ -38,7 +41,7 @@ class MarkLostBooks
     }
 
     /**
-     * Uno a uno y con el libro bloqueado: una captura a la vez no puede pisarlo. Se
+     * Why this way: uno a uno y con el libro bloqueado: una captura a la vez no puede pisarlo. Se
      * bloquea primero y se comprueba después, en consultas nuevas: si el bloqueo tuvo
      * que esperar a una captura, PostgreSQL solo revisaría la fila del libro, no el
      * diario, y no vería la entrada «capturado» recién guardada.

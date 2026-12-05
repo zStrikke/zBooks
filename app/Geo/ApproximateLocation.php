@@ -6,7 +6,7 @@ namespace App\Geo;
  * Redondea un punto a una rejilla de ~250 m (RNF-04, ADR-0013): la zona de un
  * miembro nunca guarda su dirección exacta.
  *
- * La rejilla va en metros, no en grados: un grado de longitud mide 111 km en
+ * Why this way: la rejilla va en metros, no en grados: un grado de longitud mide 111 km en
  * el ecuador y unos 84 km en Barcelona. El mismo cálculo está en
  * resources/js/zone.js para enseñar en el mapa el punto que se guardará.
  */

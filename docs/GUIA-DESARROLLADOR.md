@@ -342,6 +342,10 @@ make up   # vuelve el worker de siempre
 **Necesito cambiar una tabla.**
 Crea una migración nueva: `make artisan c="make:migration add_locale_to_users_table"`. **Nunca edites una migración que ya está en `master`**: otros ya la han ejecutado. Actualiza el diagrama ER (`docs/diagramas/06-er.md`) en el mismo PR.
 
+- **La fecha del nombre decide el orden.** `make:migration` le pone la de hoy, pero hay migraciones con fecha futura (hasta `2026_12_09_…`). Antes de crear una, mira la última (`ls database/migrations | tail -1`) y, si es posterior a hoy, renombra la nueva para que vaya detrás. Si va delante, en una base nueva se ejecutará antes que tablas de las que puede depender y, en una base que ya existe, después: los entornos acaban con historias distintas.
+- **Escribe en ella lo que necesite, sin usar las clases de la app** (modelos, enums, Actions): si mañana cambian o desaparecen, una migración vieja tiene que seguir funcionando igual. Hay una excepción ya fusionada: `add_level_to_users_table` usa `App\Enums\Level`. No se toca, porque ya está en `master`.
+- **Un enum de texto, con su `CHECK`** (`ALTER TABLE … ADD CONSTRAINT … CHECK (col IN (…))`), como `books.status` o `journal_entries.type`. Un valor nuevo es una migración que quita el `CHECK` y lo vuelve a crear.
+
 **Necesito datos en la base de datos: ¿migración o seeder?**
 
 | Tipo de dato | Ejemplo | Dónde |

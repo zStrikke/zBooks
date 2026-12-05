@@ -19,6 +19,9 @@ use Livewire\Component;
  */
 class LikeButton extends Component
 {
+    // Good for learning: las propiedades públicas de Livewire viajan al navegador y vuelven
+    // con cada petición. #[Locked] impide que el cliente las cambie: sin él, alguien podría
+    // cambiar el contenido o el contador desde las herramientas del navegador.
     #[Locked]
     public Review|JournalEntry $content;
 

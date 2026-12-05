@@ -37,6 +37,8 @@ class ReportContent
         return DB::transaction(function () use ($user, $content, $reason): Report {
             // Bloquea el contenido: dos reportes a la vez no lo ocultan dos veces
             $content = $content->newQuery()->lockForUpdate()->findOrFail($content->getKey());
+            // Good for learning: updateOrCreate busca por el primer array (persona) y actualiza
+            // con el segundo; con el índice único en BD, repetir el reporte no duplica filas.
             $report = $content->reports()->updateOrCreate(['user_id' => $user->id], ['reason' => $reason, 'withdrawn_at' => null, 'resolved_at' => null]);
             $this->hideIfOverThreshold($content);
 

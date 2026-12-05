@@ -17,7 +17,19 @@ use Illuminate\Support\Facades\DB;
  */
 class FindNearbyBooks
 {
-    /** Las últimas ubicaciones de los libros liberados que caen en la zona, con su distancia */
+    /**
+     * Las últimas ubicaciones de los libros liberados que caen en la zona, con su distancia
+     *
+     * Good for learning: DISTINCT ON (book_id) … ORDER BY book_id, id DESC es lo propio de
+     * PostgreSQL para «la última fila de cada grupo». ST_DWithin sobre geography mide en
+     * metros (el radio de la zona, tal cual) y ST_Distance solo hace falta para ordenar.
+     * El filtro va después de DISTINCT ON a propósito (primero la última ubicación, luego si
+     * cae en la zona), y por eso el índice GiST de `location` no se usa aquí: con muchos
+     * libros, convendría guardar la última ubicación en `books` e indexarla.
+     *
+     * Why this way: SQL a mano porque el CTE con DISTINCT ON no cabe bien en el query
+     * builder; después se cargan los modelos con dos whereIn, sin consultas N+1.
+     */
     private const SQL = <<<'SQL'
         WITH latest AS (
             SELECT DISTINCT ON (book_id) id, book_id, location, location_kind

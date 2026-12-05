@@ -27,6 +27,9 @@ class JourneyGeometry
      */
     public function segmentsKm(Book $book): array
     {
+        // Good for learning: LAG(location) OVER (ORDER BY id) es una función de ventana: en
+        // cada fila da la ubicación de la fila anterior, así que cada tramo sale en una sola
+        // consulta, sin bucles ni autojoins.
         $rows = DB::select(
             'SELECT id, ST_Distance(location, LAG(location) OVER (ORDER BY id)) / 1000 AS km '.self::LOCATED,
             $this->bindings($book),
@@ -44,6 +47,9 @@ class JourneyGeometry
      */
     public function line(Book $book): array
     {
+        // Good for learning: ST_MakeLine es un agregado (con su propio ORDER BY) y trabaja
+        // con geometry; la línea se pasa a geography para que ST_Length mida en metros sobre
+        // el esferoide. Con geometry en 4326, la longitud saldría en grados.
         $row = DB::selectOne(
             'SELECT COUNT(*) AS points,
                     ST_AsGeoJSON(ST_MakeLine(location::geometry ORDER BY id)) AS geojson,

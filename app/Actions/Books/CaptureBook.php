@@ -55,7 +55,10 @@ class CaptureBook
      */
     public function capture(?User $user, Book $book, array $data): JournalEntry
     {
-        // Solo miembros verificados; antes y fuera de la transacción, y se borra si no se captura
+        // Solo miembros verificados; antes y fuera de la transacción, y se borra si no se captura.
+        // Why this way: el disco no entra en el rollback de la base de datos. Guardarla
+        // dentro dejaría igualmente un fichero huérfano si algo falla y alargaría el bloqueo
+        // del libro lo que tarde en procesarse la imagen; así, el catch la borra a mano.
         $photo = $user?->hasVerifiedEmail() ? PhotoUpload::store($data['photo'] ?? null, 'journal') : null;
 
         try {
@@ -74,7 +77,10 @@ class CaptureBook
         $left = $data['outcome'] === 'left';
 
         return DB::transaction(function () use ($user, $book, $data, $photo, $left): JournalEntry {
-            // Como al liberar: una captura y una liberación a la vez no se pisan
+            // Como al liberar: una captura y una liberación a la vez no se pisan.
+            // Good for learning: lockForUpdate() es un SELECT … FOR UPDATE. Se vuelve a leer el
+            // libro dentro de la transacción en lugar de usar el $book que llega, que se cargó
+            // antes y puede estar viejo: las comprobaciones de después miran la fila bloqueada.
             $book = Book::query()->lockForUpdate()->findOrFail($book->id);
 
             self::ensureNotHolder($user, $book);
@@ -172,6 +178,9 @@ class CaptureBook
      */
     private static function keptBy(?User $user): array
     {
+        // Why this way: un invitado no tiene usuario, así que el libro no puede ir a «su
+        // estantería». Queda `caught` y sin poseedor; si reclama la captura (ClaimCapture),
+        // pasa a ser suyo. Así ningún libro tiene un poseedor que no existe.
         return $user === null
             ? ['status' => BookStatus::Caught, 'current_holder_id' => null]
             : ['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id];
