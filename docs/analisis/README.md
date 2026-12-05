@@ -18,6 +18,6 @@ Al cerrar una iteración, si los cambios pendientes son relevantes (alcance, req
 
 1. Pasar los cambios pendientes al documento y a su página «Cambios en la versión X», con referencias a cada ADR o issue.
 2. Subir `version` y `fecha` en la cabecera y añadir la fila al historial de versiones.
-3. `make analisis` genera `zBooks_Analisis_Funcional_vX.Y.pdf` (necesita pandoc y Node con Playwright).
+3. `make analisis` genera `zBooks_Analisis_Funcional_vX.Y.pdf` en un contenedor temporal con pandoc y Chromium: en el PC basta Docker.
 4. Borrar el PDF de la versión anterior (queda en el historial de git).
 5. Vaciar `cambios-pendientes.md`.

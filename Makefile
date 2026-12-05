@@ -131,8 +131,13 @@ front: ## Arranca Vite en modo desarrollo
 psql: ## Abre psql en la base de datos
 	$(DC) exec db psql -U $${DB_USERNAME:-zbooks} -d $${DB_DATABASE:-zbooks}
 
-analisis: ## Genera el PDF del análisis funcional (necesita pandoc y Playwright)
-	NODE_PATH=$$(npm root -g) node scripts/analisis/generar-pdf.mjs
+analisis: ## Genera el PDF del análisis funcional en un contenedor temporal (pandoc y Chromium)
+	@test -f node_modules/playwright/package.json || { echo "Falta Playwright en node_modules: make assets"; exit 1; }
+	@v=$$(sed -n 's/^  "version": "\(.*\)",$$/\1/p' node_modules/playwright/package.json); \
+		test -n "$$v" || { echo "No se pudo leer la versión de node_modules/playwright/package.json"; exit 1; }; \
+		echo "Imagen del análisis con Playwright $$v (la primera vez descarga más de 1 GB)…"; \
+		docker build -q -t zbooks-analisis --build-arg PLAYWRIGHT=$$v scripts/analisis >/dev/null
+	docker run --rm --init --user "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$$PWD":/app -w /app zbooks-analisis node scripts/analisis/generar-pdf.mjs
 
 panel: ## Genera el panel del proyecto: tests, base de datos, Actions, rutas, calidad… (storage/app/panel/index.html)
 	@./scripts/panel.sh
