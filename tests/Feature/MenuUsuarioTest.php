@@ -39,7 +39,7 @@ it('lo que aún no existe sale desactivado, con su versión', function () {
     $this->actingAs($this->user ?? User::factory()->create())->get('/')->assertDontSeeText('Mis capturas');
 });
 
-it('el interruptor de la zona: sin zona lleva a elegirla; con zona, enseña si está encendida', function () {
+it('el interruptor de la zona: sin zona lleva a elegirla; con zona, solo el switch, sin texto (#292)', function () {
     $this->actingAs($this->user)->get('/')
         ->assertSeeText('elígela')
         ->assertDontSee('role="switch"', false);
@@ -49,15 +49,20 @@ it('el interruptor de la zona: sin zona lleva a elegirla; con zona, enseña si e
         'location' => Point::makeGeodetic(41.4, 2.15), 'radius_m' => 2500,
     ]);
 
-    $this->actingAs($this->user)->get('/')
-        ->assertSee('role="switch" aria-checked="true"', false)
-        ->assertSeeText('activa');
+    foreach ([true, false] as $active) {
+        $zone->update(['is_active' => $active]);
+        $html = $this->actingAs($this->user)->get('/')
+            ->assertSee('role="switch" aria-checked="'.($active ? 'true' : 'false').'"', false)
+            ->assertSee('aria-labelledby="zone-toggle', false)
+            ->getContent();
 
-    $zone->update(['is_active' => false]);
-
-    $this->actingAs($this->user)->get('/')
-        ->assertSee('role="switch" aria-checked="false"', false)
-        ->assertSeeText('apagada');
+        // El nombre lo pone «Mi zona» (aria-labelledby); dentro del botón, ningún texto de estado
+        preg_match_all('/<button[^>]*role="switch".*?<\/button>/s', $html, $buttons);
+        expect($buttons[0])->not->toBeEmpty();
+        foreach ($buttons[0] as $button) {
+            expect(trim(strip_tags($button)))->toBe('');
+        }
+    }
 });
 
 it('la campana abre las notificaciones, todas desactivadas hasta que lleguen', function () {
