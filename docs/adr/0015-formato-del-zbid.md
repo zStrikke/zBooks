@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 15
+estado: aceptado
+fecha: 2026-11-28
+---
+
 # ADR-0015: Formato del ZBID: 8 caracteres aleatorios en Base32 de Crockford
 
 - **Estado:** Aceptado (2026-11-28, PO)

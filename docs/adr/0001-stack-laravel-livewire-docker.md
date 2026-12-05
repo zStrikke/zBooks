@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 1
+estado: aceptado
+fecha: 2026-10-30
+---
+
 # ADR-0001: Stack base Laravel + Livewire + Docker, sin mezclar Vue
 
 - **Estado:** Aceptado

@@ -1,3 +1,8 @@
+---
+tipo: nota
+fecha: 2026-10-31
+---
+
 # Revisión de la planificación desde el punto de vista de producto
 
 - **Fecha:** 2026-10-31

@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: NNNN
+estado: propuesto
+fecha: AAAA-MM-DD
+---
+
 # ADR-NNNN: Título corto en forma de decisión
 
 - **Estado:** Propuesto | Aceptado | Obsoleto | Sustituido por ADR-NNNN

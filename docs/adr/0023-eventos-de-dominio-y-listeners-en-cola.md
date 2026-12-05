@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 23
+estado: aceptado
+fecha: 2026-12-03
+---
+
 # ADR-0023: Efectos secundarios con eventos de dominio y listeners en cola
 
 - **Estado:** Aceptado

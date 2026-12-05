@@ -2,7 +2,7 @@
 
 Equipo: **zStrikke** (product owner y desarrollador) y **Claude** (desarrollador y arquitecto).
 
-> Para el día a día (comandos, flujo resumido y qué hacer en cada situación), ver la [guía del desarrollador](docs/GUIA-DESARROLLADOR.md).
+> Para el día a día (comandos, flujo resumido y qué hacer en cada situación), ver la [guía del desarrollador](docs/guias/GUIA-DESARROLLADOR.md).
 
 ## 1. Del backlog al código
 
@@ -97,7 +97,7 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
   | **Why this way** | En un comentario del código (`Why this way: …`) | Una decisión con alternativas descartadas, y por qué |
   | **Good for learning** | En un comentario del código (`Good for learning: …`) | Algo de Laravel, PostGIS o del patrón que vale la pena conocer |
 
-  Los del código se quedan para siempre y se encuentran con `grep -rn "Why this way\|Good for learning"`; los de la PR solo tienen sentido mientras se revisa. Cada comentario de la PR dice qué pasaría si estuviera mal. Las PRs que cambian una pantalla llevan capturas, en móvil y escritorio. Las que añaden o cambian clases o sus relaciones llevan en la descripción un `classDiagram` de Mermaid con solo esas clases (las nuevas o cambiadas, marcadas `<<nueva>>` o `<<cambia>>`), y si cambian un flujo actualizan también [`docs/diagramas/10-clases-por-flujo.md`](docs/diagramas/10-clases-por-flujo.md). No va en las issues: el diseño se decide al programar; como mucho, de borrador en la nota del refinamiento de una historia grande.
+  Los del código se quedan para siempre y se encuentran con `grep -rn "Why this way\|Good for learning"`; los de la PR solo tienen sentido mientras se revisa. Cada comentario de la PR dice qué pasaría si estuviera mal. Las PRs que cambian una pantalla llevan capturas, en móvil y escritorio. Las que añaden o cambian clases o sus relaciones llevan en la descripción un `classDiagram` de Mermaid con solo esas clases (las nuevas o cambiadas, marcadas `<<nueva>>` o `<<cambia>>`), y si cambian un flujo actualizan también la nota de ese flujo en [`docs/diagramas/clases-por-flujo/`](docs/diagramas/10-clases-por-flujo.md). No va en las issues: el diseño se decide al programar; como mucho, de borrador en la nota del refinamiento de una historia grande.
 - El PO revisa y comenta en las líneas concretas. Claude responde en el mismo hilo y sube los cambios a la misma rama.
 - Se fusiona cuando el PO aprueba y la CI está en verde.
 
@@ -111,13 +111,13 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
 
 | Qué | Dónde | Cuándo |
 |---|---|---|
-| Guía del desarrollador | [`docs/GUIA-DESARROLLADOR.md`](docs/GUIA-DESARROLLADOR.md) | Al cambiar comandos o procesos, o al resolver un caso nuevo que pueda repetirse |
-| Diario de desarrollo | [`docs/DIARIO.md`](docs/DIARIO.md) | Una entrada por sesión |
+| Guía del desarrollador | [`docs/guias/GUIA-DESARROLLADOR.md`](docs/guias/GUIA-DESARROLLADOR.md) | Al cambiar comandos o procesos, o al resolver un caso nuevo que pueda repetirse |
+| Diario de desarrollo | [`docs/diario/`](docs/diario/README.md) | Una nota por sesión |
 | Decisiones de arquitectura | [`docs/adr/`](docs/adr/) | Al tomar una decisión importante |
 | Diagramas | [`docs/diagramas/`](docs/diagramas/) | En el mismo PR que cambia el diseño |
 | Maquetas de pantallas | [`docs/diseno/`](docs/diseno/) | Antes de programar una pantalla nueva; se enlazan desde su issue |
 | Retrospectiva | En el diario | Al cerrar cada iteración |
-| Aprendizajes y preguntas para la retro | [`docs/APRENDIZAJES.md`](docs/APRENDIZAJES.md) | Se repasa al empezar cada retro; las acciones que funcionan pasan a lecciones |
+| Aprendizajes y preguntas para la retro | [`docs/guias/APRENDIZAJES.md`](docs/guias/APRENDIZAJES.md) | Se repasa al empezar cada retro; las acciones que funcionan pasan a lecciones |
 
 ## 8. Propuestas y aportaciones de fuera
 

@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 22
+estado: aceptado
+fecha: 2026-12-01
+---
+
 # ADR-0022: Identificador público del ejemplar, separado del ZBID
 
 - **Estado:** Aceptado (2026-11-30, PO)

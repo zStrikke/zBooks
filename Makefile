@@ -132,7 +132,7 @@ psql: ## Abre psql en la base de datos
 	$(DC) exec db psql -U $${DB_USERNAME:-zbooks} -d $${DB_DATABASE:-zbooks}
 
 analisis: ## Genera el PDF del análisis funcional (necesita pandoc y Playwright)
-	NODE_PATH=$$(npm root -g) node docs/analisis/herramientas/generar-pdf.mjs
+	NODE_PATH=$$(npm root -g) node scripts/analisis/generar-pdf.mjs
 
 panel: ## Genera el panel del proyecto: tests, base de datos, Actions, rutas, calidad… (storage/app/panel/index.html)
 	@./scripts/panel.sh

@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 9
+estado: aceptado
+fecha: 2026-10-31
+---
+
 # ADR-0009: Laravel 13 y PHP 8.4 en lugar de Laravel 12 y PHP 8.3
 
 - **Estado:** Aceptado

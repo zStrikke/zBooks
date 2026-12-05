@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 10
+estado: aceptado
+fecha: 2026-10-31
+---
+
 # ADR-0010: Privacidad en el ciclo del libro: anonimato por defecto y horas en franjas
 
 - **Estado:** Aceptado

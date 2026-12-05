@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 17
+estado: aceptado
+fecha: 2026-11-28
+---
+
 # ADR-0017: Obra y ejemplar: el ISBN manda sobre los datos de la obra
 
 - **Estado:** Aceptado

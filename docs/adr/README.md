@@ -7,7 +7,7 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 - Un fichero por decisión: `NNNN-titulo-en-kebab-case.md`.
 - Se escriben en el mismo PR que introduce la decisión.
 - **No se editan una vez aceptados.** Si una decisión cambia, se crea un ADR nuevo que la *sustituye* y el antiguo pasa a estado `Sustituido por ADR-NNNN`.
-- Plantilla: [`0000-plantilla.md`](0000-plantilla.md).
+- Plantilla: [`0000-plantilla.md`](0000-plantilla.md). El frontmatter (`numero`, `estado` en minúscula y `fecha`) repite la cabecera para filtrarlos en Obsidian; si cambia el estado, se cambia en los dos sitios.
 
 ## Estados
 

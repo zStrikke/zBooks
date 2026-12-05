@@ -1,6 +1,11 @@
+---
+tipo: nota
+fecha: 2026-11-30
+---
+
 # Refinamiento de la v0.6.0: panel, reportes y reseñas
 
-Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #23. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
+Refinamiento del 2026-11-30 (#219), con las [preguntas para empezar un refinamiento](../guias/APRENDIZAJES.md#preguntas-para-empezar-un-refinamiento). Épica #23. Alcance general: [Alcance del MVP](2026-11-28-alcance-mvp.md).
 
 ## Las preguntas
 

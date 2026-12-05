@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 18
+estado: aceptado
+fecha: 2026-11-28
+---
+
 # ADR-0018: La ubicación vive en el diario, no en el libro ni en una tabla de liberaciones
 
 - **Estado:** Aceptado

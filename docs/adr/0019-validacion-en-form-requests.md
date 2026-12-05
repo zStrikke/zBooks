@@ -1,3 +1,10 @@
+---
+tipo: adr
+numero: 19
+estado: aceptado
+fecha: 2026-11-29
+---
+
 # ADR-0019: La forma de los datos se valida en Form Requests; las reglas de dominio, en las Actions
 
 - **Estado:** Aceptado
