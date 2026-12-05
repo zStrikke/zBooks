@@ -2872,6 +2872,11 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
   - #317: Mi zona se consulta dos veces en cada página con sesión (el resumen de usuario se incluye en el menú y en el panel de móvil), la ficha llama a `Report::keysReportedBy()` desde la vista y `AchievementBanner` borra los avisos al pintar la página (un GET con efectos).
   - #234 (cursor de manita): comentario con una regla de CSS base, porque Tailwind v4 ya no pone `cursor: pointer` en los botones y solo 7 de 57 lo llevan.
   - Menor, sin issue: hay unos 70 SVG en línea y algunos se repiten (el candado, 6 veces); un componente de iconos los dejaría en un sitio.
+- **Revisión de la configuración de Docker:**
+  - Bien: usuario sin privilegios con el UID y el GID del host; versiones fijas; healthchecks en `db` y `redis`, y la app espera a que estén sanos; la base de tests y las extensiones se crean al iniciar el volumen, igual que en la CI; nginx solo ejecuta `index.php` y niega los ficheros ocultos; el límite de subida coincide en nginx y PHP (12 MB); Xdebug apagado salvo con `XDEBUG_MODE`.
+  - #318: los puertos se publican en todas las interfaces (en una red compartida se llega a PostgreSQL con `secret` y a Mailpit), Mailpit va con `latest` y el `php.ini` dice `Europe/Madrid` mientras la app trabaja en UTC.
+  - #319 (épica #28): solo hay imagen de desarrollo; la de producción, multi-etapa con app, worker y scheduler, como en *DevOps with Laravel*.
+  - #315 corregida: el worker ya reintenta con `--tries=3 --backoff=10`; lo que falta es afinarlo por listener y separar las colas.
 
 ### Siguiente paso
 Fusionar esta PR. Después, #316, #309 y #308 en la terminal, y #294 y #295; los diagramas (#312), desde el chat.
