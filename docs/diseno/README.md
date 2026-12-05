@@ -16,6 +16,7 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
+| [v0.7.x](v0.7.x/) | Consolidación: sello «Capturado por ti» en Mis libros; punto del mapa ↔ fila en Libros cerca (seleccionar, foco de teclado y globo en móvil) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.7.x) | #294 · #295 |
 | [v0.7.0](v0.7.0/) | Perfil con la ficha de socio apaisada (anverso y reverso con giro), repercusiones, nivel e insignias; ficha con repercusión, aviso de nivel y «Me ha servido»/👍; tope de 3 libros al día al registrar | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.0) | #82 · #264 · #265 · #268–#271 |
 | [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217); cambiar o quitar la foto al corregir la reseña (#249) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0, #217 y #249) | #221–#226 · #230 · #217 · #249 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
@@ -23,6 +24,16 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 | [v0.3.0](v0.3.0/) | Registrar libro, Mis libros (con y sin libros), ficha del ejemplar (poseedor y pública) y hoja de etiquetas A4 | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.3.0) | #108, #109, #32 |
 | [v0.2.0](v0.2.0/) | Registro, iniciar sesión, verificar email, perfil público, Mi cuenta y Mi zona (móvil y escritorio) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (privado: hay que compartirlo para que otros lo vean) | #10, #11, #16, #17, #18 |
 
+
+### v0.7.x
+
+Decisiones al validarlas (2026-12-05): en Mis libros se marca la excepción, no la regla: el sello redondo «Capturado por ti» (mano con un libro, verde y dorado como el registro de insignias) solo sale en los libros que capturaste y no registraste tú, que solo pueden estar en «En tu estantería»; los que registraste siguen siempre en Mis libros, sin sello. En móvil el sello es solo icono, con texto para el lector de pantalla y una leyenda arriba. En Libros cerca, los puntos del mapa son botones (en el orden de la lista, con nombre «3. Título, a 450 m»); al pulsar uno se agranda con anillo dorado y su fila se resalta (fondo, filo dorado y «Marcado en el mapa») y la lista se desplaza hasta ella; pasar el ratón o el foco por una fila resalta su punto; en móvil, un globo con título, distancia y «Ver en la lista». Distancias reales de Gràcia y fechas en franja. A partir de aquí, el logo nuevo y la campana en la cabecera.
+
+| Pantalla | Móvil | Escritorio | Issue |
+|---|---|---|---|
+| Mis libros con el sello «Capturado por ti» | [captura](v0.7.x/capturas/movil-mis-libros.png) · [html](v0.7.x/html/movil-mis-libros.html) | [captura](v0.7.x/capturas/escritorio-mis-libros.png) · [html](v0.7.x/html/escritorio-mis-libros.html) | #294 |
+| Libros cerca: punto pulsado y su fila (móvil: globo con «Ver en la lista») | [captura](v0.7.x/capturas/movil-libros-cerca-globo.png) · [html](v0.7.x/html/movil-libros-cerca-globo.html) | [captura](v0.7.x/capturas/escritorio-libros-cerca-seleccion.png) · [html](v0.7.x/html/escritorio-libros-cerca-seleccion.html) | #295 |
+| Libros cerca: foco de teclado en una fila resalta su punto | — | [captura](v0.7.x/capturas/escritorio-libros-cerca-foco.png) · [html](v0.7.x/html/escritorio-libros-cerca-foco.html) | #295 |
 
 ### v0.7.0
 
