@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Unreleased]
 
 ### Added
+- Sello «Capturado por ti» en Mis libros (#294): en «En tu estantería», los libros que capturaste sin haberlos registrado llevan un sello redondo junto al título (verde y dorado, con una mano que sostiene un libro). Debajo, el autor y dónde lo capturaste, y en escritorio la fecha. En móvil el sello va sin texto: el texto queda para el lector de pantalla y una leyenda arriba lo explica. Los que registraste tú no llevan sello, estén donde estén. Solo en Mis libros, nunca en la ficha pública (ADR-0010).
 - Maquetas de la consolidación v0.7.x (#294, #295) en `docs/diseno/v0.7.x`: en Mis libros, el sello «Capturado por ti» en los libros que capturaste sin haberlos registrado (se marca la excepción; la issue pedía marcar los registrados); en Libros cerca, el punto del mapa unido a su fila (al pulsarlo, al pasar por la fila y, en móvil, un globo con «Ver en la lista»). Desde aquí, el logo actual y la campana en la cabecera.
 
 ### Changed

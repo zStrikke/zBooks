@@ -2851,7 +2851,21 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
 
 ---
 
-## [2026-12-05] #126 — Comentarios etiquetados en el código
+## [2026-12-05] #126 — Sello «Capturado por ti» en Mis libros (#294)
+**Iteración:** v0.7.x (consolidación)  ·  **Mejora**
+
+### Hecho
+- **Se marca la excepción:** los libros que capturaste sin haberlos registrado llevan el sello «Capturado por ti» junto al título (`Book::isCaughtBy`, componente `x-caught-stamp`). Solo pueden estar en «En tu estantería»; los registrados van sin sello.
+- **Debajo, dónde lo capturaste:** autor · «en <lugar>» y, en escritorio, la fecha. Sale de la última entrada del diario (ya cargada con `latestEntry` en `ShowShelf`).
+- **No solo con color:** en escritorio el sello lleva el texto; en móvil, solo para el lector de pantalla (`sr-only lg:not-sr-only`) y con una leyenda arriba de la lista.
+- **Privacidad:** test de que la ficha pública no dice quién lo registró ni quién lo capturó.
+
+### Siguiente paso
+#295 (punto del mapa ↔ fila en Libros cerca).
+
+---
+
+## [2026-12-05] #127 — Comentarios etiquetados y revisión del código
 **Iteración:** v0.7.x (consolidación)  ·  **Documentación**
 
 ### Hecho
@@ -2879,5 +2893,4 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
   - #315 corregida: el worker ya reintenta con `--tries=3 --backoff=10`; lo que falta es afinarlo por listener y separar las colas.
 
 ### Siguiente paso
-Fusionar esta PR. Después, #316, #309 y #308 en la terminal, y #294 y #295; los diagramas (#312), desde el chat.
-
+Fusionar esta PR. Después, #295, #316, #309 y #308 en la terminal; los diagramas (#312), desde el chat.

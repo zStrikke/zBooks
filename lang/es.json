@@ -710,5 +710,8 @@
     "It has helped :count person|It has helped :count people": "Le ha servido a :count persona|Le ha servido a :count personas",
     ":count person likes this comment|:count people like this comment": "A :count persona le gusta este comentario|A :count personas les gusta este comentario",
     "Only the number of people who marked it is shown, never who.": "Solo se ve cuántas personas lo han marcado, nunca quiénes.",
-    "Your reviews have helped :count person.|Your reviews have helped :count people.": "Tus reseñas han ayudado a :count persona.|Tus reseñas han ayudado a :count personas."
+    "Your reviews have helped :count person.|Your reviews have helped :count people.": "Tus reseñas han ayudado a :count persona.|Tus reseñas han ayudado a :count personas.",
+    "Caught by you": "Capturado por ti",
+    "in :place": "en :place",
+    "They stay here while you have them. The ones you registered, always, wherever they are.": "Siguen aquí mientras los tengas. Los que registraste tú, siempre, estén donde estén."
 }
