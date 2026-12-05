@@ -6,7 +6,7 @@ use Stringable;
 
 /**
  * ZBID, el código de cada ejemplar (ADR-0015): 8 caracteres aleatorios en
- * Base32 de Crockford, sin I, L, O ni U para que no se confundan al escribirlo.
+ * Base32 de Crockford (Good for learning: un alfabeto pensado para que lo escriban personas), sin I, L, O ni U para que no se confundan al escribirlo.
  * Se guarda sin guion y se muestra como XXXX-XXXX. Los nuevos, con ZbidGenerator.
  */
 readonly class Zbid implements Stringable

@@ -2848,3 +2848,17 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
 
 ### Siguiente paso
 #294 (sello «Capturado por ti» en Mis libros) y después #295 (punto del mapa ↔ fila en Libros cerca).
+
+---
+
+## [2026-12-05] #126 — Comentarios etiquetados en el código
+**Iteración:** v0.7.x (consolidación)  ·  **Documentación**
+
+### Hecho
+- **30 comentarios «Why this way» y «Good for learning»** en 20 ficheros: decisiones (bloquear la fila del usuario para el tope diario, la foto fuera de la transacción, la Policy frente a la comprobación bajo bloqueo, cuadrar los puntos de una reseña por estado, el nivel guardado, el ZBID aleatorio, la hora pública en franja, la rejilla de la zona en metros, el token de reclamar con hash) y técnicas (`lockForUpdate`, `insertOrIgnore` con clave de idempotencia, `increment` atómico, `ShouldDispatchAfterCommit`, `SerializesModels` y `deleteWhenMissingModels`, `handle…()` con el descubrimiento de eventos, `DISTINCT ON`, `LAG`, `ST_MakeLine` con geography, `chunkById`, `#[Locked]` de Livewire, `Crypt` con MAC).
+- **Sin issue:** es didáctico y no cambia lo que hace la app (acordado con el PO).
+- **Visto al revisar, sin tocar:** Libros cerca no usa el índice GiST (filtra después de `DISTINCT ON`; queda dicho en el comentario); `RegisterBook` consulta Open Library dentro de la transacción, con el usuario bloqueado hasta 4 s; el límite del botón de likes comprueba y suma en dos pasos.
+
+### Siguiente paso
+Issue y PR de los diagramas de clases por flujo (`docs/diagramas/10-clases-por-flujo.md`). Después, #294 y #295 en la terminal.
+

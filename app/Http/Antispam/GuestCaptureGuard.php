@@ -33,7 +33,12 @@ class GuestCaptureGuard
 
     private const DECAY_SECONDS = 3600;
 
-    /** Lo que lleva el formulario para medir el tiempo: la hora de abrirlo, cifrada */
+    /**
+     * Lo que lleva el formulario para medir el tiempo: la hora de abrirlo, cifrada
+     *
+     * Why this way: cifrada para que un bot no pueda poner una hora vieja y saltarse
+     * la espera mínima.
+     */
     public static function startedToken(): string
     {
         return Crypt::encryptString((string) now()->getTimestamp());

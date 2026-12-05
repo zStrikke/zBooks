@@ -6,7 +6,8 @@ use Closure;
 use RuntimeException;
 
 /**
- * Genera ZBID nuevos (ADR-0015). Son aleatorios a propósito, con random_int:
+ * Genera ZBID nuevos (ADR-0015). Why this way: son aleatorios a propósito, con random_int
+ * (criptográficamente seguro, a diferencia de rand o mt_rand):
  * solo los conoce quien tiene el libro en la mano, y eso frena el spam en la
  * captura sin cuenta. Nunca secuenciales ni derivados del id.
  */
@@ -19,6 +20,9 @@ class ZbidGenerator
     private Closure $random;
 
     /**
+     * Good for learning: el azar entra como dependencia (un closure) para que los tests
+     * puedan fijarlo y provocar colisiones, sin mocks ni funciones globales.
+     *
      * @param  Closure(int): int|null  $random  entero entre 0 y el máximo dado; solo para fijar el azar en los tests
      */
     public function __construct(?Closure $random = null)

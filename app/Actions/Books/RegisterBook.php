@@ -87,7 +87,10 @@ class RegisterBook
 
     private function ensureBelowDailyLimit(User $user): void
     {
-        // Bloquea al miembro: dos envíos a la vez no se cuelan los dos con el último hueco
+        // Bloquea al miembro: dos envíos a la vez no se cuelan los dos con el último hueco.
+        // Why this way: se bloquea la fila del usuario, no los libros. El hueco que se
+        // disputan es un libro que aún no existe (no hay fila que bloquear), y una restricción
+        // de la base de datos no sabe contar «hoy, desde la medianoche en Madrid».
         User::query()->lockForUpdate()->findOrFail($user->id);
 
         if ($this->remainingToday($user) === 0) {

@@ -9,8 +9,9 @@ use DateTimeInterface;
  * Cuándo pasó algo, tal como se puede enseñar en público (#33, ADR-0010): la
  * fecha y la franja del día, nunca la hora. Pasados 30 días, solo la fecha.
  *
- * La hora exacta se guarda (UTC) para ordenar y moderar; esta es la única forma
- * de enseñarla. La web la usa ya; la API (v0.11.0) expondrá on() y period().
+ * Why this way: la hora exacta se guarda (UTC) para ordenar y moderar; esta es la
+ * única forma de enseñarla. Con la hora, cruzando las capturas de un libro se
+ * podría saber cuándo pasa alguien por un sitio. La web la usa ya; la API (v0.11.0) expondrá on() y period().
  */
 readonly class PublicMoment
 {

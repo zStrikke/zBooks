@@ -7,7 +7,8 @@ use App\Models\User;
 use App\Notifications\LevelReached;
 
 /**
- * Subir de nivel (#268) cuando cambian los puntos. Solo sube: un nivel conseguido
+ * Subir de nivel (#268) cuando cambian los puntos. Why this way: el nivel se guarda
+ * (users.level) en lugar de calcularse de los puntos, porque solo sube: un nivel conseguido
  * no se pierde aunque luego bajen. Si salta varios de golpe, avisa del más alto.
  * La llama RecordPoints dentro de su transacción, con la fila del usuario ya
  * bloqueada por el cambio del total.

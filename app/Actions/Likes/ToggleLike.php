@@ -17,7 +17,8 @@ use Illuminate\Support\Facades\DB;
 class ToggleLike
 {
     /**
-     * Deja el contenido marcado ($like) o sin marcar, sea cual sea su estado: un clic en una
+     * Why this way: deja el contenido marcado ($like) o sin marcar, sea cual sea su estado,
+     * en lugar de invertirlo: un clic en una
      * pestaña vieja no hace lo contrario de lo que enseña el botón. El evento sale solo si cambia.
      *
      * @return bool si queda marcado

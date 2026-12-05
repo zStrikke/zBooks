@@ -71,6 +71,8 @@ class MeasureImpact
      */
     private function readers(User $user): int
     {
+        // Good for learning: count('e.user_id') tras distinct() genera COUNT(DISTINCT e.user_id):
+        // la base de datos cuenta personas distintas sin traer las filas a PHP.
         return $this->entriesOfBooks($user)
             ->where('e.type', JournalEntryType::Caught->value)
             ->whereNotNull('e.user_id')

@@ -29,6 +29,10 @@ class RecordPoints
         $points ??= $action->points();
 
         return DB::transaction(function () use ($userId, $action, $subject, $key, $points): bool {
+            // Good for learning: insertOrIgnore es un INSERT … ON CONFLICT DO NOTHING contra
+            // el índice único de idempotency_key y devuelve las filas insertadas. Comprobar
+            // antes si existe y luego insertar dejaría un hueco entre los dos pasos para un
+            // reintento simultáneo de la cola.
             $inserted = PointTransaction::query()->insertOrIgnore([
                 'user_id' => $userId,
                 'action' => $action->value,
@@ -39,6 +43,9 @@ class RecordPoints
                 'created_at' => now(),
             ]);
             if ($inserted === 1) {
+                // Good for learning: increment() es un UPDATE … SET points_total = points_total + ?,
+                // atómico, sin leer el total en PHP. Además deja bloqueada la fila del usuario
+                // hasta el commit, y RaiseLevel cuenta con ello.
                 User::query()->whereKey($userId)->increment('points_total', $points);
                 $this->levels->raise($userId);
             }
@@ -48,7 +55,8 @@ class RecordPoints
     }
 
     /**
-     * Cuadrar los puntos de una reseña con cómo está ahora (#267): si se ve, suma lo que
+     * Why this way: cuadrar los puntos de una reseña con cómo está ahora (#267), en lugar
+     * de sumar o restar según el evento: la cola no garantiza el orden. si se ve, suma lo que
      * vale publicarla; borrada u oculta, nada. No mira qué evento llegó, sino el estado,
      * releído bajo bloqueo: da igual el orden, los reintentos o si cambió la configuración.
      */

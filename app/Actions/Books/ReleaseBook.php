@@ -55,6 +55,9 @@ class ReleaseBook
      */
     private static function lockHeldBy(User $user, Book $book): Book
     {
+        // Why this way: la BookPolicy ya comprobó en el controlador que es su poseedor, pero
+        // eso fue antes de la transacción: entre medias alguien pudo capturarlo. La Policy
+        // decide quién puede intentarlo (y qué botones ve); la Action lo confirma bajo bloqueo.
         $book = Book::query()->lockForUpdate()->findOrFail($book->id);
         if ($book->current_holder_id !== $user->id) {
             throw new AuthorizationException;
