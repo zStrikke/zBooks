@@ -1,7 +1,7 @@
 // Genera el PDF del análisis funcional a partir de analisis-funcional.md.
 //
-// Requisitos: pandoc y Node con Playwright (`npm i -g playwright && npx playwright install chromium`).
-// Uso: make analisis (o NODE_PATH=$(npm root -g) node scripts/analisis/generar-pdf.mjs)
+// Uso: make analisis. Corre en un contenedor temporal (Dockerfile de esta carpeta) con pandoc,
+// DejaVu y el Chromium de Playwright; el paquete playwright sale del node_modules del proyecto.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 
-// require() acepta NODE_PATH, así sirve un Playwright instalado de forma global
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const aqui = dirname(fileURLToPath(import.meta.url));
