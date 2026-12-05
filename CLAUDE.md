@@ -27,7 +27,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 - **Nunca** commits directos a `master` ni force-push sobre `master`.
 - **Una sola PR abierta a la vez.** El PO fusiona desde GitHub.
 - **Antes de abrir cada PR, `/code-review medium`** sobre el diff: lo confirmado se corrige antes de abrirla y lo descartado no se menciona.
-- **Cada PR lleva:** la plantilla, la sección «Dónde mirar con calma» y, nada más abrirla, un comentario «## Orden recomendado de revisión» (también en las PRs de seguimiento).
+- **Cada PR lleva:** la plantilla, la sección «Dónde mirar con calma», un `classDiagram` en «Clases que intervienen» si añade o cambia clases (`CONTRIBUTING.md` §5) y, nada más abrirla, un comentario «## Orden recomendado de revisión» (también en las PRs de seguimiento).
 - **En la misma PR:** CHANGELOG (`Unreleased`), entrada de diario y ADR si hay decisión.
 - **No esperes al CI:** avisa al PO al hacer push; él dice si pasó.
 - **Antes de cada push, comprueba el estado de la PR.** Si está fusionada, nunca subas commits (tampoco la entrada del diario): van en la PR siguiente. A una PR abierta solo se sube cuando el PO lo pide.

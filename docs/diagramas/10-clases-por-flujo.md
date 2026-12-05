@@ -818,4 +818,4 @@ classDiagram
 | `Users\UpdateProfile` | 1 | `AccountController::updateProfile` y `destroyAvatar` |
 | `Zones\SetHomeZone` | 1 | `ZoneController::update`, `toggle` y `destroy` |
 
-Si se añade una Action, se coloca en su flujo y en esta tabla en el mismo PR. El panel de desarrollo (`make panel`) también lista las Actions y quién las usa, sacado del código.
+Si se añade una Action, se coloca en su flujo y en esta tabla en el mismo PR. Cada PR que añade o cambia clases lleva además, en su descripción, un diagrama pequeño con solo esas clases (`CONTRIBUTING.md` §5). El panel de desarrollo (`make panel`) también lista las Actions y quién las usa, sacado del código.

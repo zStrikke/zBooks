@@ -2905,6 +2905,7 @@ Fusionar esta PR. Después, #295, #316, #309 y #308 en la terminal; los diagrama
 - **Las 33 Actions**, cada una en el flujo en que se usa aunque no sea la que lanza la petición (`RateWork` y `TraceJourney` desde `ShowBook`, `RaiseLevel` desde `RecordPoints`, `BadgeCriteria` desde `AwardBadges`), y una tabla final con quién llama a cada una.
 - Comprobados con `mermaid-cli`: los siete se dibujan sin errores.
 - **#320:** los detalles de código de la revisión que no tenían issue (límite de likes en un paso, `CHECK` en los enums que faltan, `$fillable` explícito y un componente de iconos), en la v0.7.x.
+- **Diagrama de clases en las PRs (decisión del PO):** sección «Clases que intervienen» en la plantilla, con un `classDiagram` de solo las clases de la PR cuando añade o cambia clases; si cambia un flujo, también `10-clases-por-flujo.md`. En las issues no: como mucho, de borrador en el refinamiento de una historia grande. En `CONTRIBUTING.md` §5 y `CLAUDE.md`.
 - **Documentación del proyecto:** se habla de Obsidian frente a Confluence; propuesta de Claude, abrir `docs/` como bóveda de Obsidian (pendiente de decidir).
 
 ### Siguiente paso

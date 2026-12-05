@@ -97,7 +97,7 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
   | **Why this way** | En un comentario del código (`Why this way: …`) | Una decisión con alternativas descartadas, y por qué |
   | **Good for learning** | En un comentario del código (`Good for learning: …`) | Algo de Laravel, PostGIS o del patrón que vale la pena conocer |
 
-  Los del código se quedan para siempre y se encuentran con `grep -rn "Why this way\|Good for learning"`; los de la PR solo tienen sentido mientras se revisa. Cada comentario de la PR dice qué pasaría si estuviera mal. Las PRs que cambian una pantalla llevan capturas, en móvil y escritorio.
+  Los del código se quedan para siempre y se encuentran con `grep -rn "Why this way\|Good for learning"`; los de la PR solo tienen sentido mientras se revisa. Cada comentario de la PR dice qué pasaría si estuviera mal. Las PRs que cambian una pantalla llevan capturas, en móvil y escritorio. Las que añaden o cambian clases o sus relaciones llevan en la descripción un `classDiagram` de Mermaid con solo esas clases (las nuevas o cambiadas, marcadas `<<nueva>>` o `<<cambia>>`), y si cambian un flujo actualizan también [`docs/diagramas/10-clases-por-flujo.md`](docs/diagramas/10-clases-por-flujo.md). No va en las issues: el diseño se decide al programar; como mucho, de borrador en la nota del refinamiento de una historia grande.
 - El PO revisa y comenta en las líneas concretas. Claude responde en el mismo hilo y sube los cambios a la misma rama.
 - Se fusiona cuando el PO aprueba y la CI está en verde.
 
