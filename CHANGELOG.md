@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Added
+- Maquetas de la consolidación v0.7.x (#294, #295) en `docs/diseno/v0.7.x`: en Mis libros, el sello «Capturado por ti» en los libros que capturaste sin haberlos registrado (se marca la excepción; la issue pedía marcar los registrados); en Libros cerca, el punto del mapa unido a su fila (al pulsarlo, al pasar por la fila y, en móvil, un globo con «Ver en la lista»). Desde aquí, el logo actual y la campana en la cabecera.
+
 ### Changed
 - Comentarios etiquetados (#297): «Why this way» y «Good for learning» van en el código, como comentarios permanentes; «Must see» y «Should see», en el diff de la PR (`CONTRIBUTING.md` §5). Versión `0.7.1-dev` (consolidación v0.7.x).
 
