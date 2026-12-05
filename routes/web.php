@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\EmailVerificationNoticeController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CatchNoticeController;
 use App\Http\Controllers\ClaimController;
+use App\Http\Controllers\DetailsReportController;
 use App\Http\Controllers\IsbnLookupController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NearbyController;
@@ -102,6 +103,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/', [ReportController::class, 'store'])->name('store');
             Route::delete('/', [ReportController::class, 'destroy'])->name('destroy');
         });
+
+    // Reportar un error en los datos de un libro (#291): por su public_id, nunca por el ZBID
+    Route::post('/reports/details/{publicId}', [DetailsReportController::class, 'store'])
+        ->where('publicId', '[0-9a-hjkmnp-tv-z]{26}')
+        ->middleware('throttle:'.Report::LIMITER)
+        ->name('reports.details.store');
 
     // Reseñar (#221): la mía de este ejemplar, sin id (una por persona y ejemplar)
     Route::prefix('/b/{zbid}/review')->where(['zbid' => '[0-9A-Za-z -]{8,12}'])->name('books.review')->group(function () {

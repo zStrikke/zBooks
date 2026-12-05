@@ -55,7 +55,7 @@ Refinamiento del 2026-12-05 de la mejora #291, con las [preguntas para empezar u
 - **No oculta nada** al llegar al umbral: es un aviso para el moderador, que lo ve en el panel.
 - Tests: se crea el reporte con el texto; sin texto, error; no oculta la ficha; un mismo usuario no repite el reporte.
 
-## Abierto
+## Decidido al programar
 
-- **Reportar con ISBN:** ¿también en los libros con ISBN? Los datos de Open Library pueden estar mal, y hoy no hay forma de avisar.
-- **Técnico (H2):** un reporte es único por contenido y persona (`reports`, índice único). Quien ya reportó la nota de un libro no podría reportar sus datos. Se decide al programar, por ejemplo con una columna que diga qué parte se reporta.
+- **Reportar con ISBN:** sí, en todos los libros (PO, 2026-12-06). Los datos de Open Library también pueden estar mal.
+- **Técnico (H2):** los reportes de datos van en su propia tabla (`details_reports`), no en `reports`. Allí todo gira en torno a ocultar al llegar al umbral (ADR-0021); así, quien reportó la nota también puede reportar los datos.

@@ -72,6 +72,7 @@ El producto habla en español y el código en inglés (ADR-0011). Esta tabla es 
 | **Media de la obra** | `RateWork`, `WorkRating` | Media de las reseñas de todos sus ejemplares. |
 | **«Me ha servido»** | `Like`, `ToggleLike`, `LikeButton` (Livewire) | Likes en reseñas y comentarios; solo se ve el número. |
 | **Reportar** | `Report`, `ReportContent`, `WithdrawReport`; `ReportReason` | Una reseña, un comentario del diario o la nota del libro. |
+| **Reportar un error en los datos** | `DetailsReport`, `ReportBookDetails` | El título, el autor o el idioma, con un texto. No oculta nada: lo revisa un moderador (#291). |
 | **Ocultado automático** | `HideContent`; `ModerationSettings` | Al llegar a X reportes; X se configura en el panel ([ADR-0021](adr/0021-reportes-y-ocultado-automatico.md)). |
 | **Restaurar** · **descartar reportes** | `RestoreContent` · `DismissReports` | Lo hace un moderador. |
 

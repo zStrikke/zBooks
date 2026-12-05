@@ -115,6 +115,7 @@
                             <dd>{{ $isHolder ? $book->created_at?->translatedFormat('j M Y') : $book->created_at?->translatedFormat('F \d\e Y') }}</dd>
                         </div>
                     </dl>
+                    @include('moderation.report-details')
                 </div>
 
                 @include('books.partials.tabs')
