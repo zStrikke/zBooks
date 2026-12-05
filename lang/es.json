@@ -713,5 +713,10 @@
     "Your reviews have helped :count person.|Your reviews have helped :count people.": "Tus reseñas han ayudado a :count persona.|Tus reseñas han ayudado a :count personas.",
     "Caught by you": "Capturado por ti",
     "in :place": "en :place",
-    "They stay here while you have them. The ones you registered, always, wherever they are.": "Siguen aquí mientras los tengas. Los que registraste tú, siempre, estén donde estén."
+    "They stay here while you have them. The ones you registered, always, wherever they are.": "Siguen aquí mientras los tengas. Los que registraste tú, siempre, estén donde estén.",
+    ":number. :title, :distance away": ":number. :title, a :distance",
+    "See in the list": "Ver en la lista",
+    "Click a number to see its book in the list. You can also go through them with the Tab key.": "Pulsa un número para ver su libro en la lista. También puedes recorrerlos con el tabulador.",
+    "Tap a number to see which book it is.": "Toca un número para ver qué libro es.",
+    "Marked on the map": "Marcado en el mapa"
 }

@@ -66,6 +66,22 @@ it('lista los libros liberados dentro de la zona, del más cerca al más lejos, 
         ->assertSee('x-data="nearbyMap(', false);
 })->group('critico');
 
+it('los puntos del mapa se nombran como su fila y la ayuda dice que se pueden pulsar (#295)', function () {
+    giveZone($this->ana);
+    releasedNear($this->lucia, 'Rayuela', 0.9);
+    releasedNear($this->lucia, 'Momo', 1.8);
+
+    $this->actingAs($this->ana)->get(route('books.nearby'))
+        // Botones accesibles en el orden de la lista: «1. Título, a 0,9 km»
+        ->assertSee('1. Rayuela, a 0,9 km', false)
+        ->assertSee('2. Momo, a 1,8 km', false)
+        ->assertSee('data-nearby-row="1"', false)
+        ->assertSeeText('Pulsa un número para ver su libro en la lista. También puedes recorrerlos con el tabulador.')
+        ->assertSeeText('Toca un número para ver qué libro es.')
+        // Ya no es una imagen: dentro hay botones
+        ->assertSee('role="group"', false);
+});
+
 it('solo los liberados: ni los de una estantería, ni los que tiene un lector, ni los perdidos', function () {
     giveZone($this->ana);
     releasedNear($this->lucia, 'En una estantería', 0.5, status: BookStatus::OnShelf);
