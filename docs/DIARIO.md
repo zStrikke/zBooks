@@ -2848,3 +2848,15 @@ Aprobar las maquetas y retitular #294 → #292 (el interruptor de Mi zona sin te
 
 ### Siguiente paso
 #294 (sello «Capturado por ti» en Mis libros) y después #295 (punto del mapa ↔ fila en Libros cerca).
+
+## [2026-12-05] #126 — Sello «Capturado por ti» en Mis libros (#294)
+**Iteración:** v0.7.x (consolidación)  ·  **Mejora**
+
+### Hecho
+- **Se marca la excepción:** los libros que capturaste sin haberlos registrado llevan el sello «Capturado por ti» junto al título (`Book::isCaughtBy`, componente `x-caught-stamp`). Solo pueden estar en «En tu estantería»; los registrados van sin sello.
+- **Debajo, dónde lo capturaste:** autor · «en <lugar>» y, en escritorio, la fecha. Sale de la última entrada del diario (ya cargada con `latestEntry` en `ShowShelf`).
+- **No solo con color:** en escritorio el sello lleva el texto; en móvil, solo para el lector de pantalla (`sr-only lg:not-sr-only`) y con una leyenda arriba de la lista.
+- **Privacidad:** test de que la ficha pública no dice quién lo registró ni quién lo capturó.
+
+### Siguiente paso
+#295 (punto del mapa ↔ fila en Libros cerca).

@@ -33,6 +33,13 @@
                 <a href="{{ route('books.create') }}" class="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-lg bg-stamp px-7 font-display text-[1.0625rem] font-bold text-white hover:bg-stamp-dark sm:w-auto">{{ __('Register my first book') }}</a>
             </div>
         @else
+            @if ($books->contains(fn ($book) => $book->isCaughtBy(auth()->user())))
+                {{-- Leyenda del sello (#294): en móvil el sello va sin texto en las filas --}}
+                <p class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-lg bg-cardstock p-3.5 text-ink lg:bg-transparent lg:p-0 lg:text-ink-soft">
+                    <x-caught-stamp />
+                    <span class="basis-full lg:basis-auto">{{ __('They stay here while you have them. The ones you registered, always, wherever they are.') }}</span>
+                </p>
+            @endif
             @if ($books->isNotEmpty())
                 <h2 class="mt-7 flex items-baseline gap-2 text-xl font-extrabold lg:text-[1.375rem]">{{ __('On your shelf') }} <span class="font-mono text-sm font-medium text-ink-soft">{{ $books->count() }}</span></h2>
                 <ul class="mt-3 flex flex-col gap-2.5 lg:gap-3">
