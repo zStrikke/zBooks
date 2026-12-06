@@ -109,6 +109,7 @@
                 <div class="aspect-[1.587] w-full max-w-100">
                     <x-member-card :user="$user" live />
                 </div>
+                @include('account.partials.card-print-link', ['class' => 'self-start', 'query' => ['desde' => 'cuenta']])
             </section>
         </div>
 

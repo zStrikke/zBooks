@@ -8,6 +8,7 @@ use App\Models\User;
 use App\View\Components\Notice;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\View\View;
 
@@ -26,6 +27,21 @@ class AccountController extends Controller
     {
         // Mi zona, cargada en el usuario: la cabecera la reutiliza sin otra consulta (#317)
         return view('account.show', ['user' => $user, 'zone' => $user->homeZone]);
+    }
+
+    /**
+     * La ficha de socio para imprimir (#293): las dos caras en una A4 apaisada. El PDF lo
+     * hace el navegador, como la etiqueta del libro (ADR-0016)
+     */
+    public function card(Request $request, #[CurrentUser] User $user): View
+    {
+        return view('account.card-print', [
+            'user' => $user,
+            'badges' => $user->badges()->orderBy('earned_at')->orderBy('id')->get(),
+            'own' => true,
+            // Se abre desde el perfil o desde Mi cuenta: «Volver» lleva a la que toque
+            'fromAccount' => $request->query('desde') === 'cuenta',
+        ]);
     }
 
     public function updateProfile(UpdateProfileRequest $request, #[CurrentUser] User $user, UpdateProfile $updater): RedirectResponse
