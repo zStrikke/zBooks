@@ -51,15 +51,34 @@ enum Level: string
         return $this->rank() > $other->rank();
     }
 
-    public function label(): string
+    /**
+     * Su nombre según el género de quien lo tiene (#281). El género es obligatorio a
+     * propósito: olvidarlo enseñaría el masculino a una lectora sin que nada avisara.
+     *
+     * Good for learning: los textos fuente están en inglés, que no tiene género, así que la
+     * forma en femenino lleva su propia clave de traducción («Reader (female)»).
+     */
+    public function label(Gender $gender): string
     {
-        return match ($this) {
+        return $gender->isFemale() ? $this->femaleLabel() : match ($this) {
             self::Reader => __('Reader'),
             self::RegularReader => __('Regular reader'),
             self::Liberator => __('Liberator'),
             self::BookHunter => __('Book hunter'),
             self::Librarian => __('Librarian'),
             self::GlobalLibrarian => __('Global librarian'),
+        };
+    }
+
+    private function femaleLabel(): string
+    {
+        return match ($this) {
+            self::Reader => Gender::femaleOr('Reader'),
+            self::RegularReader => Gender::femaleOr('Regular reader'),
+            self::Liberator => Gender::femaleOr('Liberator'),
+            self::BookHunter => Gender::femaleOr('Book hunter'),
+            self::Librarian => Gender::femaleOr('Librarian'),
+            self::GlobalLibrarian => Gender::femaleOr('Global librarian'),
         };
     }
 }

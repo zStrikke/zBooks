@@ -741,5 +741,21 @@
     "Pending only": "Solo pendientes",
     "We have found it: we will use its details.": "Lo hemos encontrado: usaremos sus datos.",
     "We have not found this ISBN: fill in the details by hand.": "No hemos encontrado este ISBN: rellena los datos a mano.",
-    "The book catalogues are not answering right now: fill in the details by hand.": "Los catálogos de libros no responden ahora mismo: rellena los datos a mano."
+    "The book catalogues are not answering right now: fill in the details by hand.": "Los catálogos de libros no responden ahora mismo: rellena los datos a mano.",
+    "Gender": "Género",
+    "Female": "Femenino",
+    "Male": "Masculino",
+    "I prefer not to say": "Prefiero no decirlo",
+    "Choose an option.": "Elige una opción.",
+    "Reader (female)": "Lectora",
+    "Regular reader (female)": "Lectora habitual",
+    "Liberator (female)": "Liberadora",
+    "Book hunter (female)": "Cazadora de libros",
+    "Librarian (female)": "Bibliotecaria",
+    "Global librarian (female)": "Bibliotecaria global",
+    "Hunter (female)": "Cazadora",
+    "Critic (female)": "Crítica",
+    "Rescuer (female)": "Rescatadora",
+    "Godparent (female)": "Madrina",
+    "Neighbour (female)": "Vecina"
 }

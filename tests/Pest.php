@@ -93,3 +93,20 @@ function profileSeenByOther(User $user): string
         'progress' => LevelProgress::for($user),
     ])->render();
 }
+
+/**
+ * Registrarse por la web como el navegador: desde /register, con un alta válida y la casilla
+ * de privacidad marcada (#10, #281). La usan RegistroTest y GeneroTest.
+ *
+ * @param  array<string, mixed>  $overrides
+ */
+function registerUser(array $overrides = []): TestResponse
+{
+    return test()->from('/register')->post('/register', array_merge([
+        'username' => 'zStrikke',
+        'email' => 'zstrikke@example.com',
+        'password' => 'una-clave-larga',
+        'gender' => 'female',
+        'privacy_policy' => '1',
+    ], $overrides));
+}

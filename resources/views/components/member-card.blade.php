@@ -34,7 +34,7 @@
                 <div class="flex min-w-0 flex-col gap-1 @xl:gap-2">
                     {{-- El título de la página va fuera de la ficha (show), para que no se esconda al girarla --}}
                     <p class="line-clamp-1 break-all font-display text-xl font-extrabold leading-tight @xl:line-clamp-2 @xl:text-[2rem]">{{ $user->username }}</p>
-                    <p class="font-mono text-[0.6875rem] text-gilt-light @xl:text-[0.8125rem]">{{ __(':level · level :number', ['level' => $user->level->label(), 'number' => $user->level->number()]) }}</p>
+                    <p class="font-mono text-[0.6875rem] text-gilt-light @xl:text-[0.8125rem]">{{ __(':level · level :number', ['level' => $user->level->label($user->gender), 'number' => $user->level->number()]) }}</p>
                     @if ($live)
                         <p x-show="bio.trim() !== ''" x-text="'«' + bio.trim() + '»'" @style(['display: none' => blank($user->bio)])
                            class="line-clamp-2 whitespace-pre-line text-[0.8125rem] italic leading-normal text-[#e4e8ec] @xl:line-clamp-3 @xl:text-[0.9375rem]">«{{ $user->bio }}»</p>

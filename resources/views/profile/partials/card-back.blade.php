@@ -15,7 +15,7 @@
                 @foreach ($badges as $earned)
                     <li @class(['flex items-center gap-3 border-b border-gilt/35 py-0.5 @xl:py-1.5', '@max-xl:hidden' => $loop->remaining >= 3])>
                         <span class="w-16 shrink-0 font-mono text-[0.6875rem] text-[#d8cfae] @xl:w-20 @xl:text-xs">{{ $earned->earned_at->isoFormat('MMM YYYY') }}</span>
-                        <span class="min-w-0 flex-1 truncate font-display text-[0.8125rem] font-bold @xl:text-base">{{ $earned->badge->label() }}</span>
+                        <span class="min-w-0 flex-1 truncate font-display text-[0.8125rem] font-bold @xl:text-base">{{ $earned->badge->label($user->gender) }}</span>
                         <span class="flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-gilt text-gilt-light @xl:size-7.5">
                             <svg class="size-3.5 @xl:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $earned->badge->icon() !!}</svg>
                         </span>

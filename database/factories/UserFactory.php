@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Gender;
 use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -38,6 +39,8 @@ class UserFactory extends Factory
             'privacy_version' => null,
             'avatar' => null,
             'bio' => null,
+            // Sin valor por defecto en la base de datos (#281): se pone a propósito
+            'gender' => Gender::Unspecified,
         ];
     }
 

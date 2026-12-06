@@ -44,9 +44,10 @@ enum Badge: string
         };
     }
 
-    public function label(): string
+    /** Su nombre según el género de quien la tiene (#281); las neutras no cambian */
+    public function label(Gender $gender): string
     {
-        return match ($this) {
+        return ($gender->isFemale() ? $this->femaleLabel() : null) ?? match ($this) {
             self::FirstFlight => __('First flight'),
             self::FirstCatch => __('First catch'),
             self::Hunter => __('Hunter'),
@@ -58,6 +59,19 @@ enum Badge: string
             self::Godparent => __('Godparent'),
             self::Neighbour => __('Neighbour'),
             self::Chronicler => __('Chronicler'),
+        };
+    }
+
+    /** Solo las que tienen género; las demás, null (se usa la de siempre) */
+    private function femaleLabel(): ?string
+    {
+        return match ($this) {
+            self::Hunter => Gender::femaleOr('Hunter'),
+            self::Critic => Gender::femaleOr('Critic'),
+            self::Rescuer => Gender::femaleOr('Rescuer'),
+            self::Godparent => Gender::femaleOr('Godparent'),
+            self::Neighbour => Gender::femaleOr('Neighbour'),
+            default => null,
         };
     }
 }

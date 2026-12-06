@@ -17,7 +17,7 @@
                         <span class="flex size-16 items-center justify-center rounded-full border-2 border-gilt bg-cloth text-gilt-light lg:size-19">
                             <svg class="size-7 lg:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $earned->badge->icon() !!}</svg>
                         </span>
-                        <span class="font-display font-bold leading-tight">{{ $earned->badge->label() }}</span>
+                        <span class="font-display font-bold leading-tight">{{ $earned->badge->label($user->gender) }}</span>
                         <span class="font-mono text-xs text-ink-soft">{{ $earned->earned_at->isoFormat('MMM YYYY') }}</span>
                     </li>
                 @endforeach

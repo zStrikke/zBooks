@@ -2,12 +2,14 @@
 
 namespace App\Actions\Fortify;
 
+use App\Enums\Gender;
 use App\Enums\Role;
 use App\Legal\PrivacyPolicy;
 use App\Models\User;
 use App\Rules\Username;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
@@ -27,14 +29,15 @@ class CreateNewUser implements CreatesNewUsers
             $input['email'] = mb_strtolower(trim($input['email']));
         }
 
-        /** @var array{username: string, email: string, password: string} $data */
-        $data = Validator::make($input, self::rules())->validate();
+        /** @var array{username: string, email: string, password: string, gender: string} $data */
+        $data = Validator::make($input, self::rules(), ['gender.required' => __('Choose an option.')])->validate();
 
         return DB::transaction(function () use ($data): User {
             $user = User::create([
                 'username' => $data['username'],
                 'email' => $data['email'],
                 'password' => $data['password'],
+                'gender' => $data['gender'],
             ]);
 
             PrivacyPolicy::recordAcceptance($user);
@@ -53,6 +56,8 @@ class CreateNewUser implements CreatesNewUsers
             'username' => Username::rules(),
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', Password::defaults()],
+            // Obligatorio y sin cambiarlo después (#281): solo escribe los niveles e insignias
+            'gender' => ['required', Rule::enum(Gender::class)],
             ...PrivacyPolicy::rules(),
         ];
     }

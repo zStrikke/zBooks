@@ -9,7 +9,6 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Testing\TestResponse;
 
 /*
 | Registro en la web (#10). El formulario envía al POST /register de Fortify (#69).
@@ -18,21 +17,6 @@ use Illuminate\Testing\TestResponse;
 beforeEach(function () {
     Notification::fake();
 });
-
-/**
- * Envía el formulario como el navegador: desde /register y con la casilla marcada.
- *
- * @param  array<string, mixed>  $overrides
- */
-function registerUser(array $overrides = []): TestResponse
-{
-    return test()->from('/register')->post('/register', array_merge([
-        'username' => 'zStrikke',
-        'email' => 'zstrikke@example.com',
-        'password' => 'una-clave-larga',
-        'privacy_policy' => '1',
-    ], $overrides));
-}
 
 it('muestra el formulario en español', function () {
     $this->get('/register')
@@ -100,6 +84,8 @@ it('valida cada campo', function (array $input, string $field) {
     'email no válido' => [['email' => 'no-es-un-email'], 'email'],
     'contraseña corta' => [['password' => 'corta'], 'password'],
     'sin aceptar la privacidad' => [['privacy_policy' => null], 'privacy_policy'],
+    'sin género (#281)' => [['gender' => null], 'gender'],
+    'con un género inventado (#281)' => [['gender' => 'otro'], 'gender'],
 ]);
 
 it('acepta usernames con letras, números y guion bajo', function (string $username) {

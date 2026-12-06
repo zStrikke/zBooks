@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Books\ZbidGenerator;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
+use App\Enums\Gender;
 use App\Enums\JournalEntryType;
 use App\Enums\LocationKind;
 use App\Enums\ZoneKind;
@@ -84,6 +85,7 @@ class DemoSeeder extends Seeder
             'email' => substr($username, 5).'@'.self::DOMAIN,
             'email_verified_at' => now(),
             'password' => Hash::make(self::PASSWORD),
+            'gender' => Gender::Unspecified,
             'bio' => 'Miembro de la demo: una persona inventada.',
             'created_at' => now()->subMonths(5),
         ]);

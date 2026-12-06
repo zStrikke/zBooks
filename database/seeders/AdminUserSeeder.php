@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Gender;
 use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -22,6 +23,7 @@ class AdminUserSeeder extends Seeder
             [
                 'username' => config('zbooks.dev_admin.username'),
                 'password' => config('zbooks.dev_admin.password'),
+                'gender' => Gender::Unspecified,
             ],
         );
 

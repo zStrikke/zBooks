@@ -3,6 +3,7 @@
 namespace App\View\Components;
 
 use App\Enums\Badge;
+use App\Enums\Gender;
 use App\Enums\Level;
 use App\Models\User;
 use App\Notifications\BadgeEarned;
@@ -53,7 +54,9 @@ final class AchievementBanner extends Component
     /** «Primer vuelo», «Primer vuelo y Trotamundos»… */
     private function badgeNames(): string
     {
-        $names = array_map(fn (Badge $badge) => $badge->label(), $this->badges);
+        $user = auth()->user();
+        $gender = $user instanceof User ? $user->gender : Gender::Unspecified;
+        $names = array_map(fn (Badge $badge) => $badge->label($gender), $this->badges);
         $last = array_pop($names);
 
         return $names === [] ? (string) $last : implode(', ', $names).' '.__('and').' '.$last;
