@@ -183,7 +183,7 @@ describe('quién corrige qué y cuándo (#291)', function () {
 
     it('otro poseedor nunca corrige los datos ni la nota, aunque los envíe; el estado, sí', function () {
         $holder = User::factory()->create();
-        $this->book->update(['current_holder_id' => $holder->id]);
+        $this->book->forceFill(['current_holder_id' => $holder->id])->save();
 
         $this->actingAs($holder)->patch("/b/{$this->zbid}", ['condition' => 'used', 'title' => 'Otro'])->assertSessionHasNoErrors();
         $this->actingAs($holder)->patch("/b/{$this->zbid}", correctedData())->assertSessionHasErrors('window');
@@ -195,7 +195,7 @@ describe('quién corrige qué y cuándo (#291)', function () {
     })->group('critico');
 
     it('quien lo registró y ya no lo tiene corrige los datos en los 5 minutos, pero no el estado', function () {
-        $this->book->update(['current_holder_id' => User::factory()->create()->id]);
+        $this->book->forceFill(['current_holder_id' => User::factory()->create()->id])->save();
 
         $this->actingAs($this->user)->get("/b/{$this->zbid}/edit")->assertOk()->assertDontSee('name="condition"', false);
         $this->actingAs($this->user)->patch("/b/{$this->zbid}", correctedData())->assertSessionHasNoErrors();
@@ -209,7 +209,7 @@ describe('quién corrige qué y cuándo (#291)', function () {
     });
 
     it('quien lo registró y ya no lo tiene ve el botón en la ficha, solo en los 5 minutos', function () {
-        $this->book->update(['current_holder_id' => User::factory()->create()->id]);
+        $this->book->forceFill(['current_holder_id' => User::factory()->create()->id])->save();
 
         $this->actingAs($this->user)->get("/b/{$this->zbid}")->assertSee(route('books.edit', $this->zbid), false);
 
@@ -218,7 +218,7 @@ describe('quién corrige qué y cuándo (#291)', function () {
     });
 
     it('si se le acaban los minutos con el formulario abierto y ya no lo tiene, el aviso le llega en la ficha', function () {
-        $this->book->update(['current_holder_id' => User::factory()->create()->id]);
+        $this->book->forceFill(['current_holder_id' => User::factory()->create()->id])->save();
         $this->travel(6)->minutes();
 
         $this->actingAs($this->user)->from("/b/{$this->zbid}/edit")->followingRedirects()
@@ -238,7 +238,7 @@ describe('quién corrige qué y cuándo (#291)', function () {
     });
 
     it('un libro sin poseedor (lo capturó un invitado): nadie cambia el estado', function () {
-        $this->book->update(['current_holder_id' => null]);
+        $this->book->forceFill(['current_holder_id' => null])->save();
         $this->travel(6)->minutes();
 
         $this->actingAs($this->user)->patch("/b/{$this->zbid}", ['condition' => 'used'])->assertNotFound();

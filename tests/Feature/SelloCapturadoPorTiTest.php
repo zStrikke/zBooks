@@ -21,7 +21,7 @@ beforeEach(function () {
     $this->caught = Book::factory()->for(Work::factory()->state(['title' => 'Nada', 'author' => 'Carmen Laforet']))
         ->create(['registered_by' => $this->ana->id, 'current_holder_id' => $this->marcos->id, 'status' => BookStatus::OnShelf]);
     $this->caught->journalEntries()->create(['user_id' => $this->ana->id, 'type' => JournalEntryType::Registered]);
-    $this->caught->journalEntries()->create([
+    $this->caught->journalEntries()->forceCreate([
         'user_id' => $this->marcos->id, 'type' => JournalEntryType::Caught, 'created_at' => '2026-11-28 12:00:00',
         'place_name' => 'el Mercat de la Llibertat', 'location' => Point::makeGeodetic(41.40, 2.15), 'location_kind' => LocationKind::Point,
     ]);
@@ -53,7 +53,7 @@ it('bajo el título, el autor y dónde lo capturaste, con la fecha', function ()
 });
 
 it('la fecha es la de Madrid: capturado a las 00:30 del 29, sale el 29', function () {
-    $this->caught->latestCatch()->first()->update(['created_at' => '2026-11-28 23:30:00']);
+    $this->caught->latestCatch()->first()->forceFill(['created_at' => '2026-11-28 23:30:00'])->save();
 
     $this->actingAs($this->marcos)->get('/books')->assertSeeText('29 nov. 2026')->assertDontSeeText('28 nov. 2026');
 });

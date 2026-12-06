@@ -8,7 +8,7 @@
                     'border-stamp bg-[#e5e1f3] text-stamp-dark' => $liked,
                     'border-line-strong bg-white text-ink hover:border-ink' => ! $liked,
                 ]) wire:loading.attr="disabled">
-            <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg>
+            <x-app-icon name="thumbs-up" class="size-4.5" />
             @if ($isReview)
                 {{ $liked ? __('Helpful to you · :count', ['count' => $count]) : __('Helpful to me · :count', ['count' => $count]) }}
             @else
@@ -17,7 +17,7 @@
         </button>
     @elseif ($count > 0)
         <span class="inline-flex items-center gap-2 font-display text-sm font-bold text-ink-soft">
-            <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg>
+            <x-app-icon name="thumbs-up" class="size-4.5" />
             @if ($isReview)
                 {{ trans_choice('It has helped :count person|It has helped :count people', $count) }}
             @else

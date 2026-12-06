@@ -45,7 +45,7 @@ describe('acceso', function () {
     });
 
     it('quien lo tiene sin haberlo registrado no puede retirarlo', function () {
-        $this->book->update(['current_holder_id' => $this->marcos->id]);
+        $this->book->forceFill(['current_holder_id' => $this->marcos->id])->save();
 
         $this->actingAs($this->marcos)->get('/b/'.$this->zbid)->assertDontSeeText('Retirar de zBooks');
         $this->actingAs($this->marcos)->get(route('books.retire', $this->zbid))->assertNotFound();
@@ -55,7 +55,7 @@ describe('acceso', function () {
     })->group('critico');
 
     it('quien lo registró no puede retirarlo si no lo tiene en su estantería', function (BookStatus $status, bool $withMarcos) {
-        $this->book->update(['status' => $status, 'current_holder_id' => $withMarcos ? $this->marcos->id : null]);
+        $this->book->forceFill(['status' => $status, 'current_holder_id' => $withMarcos ? $this->marcos->id : null])->save();
 
         retireBook($this->lucia)->assertNotFound();
 

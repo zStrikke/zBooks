@@ -125,7 +125,7 @@ it('con el libro en una estantería, el viaje acaba en la última parada conocid
     $marcos = User::factory()->create();
     $this->book->journalEntries()->create(['user_id' => $marcos->id, 'type' => JournalEntryType::Caught,
         'place_name' => 'Girona', 'location' => Point::makeGeodetic(...GIRONA), 'location_kind' => LocationKind::City]);
-    $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $marcos->id]);
+    $this->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $marcos->id])->save();
 
     $journey = trace($this->book);
 

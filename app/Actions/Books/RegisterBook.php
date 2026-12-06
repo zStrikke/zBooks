@@ -61,7 +61,8 @@ class RegisterBook
      */
     private function createBook(User $user, array $data, Work $work): Book
     {
-        return Book::create([
+        // forceCreate: el estado y quién lo tiene no se asignan en masa (#320)
+        return Book::query()->forceCreate([
             'zbid' => $this->zbids->generate(Book::zbidTaken(...))->value,
             'work_id' => $work->id,
             'registered_by' => $user->id,

@@ -53,7 +53,7 @@ it('avisa a quien lo registró y a quien lo liberó por última vez, nunca a qui
 })->group('critico');
 
 it('también avisa a quien lo tenía en su estantería, sin repetir a nadie', function () {
-    $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->lucia->id]);
+    $this->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->lucia->id])->save();
 
     captureBy($this->marcos);
 

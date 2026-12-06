@@ -44,7 +44,7 @@ class ClaimCapture
                 'claim_token_hash' => null,
                 'claim_expires_at' => null,
             ])->save();
-            $caught->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id]);
+            $caught->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $user->id])->save();
             CaptureClaimed::dispatch($caught);
 
             return true;

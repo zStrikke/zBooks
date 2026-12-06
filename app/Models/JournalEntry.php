@@ -39,7 +39,14 @@ class JournalEntry extends Model implements Likeable, Reportable
 {
     use HasLikes, HasPhoto, HasReports, SoftDeletes;
 
-    protected $guarded = ['id'];
+    /**
+     * Lo que se puede asignar en masa (#320). Fuera, a propósito: el enlace para reclamar
+     * (`claim_token_hash`, `claim_expires_at`), que escriben ClaimLinks y ClaimCapture con
+     * forceFill(), y las columnas de moderación, que escribe HasReports.
+     *
+     * @var list<string>
+     */
+    protected $fillable = ['book_id', 'user_id', 'type', 'body', 'place_name', 'location', 'location_kind', 'by_guest', 'photo'];
 
     /** El token para reclamarla nunca sale del servidor */
     protected $hidden = ['claim_token_hash'];

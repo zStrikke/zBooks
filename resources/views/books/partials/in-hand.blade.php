@@ -8,7 +8,7 @@
     <p>{{ __('To catch it you need the code on its label: that is how we know you have it. Scan the QR or type it.') }}</p>
     <a href="{{ route('zbid.search') }}" class="inline-flex min-h-12 items-center justify-center self-stretch rounded-lg border-2 border-stamp bg-white px-5 font-display font-bold text-stamp hover:bg-[#f3f0fb] lg:self-start">{{ __('Type the ZBID') }}</a>
     <p class="flex items-start gap-2.5 text-sm text-ink-soft">
-        <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <x-app-icon name="lock" class="mt-0.5 size-4 shrink-0" />
         <span>{{ __('This page is public and does not show the book\'s code.') }}</span>
     </p>
 </section>

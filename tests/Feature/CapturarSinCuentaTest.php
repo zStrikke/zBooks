@@ -84,7 +84,7 @@ describe('capturar', function () {
     });
 
     it('se puede capturar en cualquier estado, también uno en la estantería de alguien', function () {
-        $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->lucia->id]);
+        $this->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->lucia->id])->save();
 
         captureAsGuest()->assertRedirect();
         expect($this->book->fresh()->status)->toBe(BookStatus::Caught);

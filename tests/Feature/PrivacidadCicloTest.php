@@ -31,7 +31,7 @@ beforeEach(function () {
         'user_id' => $this->ana->id, 'type' => JournalEntryType::Released,
         'place_name' => 'Estación de Sants', 'location' => Point::makeGeodetic(41.379, 2.140), 'location_kind' => LocationKind::Point,
     ]);
-    $this->book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+    $this->book->forceFill(['status' => BookStatus::Released, 'current_holder_id' => null])->save();
     $this->travelBack();
     $this->zbid = $this->book->code()->formatted();
 });
@@ -63,7 +63,7 @@ it('la ficha, para otro usuario, tampoco', function () {
 })->group('critico');
 
 it('quien escribió una entrada se ve a sí mismo como «Tú», y a nadie más', function () {
-    $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->marcos->id]);
+    $this->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->marcos->id])->save();
     $this->book->journalEntries()->create(['user_id' => $this->marcos->id, 'type' => JournalEntryType::Registered]);
 
     $response = $this->actingAs($this->marcos)->get('/b/'.$this->zbid);
@@ -73,7 +73,7 @@ it('quien escribió una entrada se ve a sí mismo como «Tú», y a nadie más',
 })->group('critico');
 
 it('Mis libros, de quien lo liberó, no dice quién lo tiene ni a qué hora', function () {
-    $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->marcos->id]);
+    $this->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $this->marcos->id])->save();
 
     assertNoTimesOrAuthors($this->actingAs($this->ana)->get('/books'), $this->marcos);
 })->group('critico');

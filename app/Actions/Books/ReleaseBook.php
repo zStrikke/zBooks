@@ -85,7 +85,7 @@ class ReleaseBook
                 'location_kind' => LocationKind::Point,
             ]);
 
-            $book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+            $book->forceFill(['status' => BookStatus::Released, 'current_holder_id' => null])->save();
             BookReleased::dispatch($entry);
 
             return $entry;

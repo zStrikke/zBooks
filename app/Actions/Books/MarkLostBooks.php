@@ -56,7 +56,7 @@ class MarkLostBooks
             }
 
             $book->journalEntries()->create(['type' => JournalEntryType::Lost]);
-            $book->update(['status' => BookStatus::Lost]);
+            $book->forceFill(['status' => BookStatus::Lost])->save();
 
             return true;
         });

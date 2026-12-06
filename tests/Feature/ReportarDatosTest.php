@@ -108,7 +108,7 @@ it('un identificador que no existe da 404', function () {
 
 it('«Cambiar el estado» enlaza a reportar desde la ficha', function () {
     $holder = User::factory()->create();
-    $this->book->update(['current_holder_id' => $holder->id, 'status' => BookStatus::OnShelf]);
+    $this->book->forceFill(['current_holder_id' => $holder->id, 'status' => BookStatus::OnShelf])->save();
 
     $this->actingAs($holder)->get(route('books.edit', $this->book->code()->formatted()))
         ->assertSeeText('¿Ves un error? Repórtalo desde la ficha y lo corregirá un moderador.')

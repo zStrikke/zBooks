@@ -41,7 +41,13 @@ class Review extends Model implements Likeable, Reportable
     /** Minutos que tiene el autor para corregirla */
     public const EDIT_MINUTES = 5;
 
-    protected $guarded = ['id'];
+    /**
+     * Lo que se puede asignar en masa (#320). Fuera, las columnas de moderación, que
+     * escribe HasReports.
+     *
+     * @var list<string>
+     */
+    protected $fillable = ['book_id', 'user_id', 'rating', 'body', 'photo'];
 
     /** La reseña (sin borrar) que $user escribió de $book */
     public static function ownOf(User $user, Book $book): ?self

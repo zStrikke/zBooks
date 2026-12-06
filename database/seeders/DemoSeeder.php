@@ -128,7 +128,7 @@ class DemoSeeder extends Seeder
         try {
             foreach ($this->history as ['at' => $at, 'book' => $book, 'entry' => $entry]) {
                 Carbon::setTestNow($at);
-                DB::transaction(fn () => $this->happen($book->journalEntries()->create([...$entry, 'created_at' => $at])));
+                DB::transaction(fn () => $this->happen($book->journalEntries()->forceCreate([...$entry, 'created_at' => $at])));
             }
         } finally {
             Carbon::setTestNow();

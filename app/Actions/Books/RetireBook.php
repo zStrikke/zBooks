@@ -32,7 +32,7 @@ class RetireBook
             }
 
             $entry = $book->journalEntries()->create(['user_id' => $user->id, 'type' => JournalEntryType::Archived]);
-            $book->update(['status' => BookStatus::Archived]);
+            $book->forceFill(['status' => BookStatus::Archived])->save();
 
             return $entry;
         });
