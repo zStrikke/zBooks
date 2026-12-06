@@ -43,8 +43,9 @@ class LikeButton extends Component
     {
         $user = auth()->user();
         abort_unless($user instanceof User, 403);
-        abort_if(RateLimiter::tooManyAttempts('like:'.$user->id, 30), 429);
-        RateLimiter::hit('like:'.$user->id);
+        // Why this way: hit() suma y devuelve el total en un paso (#320). Con tooManyAttempts()
+        // y después hit(), dos clics a la vez leían el mismo total y pasaban los dos.
+        abort_if(RateLimiter::hit('like:'.$user->id) > 30, 429);
 
         try {
             $this->liked = $toggler->set($user, $this->content, ! $this->liked);
