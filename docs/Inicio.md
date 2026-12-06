@@ -59,4 +59,4 @@ Mientras un módulo no tiene nota, su diagrama de clases sigue en [clases por fl
 - **Frontmatter** con `tipo` (`modulo`, `arquitectura`, `referencia`, `adr`, `diagrama`, `diario`, `nota`) y los campos de cada tipo, para filtrar con Bases o Dataview.
 - **Imágenes y adjuntos** nuevos en `_adjuntos/`; las maquetas, en su versión de `diseno/`.
 - **Diagramas** en Mermaid: Obsidian y GitHub los dibujan igual.
-- Los ajustes compartidos están en `.obsidian/app.json`; el estado de cada uno (`workspace.json`) no se sube.
+- **De `.obsidian/` solo se comparte `app.json`** (enlaces relativos, adjuntos en `_adjuntos/`, sin las carpetas `html/`). Plugins, apariencia y el estado de cada uno no se suben.

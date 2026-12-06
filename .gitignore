@@ -38,7 +38,8 @@ Thumbs.db
 # Permisos personales de Claude Code (los compartidos, en .claude/settings.json)
 .claude/settings.local.json
 
-# Bóveda de Obsidian en docs/ (#322): se comparten los ajustes, no el estado de cada uno
-/docs/.obsidian/workspace*.json
-/docs/.obsidian/cache
+# Bóveda de Obsidian en docs/ (#322): plugins, apariencia y estado son de cada uno. Solo se
+# comparte app.json (enlaces relativos, adjuntos en _adjuntos/, sin las carpetas html/)
+/docs/.obsidian/*
+!/docs/.obsidian/app.json
 /docs/.trash
