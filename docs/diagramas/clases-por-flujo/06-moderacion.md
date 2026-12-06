@@ -8,6 +8,8 @@ tipo: diagrama
 
 Un miembro verificado reporta una reseña, un comentario del diario o la nota de un libro; al llegar al umbral de la configuración, el contenido se oculta solo ([ADR-0021](../../adr/0021-reportes-y-ocultado-automatico.md)). En el panel (Filament), un moderador lo oculta, lo restaura o descarta los reportes. Ocultar o restaurar una reseña cuadra sus puntos (flujo 7).
 
+Un error en los datos de un libro (título, autor o idioma, #291) se reporta aparte, con un texto: no oculta nada y el moderador lo marca como revisado.
+
 ```mermaid
 classDiagram
     direction LR
@@ -99,5 +101,31 @@ classDiagram
     RestoreContent --> Reportable
     DismissReports --> Reportable
     WithdrawReport --> Reportable
+
+    class DetailsReportController {
+        <<Controller>>
+        +store()
+    }
+    class StoreDetailsReportRequest {
+        <<FormRequest>>
+        public_id, nunca el ZBID
+    }
+    class ReportBookDetails {
+        <<Action>>
+        +report(user, book, body) DetailsReport
+    }
+    class DetailsReport {
+        <<Model>>
+        uno por persona y ejemplar
+    }
+    class DetailsReportsTable {
+        <<Panel>>
+        marcar como revisado
+    }
+    DetailsReportController ..> StoreDetailsReportRequest : valida
+    DetailsReportController --> ReportBookDetails
+    ReportBookDetails --> DetailsReport
+    DetailsReportsTable ..> DetailsReportPolicy : autoriza
+    DetailsReportsTable --> DetailsReport
     Reportable <|.. HasReports : lo implementan con
 ```

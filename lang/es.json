@@ -726,5 +726,20 @@
     "Save the condition": "Guardar el estado",
     "These details can no longer be changed here.": "Estos datos ya no se cambian aquí.",
     "The :minutes minutes to correct its details have passed. You can still change its condition.": "Ya han pasado los :minutes minutos para corregir sus datos. El estado sí puedes cambiarlo.",
-    "Condition saved.": "Estado guardado."
+    "Condition saved.": "Estado guardado.",
+    "Report an error": "Reportar un error",
+    "Report an error in its details": "Reportar un error en los datos",
+    "Reason: wrong details (title, author or language).": "Motivo: datos erróneos (título, autor o idioma).",
+    "What is wrong?": "¿Qué está mal?",
+    "Say what is wrong and, if you know, how it should be. :max characters at most.": "Di qué falla y, si lo sabes, cómo debería ser. Máximo :max caracteres.",
+    "A moderator will review it. Nobody will know you reported it.": "Lo revisará un moderador. Nadie sabrá que lo has reportado.",
+    "Thanks: a moderator will review it.": "Gracias: lo revisará un moderador.",
+    "Do you see an error? Report it from its page and a moderator will fix it.": "¿Ves un error? Repórtalo desde la ficha y lo corregirá un moderador.",
+    "wrong details report": "reporte de datos",
+    "wrong details reports": "datos erróneos",
+    "What is wrong": "Qué está mal",
+    "Mark as reviewed": "Marcar como revisado",
+    "Reviewed.": "Revisado.",
+    "Reviewed": "Revisado",
+    "Pending only": "Solo pendientes"
 }

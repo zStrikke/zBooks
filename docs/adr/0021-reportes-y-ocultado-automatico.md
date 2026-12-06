@@ -50,3 +50,4 @@ Elegimos la **opción 2**:
 ## Revisiones
 
 - **2026-12-01 (#223, PO):** reescribir un contenido reportado (la nota la puede reescribir quien tiene el libro) **no cambia su estado de moderación**. Si estaba oculto sigue oculto, y los reportes pendientes siguen contando, para que reescribir no sirva para esquivar el ocultado. Lo arregla un moderador desde el panel (restaurar o descartar).
+- **2026-12-06 (#291, H2):** un error en los datos de un libro (título, autor o idioma) se reporta **aparte**, en `details_reports`: no oculta nada, no tiene motivo a elegir y lleva un texto obligatorio. Así no cuenta para el umbral de la nota, y quien reportó la nota también puede reportar los datos. Con o sin ISBN (PO).

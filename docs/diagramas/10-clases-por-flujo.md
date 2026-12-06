@@ -1,6 +1,6 @@
 # 10 · Clases por flujo
 
-Qué clases intervienen en cada flujo principal y cómo se llaman. Entre todos los diagramas salen **las 33 Actions** de `app/Actions`, cada una en el flujo en el que se usa, la lance o no la petición (la tabla del final dice dónde está cada una). Cada flujo es una nota de [`clases-por-flujo/`](clases-por-flujo/).
+Qué clases intervienen en cada flujo principal y cómo se llaman. Entre todos los diagramas salen **las 34 Actions** de `app/Actions`, cada una en el flujo en el que se usa, la lance o no la petición (la tabla del final dice dónde está cada una). Cada flujo es una nota de [`clases-por-flujo/`](clases-por-flujo/).
 
 Las capas son las del [ADR-0020](../adr/0020-capas-controladores-actions-y-dominio.md): el controlador (o un componente Livewire, una acción del panel o un comando) recibe; el Form Request valida la forma de los datos y, en los formularios de un libro, autoriza; la Policy decide quién puede; la Action hace el caso de uso con sus reglas, bloqueos y transacción; `app/Books`, `app/Geo` y `app/Users` son vocabulario del dominio; los eventos salen tras el commit y sus efectos van en listeners en cola ([ADR-0023](../adr/0023-eventos-de-dominio-y-listeners-en-cola.md)).
 
@@ -60,6 +60,7 @@ Solo salen los métodos que importan para el flujo. Los modelos (`Book`, `Journa
 | `Likes\ToggleLike` | [5](clases-por-flujo/05-resenas-y-me-ha-servido.md) | Componente Livewire `LikeButton` |
 | `Moderation\DismissReports` | [6](clases-por-flujo/06-moderacion.md) | Panel: `ModerationActions` |
 | `Moderation\HideContent` | [6](clases-por-flujo/06-moderacion.md) | Panel: `ModerationActions` |
+| `Moderation\ReportBookDetails` | [6](clases-por-flujo/06-moderacion.md) | `DetailsReportController::store` |
 | `Moderation\ReportContent` | [6](clases-por-flujo/06-moderacion.md) | `ReportController::store` |
 | `Moderation\RestoreContent` | [6](clases-por-flujo/06-moderacion.md) | Panel: `ModerationActions` |
 | `Moderation\WithdrawReport` | [6](clases-por-flujo/06-moderacion.md) | `ReportController::destroy` |

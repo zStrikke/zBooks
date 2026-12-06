@@ -63,7 +63,7 @@ it('borrar pide confirmación en la propia reseña y avisa de que es definitivo'
         ->assertDontSee('No podrás volver a reseñar este ejemplar.')
         ->click('Borrar')
         ->assertSee('No podrás volver a reseñar este ejemplar.')
-        ->click('Cancelar')
+        ->click('[data-cancel-delete]')
         ->assertDontSee('No podrás volver a reseñar este ejemplar.');
     expect($book->reviews()->count())->toBe(1);
 

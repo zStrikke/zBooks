@@ -44,7 +44,7 @@
                     <p role="alert" class="text-[0.9375rem] font-semibold text-[#8a3b32] sm:flex-1">{{ __('You will not be able to review this copy again.') }}</p>
                     <div class="flex items-center gap-5">
                         <button type="submit" data-confirm-delete x-ref="confirm" class="min-h-11 rounded-lg bg-[#8a3b32] px-5 font-display text-[0.9375rem] font-bold text-white hover:bg-[#6f2f28]">{{ __('Yes, delete it') }}</button>
-                        <button type="button" @click="confirming = false" class="inline-flex min-h-11 items-center font-display text-[0.9375rem] font-semibold text-stamp underline">{{ __('Cancel') }}</button>
+                        <button type="button" data-cancel-delete @click="confirming = false" class="inline-flex min-h-11 items-center font-display text-[0.9375rem] font-semibold text-stamp underline">{{ __('Cancel') }}</button>
                     </div>
                 </form>
             </div>
