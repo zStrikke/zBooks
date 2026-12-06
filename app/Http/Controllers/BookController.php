@@ -22,6 +22,7 @@ use App\Models\DetailsReport;
 use App\Models\User;
 use App\Models\Work;
 use App\View\Components\Notice;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -39,25 +40,25 @@ use Throwable;
  */
 class BookController extends Controller
 {
-    public function index(Request $request, ShowShelf $shelf): View
+    public function index(#[CurrentUser] User $user, ShowShelf $shelf): View
     {
-        return view('books.index', $shelf->for($this->user($request)));
+        return view('books.index', $shelf->for($user));
     }
 
-    public function create(Request $request, RegisterBook $registerBook): View
+    public function create(#[CurrentUser] User $user, RegisterBook $registerBook): View
     {
         return view('books.create', [
             'languages' => Work::languageNames(),
-            'registeredToday' => $registerBook->registeredToday($this->user($request)),
+            'registeredToday' => $registerBook->registeredToday($user),
             'dailyLimit' => RegisterBook::dailyLimit(),
         ]);
     }
 
-    public function store(StoreBookRequest $request, RegisterBook $registerBook): RedirectResponse
+    public function store(StoreBookRequest $request, #[CurrentUser] User $user, RegisterBook $registerBook): RedirectResponse
     {
         /** @var array{isbn?: string|null, title: string, author: string, language?: string|null, condition?: string|null, note?: string|null} $data */
         $data = $request->validated();
-        $book = $registerBook->register($this->user($request), $data);
+        $book = $registerBook->register($user, $data);
 
         return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Registered! This is its ZBID: write it down or keep its label.')));
     }
@@ -83,9 +84,8 @@ class BookController extends Controller
     }
 
     /** «Corregir datos» o «Cambiar el estado» (#110, #291): según lo que pueda cambiar */
-    public function edit(Request $request, Book $book): View
+    public function edit(#[CurrentUser] User $user, Book $book): View
     {
-        $user = $this->user($request);
         abort_unless($user->can('edit', $book), 404);
 
         $fields = UpdateBook::editableFields($user, $book);
@@ -100,12 +100,11 @@ class BookController extends Controller
         ]);
     }
 
-    public function update(UpdateBookRequest $request, UpdateBook $updater): RedirectResponse
+    public function update(UpdateBookRequest $request, #[CurrentUser] User $user, UpdateBook $updater): RedirectResponse
     {
         $book = $request->book();
         /** @var array{title?: string, author?: string, language?: string|null, condition?: string|null, note?: string|null} $data */
         $data = $request->validated();
-        $user = $this->user($request);
         $notice = $user->can('correct', $book) ? __('Details corrected.') : __('Condition saved.');
         $updater->update($user, $book, $data);
 
@@ -113,35 +112,35 @@ class BookController extends Controller
     }
 
     /** Liberar (#129): solo su poseedor */
-    public function releaseForm(Request $request, Book $book): View
+    public function releaseForm(#[CurrentUser] User $user, Book $book): View
     {
-        abort_unless($this->user($request)->can('manage', $book), 404);
+        abort_unless($user->can('manage', $book), 404);
 
         return view('books.release', ['book' => $book]);
     }
 
-    public function release(ReleaseBookRequest $request, ReleaseBook $releaser): RedirectResponse
+    public function release(ReleaseBookRequest $request, #[CurrentUser] User $user, ReleaseBook $releaser): RedirectResponse
     {
         $book = $request->book();
         /** @var array{latitude: numeric, longitude: numeric, place_name: string, hint?: string|null} $data */
         $data = $request->validated();
-        $releaser->release($this->user($request), $book, $data);
+        $releaser->release($user, $book, $data);
 
         return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Released! Its journey starts now: you will follow it in «Travelling», in My books.')));
     }
 
     /** Retirar (#224): la confirmación, solo para quien lo registró y lo tiene en su estantería */
-    public function retireForm(Request $request, Book $book): View
+    public function retireForm(#[CurrentUser] User $user, Book $book): View
     {
-        abort_unless($this->user($request)->can('retire', $book), 404);
+        abort_unless($user->can('retire', $book), 404);
 
         return view('books.retire', ['book' => $book]);
     }
 
-    public function retire(RetireBookRequest $request, RetireBook $retirer): RedirectResponse
+    public function retire(RetireBookRequest $request, #[CurrentUser] User $user, RetireBook $retirer): RedirectResponse
     {
         $book = $request->book();
-        $retirer->retire($this->user($request), $book);
+        $retirer->retire($user, $book);
 
         return to_route('books.show', $book->code()->formatted())->with(Notice::at('book', __('Retired. You will find it in «Retired», in My books.')));
     }
@@ -200,9 +199,9 @@ class BookController extends Controller
     }
 
     /** Etiqueta para imprimir (#32, ADR-0016): solo para su poseedor */
-    public function label(Request $request, Book $book): View
+    public function label(#[CurrentUser] User $user, Book $book): View
     {
-        abort_unless($this->user($request)->can('manage', $book), 404);
+        abort_unless($user->can('manage', $book), 404);
 
         return view('books.label', ['book' => $book]);
     }
@@ -218,13 +217,5 @@ class BookController extends Controller
             // Por ZBID: quien llega tiene el código, así que ve el ZBID y las acciones (#230)
             'actionable' => true,
         ]);
-    }
-
-    private function user(Request $request): User
-    {
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
-
-        return $user;
     }
 }

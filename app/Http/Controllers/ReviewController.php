@@ -11,8 +11,8 @@ use App\Models\Book;
 use App\Models\Review;
 use App\Models\User;
 use App\View\Components\Notice;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -24,13 +24,13 @@ use Illuminate\View\View;
  */
 class ReviewController extends Controller
 {
-    public function store(StoreReviewRequest $request, ReviewBook $reviewer): RedirectResponse
+    public function store(StoreReviewRequest $request, #[CurrentUser] User $user, ReviewBook $reviewer): RedirectResponse
     {
         $book = $request->book();
         /** @var array{rating: int|string, body: string, photo?: UploadedFile|null} $data */
         $data = $request->validated();
         try {
-            $reviewer->review($this->user($request), $book, $data);
+            $reviewer->review($user, $book, $data);
         } catch (ValidationException $e) {
             // Ya la reseñó (p. ej., desde otra pestaña): el aviso sale en la sección de reseñas
             throw $e->redirectTo($this->bookUrl($book));
@@ -39,9 +39,9 @@ class ReviewController extends Controller
         return $this->toBook($book, __('Review published.'));
     }
 
-    public function edit(Request $request, Book $book): View
+    public function edit(#[CurrentUser] User $user, Book $book): View
     {
-        $review = $this->ownReview($request, $book);
+        $review = $this->ownReview($user, $book);
         Gate::authorize('update', $review);
 
         return view('books.review-edit', ['book' => $book, 'review' => $review]);
@@ -57,18 +57,18 @@ class ReviewController extends Controller
     }
 
     /** Borrarla cuando quiera: queda «Reseña borrada por el usuario» y se conserva para moderar */
-    public function destroy(Request $request, Book $book, DeleteReview $deleter): RedirectResponse
+    public function destroy(#[CurrentUser] User $user, Book $book, DeleteReview $deleter): RedirectResponse
     {
-        $review = $this->ownReview($request, $book);
+        $review = $this->ownReview($user, $book);
         Gate::authorize('delete', $review);
         $deleter->delete($review);
 
         return $this->toBook($book, __('Review deleted.'));
     }
 
-    private function ownReview(Request $request, Book $book): Review
+    private function ownReview(User $user, Book $book): Review
     {
-        $review = Review::ownOf($this->user($request), $book);
+        $review = Review::ownOf($user, $book);
         abort_if($review === null, 404);
 
         return $review;
@@ -82,13 +82,5 @@ class ReviewController extends Controller
     private function bookUrl(Book $book): string
     {
         return route('books.show', $book->code()->formatted()).'#reviews';
-    }
-
-    private function user(Request $request): User
-    {
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
-
-        return $user;
     }
 }

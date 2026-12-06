@@ -22,7 +22,9 @@ class ZbidSearchController extends Controller
         $typed = trim((string) $request->query('code', ''));
         $zbid = Zbid::fromInput($typed);
 
-        if ($zbid !== null && Book::zbidTaken($zbid->value)) {
+        // Why this way: zbidTaken() cuenta también los borrados (un código no se reutiliza nunca),
+        // pero aquí uno borrado llevaría a una ficha que da 404: mejor explicar que no existe (#311)
+        if ($zbid !== null && Book::query()->where('zbid', $zbid->value)->exists()) {
             return to_route('books.show', $zbid->formatted());
         }
 

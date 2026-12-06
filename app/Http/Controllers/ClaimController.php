@@ -6,6 +6,7 @@ use App\Actions\Books\ClaimCapture;
 use App\Books\ClaimLinks;
 use App\Models\User;
 use App\View\Components\Notice;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -35,13 +36,10 @@ class ClaimController extends Controller
         ]);
     }
 
-    public function claim(Request $request, string $token, ClaimCapture $claimer): RedirectResponse
+    public function claim(#[CurrentUser] User $user, string $token, ClaimCapture $claimer): RedirectResponse
     {
         $entry = ClaimLinks::find($token);
         abort_if($entry === null || ($entry->claim_expires_at?->isPast() ?? true), 404);
-
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
 
         $zbid = $entry->book()->firstOrFail()->code()->formatted();
 

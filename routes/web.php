@@ -18,6 +18,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ZbidSearchController;
 use App\Http\Controllers\ZoneController;
 use App\Http\Middleware\CanonicalZbid;
+use App\Http\RateLimits;
 use App\Models\Book;
 use App\Models\Report;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +28,7 @@ Route::view('/', 'home')->name('home');
 // Búsqueda por ZBID (#107, #109): lee el código como lo escriba la persona (ADR-0015)
 // y, si existe, lleva a su ficha. Con límite de intentos: los ZBID no se pueden ir probando.
 Route::get('/zbid', ZbidSearchController::class)
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->middleware('throttle:'.RateLimits::ZBID_PAGES)
     ->name('zbid.search');
 
 // Textos legales (RGPD y LSSI, issue #48)
@@ -65,7 +66,7 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::put('/zone', [ZoneController::class, 'update'])->name('.zone.update');
     Route::delete('/zone', [ZoneController::class, 'destroy'])->name('.zone.destroy');
     Route::patch('/zone/active', [ZoneController::class, 'toggle'])->name('.zone.toggle');
-    Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:30,1')->name('.zone.search');
+    Route::get('/zone/search', [ZoneController::class, 'search'])->middleware('throttle:'.RateLimits::PLACES)->name('.zone.search');
 });
 
 // Libros (#108, #109), liberar (#129), retirar (#224) y reseñar (#221)
@@ -73,25 +74,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/nearby', NearbyController::class)->name('books.nearby');
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/new', [BookController::class, 'create'])->name('books.create');
-    Route::get('/books/isbn', IsbnLookupController::class)->middleware('throttle:30,1')->name('books.isbn');
-    Route::post('/books', [BookController::class, 'store'])->middleware('throttle:30,1')->name('books.store');
-    Route::get('/b/{zbid}/label', [BookController::class, 'label'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.label');
-    Route::get('/b/{zbid}/edit', [BookController::class, 'edit'])->where('zbid', '[0-9A-Za-z -]{8,12}')->name('books.edit');
+    Route::get('/books/isbn', IsbnLookupController::class)->middleware('throttle:'.RateLimits::BOOKS)->name('books.isbn');
+    Route::post('/books', [BookController::class, 'store'])->middleware('throttle:'.RateLimits::BOOKS)->name('books.store');
+    Route::get('/b/{zbid}/label', [BookController::class, 'label'])->name('books.label');
+    Route::get('/b/{zbid}/edit', [BookController::class, 'edit'])->name('books.edit');
     Route::get('/b/{zbid}/release', [BookController::class, 'releaseForm'])
-        ->where('zbid', '[0-9A-Za-z -]{8,12}')
         ->name('books.release');
     Route::post('/b/{zbid}/release', [BookController::class, 'release'])
-        ->where('zbid', '[0-9A-Za-z -]{8,12}')
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:'.RateLimits::BOOKS)
         ->name('books.release.store');
     Route::get('/b/{zbid}/retire', [BookController::class, 'retireForm'])
-        ->where('zbid', '[0-9A-Za-z -]{8,12}')
         ->name('books.retire');
     Route::post('/b/{zbid}/retire', [BookController::class, 'retire'])
-        ->where('zbid', '[0-9A-Za-z -]{8,12}')
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:'.RateLimits::BOOKS)
         ->name('books.retire.store');
-    Route::patch('/b/{zbid}', [BookController::class, 'update'])->where('zbid', '[0-9A-Za-z -]{8,12}')->middleware('throttle:30,1')->name('books.update');
+    Route::patch('/b/{zbid}', [BookController::class, 'update'])->middleware('throttle:'.RateLimits::BOOKS)->name('books.update');
 
     // Reportar una reseña, un comentario del diario o la nota de un libro, y retirarlo (#223).
     // Por el contenido, nunca por el ZBID: también se reporta desde la ficha pública (ADR-0022)
@@ -111,25 +108,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('reports.details.store');
 
     // Reseñar (#221): la mía de este ejemplar, sin id (una por persona y ejemplar)
-    Route::prefix('/b/{zbid}/review')->where(['zbid' => '[0-9A-Za-z -]{8,12}'])->name('books.review')->group(function () {
-        Route::post('/', [ReviewController::class, 'store'])->middleware('throttle:10,1')->name('.store');
+    Route::prefix('/b/{zbid}/review')->name('books.review')->group(function () {
+        Route::post('/', [ReviewController::class, 'store'])->middleware('throttle:'.RateLimits::REVIEWS)->name('.store');
         Route::get('/edit', [ReviewController::class, 'edit'])->name('.edit');
-        Route::patch('/', [ReviewController::class, 'update'])->middleware('throttle:10,1')->name('.update');
-        Route::delete('/', [ReviewController::class, 'destroy'])->middleware('throttle:10,1')->name('.destroy');
+        Route::patch('/', [ReviewController::class, 'update'])->middleware('throttle:'.RateLimits::REVIEWS)->name('.update');
+        Route::delete('/', [ReviewController::class, 'destroy'])->middleware('throttle:'.RateLimits::REVIEWS)->name('.destroy');
     });
 });
 
 // Capturar (#130), también sin cuenta (#131): el formulario y la confirmación son públicos
 Route::get('/b/{zbid}/catch', [BookController::class, 'catchForm'])
-    ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->middleware('throttle:'.RateLimits::ZBID_PAGES)
     ->name('books.catch');
 Route::post('/b/{zbid}/catch', [BookController::class, 'capture'])
-    ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:'.RateLimits::CAPTURES)
     ->name('books.catch.store');
 Route::get('/b/{zbid}/caught', [BookController::class, 'caught'])
-    ->where('zbid', '[0-9A-Za-z -]{8,12}')
     ->name('books.caught');
 
 // Dejar de recibir los avisos de capturas desde el email (#133): firmado, sin sesión
@@ -137,32 +131,30 @@ Route::get('/notices/catches/off/{user}', [CatchNoticeController::class, 'confir
     ->middleware('signed')
     ->name('notifications.catches.off');
 Route::post('/notices/catches/off/{user}', [CatchNoticeController::class, 'off'])
-    ->middleware(['signed', 'throttle:10,1']);
+    ->middleware(['signed', 'throttle:'.RateLimits::NOTICES]);
 
 // Reclamar una captura hecha sin cuenta (#132): el enlace del email. Reclamarla pide sesión
 Route::get('/claims/{token}', [ClaimController::class, 'show'])
     ->where('token', '[A-Za-z0-9]{48}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->middleware('throttle:'.RateLimits::ZBID_PAGES)
     ->name('claims.show');
 Route::post('/claims/{token}', [ClaimController::class, 'claim'])
     ->where('token', '[A-Za-z0-9]{48}')
-    ->middleware(['auth', 'throttle:10,1'])
+    ->middleware(['auth', 'throttle:'.RateLimits::CAPTURES])
     ->name('claims.claim');
 
 // Buscadores de sitios para capturar (#130, #131). Públicos: también capturan los invitados
-Route::get('/places/cities', [PlaceController::class, 'cities'])->middleware('throttle:30,1')->name('places.cities');
-Route::get('/places/search', [PlaceController::class, 'search'])->middleware('throttle:30,1')->name('places.search');
+Route::get('/places/cities', [PlaceController::class, 'cities'])->middleware('throttle:'.RateLimits::PLACES)->name('places.cities');
+Route::get('/places/search', [PlaceController::class, 'search'])->middleware('throttle:'.RateLimits::PLACES)->name('places.search');
 
 // URL corta del QR de la etiqueta (#32): lleva a la ficha
 Route::get('/c/{zbid}', [BookController::class, 'short'])
-    ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1')
+    ->middleware('throttle:'.RateLimits::ZBID_PAGES)
     ->name('books.short');
 
 // Pestaña «Viaje» de la ficha (#171): pública, como la ficha
 Route::get('/b/{zbid}/journey', [BookController::class, 'journey'])
-    ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1', CanonicalZbid::class)
+    ->middleware('throttle:'.RateLimits::ZBID_PAGES, CanonicalZbid::class)
     ->name('books.journey');
 
 // Ficha pública por identificador público (#230, ADR-0022): la de «Libros cerca», sin el
@@ -177,13 +169,12 @@ Route::prefix('/books/{book:public_id}')
     });
 
 // Fotos de una reseña (#226) y del diario (#217): públicas mientras su contenido se ve (también en la ficha pública)
-Route::middleware('throttle:120,1')->group(function () {
+Route::middleware('throttle:'.RateLimits::PHOTOS)->group(function () {
     Route::get('/reviews/{review}/photo', [PhotoController::class, 'review'])->whereNumber('review')->name('reviews.photo');
     Route::get('/entries/{entry}/photo', [PhotoController::class, 'entry'])->whereNumber('entry')->name('entries.photo');
 });
 
 // Ficha del ejemplar por ZBID, la del QR y el buscador: con el código, el ZBID y las acciones
 Route::get('/b/{zbid}', [BookController::class, 'show'])
-    ->where('zbid', '[0-9A-Za-z -]{8,12}')
-    ->middleware('throttle:'.Book::SEARCH_ATTEMPTS_PER_MINUTE.',1', CanonicalZbid::class)
+    ->middleware('throttle:'.RateLimits::ZBID_PAGES, CanonicalZbid::class)
     ->name('books.show');
