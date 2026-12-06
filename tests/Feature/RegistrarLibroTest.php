@@ -7,6 +7,7 @@ use App\Enums\JournalEntryType;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
+use Illuminate\Support\Facades\Http;
 
 /*
 | Registrar un libro (#108): obra, ejemplar con ZBID y primera entrada del diario
@@ -107,6 +108,9 @@ describe('registrar', function () {
 });
 
 describe('ISBN', function () {
+    // Ninguna API tiene estos ISBN de prueba: el registro usa lo escrito
+    beforeEach(fn () => Http::fake());
+
     it('lo guarda como ISBN-13 sin guiones', function () {
         $this->actingAs($this->user)->post('/books', bookData(['isbn' => '0-306-40615-2']));
 

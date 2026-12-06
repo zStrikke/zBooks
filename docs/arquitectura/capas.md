@@ -57,7 +57,7 @@ Deciden **quién puede intentarlo** y qué botones ve cada uno. No sustituyen a 
 
 ### Vocabulario del dominio — `app/Books`, `app/Geo`, `app/Users`, `app/Privacy`, `app/Images`
 
-Value objects, cálculos puros y adaptadores externos: [`Zbid`](../../app/Books/Zbid.php), [`Journey`](../../app/Books/Journey.php), [`PublicMoment`](../../app/Privacy/PublicMoment.php), [`OpenLibrary`](../../app/Books/OpenLibrary.php), [`Nominatim`](../../app/Geo/Nominatim.php)… Los adaptadores externos tienen su contrato al lado ([`Geocoder`](../../app/Geo/Geocoder.php)), y `AdapterServiceProvider` elige el proveedor según la configuración ([ADR-0025](../adr/0025-contratos-de-los-adaptadores-externos.md)). **Las Actions los usan; ellos nunca llaman a una Action.**
+Value objects, cálculos puros y adaptadores externos: [`Zbid`](../../app/Books/Zbid.php), [`Journey`](../../app/Books/Journey.php), [`PublicMoment`](../../app/Privacy/PublicMoment.php), [`OpenLibrary`](../../app/Books/OpenLibrary.php), [`Nominatim`](../../app/Geo/Nominatim.php)… Los adaptadores externos tienen su contrato al lado ([`Geocoder`](../../app/Geo/Geocoder.php), [`BookLookup`](../../app/Books/BookLookup.php)), y `AdapterServiceProvider` elige el proveedor según la configuración ([ADR-0025](../adr/0025-contratos-de-los-adaptadores-externos.md)). **Las Actions los usan; ellos nunca llaman a una Action.**
 
 ### Modelos — [`app/Models`](../../app/Models)
 

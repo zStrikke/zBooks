@@ -114,11 +114,28 @@ return [
     ],
 
     /*
+    | Datos de un libro por ISBN (#328, ADR-0025): a qué proveedores se pregunta, en
+    | orden, separados por comas; si uno no tiene el libro, se pregunta al siguiente.
+    | Los que hay, en AdapterServiceProvider::BOOK_LOOKUPS.
+    */
+    'book_lookup' => env('BOOK_LOOKUP', 'open_library,google_books'),
+
+    /*
     | Open Library (#111): datos de un libro por su ISBN, desde el servidor.
     */
     'open_library' => [
         'url' => env('OPEN_LIBRARY_URL', 'https://openlibrary.org/api/books'),
         'user_agent' => env('OPEN_LIBRARY_USER_AGENT', 'zBooks/0.3 (+https://github.com/zStrikke/zBooks)'),
+    ],
+
+    /*
+    | Google Books (#328): el respaldo de Open Library. Sin clave funciona con un límite
+    | diario por IP, suficiente para unas pocas consultas; la clave es opcional.
+    */
+    'google_books' => [
+        'url' => env('GOOGLE_BOOKS_URL', 'https://www.googleapis.com/books/v1/volumes'),
+        'key' => env('GOOGLE_BOOKS_KEY'),
+        'user_agent' => env('GOOGLE_BOOKS_USER_AGENT', 'zBooks/0.7 (+https://github.com/zStrikke/zBooks)'),
     ],
 
     /*

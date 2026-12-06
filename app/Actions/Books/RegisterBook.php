@@ -2,8 +2,8 @@
 
 namespace App\Actions\Books;
 
+use App\Books\BookLookup;
 use App\Books\Isbn;
-use App\Books\OpenLibrary;
 use App\Books\ZbidGenerator;
 use App\Enums\BookStatus;
 use App\Enums\JournalEntryType;
@@ -24,7 +24,7 @@ use Illuminate\Validation\ValidationException;
  */
 class RegisterBook
 {
-    public function __construct(private ZbidGenerator $zbids, private OpenLibrary $openLibrary) {}
+    public function __construct(private ZbidGenerator $zbids, private BookLookup $books) {}
 
     /**
      * @param  array{isbn?: string|null, title: string, author: string, language?: string|null, condition?: string|null, note?: string|null}  $data  validado (StoreBookRequest)
@@ -32,11 +32,12 @@ class RegisterBook
     public function register(User $user, array $data): Book
     {
         $isbn = Isbn::normalize((string) ($data['isbn'] ?? ''));
-        // Why this way: Open Library se consulta antes de abrir la transacción (#309). Dentro,
-        // con la fila del usuario bloqueada (tope diario), una respuesta lenta lo dejaría
-        // bloqueado y con la conexión ocupada hasta el timeout. Una llamada externa nunca va
-        // dentro de una transacción. Quien ya llegó al tope no la espera: la transacción
-        // lo rechazará igual (allí se vuelve a comprobar, con el bloqueo).
+        // Why this way: los datos del ISBN (BookLookup) se consultan antes de abrir la
+        // transacción (#309). Dentro, con la fila del usuario bloqueada (tope diario), una
+        // respuesta lenta lo dejaría bloqueado y con la conexión ocupada hasta el timeout.
+        // Una llamada externa nunca va dentro de una transacción. Quien ya llegó al tope no
+        // la espera: la transacción lo rechazará igual (allí se vuelve a comprobar, con el
+        // bloqueo).
         $fromApi = $this->remainingToday($user) > 0 ? $this->lookupNewWork($isbn) : [];
 
         return DB::transaction(function () use ($user, $data, $isbn, $fromApi): Book {
@@ -109,8 +110,9 @@ class RegisterBook
     }
 
     /**
-     * Lo que Open Library sabe de una obra nueva con ISBN (#111); vacío sin ISBN, si la
-     * obra ya está en zBooks (mandan sus datos) o si Open Library no la tiene o no responde.
+     * Lo que se sabe fuera de una obra nueva con ISBN (#111; #328: Open Library y, de
+     * respaldo, Google Books). Vacío sin ISBN, si la obra ya está en zBooks (mandan sus
+     * datos) o si nadie la tiene o no responde.
      *
      * @return array<string, string>
      */
@@ -120,14 +122,14 @@ class RegisterBook
             return [];
         }
 
-        $found = $this->openLibrary->lookup($isbn);
+        $found = $this->books->lookup($isbn);
 
         return array_filter(is_array($found) ? $found : []);
     }
 
     /**
      * El ISBN manda (ADR-0017): con ISBN, la obra se reutiliza si ya existe; si es
-     * nueva, lo que trae Open Library ($fromApi) manda sobre lo escrito (#111). Sin
+     * nueva, lo que trae BookLookup ($fromApi) manda sobre lo escrito (#111). Sin
      * ISBN, valen los datos escritos.
      *
      * @param  array{isbn?: string|null, title: string, author: string, language?: string|null}  $data

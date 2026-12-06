@@ -2,19 +2,18 @@
 
 namespace App\Books;
 
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
-use Throwable;
 
 /**
- * Datos de un libro por su ISBN en Open Library (#111), siempre desde el servidor:
+ * El BookLookup de Open Library (#111, ADR-0025), siempre desde el servidor:
  * con un User-Agent que nos identifica, un tiempo de espera corto y caché, como
  * Nominatim (ADR-0014). Es opcional: si no responde, se registra a mano.
  * https://openlibrary.org/dev/docs/api/books
  */
-class OpenLibrary
+class OpenLibrary implements BookLookup
 {
-    private const CACHE_DAYS = 7;
+    use RemembersLookups;
 
     /** Códigos de idioma de Open Library (MARC) → los de Work::LANGUAGES */
     private const LANGUAGES = [
@@ -22,28 +21,9 @@ class OpenLibrary
         'fre' => 'fr', 'fra' => 'fr', 'por' => 'pt', 'ita' => 'it', 'ger' => 'de', 'deu' => 'de',
     ];
 
-    /**
-     * @return array{title: string, author: string, language: string|null, cover_url: string|null}|false|null
-     *                                                                                                        datos si lo encuentra, false si no existe, null si Open Library no responde
-     */
     public function lookup(string $isbn13): array|false|null
     {
-        $key = 'openlibrary:'.$isbn13;
-
-        /** @var array{title: string, author: string, language: string|null, cover_url: string|null}|false|null $cached */
-        $cached = Cache::get($key);
-        if ($cached !== null) {
-            return $cached;
-        }
-
-        $result = $this->request($isbn13);
-
-        // Los fallos de red no se guardan: la próxima vez se vuelve a probar
-        if ($result !== null) {
-            Cache::put($key, $result, now()->addDays(self::CACHE_DAYS));
-        }
-
-        return $result;
+        return $this->remember('openlibrary:'.$isbn13, fn () => $this->request($isbn13));
     }
 
     /**
@@ -53,10 +33,10 @@ class OpenLibrary
     {
         try {
             $response = Http::withUserAgent((string) config('zbooks.open_library.user_agent'))
-                ->timeout(4)
+                ->timeout(3)
                 ->acceptJson()
                 ->get((string) config('zbooks.open_library.url'), ['bibkeys' => 'ISBN:'.$isbn13, 'format' => 'json', 'jscmd' => 'details']);
-        } catch (Throwable) {
+        } catch (ConnectionException) {
             return null;
         }
 
