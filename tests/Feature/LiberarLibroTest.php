@@ -148,7 +148,7 @@ describe('después de liberarlo', function () {
 it('un libro en la estantería de alguien no dice dónde estuvo', function () {
     releaseBook();
     // Lo vuelve a tener un usuario (la captura llega con la #130)
-    $this->book->fresh()->update(['status' => BookStatus::OnShelf, 'current_holder_id' => User::factory()->create()->id]);
+    $this->book->fresh()->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => User::factory()->create()->id])->save();
 
     expect($this->book->fresh()->whereabouts())->toBeNull();
     $this->get('/b/'.$this->zbid)->assertDontSeeText(['Dónde está', 'Banco junto a la Cascada*']);

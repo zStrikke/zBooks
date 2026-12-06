@@ -152,7 +152,7 @@ it('un reporte retirado deja de contar', function () {
 });
 
 it('lo que restauró un moderador ya no se oculta solo', function () {
-    $this->review->update(['restored_at' => now()]);
+    $this->review->forceFill(['restored_at' => now()])->save();
 
     reportedBy(3, 'review', $this->review->id);
 
@@ -214,7 +214,7 @@ it('el email al autor dice qué se ha ocultado y enlaza a la ficha pública, sin
 
 it('quien tiene el libro ya no reescribe la nota (#291): sigue siendo de quien la escribió', function () {
     $holder = User::factory()->create();
-    $this->book->update(['current_holder_id' => $holder->id, 'status' => BookStatus::OnShelf]);
+    $this->book->forceFill(['current_holder_id' => $holder->id, 'status' => BookStatus::OnShelf])->save();
     $this->actingAs($holder)->patch(route('books.update', $this->book->code()->formatted()), [
         'condition' => 'good', 'note' => 'Una nota nueva, escrita por quien lo tiene ahora.',
     ])->assertSessionHasErrors('window');
@@ -226,7 +226,7 @@ it('quien tiene el libro ya no reescribe la nota (#291): sigue siendo de quien l
 });
 
 it('una nota oculta no sale en la etiqueta para imprimir ni en su vista previa', function () {
-    $this->book->update(['current_holder_id' => $this->author->id, 'status' => BookStatus::OnShelf]);
+    $this->book->forceFill(['current_holder_id' => $this->author->id, 'status' => BookStatus::OnShelf])->save();
     reportedBy(3, 'note', $this->book->public_id);
 
     $this->actingAs($this->author)->get(route('books.label', $this->book->code()->formatted()))

@@ -132,7 +132,7 @@ class CaptureBook
             'location_kind' => LocationKind::Point,
         ]);
 
-        $book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+        $book->forceFill(['status' => BookStatus::Released, 'current_holder_id' => null])->save();
 
         return $released;
     }
@@ -140,7 +140,7 @@ class CaptureBook
     /** «Me lo quedo»: no hay liberación */
     private function keep(?User $user, Book $book): null
     {
-        $book->update(self::keptBy($user));
+        $book->forceFill(self::keptBy($user))->save();
 
         return null;
     }

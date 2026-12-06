@@ -56,7 +56,7 @@ it('los demás la ven firmada «un lector», nunca con el nombre ni la hora (ADR
 
 it('un capturador que se queda el libro también puede reseñarlo', function () {
     $finder = User::factory()->create();
-    $this->book->update(['status' => BookStatus::Caught, 'current_holder_id' => $finder->id]);
+    $this->book->forceFill(['status' => BookStatus::Caught, 'current_holder_id' => $finder->id])->save();
 
     postReview($finder, $this->book)->assertRedirect();
 
@@ -73,7 +73,7 @@ it('quien no lo tiene en su estantería no puede reseñarlo', function () {
 });
 
 it('un libro liberado no se reseña: tampoco quien lo dejó', function () {
-    $this->book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+    $this->book->forceFill(['status' => BookStatus::Released, 'current_holder_id' => null])->save();
 
     postReview($this->reader, $this->book)->assertNotFound();
 });
@@ -82,7 +82,7 @@ it('sin sesión o sin verificar el email, no se reseña', function () {
     $this->post("/b/{$this->zbid}/review", ['rating' => 4, 'body' => GOOD_REVIEW])->assertRedirect('/login');
 
     $unverified = User::factory()->unverified()->create();
-    $this->book->update(['current_holder_id' => $unverified->id]);
+    $this->book->forceFill(['current_holder_id' => $unverified->id])->save();
     postReview($unverified, $this->book)->assertRedirect(route('verification.notice'));
 
     expect(Review::count())->toBe(0);
@@ -172,7 +172,7 @@ it('borrada, no se vuelve a reseñar el mismo ejemplar', function () {
 
 it('al liberar el libro, la reseña se queda y el autor aún puede borrarla', function () {
     postReview($this->reader, $this->book);
-    $this->book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+    $this->book->forceFill(['status' => BookStatus::Released, 'current_holder_id' => null])->save();
 
     $this->get("/b/{$this->zbid}")->assertSee(GOOD_REVIEW);
     $this->actingAs($this->reader)->delete("/b/{$this->zbid}/review")->assertRedirect();

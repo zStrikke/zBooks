@@ -37,7 +37,7 @@ function realJourney(Book $book, User $releaser): void
             'location' => $at === null ? null : Point::makeGeodetic(...$at),
         ]);
     }
-    $book->update(['status' => BookStatus::Released, 'current_holder_id' => null]);
+    $book->forceFill(['status' => BookStatus::Released, 'current_holder_id' => null])->save();
 }
 
 it('es pública: cualquiera ve el viaje, con sus paradas en orden, los km y el número de paradas', function () {
@@ -89,7 +89,7 @@ it('si lo tiene un lector, el viaje acaba en la última parada conocida y lo dic
     realJourney($this->book, $this->lucia);
     $marcos = User::factory()->create(['username' => 'marcos_lee']);
     $this->book->journalEntries()->create(['user_id' => $marcos->id, 'type' => JournalEntryType::Caught]);
-    $this->book->update(['status' => BookStatus::OnShelf, 'current_holder_id' => $marcos->id]);
+    $this->book->forceFill(['status' => BookStatus::OnShelf, 'current_holder_id' => $marcos->id])->save();
 
     $this->get(route('books.journey', $this->zbid))
         ->assertSeeText(['Ahora está en manos de un lector', 'no enseñamos dónde está ahora ni quién lo tiene'])

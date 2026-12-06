@@ -29,8 +29,8 @@ function quietBook(BookStatus $status, int $months = 12): Book
         'current_holder_id' => in_array($status, [BookStatus::OnShelf, BookStatus::Archived], true) ? $lucia->id : null,
     ]);
     $at = now()->subMonths($months)->subDay();
-    $book->journalEntries()->create(['user_id' => $lucia->id, 'type' => JournalEntryType::Registered, 'created_at' => $at->copy()->subWeek()]);
-    $book->journalEntries()->create([
+    $book->journalEntries()->forceCreate(['user_id' => $lucia->id, 'type' => JournalEntryType::Registered, 'created_at' => $at->copy()->subWeek()]);
+    $book->journalEntries()->forceCreate([
         'user_id' => $lucia->id, 'type' => JournalEntryType::Released, 'place_name' => 'Gare de Perpignan',
         'location' => Point::makeGeodetic(42.6966, 2.8794), 'location_kind' => LocationKind::Point, 'created_at' => $at,
     ]);

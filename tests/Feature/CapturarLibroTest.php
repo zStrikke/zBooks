@@ -55,7 +55,7 @@ describe('acceso', function () {
 
 describe('me lo quedo', function () {
     it('desde cualquier estado: pasa a mi estantería con una sola entrada «capturado»', function (BookStatus $status, bool $withHolder) {
-        $this->book->update(['status' => $status, 'current_holder_id' => $withHolder ? $this->lucia->id : null]);
+        $this->book->forceFill(['status' => $status, 'current_holder_id' => $withHolder ? $this->lucia->id : null])->save();
 
         captureBook($this->marcos)->assertRedirect(route('books.caught', $this->zbid))->assertSessionHas('captured');
 

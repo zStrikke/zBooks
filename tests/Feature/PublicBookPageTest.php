@@ -56,7 +56,7 @@ it('la ficha pública y su viaje no enseñan el ZBID, tampoco a quien lo tiene',
     assertNoZbid($this->get(route('books.public.journey', $this->book->public_id))->assertOk(), $this->book);
 
     // Ni a quien lo registró ni a quien lo tiene en su estantería: la pública es la pública
-    $this->book->update(['current_holder_id' => $this->lucia->id, 'status' => BookStatus::OnShelf]);
+    $this->book->forceFill(['current_holder_id' => $this->lucia->id, 'status' => BookStatus::OnShelf])->save();
     assertNoZbid($this->actingAs($this->lucia)->get($this->public)->assertOk(), $this->book);
 })->group('critico');
 

@@ -55,7 +55,15 @@ class Book extends Model implements Reportable
     /** Limitador de la ficha pública (#230): el mismo número, con su propio contador */
     public const PUBLIC_PAGE_LIMITER = 'public-book';
 
-    protected $guarded = ['id'];
+    /**
+     * Lo que se puede asignar en masa (#320). Fuera, a propósito: `status` y
+     * `current_holder_id` (quién lo tiene y en qué punto del ciclo está) los cambian las
+     * Actions con forceFill(), para que no se cuelen por descuido desde un formulario; y
+     * las columnas de moderación, que escribe HasReports.
+     *
+     * @var list<string>
+     */
+    protected $fillable = ['zbid', 'work_id', 'registered_by', 'condition', 'note', 'note_author_id'];
 
     /** Lo que se reporta de un ejemplar es su nota, por su public_id (#223, ADR-0022) */
     public function reportRouteKey(): string
