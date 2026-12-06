@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Http;
 
 const ISBN_SHADOW = '9788437604947';
 
+// Estos tests son de Open Library sola: Google Books de respaldo (#328), en GoogleBooksTest
+beforeEach(fn () => config(['zbooks.book_lookup' => 'open_library']));
+
 function openLibraryResponse(array $details = []): array
 {
     return ['ISBN:'.ISBN_SHADOW => ['details' => [

@@ -59,9 +59,19 @@ classDiagram
         <<Books>>
         +normalize(isbn) string
     }
+    class BookLookup {
+        <<interface>>
+        +lookup(isbn13) array
+    }
+    class FallbackBookLookup {
+        <<Books>>
+        uno y, si no lo tiene, otro
+    }
     class OpenLibrary {
         <<Books>>
-        +lookup(isbn13) array
+    }
+    class GoogleBooks {
+        <<Books>>
     }
     class BookRegistered {
         <<Event>>
@@ -108,6 +118,11 @@ classDiagram
     RegisterBook --> ZbidGenerator
     ZbidGenerator --> Zbid
     RegisterBook --> Isbn
-    RegisterBook --> OpenLibrary : obra nueva con ISBN
+    RegisterBook --> BookLookup : obra nueva con ISBN, antes de la transacción
+    FallbackBookLookup ..|> BookLookup
+    OpenLibrary ..|> BookLookup
+    GoogleBooks ..|> BookLookup
+    FallbackBookLookup --> OpenLibrary : primero
+    FallbackBookLookup --> GoogleBooks : de respaldo (ADR-0025)
     RegisterBook ..> BookRegistered : lanza
 ```

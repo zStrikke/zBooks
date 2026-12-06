@@ -52,3 +52,7 @@ arch('los eventos de dominio se lanzan tras el commit, nunca dentro de la transa
 arch('solo el service provider conoce a Nominatim: los demás piden el contrato Geocoder (#328, ADR-0025)')
     ->expect('App\Geo\Nominatim')
     ->toOnlyBeUsedIn(['App\Providers\AdapterServiceProvider']);
+
+arch('solo el service provider conoce a Open Library y Google Books: los demás piden BookLookup (#328, ADR-0025)')
+    ->expect(['App\Books\OpenLibrary', 'App\Books\GoogleBooks'])
+    ->toOnlyBeUsedIn(['App\Providers\AdapterServiceProvider']);
