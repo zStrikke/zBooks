@@ -7,14 +7,14 @@ Documentación para programadores, con **el código como eje**: un mapa para lee
 
 ## Por dónde empezar
 
-| Para… | Mira |
-|---|---|
-| Traducir una palabra del dominio a una clase | [Glosario](glosario.md) |
-| Saber dónde va cada cosa en `app/` | [Capas](arquitectura/capas.md) |
-| Entender un área antes de tocarla | Su nota en [`modulos/`](#módulos) |
-| Saber por qué se decidió algo | [ADRs](adr/README.md) |
-| Levantar el proyecto y el día a día | [Guía del desarrollador](guias/GUIA-DESARROLLADOR.md) y [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
-| Saber dónde lo dejamos | La última nota del [diario](proceso/diario/README.md) |
+| Para…                                        | Mira                                                                                            |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Traducir una palabra del dominio a una clase | [Glosario](glosario.md)                                                                         |
+| Saber dónde va cada cosa en `app/`           | [Capas](arquitectura/capas.md)                                                                  |
+| Entender un área antes de tocarla            | Su nota en [`modulos/`](#módulos)                                                               |
+| Saber por qué se decidió algo                | [ADRs](adr/README.md)                                                                           |
+| Levantar el proyecto y el día a día          | [Guía del desarrollador](guias/GUIA-DESARROLLADOR.md) y [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
+| Saber dónde lo dejamos                       | La última nota del [diario](proceso/diario/README.md)                                           |
 
 ## Módulos
 
