@@ -31,9 +31,17 @@ class RegisterBook
      */
     public function register(User $user, array $data): Book
     {
-        return DB::transaction(function () use ($user, $data): Book {
+        $isbn = Isbn::normalize((string) ($data['isbn'] ?? ''));
+        // Why this way: Open Library se consulta antes de abrir la transacción (#309). Dentro,
+        // con la fila del usuario bloqueada (tope diario), una respuesta lenta lo dejaría
+        // bloqueado y con la conexión ocupada hasta el timeout. Una llamada externa nunca va
+        // dentro de una transacción. Quien ya llegó al tope no la espera: la transacción
+        // lo rechazará igual (allí se vuelve a comprobar, con el bloqueo).
+        $fromApi = $this->remainingToday($user) > 0 ? $this->lookupNewWork($isbn) : [];
+
+        return DB::transaction(function () use ($user, $data, $isbn, $fromApi): Book {
             $this->ensureBelowDailyLimit($user);
-            $book = $this->createBook($user, $data);
+            $book = $this->createBook($user, $data, $this->work($data, $isbn, $fromApi));
 
             $book->journalEntries()->create([
                 'user_id' => $user->id,
@@ -50,11 +58,11 @@ class RegisterBook
      *
      * @param  array{isbn?: string|null, title: string, author: string, language?: string|null, condition?: string|null, note?: string|null}  $data
      */
-    private function createBook(User $user, array $data): Book
+    private function createBook(User $user, array $data, Work $work): Book
     {
         return Book::create([
             'zbid' => $this->zbids->generate(Book::zbidTaken(...))->value,
-            'work_id' => $this->work($data)->id,
+            'work_id' => $work->id,
             'registered_by' => $user->id,
             'current_holder_id' => $user->id,
             'status' => BookStatus::OnShelf,
@@ -101,32 +109,44 @@ class RegisterBook
     }
 
     /**
+     * Lo que Open Library sabe de una obra nueva con ISBN (#111); vacío sin ISBN, si la
+     * obra ya está en zBooks (mandan sus datos) o si Open Library no la tiene o no responde.
+     *
+     * @return array<string, string>
+     */
+    private function lookupNewWork(?string $isbn): array
+    {
+        if ($isbn === null || Work::query()->where('isbn', $isbn)->exists()) {
+            return [];
+        }
+
+        $found = $this->openLibrary->lookup($isbn);
+
+        return array_filter(is_array($found) ? $found : []);
+    }
+
+    /**
      * El ISBN manda (ADR-0017): con ISBN, la obra se reutiliza si ya existe; si es
-     * nueva y Open Library la tiene, sus datos y su portada mandan sobre lo escrito
-     * (#111). Sin ISBN, o si Open Library no la tiene, valen los datos escritos.
+     * nueva, lo que trae Open Library ($fromApi) manda sobre lo escrito (#111). Sin
+     * ISBN, valen los datos escritos.
      *
      * @param  array{isbn?: string|null, title: string, author: string, language?: string|null}  $data
+     * @param  array<string, string>  $fromApi
      */
-    private function work(array $data): Work
+    private function work(array $data, ?string $isbn, array $fromApi): Work
     {
         $attributes = [
             'title' => trim($data['title']),
             'author' => trim($data['author']),
             'language' => $data['language'] ?? null,
+            ...$fromApi,
         ];
-        $isbn = Isbn::normalize((string) ($data['isbn'] ?? ''));
 
-        if ($isbn === null) {
-            return Work::create($attributes);
-        }
-
-        $existing = Work::firstWhere('isbn', $isbn);
-        if ($existing !== null) {
-            return $existing;
-        }
-
-        $openLibrary = $this->openLibrary->lookup($isbn);
-
-        return Work::create([...$attributes, ...array_filter(is_array($openLibrary) ? $openLibrary : []), 'isbn' => $isbn]);
+        // Good for learning: firstOrCreate busca y, si no está, crea con createOrFirst, que
+        // atrapa la violación del índice único de works.isbn (con un savepoint dentro de la
+        // transacción): si otro registro creó la obra mientras preguntábamos, se reutiliza.
+        return $isbn === null
+            ? Work::create($attributes)
+            : Work::query()->firstOrCreate(['isbn' => $isbn], $attributes);
     }
 }

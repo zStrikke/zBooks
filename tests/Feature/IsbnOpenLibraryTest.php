@@ -1,10 +1,12 @@
 <?php
 
+use App\Actions\Books\RegisterBook;
 use App\Books\OpenLibrary;
 use App\Models\Book;
 use App\Models\User;
 use App\Models\Work;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 /*
@@ -142,6 +144,56 @@ describe('registrar con ISBN', function () {
 
         expect(Work::sole()->only(['title', 'author', 'language']))->toBe(['title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón', 'language' => 'ca']);
     })->group('critico');
+
+    it('pregunta a Open Library antes de la transacción, nunca dentro (#309)', function () {
+        // LazilyRefreshDatabase envuelve el test en una transacción: se compara con ese nivel
+        $outside = DB::transactionLevel();
+        $levelInCall = null;
+        Http::fake(function () use (&$levelInCall) {
+            $levelInCall = DB::transactionLevel();
+
+            return Http::response(openLibraryResponse());
+        });
+
+        $this->actingAs($this->user)->post('/books', ['isbn' => ISBN_SHADOW, 'title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón'])->assertSessionHasNoErrors();
+
+        expect($levelInCall)->toBe($outside)->and(Work::sole()->cover_url)->not->toBeNull();
+    })->group('critico');
+
+    it('si la obra aparece mientras se pregunta a Open Library, se reutiliza (#309)', function () {
+        // Cubre que la obra se busca otra vez dentro de la transacción. El choque exacto en el
+        // INSERT (createOrFirst atrapa el índice único) pide otra conexión que confirme a la vez,
+        // y ese caso lo garantiza Laravel, no este test.
+        Http::fake(function () {
+            Work::factory()->create(['isbn' => ISBN_SHADOW, 'title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón']);
+
+            return Http::response(openLibraryResponse());
+        });
+
+        $this->actingAs($this->user)->post('/books', ['isbn' => ISBN_SHADOW, 'title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón'])->assertSessionHasNoErrors();
+
+        expect(Work::count())->toBe(1)->and(Book::sole()->work_id)->toBe(Work::sole()->id);
+    });
+
+    it('quien ya llegó al tope diario no espera a Open Library (#309)', function () {
+        Http::fake();
+        Book::factory()->count(RegisterBook::dailyLimit())->create(['registered_by' => $this->user->id]);
+
+        $this->actingAs($this->user)->post('/books', ['isbn' => ISBN_SHADOW, 'title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón'])
+            ->assertSessionHasErrors('daily_limit');
+
+        Http::assertNothingSent();
+    });
+
+    it('si la obra ya está en zBooks, registrar no pregunta a Open Library (#309)', function () {
+        Http::fake();
+        Work::factory()->create(['isbn' => ISBN_SHADOW]);
+
+        $this->actingAs($this->user)->post('/books', ['isbn' => ISBN_SHADOW, 'title' => 'La sombra del viento', 'author' => 'Carlos Ruiz Zafón'])->assertSessionHasNoErrors();
+
+        Http::assertNothingSent();
+        expect(Work::count())->toBe(1);
+    });
 
     it('si Open Library no responde, se registra igual, sin portada', function () {
         Http::fake(['openlibrary.org/*' => Http::response('', 503)]);
