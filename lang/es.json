@@ -84,7 +84,6 @@
     "For privacy, the profile shows numbers, never which books or where each member lives.": "Por privacidad, el perfil muestra cifras, nunca qué libros ni dónde vive cada miembro.",
     "Forgot it?": "¿La has olvidado?",
     "Forgot your password?": "¿Has olvidado tu contraseña?",
-    "Found on Open Library: we will use its details.": "Encontrado en Open Library: usaremos sus datos.",
     "French": "Francés",
     "Friend requests": "Solicitudes de amistad",
     "Friends": "Amigos",
@@ -207,8 +206,6 @@
     "On zBooks nobody sees who registered, released or has a book.": "En zBooks nadie ve quién registró, liberó o tiene un libro.",
     "On zBooks since": "En zBooks desde",
     "Only the city is saved, not where you were.": "Solo se guarda la ciudad, no dónde estabas.",
-    "Open Library does not have this ISBN: fill in the details by hand.": "Open Library no tiene este ISBN: rellena los datos a mano.",
-    "Open Library is not answering right now: fill in the details by hand.": "Open Library no responde ahora mismo: rellena los datos a mano.",
     "Open the menu": "Abrir el menú",
     "Open the menu of :username": "Abrir el menú de :username",
     "Other": "Otro",
@@ -741,5 +738,8 @@
     "Mark as reviewed": "Marcar como revisado",
     "Reviewed.": "Revisado.",
     "Reviewed": "Revisado",
-    "Pending only": "Solo pendientes"
+    "Pending only": "Solo pendientes",
+    "We have found it: we will use its details.": "Lo hemos encontrado: usaremos sus datos.",
+    "We have not found this ISBN: fill in the details by hand.": "No hemos encontrado este ISBN: rellena los datos a mano.",
+    "The book catalogues are not answering right now: fill in the details by hand.": "Los catálogos de libros no responden ahora mismo: rellena los datos a mano."
 }

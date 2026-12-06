@@ -26,7 +26,7 @@ zBooks habla con dos servicios externos: Nominatim para buscar direcciones (ADR-
 Elegimos la **opción 3**.
 
 - **Contratos:** `App\Geo\Geocoder` y `App\Books\BookLookup`. Viven con sus adaptadores, porque son vocabulario del dominio.
-- **`App\Providers\AdapterServiceProvider`** enlaza cada contrato con la clase que nombra la configuración (`zbooks.geocoder`, por defecto `nominatim`). Para los libros, `zbooks.book_lookup` es una lista en orden (por defecto `open_library,google_books`), y el provider la encadena con `FallbackBookLookup`: si uno no tiene el libro, pregunta al siguiente. Un nombre desconocido falla al arrancar la aplicación (también en `php artisan migrate` al desplegar), con un mensaje que dice cuáles hay; uno vacío vale por el de siempre.
+- **`App\Providers\AdapterServiceProvider`** enlaza cada contrato con la clase que nombra la configuración (`zbooks.geocoder`, por defecto `nominatim`). Para los libros, `zbooks.book_lookup` es una lista en orden (por defecto `open_library,google_books`), y el provider la encadena con `FallbackBookLookup`: si uno no tiene el libro, pregunta al siguiente. Si lo tiene sin portada o sin idioma, el siguiente rellena solo eso; el título y el autor siguen siendo los del primero (#338). Un nombre desconocido falla al arrancar la aplicación (también en `php artisan migrate` al desplegar), con un mensaje que dice cuáles hay; uno vacío vale por el de siempre.
 - **Quien los usa pide el contrato.** Un test de arquitectura impide que nadie más que el provider use `Nominatim`, `OpenLibrary` o `GoogleBooks`.
 - **Google Books funciona sin clave**, con un límite diario por IP, suficiente para unas pocas consultas; `GOOGLE_BOOKS_KEY` es opcional (PO).
 - **Caché y límite.** Los clientes de libros comparten la caché en un trait (`RemembersLookups`). Nominatim se queda con la suya y con su límite de una petición por segundo, que es de su política y no de cualquier proveedor. Se valoró un decorador común para la geocodificación y se descartó mientras solo haya un proveedor.
@@ -40,7 +40,7 @@ Elegimos la **opción 3**.
 
 **Negativas / riesgos**
 - Una pieza más que seguir: para saber qué responde hay que mirar el provider y la configuración.
-- Con respaldo, la espera se suma: si Open Library no responde, se pregunta a Google Books. Cada uno espera como mucho 3 segundos, así que «Buscar datos» y registrar con ISBN pueden tardar hasta 6 (antes, 4).
+- Con respaldo, la espera se suma: si Open Library no responde, se pregunta a Google Books. Cada uno espera como mucho 3 segundos, así que «Buscar datos» y registrar con ISBN pueden tardar hasta 6 (antes, 4). También cuando Open Library tiene el libro sin portada o sin idioma y se pregunta a Google para rellenarlo (#338). Tras un 429 (sin clave, la cuota diaria), Google Books descansa una hora, para no esperarle ni gastar peticiones en balde.
 - Google Books busca por texto: solo se acepta un resultado cuyo ISBN sea el pedido, para no rellenar con otra edición.
 - Un proveedor nuevo tendrá que devolver exactamente la forma del contrato (`name`, `label`, `latitude`, `longitude`), y `null` cuando haya que esperar.
 
