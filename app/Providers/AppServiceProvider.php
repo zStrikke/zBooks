@@ -53,6 +53,7 @@ class AppServiceProvider extends ServiceProvider
         //   vez de ignorarlo en silencio.
         // Fuera de producción: allí un aviso así sería un error 500 para el usuario.
         Model::shouldBeStrict(! app()->isProduction());
+        $this->logDiscardedAttributesInProduction();
         $this->logLazyLoadingInWorkers();
 
         // Lo que se reporta (#223), con nombres cortos en `reports.reportable_type`, no con la clase
@@ -66,6 +67,21 @@ class AppServiceProvider extends ServiceProvider
         Route::bind('zbid', fn (string $value): Book => Book::with('work')
             ->where('zbid', Zbid::fromInput($value)?->value)
             ->firstOrFail());
+    }
+
+    /**
+     * Why this way: en producción, asignar en masa un campo fuera de $fillable (#320) se
+     * perdería en silencio, y el libro quedaría a medias (el estado sin cambiar). No se lanza
+     * (sería un 500 para el usuario), pero se apunta como error para verlo.
+     */
+    private function logDiscardedAttributesInProduction(): void
+    {
+        if ($this->app->isProduction()) {
+            Model::preventSilentlyDiscardingAttributes();
+            Model::handleDiscardedAttributeViolationUsing(fn (Model $model, array $keys) => Log::error(
+                'Asignación en masa descartada en '.$model::class.': ['.implode(', ', $keys).']. Usa forceFill() si es a propósito (#320).'
+            ));
+        }
     }
 
     /**

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\File;
+use Illuminate\View\ViewException;
 
 /*
 | Los iconos que se repiten van en <x-app-icon> (#320): decorativos por defecto y con sus
@@ -13,6 +14,10 @@ it('pinta el icono decorativo, con sus clases', function () {
 
     expect($html)->toContain('aria-hidden="true"')->toContain('class="size-4"')->toContain('M8 11V8a4 4 0 0 1 8 0v3');
 });
+
+it('un icono que no existe falla con un mensaje claro', function () {
+    Blade::render('<x-app-icon name="locks" />');
+})->throws(ViewException::class, 'Icono desconocido: «locks»');
 
 it('lo de dentro se añade al SVG: el ojo tacha la contraseña visible', function () {
     $html = Blade::render('<x-app-icon name="eye"><path d="M4 4l16 16"/></x-app-icon>');
