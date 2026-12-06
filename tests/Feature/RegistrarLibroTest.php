@@ -117,6 +117,26 @@ describe('ISBN', function () {
         expect(Work::sole()->isbn)->toBe('9780306406157');
     });
 
+    it('si la obra con ese ISBN está borrada, crea una nueva en vez de dar un error 500 (#340)', function () {
+        $deleted = Work::factory()->create(['isbn' => '9780306406157', 'title' => 'Datos malos']);
+        $deleted->delete();
+
+        $this->actingAs($this->user)->post('/books', bookData(['isbn' => '978-0-306-40615-7', 'title' => 'Bien escrito']))
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
+
+        expect(Work::sole()->only(['isbn', 'title']))->toBe(['isbn' => '9780306406157', 'title' => 'Bien escrito'])
+            ->and(Work::onlyTrashed()->sole()->id)->toBe($deleted->id);
+    });
+
+    it('un ejemplar cuya obra se borró sigue teniendo ficha (#340)', function () {
+        $book = Book::factory()->for(Work::factory()->state(['title' => 'La edición borrada']))
+            ->create(['registered_by' => $this->user->id, 'current_holder_id' => $this->user->id]);
+        $book->work->delete();
+
+        $this->actingAs($this->user)->get(route('books.show', $book->code()->formatted()))->assertOk()->assertSeeText('La edición borrada');
+    });
+
     it('si la obra ya existe, la reutiliza sin cambiar sus datos', function () {
         $work = Work::factory()->create(['isbn' => '9780306406157', 'title' => 'Título original']);
 
