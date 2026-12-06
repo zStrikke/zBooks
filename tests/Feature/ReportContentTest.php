@@ -257,3 +257,47 @@ it('el aviso al autor no falla si el libro se borra antes de enviarlo', function
 
     expect($this->review->fresh()->reportedBook()->is($this->book))->toBeTrue();
 });
+
+it('si el Referer es de otro sitio, reportar y retirar vuelven a la ficha pública (#339)', function () {
+    $reporter = User::factory()->create();
+    $back = $this->public.'#review-'.$this->review->id;
+
+    $this->actingAs($reporter)->from('https://otro.example/trampa')
+        ->post(route('reports.store', ['type' => 'review', 'id' => $this->review->id]), ['reason' => 'spam'])
+        ->assertRedirect($back);
+    $this->actingAs($reporter)->from('https://otro.example/trampa')
+        ->delete(route('reports.destroy', ['type' => 'review', 'id' => $this->review->id]))
+        ->assertRedirect($back);
+});
+
+it('si el motivo no vale y el Referer es de otro sitio, tampoco sale de zBooks (#339)', function () {
+    $this->actingAs(User::factory()->create())->from('https://otro.example/trampa')
+        ->post(route('reports.store', ['type' => 'review', 'id' => $this->review->id]), ['reason' => 'inventado'])
+        ->assertSessionHasErrors('reason')
+        ->assertRedirect($this->public.'#review-'.$this->review->id);
+});
+
+it('una página de zBooks que no es de ese libro tampoco vale: a su ficha pública (#339)', function (string $from) {
+    $this->actingAs(User::factory()->create())->from($from)
+        ->post(route('reports.store', ['type' => 'review', 'id' => $this->review->id]), ['reason' => 'spam'])
+        ->assertRedirect($this->public.'#review-'.$this->review->id);
+})->with([
+    'solo el dominio (Referrer-Policy: origin)' => fn () => url('/'),
+    'otro libro' => fn () => route('books.public.show', Book::factory()->create()->public_id),
+]);
+
+it('desde una ficha de zBooks, vuelve a esa misma ficha, en el contenido (#339)', function () {
+    $from = route('books.public.journey', $this->book->public_id);
+
+    $this->actingAs(User::factory()->create())->from($from.'#algo')
+        ->post(route('reports.store', ['type' => 'review', 'id' => $this->review->id]), ['reason' => 'spam'])
+        ->assertRedirect($from.'#review-'.$this->review->id);
+});
+
+it('desde la ficha por ZBID, vuelve a ella (#339)', function () {
+    $from = route('books.show', $this->book->code()->formatted());
+
+    $this->actingAs(User::factory()->create())->from($from)
+        ->post(route('reports.store', ['type' => 'review', 'id' => $this->review->id]), ['reason' => 'spam'])
+        ->assertRedirect($from.'#review-'.$this->review->id);
+});

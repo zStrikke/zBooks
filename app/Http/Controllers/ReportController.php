@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Moderation\ReportContent;
 use App\Actions\Moderation\WithdrawReport;
+use App\Http\BackToPage;
 use App\Http\Requests\Moderation\ReportRequest;
 use App\Http\Requests\Moderation\StoreReportRequest;
 use App\Models\Contracts\Reportable;
@@ -34,12 +35,12 @@ class ReportController extends Controller
         return $this->back($content, __('Report withdrawn.'));
     }
 
-    /** A la ficha de donde venía, en el contenido; el aviso sale junto a él */
+    /** A la ficha de donde venía (si es de zBooks), en el contenido; el aviso sale junto a él */
     private function back(Model&Reportable $content, string $notice): RedirectResponse
     {
         $anchor = $content->reportRouteType().'-'.$content->getKey();
 
-        return redirect(url()->previous().'#'.$anchor)->with(Notice::at($anchor, $notice));
+        return redirect(BackToPage::url($content->reportedBook(), $anchor))->with(Notice::at($anchor, $notice));
     }
 
     private function user(ReportRequest $request): User

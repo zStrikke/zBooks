@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Moderation;
 
+use App\Http\BackToPage;
 use App\Models\Book;
 use App\Models\DetailsReport;
 use Illuminate\Foundation\Http\FormRequest;
@@ -35,17 +36,10 @@ class StoreDetailsReportRequest extends FormRequest
         return $this->book ??= Book::query()->where('public_id', (string) $this->route('publicId'))->firstOrFail();
     }
 
-    /**
-     * A la ficha de donde venía, en «Datos del libro», también si el texto no vale.
-     * Why this way: url()->previous() lee el Referer, que puede ser de otro sitio; entonces,
-     * a la ficha pública.
-     */
+    /** A la ficha de donde venía, en «Datos del libro», también si el texto no vale */
     public function backTo(): string
     {
-        $previous = strtok(url()->previous(), '#');
-        $page = is_string($previous) && str_starts_with($previous, url('/').'/') ? $previous : route('books.public.show', $this->book()->public_id);
-
-        return $page.'#details-'.$this->book()->id;
+        return BackToPage::url($this->book(), 'details-'.$this->book()->id);
     }
 
     protected function getRedirectUrl(): string
