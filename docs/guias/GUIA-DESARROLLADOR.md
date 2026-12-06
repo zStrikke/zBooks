@@ -222,6 +222,12 @@ Ve de lo más barato a lo más drástico:
 8. **Imagen de Docker** (tras cambios en `docker/`): `make build && make restart`.
 9. **Desde cero:** `docker compose down -v` (borra las bases de datos) y `make setup`.
 
+**Una página da `LazyLoadingViolationException`, `MissingAttributeException` o `MassAssignmentException`.**
+Es el modo estricto de Eloquent (#310), activo fuera de producción:
+- **Carga perezosa:** una relación leída en un bucle sin cargarla antes. Añade `with('relacion')` a la consulta, o `loadMissing('relacion')` si ya tienes la colección. En el worker de la cola no lanza: se apunta en el log («Carga perezosa de […]»), así que míralo con `make logs` si un email no llega.
+- **Atributo que falta:** se lee una columna que no se seleccionó (`select(...)`) o que no existe. En los tests, suele ser una columna nueva de `users`: si tiene valor por defecto, ponlo también en `User::$attributes`; si puede ser null, en la factory. `actingAs()` trata al usuario como uno leído de la base de datos.
+- **Asignación en masa:** un campo que el modelo no permite asignar con `create()` o `fill()`.
+
 **Red de seguridad:** `git reflog` muestra todo lo que ha apuntado tu rama, incluso commits «perdidos» tras un reset. `git reset --hard <hash>` vuelve a cualquiera de esos puntos.
 
 **He hecho commits en `master` (o en la rama equivocada).**

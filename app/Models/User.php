@@ -37,7 +37,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     use HasFactory, HasRoles, Notifiable;
 
     /** Los mismos valores por defecto que la base de datos, también antes de recargar */
-    protected $attributes = ['points_total' => 0, 'level' => 'reader'];
+    protected $attributes = ['points_total' => 0, 'level' => 'reader', 'locale' => 'es', 'notify_catches' => true];
 
     /** Modera zBooks: moderador o admin (#220) */
     public function canModerate(): bool
