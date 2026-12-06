@@ -31,6 +31,13 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            // Con el modo estricto (#310), leer un atributo que el modelo no tiene en memoria
+            // falla, y actingAs() trata al usuario como uno que viene de la base de datos. Los
+            // valores por defecto están en User::$attributes; aquí, las columnas que pueden ser null
+            'privacy_accepted_at' => null,
+            'privacy_version' => null,
+            'avatar' => null,
+            'bio' => null,
         ];
     }
 

@@ -9,8 +9,10 @@ use App\Models\JournalEntry;
 use App\Models\Report;
 use App\Models\Review;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -36,6 +38,17 @@ class AppServiceProvider extends ServiceProvider
 
         $this->rateLimiters();
 
+        // Good for learning: shouldBeStrict() activa tres avisos de Eloquent (#310):
+        // - preventLazyLoading: cargar una relación sin with() en un bucle (el N+1) lanza una
+        //   excepción, en vez de lanzar una consulta por fila sin que nadie se entere;
+        // - preventAccessingMissingAttributes: leer un atributo que no existe, o que no se ha
+        //   seleccionado, falla en vez de devolver null;
+        // - preventSilentlyDiscardingAttributes: asignar en masa un campo no permitido falla en
+        //   vez de ignorarlo en silencio.
+        // Fuera de producción: allí un aviso así sería un error 500 para el usuario.
+        Model::shouldBeStrict(! app()->isProduction());
+        $this->logLazyLoadingInWorkers();
+
         // Lo que se reporta (#223), con nombres cortos en `reports.reportable_type`, no con la clase
         Relation::morphMap(['review' => Review::class, 'journal_entry' => JournalEntry::class, 'book' => Book::class]);
 
@@ -44,6 +57,20 @@ class AppServiceProvider extends ServiceProvider
         Route::bind('zbid', fn (string $value): Book => Book::with('work')
             ->where('zbid', Zbid::fromInput($value)?->value)
             ->firstOrFail());
+    }
+
+    /**
+     * Why this way: en el worker de la cola (o en un comando), una carga perezosa haría fallar
+     * el trabajo sin que se vea en ninguna página, y el email no llegaría a Mailpit. Allí se
+     * apunta en el log; en la web y en los tests sigue lanzando la excepción.
+     */
+    private function logLazyLoadingInWorkers(): void
+    {
+        if ($this->app->runningInConsole() && ! $this->app->runningUnitTests()) {
+            Model::handleLazyLoadingViolationUsing(fn (Model $model, string $relation) => Log::warning(
+                'Carga perezosa de ['.$relation.'] en '.$model::class.': añade with() o loadMissing() (#310).'
+            ));
+        }
     }
 
     /** Límites con nombre: cada uno con su propio contador, por usuario si ha iniciado sesión, si no por IP */
