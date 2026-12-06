@@ -58,6 +58,8 @@ Route::middleware(['auth', 'verified'])->prefix('account')->name('account')->gro
     Route::get('/', [AccountController::class, 'show']);
     Route::patch('/profile', [AccountController::class, 'updateProfile'])->name('.profile.update');
     Route::delete('/avatar', [AccountController::class, 'destroyAvatar'])->name('.avatar.destroy');
+    // La ficha de socio para imprimir (#293): siempre la tuya, por eso no lleva username
+    Route::get('/card', [AccountController::class, 'card'])->name('.card');
 
     // Avisos por email cuando capturan tus libros (#133)
     Route::patch('/notices', [CatchNoticeController::class, 'update'])->name('.notices.update');
