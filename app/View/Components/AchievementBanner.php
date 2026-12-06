@@ -16,6 +16,13 @@ use Illuminate\View\Component;
  * El aviso de los logros (#268, #269) arriba de la página: «Ahora eres Liberador»
  * y «Has conseguido la insignia Primer vuelo». Sale la próxima vez que se carga una
  * página y se borra al verlo: el aviso no se guarda, el logro sí.
+ *
+ * Why this way: borrar al pintar es un efecto en un GET (#317), y una precarga del
+ * navegador o una segunda pestaña podría «gastar» el aviso sin que nadie lo viera. Se
+ * acepta: lo decidió el refinamiento de la v0.7.0 («se borra al verlo»), lo que se pierde
+ * es solo el aviso (la insignia y el nivel siguen en el perfil) y marcarlo leído y borrarlo
+ * después con una tarea seguiría siendo un efecto en el GET. Cuando haya avisos en directo
+ * (Reverb, v0.8.0), se cerrarán con un POST.
  */
 final class AchievementBanner extends Component
 {

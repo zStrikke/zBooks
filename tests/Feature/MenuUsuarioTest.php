@@ -51,6 +51,9 @@ it('el interruptor de la zona: sin zona lleva a elegirla; con zona, solo el swit
 
     foreach ([true, false] as $active) {
         $zone->update(['is_active' => $active]);
+        // En una petición de verdad el usuario se lee de nuevo; aquí es el mismo objeto, y la
+        // cabecera deja Mi zona cargada en él (#317)
+        $this->user->unsetRelation('homeZone');
         $html = $this->actingAs($this->user)->get('/')
             ->assertSee('role="switch" aria-checked="'.($active ? 'true' : 'false').'"', false)
             ->assertSee('aria-labelledby="zone-toggle', false)

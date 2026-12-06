@@ -23,6 +23,8 @@ class SetHomeZone
     public function set(User $user, array $data): UserZone
     {
         [$lat, $lon] = ApproximateLocation::round((float) $data['latitude'], (float) $data['longitude']);
+        // La cabecera deja Mi zona cargada en el usuario (#317): que no se quede la de antes
+        $user->unsetRelation('homeZone');
 
         return UserZone::updateOrCreate(
             ['user_id' => $user->id, 'kind' => ZoneKind::Home],
@@ -43,11 +45,14 @@ class SetHomeZone
      */
     public function setActive(User $user, bool $active): bool
     {
+        $user->unsetRelation('homeZone');
+
         return $user->homeZone()->update(['is_active' => $active]) > 0;
     }
 
     public function remove(User $user): void
     {
+        $user->unsetRelation('homeZone');
         $user->homeZone()->delete();
     }
 }

@@ -79,7 +79,7 @@
                     <x-mini-avatar :user="auth()->user()" class="size-16 text-xl" />
                 </div>
                 <div class="px-2 text-center [&_.justify-between]:text-left">
-                    @include('partials.user.summary')
+                    @include('partials.user.summary', ['zoneToggleId' => 'zone-toggle-panel'])
                 </div>
                 <hr class="mx-5 border-line">
                 <div class="px-2">

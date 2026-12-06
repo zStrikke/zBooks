@@ -8,6 +8,7 @@ use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\Report;
 use App\Models\Review;
+use App\View\Composers\HeaderComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -15,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -37,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
             : Password::min(8));
 
         $this->rateLimiters();
+
+        // La cabecera con sesión: las cifras del menú y Mi zona, una vez por página (#317)
+        View::composer('partials.header', HeaderComposer::class);
 
         // Good for learning: shouldBeStrict() activa tres avisos de Eloquent (#310):
         // - preventLazyLoading: cargar una relación sin with() en un bucle (el N+1) lanza una
