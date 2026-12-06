@@ -16,7 +16,7 @@ Criterios comunes: **mobile-first** (el móvil se diseña primero), los colores 
 
 | Versión | Pantallas | Lienzo | Issues |
 |---|---|---|---|
-| [v0.7.x](v0.7.x/) | Consolidación: sello «Capturado por ti» en Mis libros; punto del mapa ↔ fila en Libros cerca (seleccionar, foco de teclado y globo en móvil); editar un libro (datos en 5 minutos, solo el estado y reportar un error) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.x y #291) | #294 · #295 · #291 |
+| [v0.7.x](v0.7.x/) | Consolidación: sello «Capturado por ti» en Mis libros; punto del mapa ↔ fila en Libros cerca (seleccionar, foco de teclado y globo en móvil); editar un libro (datos en 5 minutos, solo el estado y reportar un error); el género en el registro para niveles e insignias; descargar la ficha de socio | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.x, #291, #281 y #293) | #294 · #295 · #291 · #281 · #293 |
 | [v0.7.0](v0.7.0/) | Perfil con la ficha de socio apaisada (anverso y reverso con giro), repercusiones, nivel e insignias; ficha con repercusión, aviso de nivel y «Me ha servido»/👍; tope de 3 libros al día al registrar | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.7.0) | #82 · #264 · #265 · #268–#271 |
 | [v0.6.0](v0.6.0/) | Ficha con reseñas y media de la obra, reseñar con foto, retirar, reportar, contenido oculto y marcas finales «Retirado» y «Perdido»; fotos en el diario y foto ampliada (#217); cambiar o quitar la foto al corregir la reseña (#249) | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (filas v0.6.0, #217 y #249) | #221–#226 · #230 · #217 · #249 |
 | [v0.5.0](v0.5.0/) | Ficha con pestañas (Ficha · Viaje), pestaña Viaje con mapa y paradas, sus otros estados, Libros cerca (lista, mapa y «sin especificar») y sus otros estados | [Abrir el lienzo](https://claude.ai/artifact/QBqaDvURaFcYWre4CRTsUz) (fila v0.5.0) | #170–#173 |
@@ -31,6 +31,8 @@ Decisiones al validarlas (2026-12-05): en Mis libros se marca la excepción, no 
 
 Editar un libro (#291, aprobadas el 2026-12-05): los datos (título, autor, idioma y nota) solo los corrige quien registró un libro sin ISBN, en los 5 minutos siguientes, con una pastilla «Te quedan N minutos»; con ISBN, el título, el autor y el idioma vienen de la API y no se editan, pero la nota sí, en esos 5 minutos. El estado lo cambia quien tenga el libro, en cualquier momento («Cambiar el estado»), y los datos se ven sin campos, con un enlace para reportar un error. En la ficha, «Reportar un error» abre un panel con el motivo fijo («datos erróneos») y un texto obligatorio para explicar qué falla; lo revisa un moderador.
 
+El género y la ficha para imprimir (#281 y #293, aprobadas el 2026-12-06): el registro pregunta «Género» (Femenino, Masculino o Prefiero no decirlo), obligatorio y sin texto de ayuda; lo elegido no se cambia después, y «Prefiero no decirlo» usa el masculino. Los niveles e insignias salen en femenino o en masculino según el género (tabla de palabras). La ficha de socio se descarga en una A4 apaisada con las dos caras a tamaño tarjeta, para recortar y doblar; el botón «Descargar para imprimir» sale en tu perfil y en Mi cuenta. El borrador anterior de #293 (dos A4 a doble cara) se queda en el lienzo como referencia.
+
 | Pantalla | Móvil | Escritorio | Issue |
 |---|---|---|---|
 | Mis libros con el sello «Capturado por ti» | [captura](v0.7.x/capturas/movil-mis-libros.png) · [html](v0.7.x/html/movil-mis-libros.html) | [captura](v0.7.x/capturas/escritorio-mis-libros.png) · [html](v0.7.x/html/escritorio-mis-libros.html) | #294 |
@@ -39,6 +41,10 @@ Editar un libro (#291, aprobadas el 2026-12-05): los datos (título, autor, idio
 | Corregir datos: quien lo registró, sin ISBN, en los 5 minutos | [captura](v0.7.x/capturas/movil-editar-datos.png) · [html](v0.7.x/html/movil-editar-datos.html) | [captura](v0.7.x/capturas/escritorio-editar-datos.png) · [html](v0.7.x/html/escritorio-editar-datos.html) | #291 |
 | Cambiar el estado: el poseedor (los datos, sin campos) | [captura](v0.7.x/capturas/movil-editar-estado.png) · [html](v0.7.x/html/movil-editar-estado.html) | [captura](v0.7.x/capturas/escritorio-editar-estado.png) · [html](v0.7.x/html/escritorio-editar-estado.html) | #291 |
 | Ficha: reportar un error en los datos | [captura](v0.7.x/capturas/movil-reportar-datos.png) · [html](v0.7.x/html/movil-reportar-datos.html) | [captura](v0.7.x/capturas/escritorio-reportar-datos.png) · [html](v0.7.x/html/escritorio-reportar-datos.html) | #291 |
+| Registro con el género (escritorio: sin elegir, el error) | [captura](v0.7.x/capturas/movil-registro-genero.png) · [html](v0.7.x/html/movil-registro-genero.html) | [captura](v0.7.x/capturas/escritorio-registro-genero-error.png) · [html](v0.7.x/html/escritorio-registro-genero-error.html) | #281 |
+| Niveles e insignias en femenino y en masculino | — | [captura](v0.7.x/capturas/escritorio-genero-palabras.png) · [html](v0.7.x/html/escritorio-genero-palabras.html) | #281 |
+| Descargar la ficha: perfil (móvil) y Mi cuenta (escritorio) | [captura](v0.7.x/capturas/movil-perfil-descargar-ficha.png) · [html](v0.7.x/html/movil-perfil-descargar-ficha.html) | [captura](v0.7.x/capturas/escritorio-cuenta-descargar-ficha.png) · [html](v0.7.x/html/escritorio-cuenta-descargar-ficha.html) | #293 |
+| La hoja para imprimir: A4 apaisada con las dos caras | — | [captura](v0.7.x/capturas/hoja-ficha-a4-apaisada.png) · [html](v0.7.x/html/hoja-ficha-a4-apaisada.html) | #293 |
 
 ### v0.7.0
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todas las palabras, en femenino y en masculino · diseño v0.7.x</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+.panel{background:#fffdf7;border:1px solid #ddd5bf;border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:700;color:#4a5563;letter-spacing:.04em;padding:6px 8px;border-bottom:2px solid #17202b}
+td{padding:9px 8px;border-bottom:1px solid #e3ddc8}
+.fem{font-weight:600;color:#3a2d80}
+.help{margin:0;font-size:15px;line-height:1.5;color:#4a5563}
+.chip{display:inline-block;padding:6px 12px;border:1px solid #c9c2ab;border-radius:999px;background:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<div style="width:1280px;min-height:900px;box-sizing:border-box;padding:48px 56px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:36px;font-weight:800;letter-spacing:-0.5px">Cómo se escribe cada nivel e insignia</h1>
+<p class="help" style="font-size:17px;max-width:900px">En masculino también con «Prefiero no decirlo», como hasta ahora. En femenino, la columna morada. Las insignias que ya son neutras no cambian.</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+<section aria-labelledby="niv" class="panel"><h2 id="niv">Niveles</h2>
+<table><thead><tr><th scope="col">Masculino · no decirlo</th><th scope="col">Femenino</th></tr></thead><tbody><tr><td>Lector</td><td class="fem">Lectora</td></tr><tr><td>Lector habitual</td><td class="fem">Lectora habitual</td></tr><tr><td>Liberador</td><td class="fem">Liberadora</td></tr><tr><td>Cazador de libros</td><td class="fem">Cazadora de libros</td></tr><tr><td>Bibliotecario</td><td class="fem">Bibliotecaria</td></tr><tr><td>Bibliotecario global</td><td class="fem">Bibliotecaria global</td></tr></tbody></table>
+</section>
+<div style="display:flex;flex-direction:column;gap:24px">
+<section aria-labelledby="ins" class="panel"><h2 id="ins">Insignias que cambian</h2>
+<table><thead><tr><th scope="col">Masculino · no decirlo</th><th scope="col">Femenino</th></tr></thead><tbody><tr><td>Cazador</td><td class="fem">Cazadora</td></tr><tr><td>Crítico</td><td class="fem">Crítica</td></tr><tr><td>Rescatador</td><td class="fem">Rescatadora</td></tr><tr><td>Padrino</td><td class="fem">Madrina</td></tr><tr><td>Vecino</td><td class="fem">Vecina</td></tr></tbody></table>
+</section>
+<section aria-labelledby="neu" class="panel"><h2 id="neu">Insignias neutras, iguales para todos</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Primer vuelo</span><span class="chip">Primera captura</span><span class="chip">Trotamundos</span><span class="chip">Maratón</span><span class="chip">Relevo</span><span class="chip">Cronista</span></div>
+</section>
+</div>
+</div>
+<p class="help">Donde salen: el perfil (Tu nivel, la vitrina de insignias), la ficha de socio (anverso y reverso) y el aviso al subir de nivel o conseguir una insignia.</p>
+</div>
+</body>
+</html>

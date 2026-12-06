@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro con la pregunta del género (móvil) · diseño v0.7.x</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+a,button,label{cursor:pointer}
+.lab{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600}
+.help{margin:0;font-size:14px;line-height:1.5;color:#4a5563}
+.inp{height:50px;box-sizing:border-box;padding:0 14px;border:2px solid #b9c1b4;border-radius:8px;background:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;color:#17202b;width:100%}
+.fld{display:flex;flex-direction:column;gap:6px}
+.opcion{display:flex;gap:12px;align-items:center;min-height:56px;box-sizing:border-box;padding:10px 14px;border:2px solid #b9c1b4;border-radius:8px;background:#fff}
+.opcion input{width:20px;height:20px;margin:0;accent-color:#4c3ba0;flex-shrink:0}
+.on{border-color:#4c3ba0;background:#ece8f8}
+.forma{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#4a5563}
+</style>
+</head>
+<body>
+<div style="width:390px;min-height:1220px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif;display:flex;flex-direction:column">
+<header style="border-bottom:1px solid #d3d9cf;padding:14px 18px;display:flex;align-items:center;gap:12px">
+<a href="#" style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#17202b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a>
+<div style="flex:1"></div>
+<a href="#" style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;padding:9px 14px;border:2px solid #17202b;border-radius:8px;color:#17202b;text-decoration:none">Entrar</a>
+</header>
+<main style="padding:28px 18px 40px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-0.5px">Crea tu cuenta</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#4a5563">Registra tus libros, déjalos en libertad y sigue cada parada de su viaje.</p>
+</div>
+<form style="display:flex;flex-direction:column;gap:18px">
+<div class="fld"><label for="m-user" class="lab">Nombre de usuario</label><input id="m-user" class="inp" type="text" value="lectora_secreta" style="border-color:#17202b"><p class="help">Así te verán los demás. De 3 a 20 letras, números o _.</p></div>
+<div class="fld"><label for="m-email" class="lab">Email</label><input id="m-email" class="inp" type="email" value="lucia@ejemplo.com"><p class="help">Nunca se muestra.</p></div>
+<div class="fld"><label for="m-pass" class="lab">Contraseña</label><input id="m-pass" class="inp" type="password" value="••••••••••"><p class="help">Al menos 8 caracteres.</p></div>
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:10px">
+<legend class="lab" style="padding:0;margin-bottom:4px">Género</legend>
+<label class="opcion on"><input type="radio" name="m-genero" checked><span class="lab">Femenino</span></label>
+<label class="opcion"><input type="radio" name="m-genero"><span class="lab">Masculino</span></label>
+<label class="opcion"><input type="radio" name="m-genero"><span class="lab">Prefiero no decirlo</span></label>
+</fieldset>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45"><input type="checkbox" checked style="width:22px;height:22px;margin:1px 0 0;accent-color:#4c3ba0;flex-shrink:0"><span>He leído y acepto la <a href="#">política de privacidad</a>.</span></label>
+<button type="submit" style="height:52px;border:0;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700">Crear cuenta</button>
+<p style="margin:0;font-size:15px;text-align:center">¿Ya tienes cuenta? <a href="#" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700">Inicia sesión</a></p>
+</form>
+</main>
+</div>
+</body>
+</html>
