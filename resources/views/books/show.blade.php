@@ -212,7 +212,7 @@
                 </section>
                 @if ($entries->contains(fn ($entry) => $entry->isLikeable()) || $reviews->contains(fn ($review) => $review->isLikeable()))
                 <p class="-mt-4 flex items-center gap-2 text-[0.9375rem] text-ink-soft">
-                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <x-app-icon name="lock" class="size-4 shrink-0" />
                     {{ __('Only the number of people who marked it is shown, never who.') }}
                 </p>
                 @endif
@@ -252,7 +252,7 @@
                 @endif
 
                 <p class="flex items-start gap-2.5 text-[0.95rem] text-ink-soft">
-                    <svg class="mt-0.5 size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <x-app-icon name="lock" class="mt-0.5 size-[18px] shrink-0" />
                     <span>{{ $isHolder ? __('Its page is public, but nobody sees who registered it or who has it.') : __('On zBooks nobody sees who registered, released or has a book.') }}</span>
                 </p>
             </div>

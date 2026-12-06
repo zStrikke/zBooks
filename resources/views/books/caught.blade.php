@@ -89,7 +89,7 @@
                         <a href="{{ route('books.index') }}" class="inline-flex min-h-[3.25rem] items-center justify-center rounded-lg border-2 border-ink px-5 font-display text-[1.0625rem] font-bold hover:bg-white">{{ __('Go to My books') }}</a>
                     </div>
                     <p class="flex items-start gap-2.5 text-[0.95rem] text-ink-soft">
-                        <svg class="mt-0.5 size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                        <x-app-icon name="lock" class="mt-0.5 size-[18px] shrink-0" />
                         <span>{{ __('On its public page you appear as «a member»; «You» is only for you.') }}</span>
                     </p>
                 @endif
