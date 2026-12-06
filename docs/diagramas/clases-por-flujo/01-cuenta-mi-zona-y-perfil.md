@@ -101,16 +101,20 @@ classDiagram
         <<Geo>>
         +round(lat, lon) array
     }
+    class Geocoder {
+        <<interface>>
+        +search(query, locale, settlements) array
+    }
     class Nominatim {
         <<Geo>>
-        +search(query, locale) array
     }
     class UserZone {
         <<Model>>
     }
     ZoneController ..> UpdateZoneRequest : valida
     ZoneController --> SetHomeZone
-    ZoneController --> Nominatim : buscar direcciones
+    ZoneController --> Geocoder : buscar direcciones
+    Nominatim ..|> Geocoder : por defecto (ADR-0025)
     SetHomeZone --> ApproximateLocation : rejilla de ~250 m
     SetHomeZone --> UserZone
 

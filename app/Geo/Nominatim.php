@@ -9,12 +9,12 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 /**
- * Buscador de direcciones con Nominatim (OpenStreetMap), siempre desde el
+ * El Geocoder de Nominatim (OpenStreetMap, ADR-0014, ADR-0025), siempre desde el
  * servidor para cumplir su política de uso: un User-Agent que nos identifica,
  * como mucho una petición por segundo entre todos y respuestas en caché.
  * https://operations.osmfoundation.org/policies/nominatim/
  */
-class Nominatim
+class Nominatim implements Geocoder
 {
     private const LIMITER = 'nominatim';
 
@@ -27,9 +27,6 @@ class Nominatim
     private const PAUSE_SECONDS = 30;
 
     /**
-     * Con $settlements, solo ciudades, pueblos y aldeas (capturar, #130): «name» es
-     * su nombre corto («Girona») y «label», el completo para elegir entre iguales.
-     *
      * @return list<array{name: string, label: string, latitude: float, longitude: float}>|null null si hay que esperar (el límite o un fallo de Nominatim)
      */
     public function search(string $query, string $locale, bool $settlements = false): ?array

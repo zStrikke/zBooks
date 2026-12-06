@@ -22,7 +22,7 @@ El estado del ejemplar dice **quién lo tiene**; el diario guarda **qué pasó y
 | Trazar el viaje | `books.journey` (y la pública) | [`BookController::journey`](../../app/Http/Controllers/BookController.php), [`PublicBookController::journey`](../../app/Http/Controllers/PublicBookController.php) | — | [`ShowBook`](../../app/Actions/Books/ShowBook.php) → [`TraceJourney`](../../app/Actions/Books/TraceJourney.php) |
 | Dar por perdido | comando `zbooks:mark-lost` (diario) | [`MarkLostBooks` (comando)](../../app/Console/Commands/MarkLostBooks.php) | — | [`MarkLostBooks`](../../app/Actions/Books/MarkLostBooks.php) |
 | Apagar los avisos de captura | `notifications.catches.off` (firmada) | [`CatchNoticeController`](../../app/Http/Controllers/CatchNoticeController.php) | — | — |
-| Buscar un sitio | `places.cities` · `places.search` | [`PlaceController`](../../app/Http/Controllers/PlaceController.php) | — | — ([`Nominatim`](../../app/Geo/Nominatim.php)) |
+| Buscar un sitio | `places.cities` · `places.search` | [`PlaceController`](../../app/Http/Controllers/PlaceController.php) | — | — ([`Geocoder`](../../app/Geo/Geocoder.php), hoy [`Nominatim`](../../app/Geo/Nominatim.php)) |
 
 Piezas de apoyo:
 

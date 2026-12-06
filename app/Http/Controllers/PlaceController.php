@@ -2,29 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Geo\Nominatim;
+use App\Geo\Geocoder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
  * Buscadores de sitios del ciclo (#130, #131): ciudades y pueblos para «¿Dónde
  * lo encontraste?», y cualquier sitio para marcar un punto. Públicos, porque
- * también capturan los invitados; Nominatim limita a una petición por segundo
- * entre todos.
+ * también capturan los invitados. Responde el Geocoder de la configuración
+ * (ADR-0025); el de Nominatim limita a una petición por segundo entre todos.
  */
 class PlaceController extends Controller
 {
-    public function search(Request $request, Nominatim $nominatim): JsonResponse
+    public function search(Request $request, Geocoder $geocoder): JsonResponse
     {
-        return $this->answer($request, $nominatim, settlements: false);
+        return $this->answer($request, $geocoder, settlements: false);
     }
 
-    public function cities(Request $request, Nominatim $nominatim): JsonResponse
+    public function cities(Request $request, Geocoder $geocoder): JsonResponse
     {
-        return $this->answer($request, $nominatim, settlements: true);
+        return $this->answer($request, $geocoder, settlements: true);
     }
 
-    private function answer(Request $request, Nominatim $nominatim, bool $settlements): JsonResponse
+    private function answer(Request $request, Geocoder $geocoder, bool $settlements): JsonResponse
     {
         $query = trim((string) $request->query('q', ''));
 
@@ -32,7 +32,7 @@ class PlaceController extends Controller
             return response()->json(['results' => []]);
         }
 
-        $results = $nominatim->search($query, app()->getLocale(), $settlements);
+        $results = $geocoder->search($query, app()->getLocale(), $settlements);
 
         return $results === null
             ? response()->json(['message' => __('Too many searches. Try again in a moment.')], 429)

@@ -54,7 +54,7 @@ El producto habla en español y el código en inglés (ADR-0011). Esta tabla es 
 | **Dónde está** | `Book::whereabouts()`, que usa `ShowBook` | La última entrada del diario con sitio. |
 | **Libros cerca** | `FindNearbyBooks`, `NearbyBook`, `NearbyController` | Liberados en el radio de tu zona. |
 | **Zona** · **Mi zona** | `UserZone`, `SetHomeZone`; `ZoneKind`, `ZoneMode`, `ZoneSource` | Habitual o temporal; un punto con radio o un barrio o ciudad ([ADR-0013](adr/0013-zonas-de-usuario.md)). |
-| Geocodificación | `App\Geo\Nominatim`, `ApproximateLocation` | Buscadores de sitios ([ADR-0014](adr/0014-mapas-teselas-y-geocodificacion.md)). |
+| Geocodificación | `App\Geo\Geocoder` (hoy `Nominatim`, [ADR-0025](adr/0025-contratos-de-los-adaptadores-externos.md)), `ApproximateLocation` | Buscadores de sitios ([ADR-0014](adr/0014-mapas-teselas-y-geocodificacion.md)). |
 
 ## Personas y cuentas
 

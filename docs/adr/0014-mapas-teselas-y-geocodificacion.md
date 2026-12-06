@@ -47,6 +47,10 @@ Mi zona (#18) es el primer mapa de zBooks: el miembro elige un punto y un radio,
 **Seguimiento**
 - Antes de la v1.0.0: proveedor de teselas para producción y revisar el geocodificador.
 
+## Revisiones
+
+- **2026-12-06 (#328):** Nominatim es ahora el proveedor por defecto del contrato `App\Geo\Geocoder` ([ADR-0025](0025-contratos-de-los-adaptadores-externos.md)). Cambiar de proveedor es cambiar `GEOCODER` en la configuración.
+
 ## Referencias
 
 - ADR-0006 · ADR-0012 · ADR-0013 · Issue #18

@@ -49,8 +49,14 @@ return [
     ],
 
     /*
-    | Buscador de direcciones (#18, App\Geo\Nominatim). Su política pide un
-    | User-Agent que identifique la aplicación.
+    | Buscador de direcciones (#328, ADR-0025): qué proveedor responde al contrato
+    | App\Geo\Geocoder. Los que hay, en AdapterServiceProvider::GEOCODERS.
+    */
+    'geocoder' => env('GEOCODER', 'nominatim'),
+
+    /*
+    | Nominatim (#18, App\Geo\Nominatim). Su política pide un User-Agent que
+    | identifique la aplicación.
     */
     'nominatim' => [
         'url' => env('NOMINATIM_URL', 'https://nominatim.openstreetmap.org/search'),
