@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Zones\SetHomeZone;
-use App\Geo\Nominatim;
+use App\Geo\Geocoder;
 use App\Http\Requests\Account\UpdateZoneRequest;
 use App\Models\User;
 use App\View\Components\Notice;
@@ -47,7 +47,7 @@ class ZoneController extends Controller
         return redirect(route('account').'#zone')->with(Notice::at('zone', __('Zone removed')));
     }
 
-    public function search(Request $request, Nominatim $nominatim): JsonResponse
+    public function search(Request $request, Geocoder $geocoder): JsonResponse
     {
         $query = trim((string) $request->query('q', ''));
 
@@ -55,7 +55,7 @@ class ZoneController extends Controller
             return response()->json(['results' => []]);
         }
 
-        $results = $nominatim->search($query, app()->getLocale());
+        $results = $geocoder->search($query, app()->getLocale());
 
         return $results === null
             ? response()->json(['message' => __('Too many searches. Try again in a moment.')], 429)

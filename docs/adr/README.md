@@ -43,3 +43,4 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 | [0022](0022-identificador-publico-y-codigo-de-posesion.md) | Identificador público del ejemplar, separado del ZBID | Aceptado | 2026-12-01 |
 | [0023](0023-eventos-de-dominio-y-listeners-en-cola.md) | Efectos secundarios con eventos de dominio y listeners en cola | Aceptado | 2026-12-03 |
 | [0024](0024-editar-un-libro-una-fuente-de-verdad.md) | Editar un libro: cada dato tiene una única fuente de verdad | Aceptado | 2026-12-05 |
+| [0025](0025-contratos-de-los-adaptadores-externos.md) | Contratos para los adaptadores externos, enlazados en un service provider | Aceptado | 2026-12-06 |

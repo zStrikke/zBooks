@@ -48,3 +48,7 @@ arch('app/Books es vocabulario del dominio: no llama a las Actions (#195)')
 arch('los eventos de dominio se lanzan tras el commit, nunca dentro de la transacción (#266, ADR-0023)')
     ->expect('App\Events')
     ->toImplement(ShouldDispatchAfterCommit::class);
+
+arch('solo el service provider conoce a Nominatim: los demás piden el contrato Geocoder (#328, ADR-0025)')
+    ->expect('App\Geo\Nominatim')
+    ->toOnlyBeUsedIn(['App\Providers\AdapterServiceProvider']);
