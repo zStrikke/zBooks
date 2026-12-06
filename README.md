@@ -20,7 +20,7 @@ Laravel 13 · PHP 8.4 · PostgreSQL 16 + PostGIS 3.4 · Redis · Docker · Livew
 
 - [Docker](https://docs.docker.com/get-docker/) con Docker Compose v2. En Windows, con WSL 2.
 - Git y `make`. Sin `make`, cada comando del `Makefile` se puede copiar tal cual.
-- Libres los puertos 80 (web), 5432 (PostgreSQL) y 8025 (Mailpit). Se cambian en el `.env` con `APP_PORT`, `FORWARD_DB_PORT` y `FORWARD_MAILPIT_UI_PORT`.
+- Libres los puertos 80 (web), 5432 (PostgreSQL), 8025 (Mailpit) y 5173 (Vite, con `make front`). Se cambian en el `.env` con `APP_PORT`, `FORWARD_DB_PORT`, `FORWARD_MAILPIT_UI_PORT` y `VITE_PORT`. Solo se abren en el propio equipo, en IPv4 (`127.0.0.1`): desde otro dispositivo de la red no se llega (#318), y si en tu equipo `localhost` va antes a IPv6 y algo no conecta, usa `http://127.0.0.1`.
 
 No hace falta PHP, Composer ni Node en tu equipo: todo corre en contenedores.
 

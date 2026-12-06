@@ -1,5 +1,10 @@
 # Entorno de desarrollo de zBooks.
 # Arranque: make up   (o: docker compose up -d)
+#
+# Good for learning (#318): publicar un puerto como "8025:8025" lo abre en todas las
+# interfaces del PC, así que cualquiera de la misma red (una wifi pública, la oficina) llega
+# a Mailpit o a PostgreSQL. Con "127.0.0.1:8025:8025" solo se llega desde el propio equipo,
+# y para desarrollar es todo lo que hace falta: el navegador abre http://localhost.
 name: zbooks
 
 services:
@@ -54,7 +59,7 @@ services:
   web:
     image: nginx:1.27-alpine
     ports:
-      - "${APP_PORT:-80}:80"
+      - "127.0.0.1:${APP_PORT:-80}:80"
     volumes:
       - .:/var/www/html:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
@@ -69,7 +74,7 @@ services:
       POSTGRES_USER: ${DB_USERNAME:-zbooks}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
     ports:
-      - "${FORWARD_DB_PORT:-5432}:5432"
+      - "127.0.0.1:${FORWARD_DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
@@ -92,9 +97,10 @@ services:
     restart: unless-stopped
 
   mailpit:
-    image: axllent/mailpit:latest
+    # Versión fija, como las demás imágenes: con latest, cada PC tendría una distinta
+    image: axllent/mailpit:v1.33
     ports:
-      - "${FORWARD_MAILPIT_UI_PORT:-8025}:8025"
+      - "127.0.0.1:${FORWARD_MAILPIT_UI_PORT:-8025}:8025"
     restart: unless-stopped
 
   node:
@@ -102,7 +108,7 @@ services:
     working_dir: /var/www/html
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     ports:
-      - "${VITE_PORT:-5173}:5173"
+      - "127.0.0.1:${VITE_PORT:-5173}:5173"
     volumes:
       - .:/var/www/html
     profiles: ["front"]

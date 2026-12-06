@@ -74,7 +74,7 @@ class ComposeMap
         if (preg_match('/^    ([a-z_]+):\s*(.*)$/', $line, $m) === 1) {
             $key = $m[1];
             $service['image'] = $key === 'image' ? trim($m[2]) : $service['image'];
-        } elseif ($key === 'ports' && preg_match('/^      - "?(?:\$\{[A-Z_]+:-)?(\d+)\}?:(\d+)"?/', $line, $m) === 1) {
+        } elseif ($key === 'ports' && preg_match('/^      - "?(?:[\d.]+:)?(?:\$\{[A-Z_]+:-)?(\d+)\}?:(\d+)"?/', $line, $m) === 1) {
             $service['ports'][] = $m[1];
         } elseif ($key === 'depends_on' && preg_match('/^      (?:- )?([a-z0-9_-]+):?\s*$/', $line, $m) === 1) {
             $service['depends'][] = $m[1];
