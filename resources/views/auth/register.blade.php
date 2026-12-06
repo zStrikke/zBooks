@@ -56,6 +56,18 @@
                     </div>
                 </div>
 
+                {{-- Género (#281): obligatorio y sin cambiarlo después; solo escribe los niveles e insignias --}}
+                <fieldset class="flex flex-col gap-2.5" @error('gender') aria-describedby="gender-error" @enderror>
+                    <legend class="mb-1 text-[0.95rem] font-semibold">{{ __('Gender') }}</legend>
+                    @foreach (App\Enums\Gender::cases() as $gender)
+                        <label @class(['flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 bg-white px-3.5 py-2.5 font-display font-semibold has-checked:border-stamp has-checked:bg-[#ece8f8] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-stamp', 'border-error' => $errors->has('gender'), 'border-line-strong' => ! $errors->has('gender')])>
+                            <input type="radio" name="gender" value="{{ $gender->value }}" @checked(old('gender') === $gender->value) required class="size-5 shrink-0 accent-stamp">
+                            {{ $gender->label() }}
+                        </label>
+                    @endforeach
+                    @error('gender') <p id="gender-error" class="text-sm font-semibold text-error">{{ $message }}</p> @enderror
+                </fieldset>
+
                 <div class="flex flex-col gap-1.5">
                     <label for="privacy_policy" class="flex items-start gap-3 font-serif text-[0.95rem] font-normal leading-snug">
                         <input id="privacy_policy" name="privacy_policy" type="checkbox" value="1" @checked(old('privacy_policy')) required

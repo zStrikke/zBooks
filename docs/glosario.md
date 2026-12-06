@@ -81,8 +81,9 @@ El producto habla en español y el código en inglés (ADR-0011). Esta tabla es 
 | Dominio | Código | Dónde y notas |
 |---|---|---|
 | **Puntos** | `PointTransaction`, `RecordPoints`; `PointAction` | Movimientos inmutables ([ADR-0004](adr/0004-puntos-como-transacciones-inmutables.md)); lo que vale cada acción, en `config/zbooks.php`. |
-| **Nivel** | `Level`, `RaiseLevel`, `App\Users\LevelProgress` | Lector, Lector habitual, Liberador, Cazador de libros, Bibliotecario, Bibliotecario global. |
-| **Insignia** | `Badge`, `UserBadge`, `AwardBadges`, `BadgeCriteria` | Primer vuelo, Primera captura, Cazador, Trotamundos, Maratón, Crítico, Relevo, Rescatador, Padrino, Vecino. |
+| **Nivel** | `Level`, `RaiseLevel`, `App\Users\LevelProgress` | Lector, Lector habitual, Liberador, Cazador de libros, Bibliotecario, Bibliotecario global; en femenino según el género (#281). |
+| **Insignia** | `Badge`, `UserBadge`, `AwardBadges`, `BadgeCriteria` | Primer vuelo, Primera captura, Cazador, Trotamundos, Maratón, Crítico, Relevo, Rescatador, Padrino, Vecino; las que tienen género, en femenino según el de cada persona (Madrina, Vecina…). |
+| **Género** | `Gender`, `users.gender` | Se elige al registrarse y no se cambia (#281). Solo escribe los niveles e insignias; «Prefiero no decirlo» usa el masculino. No se enseña. |
 | **Impacto** | `Impact`, `MeasureImpact` | A cuántos lectores han llegado tus libros y cuántos km han hecho. Solo números. |
 
 ## Privacidad

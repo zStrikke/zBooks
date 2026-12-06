@@ -6,7 +6,7 @@
         </span>
         <p class="flex-1 text-base leading-snug lg:text-[1.0625rem]">
             @if ($level)
-                <strong class="font-display font-bold text-gilt-light">{{ __('Now you are :level.', ['level' => $level->label()]) }}</strong>
+                <strong class="font-display font-bold text-gilt-light">{{ __('Now you are :level.', ['level' => $level->label($user->gender)]) }}</strong>
             @endif
             @if ($badges !== [])
                 <strong class="font-display font-bold text-gilt-light">{{ trans_choice('You have earned the badge :names.|You have earned the badges :names.', count($badges), ['names' => $badgeNames]) }}</strong>

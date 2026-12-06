@@ -3,6 +3,7 @@
 use App\Enums\Badge;
 use App\Enums\BookCondition;
 use App\Enums\BookStatus;
+use App\Enums\Gender;
 use App\Enums\JournalEntryType;
 use App\Enums\Level;
 use App\Enums\LocationKind;
@@ -43,4 +44,5 @@ it('el CHECK de cada enum de texto admite exactamente los valores del enum', fun
     'point_transactions.action' => ['point_transactions_action', PointAction::class],
     'user_badges.badge' => ['user_badges_badge', Badge::class],
     'users.level' => ['users_level', Level::class],
+    'users.gender' => ['users_gender', Gender::class],
 ]);

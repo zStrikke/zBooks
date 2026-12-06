@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Gender;
 use App\Enums\JournalEntryType;
 use App\Enums\Level;
 use App\Enums\Role;
@@ -28,8 +29,9 @@ use Spatie\Permission\Traits\HasRoles;
 /**
  * @property int $points_total total de puntos, cacheado del libro de cuentas (#267)
  * @property Level $level el nivel más alto alcanzado (#268)
+ * @property Gender $gender para escribir sus niveles e insignias (#281); no se enseña ni se cambia
  */
-#[Fillable(['username', 'email', 'password'])]
+#[Fillable(['username', 'email', 'password', 'gender'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasLocalePreference, HasName, MustVerifyEmail
 {
@@ -175,6 +177,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'notify_catches' => 'boolean',
             'points_total' => 'integer',
             'level' => Level::class,
+            'gender' => Gender::class,
             'password' => 'hashed',
         ];
     }

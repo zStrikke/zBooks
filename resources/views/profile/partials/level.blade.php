@@ -4,7 +4,7 @@
 
     <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-3">
-            <p class="font-display text-lg font-bold text-stamp">{{ $progress->level->label() }}</p>
+            <p class="font-display text-lg font-bold text-stamp">{{ $progress->level->label($user->gender) }}</p>
             @if ($own && $progress->next)
                 <p class="font-mono text-[0.8125rem] text-ink-soft">{{ __(':points / :next points', ['points' => $progress->points, 'next' => $progress->next->threshold()]) }}</p>
             @endif
@@ -15,7 +15,7 @@
             </div>
         @endif
         <p class="font-mono text-xs text-ink-soft">
-            {{ $progress->next ? __('Next: :level', ['level' => $progress->next->label()]) : __('You have reached the highest level.') }}
+            {{ $progress->next ? __('Next: :level', ['level' => $progress->next->label($user->gender)]) : __('You have reached the highest level.') }}
         </p>
     </div>
 
@@ -27,7 +27,7 @@
                     'bg-stamp' => ! $level->isAbove($progress->level),
                     'outline-3 outline-offset-1 outline-gilt' => $level === $progress->level,
                 ]) aria-hidden="true"></span>
-                {{ $level->label() }}@if ($level === $progress->level) · {{ $own ? __('you') : __('now') }}@endif
+                {{ $level->label($user->gender) }}@if ($level === $progress->level) · {{ $own ? __('you') : __('now') }}@endif
             </li>
         @endforeach
     </ol>
