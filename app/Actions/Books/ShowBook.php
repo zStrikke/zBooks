@@ -5,7 +5,9 @@ namespace App\Actions\Books;
 use App\Books\Journey;
 use App\Books\WorkRating;
 use App\Models\Book;
+use App\Models\DetailsReport;
 use App\Models\JournalEntry;
+use App\Models\Report;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -23,19 +25,41 @@ class ShowBook
     public function __construct(private TraceJourney $tracer, private RateWork $rater) {}
 
     /**
-     * @return array{entries: Collection<int, JournalEntry>, whereabouts: JournalEntry|null, journey: Journey, readers: int, reviews: Collection<int, Review>, rating: WorkRating|null}
+     * @return array{entries: Collection<int, JournalEntry>, whereabouts: JournalEntry|null, journey: Journey, readers: int, reviews: Collection<int, Review>, rating: WorkRating|null, reported: list<string>, detailsReported: bool}
      */
     public function show(Book $book, bool $withReviews = true, ?User $viewer = null): array
     {
+        $entries = $book->journalEntries()->oldest('id')->tap(fn ($q) => self::withLikes($q, $viewer))->get();
+        // La pestaña «Viaje» no las enseña: ni se cargan ni se calcula la media
+        $reviews = $withReviews ? $book->reviews()->withTrashed()->latest('id')->tap(fn ($q) => self::withLikes($q, $viewer))->get() : new Collection;
+
         return [
-            'entries' => $book->journalEntries()->oldest('id')->tap(fn ($q) => self::withLikes($q, $viewer))->get(),
+            'entries' => $entries,
             'whereabouts' => $book->whereabouts(),
             'journey' => $this->tracer->trace($book),
             // A cuántos lectores ha llegado (#270), sin decir quién
             'readers' => $book->readersCount(),
-            // La pestaña «Viaje» no las enseña: ni se cargan ni se calcula la media
-            'reviews' => $withReviews ? $book->reviews()->withTrashed()->latest('id')->tap(fn ($q) => self::withLikes($q, $viewer))->get() : new Collection,
+            'reviews' => $reviews,
             'rating' => $withReviews ? $this->rater->rate($book->work) : null,
+            ...self::reportedBy($viewer, $book, $entries, $reviews),
+        ];
+    }
+
+    /**
+     * Lo que quien mira ya ha reportado (#223, #291), en una consulta para la nota, los
+     * comentarios y las reseñas, y otra para los datos: así la vista no consulta (#317)
+     *
+     * @param  Collection<int, JournalEntry>  $entries
+     * @param  Collection<int, Review>  $reviews
+     * @return array{reported: list<string>, detailsReported: bool}
+     */
+    private static function reportedBy(?User $viewer, Book $book, Collection $entries, Collection $reviews): array
+    {
+        $reportable = $entries->filter(fn (JournalEntry $entry) => $entry->body || $entry->photo);
+
+        return [
+            'reported' => Report::keysReportedBy($viewer, $book, ...$reportable->all(), ...$reviews->all()),
+            'detailsReported' => DetailsReport::pendingBy($viewer, $book),
         ];
     }
 

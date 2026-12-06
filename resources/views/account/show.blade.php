@@ -6,7 +6,6 @@
     $profileError = $errors->updateProfile;
     $passwordError = $errors->updatePassword;
     $zoneError = $errors->updateZone;
-    $zone = $user->homeZone;
 @endphp
 
 <x-layouts::app :title="__('My account')">
@@ -266,8 +265,9 @@
                         @if ($zone)
                             <button type="submit" form="remove-zone-form" class="font-display text-[0.95rem] font-semibold text-error underline">{{ __('Remove zone') }}</button>
                         @endif
-                        <x-notice at="zone" class="font-display font-semibold text-route" />
                     </div>
+                    {{-- Fuera de los botones: sin zona (recién quitada) se ocultan, y el aviso no se vería --}}
+                    <x-notice at="zone" class="font-display font-semibold text-route" />
                 </form>
             </div>
 

@@ -13,8 +13,6 @@
     $zbid = $actionable ? $book->code()->formatted() : null;
     $detailsUrl = $actionable ? route('books.show', $zbid) : route('books.public.show', $book->public_id);
     $journeyUrl = $actionable ? route('books.journey', $zbid) : route('books.public.journey', $book->public_id);
-    // Lo que el visitante ya ha reportado de esta ficha (#223), en una sola consulta
-    $reported = App\Models\Report::keysReportedBy(auth()->user(), $book, ...$entries->filter(fn ($e) => $e->body || $e->photo)->all(), ...$reviews->all());
     $retired = $book->status === App\Enums\BookStatus::Archived;
     // El diario sigue tras una marca final («Retirado», «Perdido») si alguien lo captura (#224, #225)
     $previousType = null;

@@ -2,6 +2,7 @@
     Reportar un error en los datos del libro (#291, H2; docs/diseno/v0.7.x, «reportar datos»):
     el título, el autor o el idioma, con o sin ISBN. Para miembros verificados. Al pulsar, el
     formulario se abre ahí mismo. No oculta nada: lo revisa un moderador en el panel.
+    $detailsReported (si ya lo ha reportado) llega de ShowBook (#317).
 --}}
 @php
     use App\Models\DetailsReport;
@@ -13,7 +14,7 @@
 <div id="{{ $anchor }}" class="mt-4 scroll-mt-6">
     <x-notice :at="$anchor" class="font-display text-[0.9375rem] font-semibold text-route" />
     @if ($viewer?->hasVerifiedEmail())
-        @if (DetailsReport::pendingBy($viewer, $book))
+        @if ($detailsReported)
             <p class="text-[0.9375rem] text-ink-soft">{{ __('You have reported it') }}</p>
         @else
             <div x-data="{ open: {{ $errors->has('details') ? 'true' : 'false' }} }">

@@ -16,7 +16,8 @@ class NearbyController extends Controller
     {
         $user = $request->user();
         abort_unless($user instanceof User, 401);
-        $zone = $user->homeZone()->first();
+        // La propiedad: la cabecera la reutiliza sin otra consulta (#317)
+        $zone = $user->homeZone;
 
         return view('books.nearby', [
             'zone' => $zone,

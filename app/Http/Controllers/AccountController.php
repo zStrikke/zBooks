@@ -19,7 +19,10 @@ class AccountController extends Controller
 {
     public function show(Request $request): View
     {
-        return view('account.show', ['user' => $this->user($request)]);
+        $user = $this->user($request);
+
+        // Mi zona, cargada en el usuario: la cabecera la reutiliza sin otra consulta (#317)
+        return view('account.show', ['user' => $user, 'zone' => $user->homeZone]);
     }
 
     public function updateProfile(UpdateProfileRequest $request, UpdateProfile $updater): RedirectResponse

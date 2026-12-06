@@ -17,7 +17,7 @@
     <div id="user-menu" x-show="menu" x-cloak x-transition.origin.top.right
          class="absolute right-0 z-[1100] mt-3 w-[min(19rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 font-display text-[0.95rem] shadow-[0_24px_48px_-24px_rgba(23,32,43,0.45)]">
 
-        @include('partials.user.summary')
+        @include('partials.user.summary', ['zoneToggleId' => 'zone-toggle-menu'])
 
         <hr class="mx-3 border-line">
 

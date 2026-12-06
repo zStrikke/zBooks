@@ -18,6 +18,7 @@ use App\Http\Requests\Books\RetireBookRequest;
 use App\Http\Requests\Books\StoreBookRequest;
 use App\Http\Requests\Books\UpdateBookRequest;
 use App\Models\Book;
+use App\Models\DetailsReport;
 use App\Models\User;
 use App\Models\Work;
 use App\View\Components\Notice;
@@ -87,7 +88,16 @@ class BookController extends Controller
         $user = $this->user($request);
         abort_unless($user->can('edit', $book), 404);
 
-        return view('books.edit', ['book' => $book, 'fields' => UpdateBook::editableFields($user, $book), 'languages' => Work::languageNames()]);
+        $fields = UpdateBook::editableFields($user, $book);
+
+        return view('books.edit', [
+            'book' => $book,
+            'fields' => $fields,
+            'languages' => Work::languageNames(),
+            // Si ya ha reportado sus datos, no se le invita a hacerlo otra vez (#291, #317). Solo
+            // hace falta cuando los datos salen sin campos (con todos editables, no se enseña)
+            'detailsReported' => ! in_array('title', $fields, true) && DetailsReport::pendingBy($user, $book),
+        ]);
     }
 
     public function update(UpdateBookRequest $request, UpdateBook $updater): RedirectResponse

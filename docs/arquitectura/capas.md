@@ -79,6 +79,7 @@ Emails en cola (`ShouldQueue`) con `afterCommit()`: se envían desde la Action, 
 | Pieza | Dónde | Para qué |
 |---|---|---|
 | Antispam de invitados | [`app/Http/Antispam`](../../app/Http/Antispam) | Campo trampa, tiempo mínimo y máximo por libro. Es de la web: la API tendrá el suyo. |
+| View composers | [`app/View/Composers`](../../app/View/Composers) | Datos que una vista comparte en todas las páginas, como las cifras del menú y Mi zona en la cabecera (`HeaderComposer`). Las vistas solo pintan: no consultan la base de datos (#317, lo comprueba `VistasSinConsultasTest`). |
 | Livewire | [`app/Livewire`](../../app/Livewire) | Solo donde aporta interactividad (`LikeButton`). Las pantallas de cuenta son Blade + Fortify. |
 | Panel | [`app/Filament`](../../app/Filament) | Administración y moderación ([ADR-0002](../adr/0002-filament-panel-administracion.md)). La moderación llama a las mismas Actions (`ModerationActions`). |
 | Ajustes | [`app/Settings`](../../app/Settings) | Valores que cambia un admin sin desplegar (spatie/laravel-settings). |
