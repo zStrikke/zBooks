@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Books\FindNearbyBooks;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\View\View;
 
 /**
@@ -12,10 +12,8 @@ use Illuminate\View\View;
  */
 class NearbyController extends Controller
 {
-    public function __invoke(Request $request, FindNearbyBooks $finder): View
+    public function __invoke(#[CurrentUser] User $user, FindNearbyBooks $finder): View
     {
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
         // La propiedad: la cabecera la reutiliza sin otra consulta (#317)
         $zone = $user->homeZone;
 

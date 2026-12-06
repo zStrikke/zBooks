@@ -6,6 +6,7 @@ use App\Actions\Moderation\ReportBookDetails;
 use App\Http\Requests\Moderation\StoreDetailsReportRequest;
 use App\Models\User;
 use App\View\Components\Notice;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 
 /**
@@ -14,11 +15,8 @@ use Illuminate\Http\RedirectResponse;
  */
 class DetailsReportController extends Controller
 {
-    public function store(StoreDetailsReportRequest $request, ReportBookDetails $reporter): RedirectResponse
+    public function store(StoreDetailsReportRequest $request, #[CurrentUser] User $user, ReportBookDetails $reporter): RedirectResponse
     {
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
-
         $book = $request->book();
         $reporter->report($user, $book, $request->body());
         $anchor = 'details-'.$book->id;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\View\Components\Notice;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -28,11 +29,8 @@ class CatchNoticeController extends Controller
     }
 
     /** Mi cuenta: encender o apagar */
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, #[CurrentUser] User $user): RedirectResponse
     {
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
-
         $user->forceFill(['notify_catches' => $request->boolean('notify_catches')])->save();
 
         return to_route('account')->withFragment('notices')->with(Notice::at('notices', __('Notices saved')));

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Book;
 use App\Models\User;
 
 it('muestra la portada', function () {
@@ -26,6 +27,15 @@ describe('buscador de ZBID (#107)', function () {
             ->assertSee('Eso no parece un código de zBooks')
             ->assertDontSee('alert(1)', escape: false);
     })->group('critico');
+
+    it('el ZBID de un libro borrado explica que no existe, en vez de llevar a una ficha que da 404 (#311)', function () {
+        $book = Book::factory()->create();
+        $book->delete();
+
+        $this->get(route('zbid.search', ['code' => $book->code()->formatted()]))
+            ->assertOk()
+            ->assertSee('No hay ningún libro con ese código');
+    });
 
     it('sin código, explica qué escribir', function () {
         $this->get(route('zbid.search'))

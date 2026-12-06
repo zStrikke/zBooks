@@ -22,8 +22,11 @@ abstract class BookRequest extends FormRequest
     }
 
     /**
-     * Solo su poseedor: a los demás, 404 como en el resto de la ficha (no se
-     * revela que el libro tiene otro dueño).
+     * Solo su poseedor: a los demás, 404 como en el resto de la ficha.
+     *
+     * Why this way: un 403 diría «este libro existe y es de otra persona», y eso ya revela
+     * quién lo tiene, contra la privacidad del ciclo (ADR-0010). Un 404 no distingue entre
+     * «no existe» y «no es tuyo».
      */
     protected function holderOnly(): bool
     {

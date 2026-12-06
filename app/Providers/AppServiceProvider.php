@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Auth\VerificationEmailThrottle;
 use App\Books\Zbid;
+use App\Http\RateLimits;
 use App\Models\Book;
 use App\Models\JournalEntry;
 use App\Models\Report;
@@ -59,6 +60,9 @@ class AppServiceProvider extends ServiceProvider
 
         // {zbid} en la ruta (#195): el ejemplar del código escrito como sea (ADR-0015), con
         // su obra, o 404. Un borrado también da 404. La forma con guion la pone CanonicalZbid.
+        // El patrón vale para todas las rutas con {zbid} (#311): de 8 a 12 caracteres, con
+        // guiones o espacios si la persona los escribe.
+        Route::pattern('zbid', '[0-9A-Za-z -]{8,12}');
         Route::bind('zbid', fn (string $value): Book => Book::with('work')
             ->where('zbid', Zbid::fromInput($value)?->value)
             ->firstOrFail());
@@ -85,6 +89,14 @@ class AppServiceProvider extends ServiceProvider
             ->by($request->user()?->getAuthIdentifier() ?? $request->ip());
 
         RateLimiter::for('api', $byUserOrIp(60));
+        // La web, por grupos (#311): cada uno con su contador (ver RateLimits)
+        RateLimiter::for(RateLimits::ZBID_PAGES, $byUserOrIp(Book::SEARCH_ATTEMPTS_PER_MINUTE));
+        RateLimiter::for(RateLimits::PHOTOS, $byUserOrIp(120));
+        RateLimiter::for(RateLimits::PLACES, $byUserOrIp(30));
+        RateLimiter::for(RateLimits::BOOKS, $byUserOrIp(30));
+        RateLimiter::for(RateLimits::REVIEWS, $byUserOrIp(10));
+        RateLimiter::for(RateLimits::CAPTURES, $byUserOrIp(10));
+        RateLimiter::for(RateLimits::NOTICES, $byUserOrIp(10));
         // Ficha pública (#230): el límite del buscador, para que curiosear desde «Libros cerca»
         // no gaste los intentos de buscar un ZBID o registrar
         RateLimiter::for(Book::PUBLIC_PAGE_LIMITER, $byUserOrIp(Book::SEARCH_ATTEMPTS_PER_MINUTE));

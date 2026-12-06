@@ -10,6 +10,7 @@ use App\Http\Requests\Moderation\StoreReportRequest;
 use App\Models\Contracts\Reportable;
 use App\Models\User;
 use App\View\Components\Notice;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 
@@ -19,18 +20,18 @@ use Illuminate\Http\RedirectResponse;
  */
 class ReportController extends Controller
 {
-    public function store(StoreReportRequest $request, ReportContent $reporter): RedirectResponse
+    public function store(StoreReportRequest $request, #[CurrentUser] User $user, ReportContent $reporter): RedirectResponse
     {
         $content = $request->content();
-        $reporter->report($this->user($request), $content, $request->reason());
+        $reporter->report($user, $content, $request->reason());
 
         return $this->back($content, __('Thanks: a moderator will review it if more people report it.'));
     }
 
-    public function destroy(ReportRequest $request, WithdrawReport $withdrawer): RedirectResponse
+    public function destroy(ReportRequest $request, #[CurrentUser] User $user, WithdrawReport $withdrawer): RedirectResponse
     {
         $content = $request->content();
-        $withdrawer->withdraw($this->user($request), $content);
+        $withdrawer->withdraw($user, $content);
 
         return $this->back($content, __('Report withdrawn.'));
     }
@@ -41,13 +42,5 @@ class ReportController extends Controller
         $anchor = $content->reportRouteType().'-'.$content->getKey();
 
         return redirect(BackToPage::url($content->reportedBook(), $anchor))->with(Notice::at($anchor, $notice));
-    }
-
-    private function user(ReportRequest $request): User
-    {
-        $user = $request->user();
-        abort_unless($user instanceof User, 401);
-
-        return $user;
     }
 }

@@ -34,7 +34,7 @@ Ejemplo real, liberar un libro: [`routes/web.php`](../../routes/web.php) (`books
 
 ### Controladores — [`app/Http/Controllers`](../../app/Http/Controllers)
 
-Finos: reciben, autorizan, llaman y devuelven la vista o la redirección. Una lectura sencilla o una comprobación de una línea puede quedarse aquí.
+Finos: reciben, autorizan, llaman y devuelven la vista o la redirección. Una lectura sencilla o una comprobación de una línea puede quedarse aquí. El usuario de la sesión llega con `#[CurrentUser] User $user`, y los límites de peticiones tienen nombre (`App\Http\RateLimits`), cada uno con su contador (#311).
 
 ### Form Requests — [`app/Http/Requests`](../../app/Http/Requests)
 

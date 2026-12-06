@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Geo\Geocoder;
+use App\Http\Controllers\Concerns\AnswersPlaceSearches;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -14,28 +15,15 @@ use Illuminate\Http\Request;
  */
 class PlaceController extends Controller
 {
+    use AnswersPlaceSearches;
+
     public function search(Request $request, Geocoder $geocoder): JsonResponse
     {
-        return $this->answer($request, $geocoder, settlements: false);
+        return $this->answerPlaceSearch($request, $geocoder);
     }
 
     public function cities(Request $request, Geocoder $geocoder): JsonResponse
     {
-        return $this->answer($request, $geocoder, settlements: true);
-    }
-
-    private function answer(Request $request, Geocoder $geocoder, bool $settlements): JsonResponse
-    {
-        $query = trim((string) $request->query('q', ''));
-
-        if (mb_strlen($query) < 3) {
-            return response()->json(['results' => []]);
-        }
-
-        $results = $geocoder->search($query, app()->getLocale(), $settlements);
-
-        return $results === null
-            ? response()->json(['message' => __('Too many searches. Try again in a moment.')], 429)
-            : response()->json(['results' => $results]);
+        return $this->answerPlaceSearch($request, $geocoder, settlements: true);
     }
 }
