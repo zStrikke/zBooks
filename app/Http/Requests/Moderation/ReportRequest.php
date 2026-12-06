@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Moderation;
 
+use App\Http\BackToPage;
 use App\Models\Book;
 use App\Models\Contracts\Reportable;
 use App\Models\JournalEntry;
@@ -32,6 +33,14 @@ class ReportRequest extends FormRequest
     public function rules(): array
     {
         return [];
+    }
+
+    /** Si el motivo no vale, a la misma ficha, en el contenido; nunca a otro sitio (#339) */
+    protected function getRedirectUrl(): string
+    {
+        $content = $this->content();
+
+        return BackToPage::url($content->reportedBook(), $content->reportRouteType().'-'.$content->getKey());
     }
 
     public function content(): Model&Reportable
