@@ -23,9 +23,9 @@
                 isFilled: false,
                 messages: @js([
                     'zbooks' => __('This book is already on zBooks: we will use its details, which are the same for every copy.'),
-                    'found' => __('Found on Open Library: we will use its details.'),
-                    'not_found' => __('Open Library does not have this ISBN: fill in the details by hand.'),
-                    'unavailable' => __('Open Library is not answering right now: fill in the details by hand.'),
+                    'found' => __('We have found it: we will use its details.'),
+                    'not_found' => __('We have not found this ISBN: fill in the details by hand.'),
+                    'unavailable' => __('The book catalogues are not answering right now: fill in the details by hand.'),
                 ]),
                 message: '',
                 async search() {

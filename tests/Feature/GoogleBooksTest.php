@@ -107,12 +107,31 @@ describe('uno y, si no lo tiene, otro', function () {
         };
     }
 
-    it('si el primero lo tiene, no pregunta al segundo', function () {
+    it('si el primero lo tiene completo, no pregunta al segundo', function () {
         $second = fixedLookup(['title' => 'Otro']);
+        $complete = ['title' => 'Uno', 'author' => 'Una', 'language' => 'es', 'cover_url' => 'https://ol/c.jpg'];
 
-        expect((new FallbackBookLookup(fixedLookup(['title' => 'Uno']), $second))->lookup(ISBN_PLATERO))->toBe(['title' => 'Uno'])
+        expect((new FallbackBookLookup(fixedLookup($complete), $second))->lookup(ISBN_PLATERO))->toBe($complete)
             ->and($second->calls)->toBe(0);
     });
+
+    it('si al primero le falta la portada o el idioma, los rellena el segundo; el título y el autor, del primero (#338)', function () {
+        $first = ['title' => 'Platero y yo', 'author' => 'Juan Ramón Jiménez', 'language' => null, 'cover_url' => null];
+        $second = ['title' => 'Platero y Yo (Edición)', 'author' => 'J. R. Jiménez', 'language' => 'es', 'cover_url' => 'https://books.google.com/c.jpg'];
+
+        expect((new FallbackBookLookup(fixedLookup($first), fixedLookup($second)))->lookup(ISBN_PLATERO))
+            ->toBe(['title' => 'Platero y yo', 'author' => 'Juan Ramón Jiménez', 'language' => 'es', 'cover_url' => 'https://books.google.com/c.jpg']);
+    });
+
+    it('si el segundo no tiene con qué rellenar (no lo tiene, no responde o también le falta), se queda lo del primero (#338)', function (array|false|null $second) {
+        $first = ['title' => 'Uno', 'author' => 'Una', 'language' => 'es', 'cover_url' => null];
+
+        expect((new FallbackBookLookup(fixedLookup($first), fixedLookup($second)))->lookup(ISBN_PLATERO))->toBe($first);
+    })->with([
+        'no lo tiene' => [false],
+        'no responde' => [null],
+        'tampoco tiene portada' => [['title' => 'Dos', 'author' => 'Otra', 'language' => 'ca', 'cover_url' => null]],
+    ]);
 
     it('si el primero no lo tiene o no responde, responde el segundo', function (?false $first) {
         expect((new FallbackBookLookup(fixedLookup($first), fixedLookup(['title' => 'Dos'])))->lookup(ISBN_PLATERO))->toBe(['title' => 'Dos']);
@@ -143,6 +162,64 @@ describe('en el contenedor', function () {
 
         (new AdapterServiceProvider(app()))->boot();
     })->throws(InvalidArgumentException::class, 'inventado');
+});
+
+describe('al registrar con huecos en Open Library (#338)', function () {
+    function openLibraryWithGaps(array $details = []): array
+    {
+        return ['ISBN:'.ISBN_PLATERO => ['details' => [
+            'title' => 'Platero y yo', 'authors' => [['name' => 'Juan Ramón Jiménez']], 'languages' => [['key' => '/languages/spa']], 'covers' => [], ...$details,
+        ]]];
+    }
+
+    it('se guarda la portada de Google Books, con el título de Open Library', function () {
+        Http::fake([
+            'openlibrary.org/*' => Http::response(openLibraryWithGaps()),
+            'www.googleapis.com/*' => Http::response(googleBooksResponse(['title' => 'Platero y yo: elegía andaluza'])),
+        ]);
+
+        $this->actingAs(User::factory()->create())->post('/books', ['isbn' => ISBN_PLATERO, 'title' => 'x', 'author' => 'y'])->assertSessionHasNoErrors();
+
+        expect(Work::sole()->only(['title', 'cover_url']))->toBe(['title' => 'Platero y yo', 'cover_url' => 'https://books.google.com/books/content?id=abc&printsec=frontcover&img=1&zoom=1']);
+    });
+
+    it('sin idioma en Open Library, manda el de Google Books, que «Buscar datos» ya enseña bloqueado (ADR-0017)', function () {
+        Http::fake([
+            'openlibrary.org/*' => Http::response(openLibraryWithGaps(['languages' => []])),
+            'www.googleapis.com/*' => Http::response(googleBooksResponse(['language' => 'ca'])),
+        ]);
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->getJson('/books/isbn?isbn='.ISBN_PLATERO)->assertJsonPath('work.language', 'ca');
+        $this->actingAs($user)->post('/books', ['isbn' => ISBN_PLATERO, 'title' => 'x', 'author' => 'y', 'language' => 'es'])->assertSessionHasNoErrors();
+
+        expect(Work::sole()->language)->toBe('ca');
+    });
+
+    it('si Google Books no responde al rellenar, se registra con lo de Open Library', function (int $status) {
+        Http::fake([
+            'openlibrary.org/*' => Http::response(openLibraryWithGaps()),
+            'www.googleapis.com/*' => Http::response('', $status),
+        ]);
+
+        $this->actingAs(User::factory()->create())->post('/books', ['isbn' => ISBN_PLATERO, 'title' => 'x', 'author' => 'y'])->assertSessionHasNoErrors();
+
+        expect(Work::sole()->only(['title', 'cover_url']))->toBe(['title' => 'Platero y yo', 'cover_url' => null]);
+    })->with(['caído' => 503, 'sin cuota' => 429]);
+
+    it('con la cuota de Google agotada (429), una hora sin preguntarle', function () {
+        Http::fake([
+            'openlibrary.org/*' => Http::response(openLibraryWithGaps()),
+            'www.googleapis.com/*' => Http::response('', 429),
+        ]);
+
+        (new GoogleBooks)->lookup(ISBN_PLATERO);
+        (new GoogleBooks)->lookup('9780306406157');
+        $this->travel(61)->minutes();
+        (new GoogleBooks)->lookup('9780306406157');
+
+        Http::assertSentCount(2);
+    });
 });
 
 describe('al registrar', function () {

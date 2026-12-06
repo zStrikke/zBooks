@@ -4,6 +4,7 @@ namespace App\Books;
 
 use App\Models\Work;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -19,8 +20,19 @@ class GoogleBooks implements BookLookup
     /** Segundos: es el respaldo, y su espera se suma a la de Open Library (ADR-0025) */
     private const TIMEOUT = 3;
 
+    /** Tras un 429 (sin clave, la cuota diaria por IP), una hora sin preguntar */
+    private const PAUSE = 'googlebooks:pause';
+
+    private const PAUSE_MINUTES = 60;
+
     public function lookup(string $isbn13): array|false|null
     {
+        // Why this way: con la cuota agotada, cada búsqueda esperaría a Google para nada
+        // (también al rellenar la portada que le falta a Open Library, #338)
+        if (Cache::has(self::PAUSE)) {
+            return null;
+        }
+
         return $this->remember('googlebooks:'.$isbn13, fn () => $this->request($isbn13));
     }
 
@@ -42,6 +54,9 @@ class GoogleBooks implements BookLookup
         }
 
         // Un 429 (límite diario sin clave) es «no responde», no «no lo tiene»
+        if ($response->status() === 429) {
+            Cache::put(self::PAUSE, true, now()->addMinutes(self::PAUSE_MINUTES));
+        }
         if (! $response->successful()) {
             return null;
         }
