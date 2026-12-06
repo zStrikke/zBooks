@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta con «Descargar para imprimir» junto a «Así te ven» (escritorio) · diseño v0.7.x</title>
+<!-- Exportado del lienzo de diseño. Es una maqueta estática: la referencia visual, no el código final. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Herr+Von+Muellerhoff&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4c3ba0}a:hover{color:#3a2d80}
+a,button,label{cursor:pointer}
+.lab{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600}
+.help{margin:0;font-size:14px;line-height:1.5;color:#4a5563}
+.panel{background:#fff;border:1px solid #d3d9cf;border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.tela{background:#1f3a33;border-radius:14px;padding:7px;box-shadow:0 28px 46px -28px rgba(23,32,43,0.65)}
+.filete{border:1.5px solid #c9a64a;border-radius:9px;color:#f4f6f1;padding:14px 16px;display:flex;flex-direction:column;gap:12px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.025) 0 2px,transparent 2px 5px)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 18px;border:2px solid #4c3ba0;border-radius:8px;background:#fff;color:#4c3ba0;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div style="min-height:820px;background:#f4f6f1;color:#17202b;font-family:'Source Serif 4',Georgia,serif;display:flex;flex-direction:column">
+<header style="border-bottom:1px solid #d3d9cf"><div style="max-width:1200px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center">
+<a href="#" style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:#17202b;text-decoration:none"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="10" height="22" rx="2" fill="#4c3ba0"></rect><rect x="16" y="5" width="12" height="22" rx="2" fill="#1f3a33"></rect><path d="M19 11h6M19 15h6" stroke="#c9a64a" stroke-width="2"></path></svg>zBooks</a>
+<nav aria-label="Principal" style="display:flex;gap:24px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600"><a href="#" style="color:#17202b;text-decoration:none">Libros cerca</a></nav>
+<div style="flex:1"></div>
+<a href="#" aria-label="Tu perfil" style="width:44px;height:44px;border-radius:50%;background:#f5c842;color:#17202b;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-decoration:none;box-shadow:0 0 0 3px #4c3ba0">ZS</a>
+</div></header>
+<main style="flex:1"><div style="max-width:1200px;margin:0 auto;padding:40px 32px 56px;display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:36px;align-items:start">
+<nav aria-label="Secciones de Mi cuenta" style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800">Mi cuenta</h1>
+<a href="#" style="padding:8px 14px;border-left:3px solid #4c3ba0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#17202b;text-decoration:none">Perfil</a>
+<a href="#" style="padding:8px 14px;border-left:3px solid transparent;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#17202b;text-decoration:none">Contraseña</a>
+<a href="#" style="padding:8px 14px;border-left:3px solid transparent;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#17202b;text-decoration:none">Mi zona</a>
+</nav>
+<section aria-labelledby="perfil" class="panel">
+<h2 id="perfil" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800">Perfil</h2>
+<p class="help">Lo que ves en <a href="#">tu perfil</a> y, cuando lleguen, verán tus amigos.</p>
+<div style="display:flex;gap:16px;align-items:center"><div role="img" aria-label="Avatar de zStrikke" style="width:72px;height:72px;border-radius:50%;background:#f5c842;color:#17202b;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px">ZS</div><button type="button" class="btn2" style="border-color:#17202b;color:#17202b">Cambiar foto</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="bio" class="lab">Bio</label><textarea id="bio" rows="3" style="box-sizing:border-box;width:100%;padding:12px 14px;border:2px solid #b9c1b4;border-radius:8px;font-family:'Source Serif 4',serif;font-size:16px;resize:none">Leo en el tren y dejo los libros en los bancos de Gràcia.</textarea></div>
+<button type="submit" style="align-self:flex-start;height:50px;padding:0 24px;border:0;border-radius:8px;background:#4c3ba0;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700">Guardar perfil</button>
+</section>
+<aside aria-labelledby="asi" style="display:flex;flex-direction:column;gap:12px">
+<div><h2 id="asi" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">Así te ven</h2><p class="help">Se actualiza mientras escribes.</p></div>
+<section aria-label="Vista previa de la ficha de socio" class="tela"><div class="filete">
+<div style="display:flex;align-items:baseline;gap:8px;border-bottom:1px solid rgba(201,166,74,0.6);padding-bottom:6px"><p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#c9a64a">FICHA DE SOCIO</p><p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;color:#e6c66a">zBooks</p><p style="margin:0 0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#d8cfae">desde oct. 2026</p></div>
+<div style="display:flex;gap:14px;align-items:center"><div role="img" aria-label="Avatar de zStrikke" style="width:56px;height:56px;border-radius:50%;background:#f5c842;color:#17202b;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;outline:2px solid #c9a64a;outline-offset:3px;flex-shrink:0">ZS</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">zStrikke</p><p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#e6c66a">Liberador · nivel 3</p></div></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(201,166,74,0.6);padding-top:4px"><p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#d8cfae">Nº 000042</p><p style="margin:0;font-family:'Herr Von Muellerhoff',cursive;font-size:30px;line-height:1;transform:rotate(-4deg)">zStrikke</p></div>
+</div></section>
+<a href="#" class="btn2" style="align-self:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg>Descargar para imprimir</a>
+<p class="help">Las dos caras en una hoja A4, para imprimirla o guardarla en PDF.</p>
+</aside>
+</div></main>
+</div>
+</body>
+</html>
