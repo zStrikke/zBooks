@@ -111,11 +111,14 @@ class Book extends Model implements Reportable
     }
 
     /**
+     * Su obra, también si se borró (#340): el ejemplar sigue siendo esa edición, y sin
+     * withTrashed() $book->work sería null y su ficha daría un 500.
+     *
      * @return BelongsTo<Work, $this>
      */
     public function work(): BelongsTo
     {
-        return $this->belongsTo(Work::class);
+        return $this->belongsTo(Work::class)->withTrashed();
     }
 
     /**
