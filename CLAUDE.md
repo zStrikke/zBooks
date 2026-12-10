@@ -48,7 +48,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 - **Validación:** una Form Request por formulario para la forma de los datos; la Action se queda con las reglas de dominio (quién tiene el libro, bloqueos, transacciones). Las Actions de Fortify siguen con `Validator`.
 - **Estructura (directriz, con criterio):**
   - Controladores finos: reciben, autorizan con Policies, llaman y devuelven la vista o la redirección.
-  - La lógica va a una Action (`app/Actions`, un caso de uso con un verbo) cuando tiene peso: transacciones, avisos, reglas de dominio, consultas con filtros o PostGIS, o lo que usará la API (v0.11.0). Una lectura sencilla o una comprobación de una línea pueden quedarse en el controlador.
+  - La lógica va a una Action (`app/Actions`, un caso de uso con un verbo) cuando tiene peso: transacciones, avisos, reglas de dominio, consultas con filtros o PostGIS, o lo que usará la API (v0.12.0). Una lectura sencilla o una comprobación de una línea pueden quedarse en el controlador.
   - `app/Books` (y `app/Geo`, `app/Users`) es vocabulario del dominio: value objects, cálculos puros y adaptadores externos. Lo usan las Actions, nunca al revés (esto sí lo comprueba `tests/Arch`).
   - Sin capa `Services` y sin lógica en `routes/`.
   - Si algo no encaja, se decide con criterio y se explica en la PR; no hace falta apuntar excepciones.

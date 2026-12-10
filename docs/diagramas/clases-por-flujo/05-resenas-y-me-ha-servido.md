@@ -77,7 +77,7 @@ classDiagram
     }
     class LikeToggled {
         <<Event>>
-        para el aviso en directo (v0.8.0)
+        para el aviso en directo (v0.9.0)
     }
     LikeButton --> ToggleLike
     ToggleLike ..> LikeToggled : lanza

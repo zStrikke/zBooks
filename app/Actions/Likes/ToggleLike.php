@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Marcar o quitar «Me ha servido» / 👍 (#271): solo un miembro verificado, en lo
  * que no escribió él y mientras se vea. Uno por persona (índice único); sin puntos.
- * Lanza LikeToggled tras el commit, para el aviso en directo de la v0.8.0.
+ * Lanza LikeToggled tras el commit, para el aviso en directo de la v0.9.0.
  */
 class ToggleLike
 {

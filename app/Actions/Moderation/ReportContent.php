@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
  * nota de un libro. Uno por persona y contenido (repetir solo cambia el motivo, y
  * vuelve a contar si lo había retirado o un moderador lo descartó), nunca lo propio. Al llegar al umbral de la
  * configuración se oculta solo y se avisa al autor si es miembro; lo que restauró un
- * moderador ya no se oculta solo. La usará también la API (v0.11.0).
+ * moderador ya no se oculta solo. La usará también la API (v0.12.0).
  */
 class ReportContent
 {

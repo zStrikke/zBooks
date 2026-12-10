@@ -23,7 +23,7 @@ use Illuminate\View\Component;
  * acepta: lo decidió el refinamiento de la v0.7.0 («se borra al verlo»), lo que se pierde
  * es solo el aviso (la insignia y el nivel siguen en el perfil) y marcarlo leído y borrarlo
  * después con una tarea seguiría siendo un efecto en el GET. Cuando haya avisos en directo
- * (Reverb, v0.8.0), se cerrarán con un POST.
+ * (Reverb, v0.9.0), se cerrarán con un POST.
  */
 final class AchievementBanner extends Component
 {

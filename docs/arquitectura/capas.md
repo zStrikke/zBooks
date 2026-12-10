@@ -50,7 +50,7 @@ Deciden **quién puede intentarlo** y qué botones ve cada uno. No sustituyen a 
 ### Actions — [`app/Actions`](../../app/Actions)
 
 - **Un caso de uso con un verbo** (`ReleaseBook`, `CaptureBook`, `ShowBook`), agrupadas por área: `Books`, `Moderation`, `Gamification`, `Likes`, `Users`, `Zones` y `Fortify` (las de Laravel Fortify, que siguen con `Validator`).
-- Van aquí las **reglas de dominio**: quién tiene el libro, bloqueos, transacciones, avisos, consultas con filtros o PostGIS, y lo que reutilizará la API (v0.11.0).
+- Van aquí las **reglas de dominio**: quién tiene el libro, bloqueos, transacciones, avisos, consultas con filtros o PostGIS, y lo que reutilizará la API (v0.12.0).
 - **La Policy autoriza fuera; la Action confirma dentro, bajo bloqueo.** Entre la Policy y la transacción alguien pudo capturar el libro, así que la Action vuelve a leerlo con `lockForUpdate()` y lo comprueba ([`ReleaseBook::lockHeldBy`](../../app/Actions/Books/ReleaseBook.php)).
 - **Ficheros fuera de la transacción.** Una foto se guarda antes y se borra a mano si algo falla: el disco no entra en el rollback ([`CaptureBook::capture`](../../app/Actions/Books/CaptureBook.php)).
 - El nombre del método no es uniforme (`release()`, `capture()`, `find()`): se elige el que se lea mejor.
@@ -84,7 +84,7 @@ Emails en cola (`ShouldQueue`) con `afterCommit()`: se envían desde la Action, 
 | Panel | [`app/Filament`](../../app/Filament) | Administración y moderación ([ADR-0002](../adr/0002-filament-panel-administracion.md)). La moderación llama a las mismas Actions (`ModerationActions`). |
 | Ajustes | [`app/Settings`](../../app/Settings) | Valores que cambia un admin sin desplegar (spatie/laravel-settings). |
 | Comandos | [`app/Console/Commands`](../../app/Console/Commands), [`routes/console.php`](../../routes/console.php) | Tareas programadas: las ejecuta el contenedor `scheduler`. |
-| API | [`app/Http/Controllers/Api`](../../app/Http/Controllers/Api) | Versionada; crecerá en v0.11.0 sobre las mismas Actions ([ADR-0007](../adr/0007-api-rest-versionada.md)). |
+| API | [`app/Http/Controllers/Api`](../../app/Http/Controllers/Api) | Versionada; crecerá en v0.12.0 sobre las mismas Actions ([ADR-0007](../adr/0007-api-rest-versionada.md)). |
 
 **No hay capa `Services`.** Si algo no es un caso de uso ni vocabulario del dominio, se decide con criterio y se explica en la PR.
 

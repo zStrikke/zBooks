@@ -236,4 +236,4 @@ Todos los de esta tabla, salvo los marcados, están en el grupo `critico`.
 - **Fotos y transacciones.** La foto se guarda antes de la transacción y se borra a mano si falla. Si se mueve dentro, deja huérfanos igual y alarga el bloqueo.
 - **El antispam reserva y devuelve.** Si se añade un camino de error nuevo en `capture()`, tiene que pasar por el `refund()` del controlador o el libro pierde intentos.
 - **Nombres.** Rutas y UI dicen *catch*; las clases, *capture*. El evento y la notificación se llaman los dos `BookCaught`: importa el namespace.
-- **La API** (v0.11.0) usará las mismas Actions, pero el antispam de invitados es solo de la web: tendrá el suyo.
+- **La API** (v0.12.0) usará las mismas Actions, pero el antispam de invitados es solo de la web: tendrá el suyo.

@@ -11,7 +11,7 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Alguien ha marcado (o quitado) «Me ha servido» o 👍 (#271). Sin puntos: de momento
- * nadie lo escucha; lo usará el aviso en directo con Reverb (v0.8.0).
+ * nadie lo escucha; lo usará el aviso en directo con Reverb (v0.9.0).
  *
  * Evento de dominio (ADR-0023): se lanza tras el commit.
  */

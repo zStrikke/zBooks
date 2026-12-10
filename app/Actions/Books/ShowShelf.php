@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Mis libros (#109, #129, #224): los que tengo en la estantería, los que registré,
- * liberé o tuve y ahora están de viaje, y los que retiré. La usará también la API (v0.11.0).
+ * liberé o tuve y ahora están de viaje, y los que retiré. La usará también la API (v0.12.0).
  */
 class ShowShelf
 {
