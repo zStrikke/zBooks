@@ -11,7 +11,7 @@ use DateTimeInterface;
  *
  * Why this way: la hora exacta se guarda (UTC) para ordenar y moderar; esta es la
  * única forma de enseñarla. Con la hora, cruzando las capturas de un libro se
- * podría saber cuándo pasa alguien por un sitio. La web la usa ya; la API (v0.11.0) expondrá on() y period().
+ * podría saber cuándo pasa alguien por un sitio. La web la usa ya; la API (v0.12.0) expondrá on() y period().
  */
 readonly class PublicMoment
 {

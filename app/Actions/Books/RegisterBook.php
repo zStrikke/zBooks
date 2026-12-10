@@ -17,7 +17,7 @@ use Illuminate\Validation\ValidationException;
 /**
  * Registrar un libro (#108): crea (o reutiliza, si el ISBN ya existe) la obra,
  * el ejemplar con su ZBID en la estantería de quien lo registra y la primera
- * entrada de su diario. La usará también la API (v0.11.0).
+ * entrada de su diario. La usará también la API (v0.12.0).
  *
  * Como mucho `zbooks.books.daily_limit` al día por persona (#265), contando los
  * que ha registrado desde la medianoche en hora de Madrid; para todo el mundo.

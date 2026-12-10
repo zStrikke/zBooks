@@ -105,7 +105,8 @@ Los tests viven en `tests/Feature` (peticiones HTTP y base de datos), `tests/Uni
 
 - [SemVer](https://semver.org/lang/es/): cada iteración cerrada es una versión menor (`v0.1.0`, `v0.2.0`…).
 - Al cerrar una iteración: se actualiza `CHANGELOG.md`, se crea la etiqueta `vX.Y.Z` y una *release* en GitHub.
-- Antes del cierre, un recorrido por la web completa con la demo (textos, huecos, versiones caducadas). Lo que salga va a un hito de consolidación `vX.Y.x`, que va después de la release y antes de la siguiente iteración (retro de la v0.7.0).
+- Antes del cierre, un recorrido por la web completa con la demo (textos, huecos, versiones caducadas). Lo que salga va a un hito de consolidación, que va después de la release y antes de la siguiente iteración (retro de la v0.7.0).
+- **La versión dice lo que trae:** una consolidación solo con arreglos es una versión de parche (`vX.Y.1`); si trae funciones nuevas, es una iteración y lleva versión menor, y el resto del plan se corre una versión. La consolidación de la v0.7.0 fue la `v0.8.0` (PO, 2026-12-06).
 
 ## 7. Documentación viva
 

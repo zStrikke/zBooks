@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.7.0](https://github.com/zStrikke/zBooks/releases/tag/v0.7.0)** publicada: **gamificación**. Puntos, niveles e insignias por hacer circular libros, perfil con la ficha de socio apaisada, «Lo que han provocado tus libros» y «Me ha servido» en las reseñas. Siguiente: **v0.7.x** (consolidación: pulir lo que ya hay) y después la **v0.8.0** (blog y páginas públicas).
+🟢 **[v0.7.0](https://github.com/zStrikke/zBooks/releases/tag/v0.7.0)** publicada: **gamificación**. Puntos, niveles e insignias por hacer circular libros, perfil con la ficha de socio apaisada, «Lo que han provocado tus libros» y «Me ha servido» en las reseñas. Siguiente: **v0.8.0** (consolidación: pulir lo que ya hay, con algunas mejoras) y después la **v0.9.0** (blog y páginas públicas).
 
 ## Stack
 
@@ -103,7 +103,11 @@ Los tests usan su propia base, `zbooks_testing`: nunca tocan los datos de desarr
 | **0.5.0** | **MVP:** mapa del viaje con km, «Libros cerca» y datos de demo |
 | 0.6.0 | Panel de administración, reportes y reseñas |
 | 0.7.0 | Gamificación: puntos, niveles, insignias y la ficha de socio |
-| 0.8.0 – 0.10.0 | Blog y páginas públicas, eventos, importación Goodreads y social |
+| 0.8.0 | Consolidación: pulir la UX, editar un libro, el género en niveles e insignias y la ficha para imprimir |
+| 0.9.0 | Blog y páginas públicas |
+| 0.10.0 | Eventos |
+| 0.11.0 | Importación Goodreads y social |
+| 0.12.0 | API v1 |
 | **1.0.0** | Producción |
 
 ## API

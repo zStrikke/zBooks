@@ -11,7 +11,7 @@ use App\Models\Work;
  * La valoración media de una obra (#222), con las reseñas de todos sus ejemplares.
  * Las borradas no cuentan (soft delete), ni las de un ejemplar borrado, que ya no existe;
  * ni las ocultas por reportes o por un moderador (#223).
- * La usará también la API (v0.11.0).
+ * La usará también la API (v0.12.0).
  */
 class RateWork
 {

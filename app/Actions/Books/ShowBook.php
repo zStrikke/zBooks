@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * Lo que enseña la ficha pública de un ejemplar y su pestaña «Viaje» (#109, #171):
  * el diario en orden, dónde está, su recorrido y sus reseñas (#221), las más
  * recientes primero y las borradas también, para dejar su aviso. Nada dice quién lo registró ni
- * quién lo tiene (ADR-0010). Con las reseñas, la media de su obra (#222). La usará también la API (v0.11.0).
+ * quién lo tiene (ADR-0010). Con las reseñas, la media de su obra (#222). La usará también la API (v0.12.0).
  */
 class ShowBook
 {

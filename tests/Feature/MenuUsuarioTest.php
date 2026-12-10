@@ -35,7 +35,7 @@ it('con sesión, el avatar abre el menú con saludo, cifras, zona y enlaces', fu
 
 it('lo que aún no existe sale desactivado, con su versión', function () {
     $this->actingAs($this->user)->get('/')
-        ->assertSeeInOrder(['Mis libros', 'Registrar un libro', 'Amigos', 'v0.10.0']);
+        ->assertSeeInOrder(['Mis libros', 'Registrar un libro', 'Amigos', 'v0.11.0']);
     $this->actingAs($this->user ?? User::factory()->create())->get('/')->assertDontSeeText('Mis capturas');
 });
 
@@ -76,8 +76,8 @@ it('la campana abre las notificaciones, todas desactivadas hasta que lleguen', f
             'Mensajes privados', 'próximamente',
             'Capturas de tus libros', 'próximamente',
             'Libros liberados cerca', 'próximamente',
-            'Eventos', 'v0.9.0',
-            'Solicitudes de amistad', 'v0.10.0',
+            'Eventos', 'v0.10.0',
+            'Solicitudes de amistad', 'v0.11.0',
             'De momento te avisamos por email cuando capturan uno de tus libros, si tienes los avisos activados.',
         ]);
 });
@@ -94,7 +94,7 @@ it('no anuncia ninguna versión que ya haya salido (#297)', function () {
     $html = $this->actingAs($this->user)->get('/')->assertSeeText('Zonas')->getContent();
     preg_match_all('/(?:\bv|versión )(\d+\.\d+\.\d+)/u', (string) $html, $shown);
 
-    expect($shown[1])->toContain('0.9.0');
+    expect($shown[1])->toContain('0.10.0');
     foreach ($shown[1] as $version) {
         expect(version_compare($version, $match[1], '>'))->toBeTrue("La página anuncia la v{$version}, que ya ha salido");
     }

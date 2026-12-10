@@ -11,7 +11,7 @@ use App\Models\Work;
 
 /*
 | Las lecturas con lógica de la ficha y de Mis libros, en Actions (#195): lo que
-| reutilizará la API (v0.11.0). Las páginas se prueban en MisLibrosTest,
+| reutilizará la API (v0.12.0). Las páginas se prueban en MisLibrosTest,
 | ViajeFichaTest y CapturarLibroTest; aquí, lo que devuelve cada Action.
 */
 

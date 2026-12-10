@@ -33,9 +33,9 @@ return [
         'private_messages' => null,
         'books_caught' => null,      // la campana de verdad, #298
         'books_nearby' => null,
-        'events' => '0.9.0',
-        'friend_requests' => '0.10.0', // #37
-        'friends' => '0.10.0',         // #37
+        'events' => '0.10.0',
+        'friend_requests' => '0.11.0', // #37
+        'friends' => '0.11.0',         // #37
         'zones' => null,             // zonas ZBZ, fuera del MVP
     ],
 
