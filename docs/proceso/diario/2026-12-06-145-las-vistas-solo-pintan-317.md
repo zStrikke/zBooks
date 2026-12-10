@@ -25,3 +25,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Lo que diga el PO. Quedan en v0.7.x: #311, #318, #320 y las mejoras #293 y #281.
+
+---
+
+← [#144 — Modo estricto de Eloquent (#310)](2026-12-06-144-modo-estricto-de-eloquent-310.md) · [#146 — Controladores coherentes (#311)](2026-12-06-146-controladores-coherentes-311.md) →

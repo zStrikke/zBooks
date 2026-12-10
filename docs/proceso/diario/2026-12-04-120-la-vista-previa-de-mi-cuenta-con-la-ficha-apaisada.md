@@ -19,3 +19,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #286: `/u/{username}` pasa a `/user/{username}`.
+
+---
+
+← [#119 — «Me ha servido» y 👍 (#271)](2026-12-04-119-me-ha-servido-y-271.md) · [#121 — La demo con puntos, niveles e insignias (#272)](2026-12-04-121-la-demo-con-puntos-niveles-e-insignias-272.md) →

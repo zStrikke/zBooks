@@ -25,3 +25,7 @@ iteracion: "2 (v0.3.0)"
 
 ## Siguiente paso
 #108: registrar un libro (tablas `works` y `books`, con el índice único del ZBID).
+
+---
+
+← [#042 — Refinamiento de la v0.3.0 con el MVP como marco (#106)](2026-11-28-042-refinamiento-de-la-v0-3-0-con-el-mvp-como-marco-10.md) · [#044 — Registrar un libro (#108)](2026-11-28-044-registrar-un-libro-108.md) →

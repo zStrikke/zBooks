@@ -22,3 +22,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa en local → `/code-review medium`, PR y, cuando se fusione, el límite de capturas de invitados (#205).
+
+---
+
+← [#095 — Valoración media de la obra (#222)](2026-12-01-095-valoracion-media-de-la-obra-222.md) · [#097 — El límite de capturas de invitados ya no gasta intentos fallidos (#205)](2026-12-01-097-el-limite-de-capturas-de-invitados-ya-no-gasta-int.md) →

@@ -17,3 +17,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Visto bueno del PO → PR de la #253. Después, cerrar la v0.6.0 (release y retro) y refinar la v0.7.0, con la nota como referencia.
+
+---
+
+← [#106 — Cambiar o quitar la foto al corregir la reseña (#249)](2026-12-02-106-cambiar-o-quitar-la-foto-al-corregir-la-resena-249.md) · [#108 — Cierre de la v0.6.0 y retro de la iteración 5 (#258)](2026-12-03-108-cierre-de-la-v0-6-0-y-retro-de-la-iteracion-5-258.md) →

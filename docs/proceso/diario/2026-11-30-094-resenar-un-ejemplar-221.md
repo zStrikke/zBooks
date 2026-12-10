@@ -23,3 +23,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa en local → `/code-review medium`, PR y, cuando se fusione, la media de la obra (#222).
+
+---
+
+← [#093 — Panel de administración con Filament (#220)](2026-11-30-093-panel-de-administracion-con-filament-220.md) · [#095 — Valoración media de la obra (#222)](2026-12-01-095-valoracion-media-de-la-obra-222.md) →

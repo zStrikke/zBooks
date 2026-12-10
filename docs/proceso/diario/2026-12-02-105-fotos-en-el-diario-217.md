@@ -22,3 +22,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Visto bueno del PO → `/code-review medium`, PR de la #217 → cambiar o quitar la foto al corregir la reseña (#249).
+
+---
+
+← [#104 — Imagen en la reseña (#226)](2026-12-02-104-imagen-en-la-resena-226.md) · [#106 — Cambiar o quitar la foto al corregir la reseña (#249)](2026-12-02-106-cambiar-o-quitar-la-foto-al-corregir-la-resena-249.md) →

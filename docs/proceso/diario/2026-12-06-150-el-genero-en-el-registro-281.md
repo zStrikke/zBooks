@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #293: descargar la ficha de socio para imprimir.
+
+---
+
+← [#149 — Maquetas y refinamiento: el género y la ficha para imprimir (#281, #293)](2026-12-06-149-maquetas-del-genero-y-la-ficha-281-293.md) · [#151 — Descargar la ficha de socio (#293)](2026-12-06-151-descargar-la-ficha-de-socio-293.md) →

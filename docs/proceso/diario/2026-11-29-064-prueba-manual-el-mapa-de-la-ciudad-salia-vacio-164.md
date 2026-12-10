@@ -19,3 +19,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 Seguir con la prueba manual del PO → retro → release 0.4.0.
+
+---
+
+← [#063 — CLAUDE.md v2 y tests por área (#161)](2026-11-29-063-claude-md-v2-y-tests-por-area-161.md) · [#065 — Cierre de la v0.4.0 y retro de la iteración 3 (#166)](2026-11-29-065-cierre-de-la-v0-4-0-y-retro-de-la-iteracion-3-166.md) →

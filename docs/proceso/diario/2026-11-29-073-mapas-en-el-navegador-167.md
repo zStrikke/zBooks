@@ -25,3 +25,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → tanda 2: #170 (recorrido y km).
+
+---
+
+← [#072 — Form Requests (#180)](2026-11-29-072-form-requests-180.md) · [#074 — Recorrido y kilómetros (#170)](2026-11-29-074-recorrido-y-kilometros-170.md) →

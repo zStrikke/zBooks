@@ -18,3 +18,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #281 (el género en el registro y en las palabras), luego #293. Después, cerrar la iteración: `v0.7.1` y la retrospectiva.
+
+---
+
+← [#148 — Docker en desarrollo (#318)](2026-12-06-148-docker-en-desarrollo-318.md) · [#150 — El género en el registro (#281)](2026-12-06-150-el-genero-en-el-registro-281.md) →

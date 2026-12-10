@@ -49,3 +49,7 @@ Preparar el diseño para una futura app móvil y aprovechar la experiencia previ
 
 ## Siguiente paso
 Revisión y merge del PR #1 → PR con ADRs 0001–0008.
+
+---
+
+← [#004 — Fase D: diagramas](2026-10-30-004-fase-d-diagramas.md) · [#006 — Fase D: ADRs](2026-10-31-006-fase-d-adrs.md) →

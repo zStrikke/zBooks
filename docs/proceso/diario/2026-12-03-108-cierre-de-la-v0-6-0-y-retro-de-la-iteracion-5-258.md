@@ -62,3 +62,7 @@ Borrador de Claude a partir del diario, repasado pregunta a pregunta con el PO.
 
 ## Siguiente paso
 Etiqueta `v0.6.0` y release (PO) → cerrar la épica #23 y el hito y pasar a `0.7.0-dev` → refinamiento de la v0.7.0 (gamificación, épica #24) con las preguntas, el análisis funcional y la nota de perspectivas.
+
+---
+
+← [#107 — Nota: perspectivas de usuario y de negocio (#253)](2026-12-03-107-nota-perspectivas-de-usuario-y-de-negocio-253.md) · [#109 — Refinamiento de la v0.7.0: gamificación (#263)](2026-12-03-109-refinamiento-de-la-v0-7-0-gamificacion-263.md) →

@@ -19,3 +19,7 @@ iteracion: "2 (v0.3.0)"
 - **Página para imprimir, no PDF en el servidor** (PO, ADR-0016): igual que la maqueta y sin dependencias; dompdf no habría respetado el diseño y Chrome sin pantalla pedía otro contenedor.
 - **`bacon/bacon-qr-code` en lugar de `chillerlan/php-qrcode`:** ya estaba instalado por Fortify. Se declara como dependencia directa para no depender de que Fortify lo siga trayendo.
 - **El QR no se comprueba leyéndolo en los tests:** haría falta un lector como dependencia solo para eso. Los tests comprueban la URL que lleva y el SVG; la lectura se comprobó a mano con OpenCV.
+
+---
+
+← [#046 — Mis libros y ficha pública del ejemplar (#109)](2026-11-28-046-mis-libros-y-ficha-publica-del-ejemplar-109.md) · [#048 — Corregir los datos de un libro (#110)](2026-11-28-048-corregir-los-datos-de-un-libro-110.md) →

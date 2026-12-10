@@ -18,3 +18,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 H2 de #291: reportar un error en los datos. Antes, decidir con el PO si también se reportan los libros con ISBN.
+
+---
+
+← [#134 — Maquetas y refinamiento de editar un libro (#291)](2026-12-05-134-maquetas-y-refinamiento-de-editar-un-libro-291.md) · [#136 — Reportar un error en los datos de un libro (#291, H2)](2026-12-06-136-reportar-un-error-en-los-datos-291.md) →

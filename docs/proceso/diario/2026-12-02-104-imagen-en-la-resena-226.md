@@ -26,3 +26,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Fusionar la #226 → imágenes en el diario (#217, la siguiente por decisión del PO; está en Post-MVP: hito, refinamiento corto y maqueta antes de programarla) → cambiar o quitar la foto al corregir la reseña (#249).
+
+---
+
+← [#103 — Perdido a los 12 meses (#225)](2026-12-02-103-perdido-a-los-12-meses-225.md) · [#105 — Fotos en el diario (#217)](2026-12-02-105-fotos-en-el-diario-217.md) →

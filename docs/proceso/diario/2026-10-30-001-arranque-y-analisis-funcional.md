@@ -23,3 +23,7 @@ Entender qué es BookCrossing y producir un primer análisis funcional con plani
 
 ## Siguiente paso
 Debatir y afinar funcionalidades antes de empezar a programar.
+
+---
+
+[#002 — Debate de funcionalidades](2026-10-30-002-debate-de-funcionalidades.md) →

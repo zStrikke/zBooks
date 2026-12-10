@@ -31,3 +31,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa en local → `/code-review medium`, PR 2 (`Closes #223`) y, cuando se fusione, retirar un libro deteriorado (#224).
+
+---
+
+← [#098 — Reportar contenido, la web (#223, PR 1 de 2)](2026-12-01-098-reportar-contenido-la-web-223-pr-1-de-2.md) · [#100 — El estándar de estilo, escrito (#243)](2026-12-01-100-el-estandar-de-estilo-escrito-243.md) →

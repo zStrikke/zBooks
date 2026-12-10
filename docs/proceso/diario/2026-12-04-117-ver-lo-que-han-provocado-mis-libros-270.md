@@ -19,3 +19,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #82: perfil con la ficha de socio apaisada.
+
+---
+
+← [#116 — Conseguir insignias y enterarme (#269)](2026-12-04-116-conseguir-insignias-y-enterarme-269.md) · [#118 — Perfil con la ficha de socio apaisada (#82)](2026-12-04-118-perfil-con-la-ficha-de-socio-apaisada-82.md) →

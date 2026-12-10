@@ -40,3 +40,7 @@ Propuesta de Claude; el PO está de acuerdo.
 
 ## Siguiente paso
 Etiqueta `v0.5.0` y release (PO) → cerrar la épica #22 y el hito, `0.6.0-dev` → refinamiento de la v0.6.0 en un chat nuevo, empezando por la #195.
+
+---
+
+← [#080 — Plantilla «Propuesta» (#193)](2026-11-30-080-plantilla-propuesta-193.md) · [#082 — Capas: ADR-0020, test de arquitectura y closures (#195, 1 de 4)](2026-11-30-082-capas-adr-0020-test-de-arquitectura-y-closures-195.md) →

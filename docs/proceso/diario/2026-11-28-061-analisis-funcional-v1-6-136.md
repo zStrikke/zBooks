@@ -16,3 +16,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 Prueba manual del PO → retro de la iteración 3 → release 0.4.0.
+
+---
+
+← [#060 — El ciclo entero en un test y maquetas al día (#151)](2026-11-28-060-el-ciclo-entero-en-un-test-y-maquetas-al-dia-151.md) · [#062 — CLAUDE.md y cómo trabajar con Claude (#159)](2026-11-29-062-claude-md-y-como-trabajar-con-claude-159.md) →

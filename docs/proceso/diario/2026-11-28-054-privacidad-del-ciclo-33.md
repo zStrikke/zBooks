@@ -21,3 +21,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 #130 capturar con cuenta: cierra la primera tanda.
+
+---
+
+← [#053 — Liberar un libro (#129)](2026-11-28-053-liberar-un-libro-129.md) · [#055 — Capturar un libro con cuenta (#130)](2026-11-28-055-capturar-un-libro-con-cuenta-130.md) →

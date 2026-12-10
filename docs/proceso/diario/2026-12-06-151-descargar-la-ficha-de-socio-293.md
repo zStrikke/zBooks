@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Cerrar la consolidación v0.7.x: la etiqueta `v0.7.1`, su release y la retrospectiva.
+
+---
+
+← [#150 — El género en el registro (#281)](2026-12-06-150-el-genero-en-el-registro-281.md) · [#152 — La consolidación es la v0.8.0](2026-12-06-152-la-consolidacion-es-la-v0.8.0.md) →

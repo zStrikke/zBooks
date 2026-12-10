@@ -19,3 +19,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 Todas las historias de la v0.4.0 hechas. Queda cerrar la iteración: probar el ciclo entero, maquetas de captura al día y retro.
+
+---
+
+← [#058 — Capturar: un solo «dónde» (#145)](2026-11-28-058-capturar-un-solo-donde-145.md) · [#060 — El ciclo entero en un test y maquetas al día (#151)](2026-11-28-060-el-ciclo-entero-en-un-test-y-maquetas-al-dia-151.md) →

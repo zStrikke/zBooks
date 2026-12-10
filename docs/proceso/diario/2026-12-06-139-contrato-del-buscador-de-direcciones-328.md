@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 PR 2 de #328: `App\Books\BookLookup`, con `OpenLibrary` y `GoogleBooks` de respaldo, y `RegisterBook` e `IsbnLookupController` pidiendo el contrato.
+
+---
+
+← [#138 — Índices en las claves foráneas (#308)](2026-12-06-138-indices-en-las-claves-foraneas-308.md) · [#140 — Google Books de respaldo de Open Library (#328, PR 2 de 2)](2026-12-06-140-google-books-de-respaldo-328.md) →

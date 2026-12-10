@@ -26,3 +26,7 @@ iteracion: "1 (v0.2.0)"
 
 ## Aprendido
 - Las capturas de las últimas PR salían con el CSS de hace un día: `node_modules` de mi entorno se había quedado sin Vite y `npm run build` fallaba sin que lo viera (lo silenciaba un filtro). La ruta de «Cómo funciona» (#91) se veía bien porque usaba estilos en línea; con el CSS reconstruido sigue igual. A partir de ahora, la salida del build se mira entera.
+
+---
+
+← [#036 — El perfil deja de ser público (#93)](2026-11-06-036-el-perfil-deja-de-ser-publico-93.md) · [#038 — `make descargar-docs` (#97)](2026-11-06-038-make-descargar-docs-97.md) →

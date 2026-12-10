@@ -18,3 +18,7 @@ iteracion: "1 (v0.2.0)"
 ## Decisiones
 - **El PO cierra el perfil:** zBooks no es una red para que desconocidos se busquen; lo que se comparte son los libros. Abrirlo a amigos llega con la #37.
 - **404 y no 403:** un 403 diría «existe, pero no puedes verlo».
+
+---
+
+← [#035 — Portada: «Cómo funciona» como ciclo (#91)](2026-11-05-035-portada-como-funciona-como-ciclo-91.md) · [#037 — Menú de usuario en la cabecera (#95)](2026-11-06-037-menu-de-usuario-en-la-cabecera-95.md) →

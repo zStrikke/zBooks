@@ -21,3 +21,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO pasa la suite mínima en local (los dos ficheros nuevos, las páginas de libros, `tests/Feature/Requests`, `critico` y `tests/Arch`) → se abre la PR → PR 3.
+
+---
+
+← [#083 — Las capas, directriz y no norma (#199)](2026-11-30-083-las-capas-directriz-y-no-norma-199.md) · [#085 — Claude en la terminal: Boost, permisos, hook de inicio y navegador en local (#202)](2026-11-30-085-claude-en-la-terminal-boost-permisos-hook-de-inici.md) →

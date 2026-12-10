@@ -18,3 +18,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con las once preguntas y maquetas antes de programar.
+
+---
+
+← [#090 — `make status` (#212)](2026-11-30-090-make-status-212.md) · [#092 — Refinamiento de la v0.6.0 (#219)](2026-11-30-092-refinamiento-de-la-v0-6-0-219.md) →

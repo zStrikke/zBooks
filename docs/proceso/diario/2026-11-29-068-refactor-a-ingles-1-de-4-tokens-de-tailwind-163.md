@@ -19,3 +19,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → PR 2 (vistas y componentes Blade y JS).
+
+---
+
+← [#067 — Maquetas de la v0.5.0 (#175)](2026-11-29-067-maquetas-de-la-v0-5-0-175.md) · [#069 — Refactor a inglés, 2 de 4: vistas, componentes y JS (#163)](2026-11-29-069-refactor-a-ingles-2-de-4-vistas-componentes-y-js-1.md) →

@@ -18,3 +18,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa en local → `/code-review medium`, PR y, cuando se fusione, reportar contenido (#223).
+
+---
+
+← [#096 — Ficha pública sin ZBID (#230)](2026-12-01-096-ficha-publica-sin-zbid-230.md) · [#098 — Reportar contenido, la web (#223, PR 1 de 2)](2026-12-01-098-reportar-contenido-la-web-223-pr-1-de-2.md) →

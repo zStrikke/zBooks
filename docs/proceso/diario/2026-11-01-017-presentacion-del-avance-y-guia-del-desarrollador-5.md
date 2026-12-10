@@ -24,3 +24,7 @@ Presentar el avance de la v0.1.0 y preparar al PO para desarrollar y revisar PRs
 
 ## Siguiente paso
 Revisión del PR → sesión de refinamiento de la v0.2.0.
+
+---
+
+← [#016 — Cierre de la iteración 0 y v0.1.0](2026-11-01-016-cierre-de-la-iteracion-0-y-v0-1-0.md) · [#018 — Refinamiento de la v0.2.0](2026-11-01-018-refinamiento-de-la-v0-2-0.md) →

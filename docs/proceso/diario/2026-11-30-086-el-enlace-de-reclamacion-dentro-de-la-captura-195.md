@@ -21,3 +21,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa y fusiona → decide si la #195 se cierra sin la PR 4 → refinamiento de la v0.6.0.
+
+---
+
+← [#085 — Claude en la terminal: Boost, permisos, hook de inicio y navegador en local (#202)](2026-11-30-085-claude-en-la-terminal-boost-permisos-hook-de-inici.md) · [#087 — `$(c)` sin comillas en el Makefile y cierre de la #195 (#206)](2026-11-30-087-c-sin-comillas-en-el-makefile-y-cierre-de-la-195-2.md) →

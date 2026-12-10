@@ -39,3 +39,7 @@ Dejar fijadas las convenciones de la API antes de la primera funcionalidad (ADR-
 
 ## Siguiente paso
 Revisión del PR → #9 (README: cómo arrancar el proyecto) y cierre de la iteración 0.
+
+---
+
+← [#012 — Iteración 0: integración continua con GitHub Actions (#7)](2026-11-01-012-iteracion-0-integracion-continua-con-github-action.md) · [#014 — Iteración 0: idiomas y API en inglés (#42)](2026-11-01-014-iteracion-0-idiomas-y-api-en-ingles-42.md) →

@@ -15,3 +15,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #294 (sello «Capturado por ti» en Mis libros) y después #295 (punto del mapa ↔ fila en Libros cerca).
+
+---
+
+← [#124 — Maquetas de #294 y #295](2026-12-05-124-maquetas-de-294-y-295.md) · [#126 — Sello «Capturado por ti» en Mis libros (#294)](2026-12-05-126-sello-capturado-por-ti-en-mis-libros-294.md) →

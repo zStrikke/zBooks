@@ -39,3 +39,7 @@ Con las preguntas de [Aprendizajes](../APRENDIZAJES.md#preguntas-para-una-retro)
 
 ## Siguiente paso
 Etiqueta `v0.4.0` y release (PO) → cerrar la épica #21 y el hito, `0.5.0-dev` → refinamiento de la v0.5.0 en un chat nuevo.
+
+---
+
+← [#064 — Prueba manual: el mapa de la ciudad salía vacío (#164)](2026-11-29-064-prueba-manual-el-mapa-de-la-ciudad-salia-vacio-164.md) · [#066 — Refinamiento de la v0.5.0 (#169)](2026-11-29-066-refinamiento-de-la-v0-5-0-169.md) →

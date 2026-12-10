@@ -23,3 +23,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #308 o #328, según diga el PO.
+
+---
+
+← [#136 — Reportar un error en los datos de un libro (#291, H2)](2026-12-06-136-reportar-un-error-en-los-datos-291.md) · [#138 — Índices en las claves foráneas (#308)](2026-12-06-138-indices-en-las-claves-foraneas-308.md) →

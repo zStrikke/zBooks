@@ -22,3 +22,7 @@ Que un `git pull` no deje el entorno a medias. Al revisar la #77, la ficha de so
 
 ## Siguiente paso
 #18 (zona de referencia habitual), como sección Mi zona de la cuenta.
+
+---
+
+← [#028 — Mi cuenta (#17)](2026-11-05-028-mi-cuenta-17.md) · [#030 — Una sola vista previa de la ficha (#80)](2026-11-05-030-una-sola-vista-previa-de-la-ficha-80.md) →

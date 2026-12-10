@@ -18,3 +18,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #286: `/u/{username}` pasa a `/user/{username}`.
+
+---
+
+← [#120 — La vista previa de Mi cuenta, con la ficha apaisada (#285)](2026-12-04-120-la-vista-previa-de-mi-cuenta-con-la-ficha-apaisada.md) · [#122 — Cierre de la v0.7.0 y retro de la iteración 6 (#301)](2026-12-04-122-cierre-de-la-v0-7-0-y-retro-de-la-iteracion-6-301.md) →

@@ -30,3 +30,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #259 (avisos en crudo), la primera historia.
+
+---
+
+← [#108 — Cierre de la v0.6.0 y retro de la iteración 5 (#258)](2026-12-03-108-cierre-de-la-v0-6-0-y-retro-de-la-iteracion-5-258.md) · [#110 — Avisos en crudo en el layout (#259)](2026-12-03-110-avisos-en-crudo-en-el-layout-259.md) →

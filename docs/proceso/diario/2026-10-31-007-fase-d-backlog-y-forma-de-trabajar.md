@@ -50,3 +50,7 @@ Convertir el análisis en un backlog real en GitHub y fijar el flujo de trabajo.
 
 ## Siguiente paso
 Fusionar este PR → arrancar la **iteración 0** con la issue #4 (Docker + PostGIS).
+
+---
+
+← [#006 — Fase D: ADRs](2026-10-31-006-fase-d-adrs.md) · [#008 — Iteración 0: entorno Docker con PostGIS (#4)](2026-10-31-008-iteracion-0-entorno-docker-con-postgis-4.md) →

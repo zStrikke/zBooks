@@ -22,3 +22,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → PR 4 (nombres en los tests; cierra la #163) → #180 (Form Requests con tests).
+
+---
+
+← [#069 — Refactor a inglés, 2 de 4: vistas, componentes y JS (#163)](2026-11-29-069-refactor-a-ingles-2-de-4-vistas-componentes-y-js-1.md) · [#071 — Refactor a inglés, 4 de 4: tests (#163)](2026-11-29-071-refactor-a-ingles-4-de-4-tests-163.md) →

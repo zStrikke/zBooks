@@ -30,3 +30,7 @@ Diagramas UML y ER del sistema en Mermaid, entregados mediante el primer pull re
 
 ## Siguiente paso
 Revisión del PR por el PO → ADRs 0001–0005.
+
+---
+
+← [#003 — Nombre definitivo y repositorio](2026-10-30-003-nombre-definitivo-y-repositorio.md) · [#005 — PostGIS, API v1 y autenticación](2026-10-30-005-postgis-api-v1-y-autenticacion.md) →

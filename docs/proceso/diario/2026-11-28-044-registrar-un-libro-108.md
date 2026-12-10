@@ -25,3 +25,7 @@ iteracion: "2 (v0.3.0)"
 
 ## Problemas / bloqueos
 - El aviso general del layout enseñaba la clave interna `book-registered`: el layout tiene una lista de claves que no debe mostrar. Se añadió, pero la lista crece con cada pantalla; si sigue creciendo, conviene que las claves internas tengan un prefijo.
+
+---
+
+← [#043 — Maquetas de la v0.3.0 y formato del ZBID (#107)](2026-11-28-043-maquetas-de-la-v0-3-0-y-formato-del-zbid-107.md) · [#045 — Panel del proyecto (#115)](2026-11-28-045-panel-del-proyecto-115.md) →

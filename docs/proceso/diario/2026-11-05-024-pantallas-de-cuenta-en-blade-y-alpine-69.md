@@ -32,3 +32,7 @@ Un solo patrón para las pantallas de cuenta, decidido con el PO al revisar la #
 
 ## Siguiente paso
 #12 (registro y verificación desde la API).
+
+---
+
+← [#023 — Login, logout y recuperar la contraseña (#11)](2026-11-05-023-login-logout-y-recuperar-la-contrasena-11.md) · [#025 — Roles por migración (#71)](2026-11-05-025-roles-por-migracion-71.md) →

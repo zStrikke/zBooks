@@ -29,3 +29,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #271: «Me ha servido» y 👍.
+
+---
+
+← [#117 — Ver lo que han provocado mis libros (#270)](2026-12-04-117-ver-lo-que-han-provocado-mis-libros-270.md) · [#119 — «Me ha servido» y 👍 (#271)](2026-12-04-119-me-ha-servido-y-271.md) →

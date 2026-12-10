@@ -39,3 +39,7 @@ Repasar qué le faltaba a la planificación vista por un PM y convertir lo útil
 
 ## Siguiente paso
 Revisión del PR → #6 (Pest, Pint y Larastan).
+
+---
+
+← [#009 — Iteración 0: Laravel base, Tailwind, Livewire y layout (#5)](2026-10-31-009-iteracion-0-laravel-base-tailwind-livewire-y-layou.md) · [#011 — Iteración 0: Pest, Pint, Larastan y PHP Insights (#6)](2026-11-01-011-iteracion-0-pest-pint-larastan-y-php-insights-6.md) →

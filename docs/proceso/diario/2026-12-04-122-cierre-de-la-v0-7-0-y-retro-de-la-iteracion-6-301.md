@@ -46,3 +46,7 @@ Borrador de Claude a partir del diario, repasado con el PO.
 
 ## Siguiente paso
 Etiqueta `v0.7.0` y release (PO) → cerrar la épica #24 y el hito → consolidación v0.7.x, empezando por las maquetas de #294 y #295.
+
+---
+
+← [#121 — La demo con puntos, niveles e insignias (#272)](2026-12-04-121-la-demo-con-puntos-niveles-e-insignias-272.md) · [#123 — Sin versiones caducadas en la cabecera y la campana (#297)](2026-12-04-123-sin-versiones-caducadas-en-la-cabecera-y-la-campan.md) →

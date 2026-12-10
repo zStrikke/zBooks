@@ -23,3 +23,7 @@ Cuatro commits, uno por detalle:
 
 ## Siguiente paso
 Lo que diga el PO. Quedan en v0.7.x: #318 (Docker) y las mejoras sin refinar #293 y #281.
+
+---
+
+← [#146 — Controladores coherentes (#311)](2026-12-06-146-controladores-coherentes-311.md) · [#148 — Docker en desarrollo (#318)](2026-12-06-148-docker-en-desarrollo-318.md) →

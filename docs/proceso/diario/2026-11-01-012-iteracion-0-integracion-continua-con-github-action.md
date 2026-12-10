@@ -27,3 +27,7 @@ Que cada PR ejecute solo las mismas comprobaciones que `make check`.
 
 ## Siguiente paso
 Regla de `master` con los checks obligatorios (PO) → #8 (esqueleto de la API v1).
+
+---
+
+← [#011 — Iteración 0: Pest, Pint, Larastan y PHP Insights (#6)](2026-11-01-011-iteracion-0-pest-pint-larastan-y-php-insights-6.md) · [#013 — Iteración 0: esqueleto de la API v1 (#8)](2026-11-01-013-iteracion-0-esqueleto-de-la-api-v1-8.md) →

@@ -37,3 +37,7 @@ Cerrar la v0.1.0 y revisar el estado del proyecto antes de la iteración 1.
 
 ## Siguiente paso
 Sesión de refinamiento de la v0.2.0 (alcance, orden, paquetes y métrica principal) → iteración 1.
+
+---
+
+← [#015 — Iteración 0: README para arrancar el proyecto (#9)](2026-11-01-015-iteracion-0-readme-para-arrancar-el-proyecto-9.md) · [#017 — Presentación del avance y guía del desarrollador (#51)](2026-11-01-017-presentacion-del-avance-y-guia-del-desarrollador-5.md) →

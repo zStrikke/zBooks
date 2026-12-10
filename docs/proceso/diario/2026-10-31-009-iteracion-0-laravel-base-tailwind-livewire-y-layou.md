@@ -40,3 +40,7 @@ Tener el esqueleto web con identidad visual propia y una portada que explique zB
 
 ## Siguiente paso
 Revisión del PR → #6 (Pest, Pint y Larastan).
+
+---
+
+← [#008 — Iteración 0: entorno Docker con PostGIS (#4)](2026-10-31-008-iteracion-0-entorno-docker-con-postgis-4.md) · [#010 — Revisión de la planificación con mirada de producto](2026-10-31-010-revision-de-la-planificacion-con-mirada-de-product.md) →

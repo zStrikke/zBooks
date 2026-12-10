@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #295, #316, #309 y #308 en la terminal.
+
+---
+
+← [#127 — Comentarios etiquetados y revisión del código](2026-12-05-127-comentarios-etiquetados-y-revision-del-codigo.md) · [#129 — Libros cerca: punto del mapa ↔ fila (#295)](2026-12-05-129-libros-cerca-punto-del-mapa-fila-295.md) →

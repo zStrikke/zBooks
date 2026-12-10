@@ -27,3 +27,7 @@ Que los roles existan en cualquier entorno sin acordarse de lanzar un seeder. Pr
 
 ## Siguiente paso
 #12 (registro y verificación desde la API).
+
+---
+
+← [#024 — Pantallas de cuenta en Blade y Alpine (#69)](2026-11-05-024-pantallas-de-cuenta-en-blade-y-alpine-69.md) · [#026 — La API, a su propio hito (#74)](2026-11-05-026-la-api-a-su-propio-hito-74.md) →

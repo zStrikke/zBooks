@@ -18,3 +18,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Cuando se fusione la PR de la #222, reportar contenido (#223).
+
+---
+
+← [#094 — Reseñar un ejemplar (#221)](2026-11-30-094-resenar-un-ejemplar-221.md) · [#096 — Ficha pública sin ZBID (#230)](2026-12-01-096-ficha-publica-sin-zbid-230.md) →

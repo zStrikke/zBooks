@@ -17,3 +17,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 Prueba manual del PO → retro de la iteración 3 → release 0.4.0. Crear la issue del refactor (inglés y Form Requests) para el principio de la v0.5.0.
+
+---
+
+← [#061 — Análisis funcional v1.6 (#136)](2026-11-28-061-analisis-funcional-v1-6-136.md) · [#063 — CLAUDE.md v2 y tests por área (#161)](2026-11-29-063-claude-md-v2-y-tests-por-area-161.md) →

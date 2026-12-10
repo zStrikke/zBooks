@@ -20,3 +20,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Resto de módulos (Libros, Geo, Reseñas y moderación, Gamificación, Admin), `contexto.md`, `datos.md`, `transversal/` e `infraestructura/`, en issues propias durante las consolidaciones.
+
+---
+
+← [#132 — Nominatim: los fallos, sin caché ni error 500 (#316)](2026-12-05-132-nominatim-fallos-sin-cache-ni-500-316.md) · [#134 — Maquetas y refinamiento de editar un libro (#291)](2026-12-05-134-maquetas-y-refinamiento-de-editar-un-libro-291.md) →

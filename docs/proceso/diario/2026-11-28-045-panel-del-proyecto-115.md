@@ -21,3 +21,7 @@ iteracion: "2 (v0.3.0), como tarea técnica"
 - **El código del panel queda fuera de PHP Insights** (`config/insights.php`): es una herramienta de desarrollo y bajaba las notas de la app (complejidad de 99 a 92). Pint y Larastan sí lo revisan.
 - **Mermaid 12.3.0** como dependencia de desarrollo, incrustado en el HTML (unos 5,5 MB): a cambio, el panel funciona sin conexión.
 - **Se hizo con la PR #114 abierta**, por petición del PO: una excepción a «una sola PR a la vez» (CONTRIBUTING §1).
+
+---
+
+← [#044 — Registrar un libro (#108)](2026-11-28-044-registrar-un-libro-108.md) · [#046 — Mis libros y ficha pública del ejemplar (#109)](2026-11-28-046-mis-libros-y-ficha-publica-del-ejemplar-109.md) →

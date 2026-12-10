@@ -24,3 +24,7 @@ Crear el repositorio y dejar la documentación versionada.
 
 ## Siguiente paso
 Fase D: diagramas UML/ER en Mermaid + ADRs 0001–0005 + backlog de historias como issues.
+
+---
+
+← [#002 — Debate de funcionalidades](2026-10-30-002-debate-de-funcionalidades.md) · [#004 — Fase D: diagramas](2026-10-30-004-fase-d-diagramas.md) →

@@ -40,3 +40,7 @@ Que un visitante pueda crear su cuenta en la web y verificar su email, con las p
 
 ## Siguiente paso
 #11 (login y logout).
+
+---
+
+← [#021 — Roles base (#15), make check y revisión del PO](2026-11-05-021-roles-base-15-make-check-y-revision-del-po.md) · [#023 — Login, logout y recuperar la contraseña (#11)](2026-11-05-023-login-logout-y-recuperar-la-contrasena-11.md) →

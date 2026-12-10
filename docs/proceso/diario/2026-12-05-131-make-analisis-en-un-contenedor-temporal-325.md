@@ -16,3 +16,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Cuando se fusione #325: #316, #309 y #308 en la terminal, y la maqueta de #291 (editar un libro).
+
+---
+
+← [#130 — `docs/` como bóveda de Obsidian (#322)](2026-12-05-130-docs-como-boveda-de-obsidian-322.md) · [#132 — Nominatim: los fallos, sin caché ni error 500 (#316)](2026-12-05-132-nominatim-fallos-sin-cache-ni-500-316.md) →

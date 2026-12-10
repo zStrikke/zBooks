@@ -29,3 +29,7 @@ Que cualquiera pueda clonar y arrancar zBooks siguiendo solo el README.
 
 ## Siguiente paso
 Revisión del PR → cierre de la iteración 0: etiqueta v0.1.0, release, CHANGELOG y retrospectiva.
+
+---
+
+← [#014 — Iteración 0: idiomas y API en inglés (#42)](2026-11-01-014-iteracion-0-idiomas-y-api-en-ingles-42.md) · [#016 — Cierre de la iteración 0 y v0.1.0](2026-11-01-016-cierre-de-la-iteracion-0-y-v0-1-0.md) →

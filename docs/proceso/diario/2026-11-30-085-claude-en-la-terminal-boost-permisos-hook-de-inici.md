@@ -28,3 +28,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa y fusiona → reinicia Claude Code (Boost, hook y barra) y `make build` si no lo hace `post-pull` → PR 3 de la #195.
+
+---
+
+← [#084 — ZBID en la ruta y lecturas en Actions (#195, PR 2)](2026-11-30-084-zbid-en-la-ruta-y-lecturas-en-actions-195-pr-2.md) · [#086 — El enlace de reclamación, dentro de la captura (#195, PR 3)](2026-11-30-086-el-enlace-de-reclamacion-dentro-de-la-captura-195.md) →

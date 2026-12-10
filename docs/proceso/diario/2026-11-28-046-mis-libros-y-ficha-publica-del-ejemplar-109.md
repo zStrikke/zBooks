@@ -24,3 +24,7 @@ iteracion: "2 (v0.3.0)"
 
 ## Problemas / bloqueos
 - Un test de «nunca enseña el nombre de usuario» fallaba sin motivo: el nombre de prueba, `zStrikke`, aparece en el enlace del pie a GitHub. Los tests de privacidad usan ahora un nombre que no sale en ningún otro sitio.
+
+---
+
+← [#045 — Panel del proyecto (#115)](2026-11-28-045-panel-del-proyecto-115.md) · [#047 — Etiqueta para imprimir con su QR (#32)](2026-11-28-047-etiqueta-para-imprimir-con-su-qr-32.md) →

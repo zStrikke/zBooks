@@ -36,3 +36,7 @@ Revisar los tres PR del PO, ya fusionados, y recoger los ajustes en la #65.
 
 ## Siguiente paso
 #10 (registro web): asignará `Role::Member` al registrarse.
+
+---
+
+← [#020 — RGPD mínimo: textos legales y consentimiento (#48)](2026-11-01-020-rgpd-minimo-textos-legales-y-consentimiento-48.md) · [#022 — Registro en la web y verificación de email (#10)](2026-11-05-022-registro-en-la-web-y-verificacion-de-email-10.md) →

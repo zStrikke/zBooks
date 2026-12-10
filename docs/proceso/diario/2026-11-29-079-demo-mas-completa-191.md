@@ -21,3 +21,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → cierre de la v0.5.0.
+
+---
+
+← [#078 — Falta `ext-sockets` en Docker (#189)](2026-11-29-078-falta-ext-sockets-en-docker-189.md) · [#080 — Plantilla «Propuesta» (#193)](2026-11-30-080-plantilla-propuesta-193.md) →

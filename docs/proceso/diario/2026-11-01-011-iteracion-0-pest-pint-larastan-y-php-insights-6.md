@@ -43,3 +43,7 @@ Tener tests, estilo y análisis estático funcionando antes de escribir funciona
 
 ## Siguiente paso
 Revisión del PR → #7 (integración continua con GitHub Actions).
+
+---
+
+← [#010 — Revisión de la planificación con mirada de producto](2026-10-31-010-revision-de-la-planificacion-con-mirada-de-product.md) · [#012 — Iteración 0: integración continua con GitHub Actions (#7)](2026-11-01-012-iteracion-0-integracion-continua-con-github-action.md) →

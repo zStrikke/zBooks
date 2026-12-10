@@ -18,3 +18,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #265: registrar como mucho 3 libros al día.
+
+---
+
+← [#109 — Refinamiento de la v0.7.0: gamificación (#263)](2026-12-03-109-refinamiento-de-la-v0-7-0-gamificacion-263.md) · [#111 — Avisos con el componente `<x-notice>` (#276)](2026-12-03-111-avisos-con-el-componente-x-notice-276.md) →

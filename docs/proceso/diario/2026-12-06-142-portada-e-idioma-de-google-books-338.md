@@ -21,3 +21,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Lo que diga el PO: queda #340 (registrar el ISBN de una obra borrada), que hoy no puede pasar.
+
+---
+
+← [#141 — Reportar sin salir de zBooks (#339)](2026-12-06-141-reportar-sin-salir-de-zbooks-339.md) · [#143 — Registrar el ISBN de una obra borrada (#340)](2026-12-06-143-isbn-de-una-obra-borrada-340.md) →

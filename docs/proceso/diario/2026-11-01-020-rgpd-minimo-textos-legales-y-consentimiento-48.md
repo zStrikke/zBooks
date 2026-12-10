@@ -28,3 +28,7 @@ Tener listos los textos legales y el consentimiento antes de guardar el primer d
 
 ## Siguiente paso
 Revisión del PR → #10 (registro web), cuando la #15 del PO esté fusionada.
+
+---
+
+← [#019 — Diseño de pantallas de la v0.2.0 y ayuda del tablero (#56)](2026-11-01-019-diseno-de-pantallas-de-la-v0-2-0-y-ayuda-del-table.md) · [#021 — Roles base (#15), make check y revisión del PO](2026-11-05-021-roles-base-15-make-check-y-revision-del-po.md) →

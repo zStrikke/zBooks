@@ -18,3 +18,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona y ejecuta `make post-pull`: reconstruye la imagen porque cambia `docker/`. Después, cierre de la v0.5.0.
+
+---
+
+← [#077 — Demo de Barcelona (#34)](2026-11-29-077-demo-de-barcelona-34.md) · [#079 — Demo más completa (#191)](2026-11-29-079-demo-mas-completa-191.md) →

@@ -29,3 +29,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #268: subir de nivel.
+
+---
+
+← [#113 — Eventos de dominio en las Actions (#266)](2026-12-04-113-eventos-de-dominio-en-las-actions-266.md) · [#115 — Subir de nivel (#268)](2026-12-04-115-subir-de-nivel-268.md) →

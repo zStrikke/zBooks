@@ -18,3 +18,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 #132 reclamar una captura (con el email opcional que viene de la #131).
+
+---
+
+← [#056 — Capturar sin cuenta (#131)](2026-11-28-056-capturar-sin-cuenta-131.md) · [#058 — Capturar: un solo «dónde» (#145)](2026-11-28-058-capturar-un-solo-donde-145.md) →

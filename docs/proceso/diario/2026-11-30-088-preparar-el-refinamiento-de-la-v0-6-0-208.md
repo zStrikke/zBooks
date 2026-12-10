@@ -31,3 +31,7 @@ Lo que vino después de la release, en otras sesiones del PO.
 
 ## Siguiente paso
 El PO fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con las once preguntas, la nota del refinamiento y maquetas antes de programar.
+
+---
+
+← [#087 — `$(c)` sin comillas en el Makefile y cierre de la #195 (#206)](2026-11-30-087-c-sin-comillas-en-el-makefile-y-cierre-de-la-195-2.md) · [#089 — Xdebug en el entorno de desarrollo (#210)](2026-11-30-089-xdebug-en-el-entorno-de-desarrollo-210.md) →

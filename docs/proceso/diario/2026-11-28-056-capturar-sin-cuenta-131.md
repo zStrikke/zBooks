@@ -21,3 +21,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 #133 aviso por email → #132 reclamar una captura.
+
+---
+
+← [#055 — Capturar un libro con cuenta (#130)](2026-11-28-055-capturar-un-libro-con-cuenta-130.md) · [#057 — Aviso por email al capturar (#133)](2026-11-28-057-aviso-por-email-al-capturar-133.md) →

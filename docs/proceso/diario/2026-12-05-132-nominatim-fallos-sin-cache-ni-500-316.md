@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Cuando se fusione #316: #309 (Open Library fuera de la transacción), #308 y la maqueta de #291.
+
+---
+
+← [#131 — `make analisis` en un contenedor temporal (#325)](2026-12-05-131-make-analisis-en-un-contenedor-temporal-325.md) · [#133 — Documentación técnica centrada en el código (#327)](2026-12-05-133-documentacion-tecnica-centrada-en-el-codigo-327.md) →

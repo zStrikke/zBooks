@@ -18,3 +18,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Cuando se fusione #295: #316, #309 y #308 en la terminal, y la maqueta de #291 (editar un libro).
+
+---
+
+← [#128 — Diagramas de clases por flujo (#312)](2026-12-05-128-diagramas-de-clases-por-flujo-312.md) · [#130 — `docs/` como bóveda de Obsidian (#322)](2026-12-05-130-docs-como-boveda-de-obsidian-322.md) →
