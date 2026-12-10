@@ -8,7 +8,7 @@ Proyecto personal, no comercial y de aprendizaje, desarrollado por iteraciones s
 
 ## Estado
 
-🟢 **[v0.7.0](https://github.com/zStrikke/zBooks/releases/tag/v0.7.0)** publicada: **gamificación**. Puntos, niveles e insignias por hacer circular libros, perfil con la ficha de socio apaisada, «Lo que han provocado tus libros» y «Me ha servido» en las reseñas. Siguiente: **v0.8.0** (consolidación: pulir lo que ya hay, con algunas mejoras) y después la **v0.9.0** (blog y páginas públicas).
+🟢 **[v0.8.0](https://github.com/zStrikke/zBooks/releases/tag/v0.8.0)** publicada: **consolidación**. Editar un libro y reportar un error en sus datos, Google Books de respaldo de Open Library, niveles e insignias en femenino o masculino, la ficha de socio para imprimir y mucho pulido de lo que ya había. Siguiente: **v0.9.0** (blog y páginas públicas), empezando por una demo nueva.
 
 ## Stack
 

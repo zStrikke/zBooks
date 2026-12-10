@@ -49,6 +49,8 @@ Entre paréntesis, la versión en la que salieron.
 
 ### Proceso
 
+- **La versión dice lo que trae:** una consolidación con funciones nuevas no es un parche; se publicó como v0.8.0 y el plan se corrió una versión (`CONTRIBUTING.md` §6). (v0.8.0)
+- **El ritmo de las PRs lo marca quien las revisa:** 30 PRs en 35 horas dejan revisar poco. El PO repartirá la carga en el tiempo para revisarlas y comentarlas en la propia PR. (v0.8.0)
 - **Diseñar antes de programar**, y cada pantalla en móvil y en escritorio. (v0.2.0, v0.3.0)
 - **Una sola PR abierta a la vez:** varias en paralelo acaban en conflictos (en el diario, el CHANGELOG…). (v0.2.0)
 - **Una vez una PR está «lista para revisar», no se le sube nada más.** Antes de subir, comprobar que sigue abierta; si ya está fusionada, abrir otra desde la rama principal. (v0.3.0)
@@ -67,6 +69,8 @@ Entre paréntesis, la versión en la que salieron.
 
 ### Calidad
 
+- **Las bases de avisos de seguridad también tienen erratas:** un rango mal escrito (`|` en vez de `,`) marcó como vulnerables todas las versiones de Laravel y bloqueó la CI. Se ignora con su motivo y un paso de la CI avisa cuando lo corrigen (#354); Packagist lo arregló en horas. (v0.8.0)
+- **La documentación se queda vieja por los bordes:** lo que se escribió hace varias iteraciones y nadie volvió a abrir (un diagrama con una Action renombrada, un ER sin tablas nuevas). Antes de cerrar, revisarla contra el código, con comprobaciones mecánicas primero (#358). (v0.8.0)
 - **Validar los tests rompiendo el código a propósito:** un test que nunca ha fallado no demuestra nada. (v0.1.0)
 - **Decir «funciona» solo después de probarlo tras el último cambio**, y que los tests de las vistas recorran todas sus ramas (con datos y sin datos). (v0.3.0)
 - **Marcar en el código los tests críticos** (seguridad, privacidad, datos), no en una lista aparte. (v0.3.0)
