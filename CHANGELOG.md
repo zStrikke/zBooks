@@ -41,6 +41,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Comentarios etiquetados (#297): «Why this way» y «Good for learning» van en el código, como comentarios permanentes; «Must see» y «Should see», en el diff de la PR (`CONTRIBUTING.md` §5). Versión `0.8.0-dev` (la consolidación de la v0.7.0, que trae funciones nuevas: ver «Versiones» en `CONTRIBUTING.md` §6).
 
 ### Security
+- Packagist ya corrigió los dos avisos de Laravel mal escritos: dejan de ignorarse. Ahora es uno de `laravel/mcp` (PKSA-88pq-9bwm-q4nh, corregido en la 1.1.0 pero con el rango sin límite superior): solo de desarrollo, vía `laravel/boost`, y se ignora con su motivo. El paso del CI que avisa cuando Packagist los corrija vigila ahora ese (#354).
 - Dependencias con avisos de seguridad al día (#352): Laravel 13.46.0, Guzzle 8.6.5, Carbon 3.15.2, `spomky-labs/*` y `web-auth/webauthn-lib`, y lo que arrastran (Symfony 8.2.1). Dos avisos de Laravel en Packagist (PKSA-4hy6-m98j-dz9f y PKSA-8qx3-n5y5-vvnd) tienen el rango mal escrito y marcan todas las versiones: se ignoran en `composer.json` con su motivo. Como PHP Insights no deja ignorarlos, su comprobación de seguridad se apaga por ahora y la hace `composer audit` en el CI; otro paso avisa cuando Packagist los corrija para volver a encenderla (#354).
 
 ### Fixed

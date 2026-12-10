@@ -119,8 +119,7 @@
         },
         "audit": {
             "ignore": {
-                "PKSA-4hy6-m98j-dz9f": "Rango mal escrito en Packagist: marca todas las versiones de Laravel (#354)",
-                "PKSA-8qx3-n5y5-vvnd": "Rango mal escrito en Packagist: marca todas las versiones de Laravel (#354)"
+                "PKSA-88pq-9bwm-q4nh": "Rango mal escrito en Packagist: marca todas las versiones de laravel/mcp, corregido en 1.1.0; solo desarrollo, vía laravel/boost (#354)"
             }
         }
     },
