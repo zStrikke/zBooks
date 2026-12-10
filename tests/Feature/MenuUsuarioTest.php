@@ -92,7 +92,9 @@ it('no anuncia ninguna versión que ya haya salido (#297)', function () {
 
     // Y en la página, por si alguna se escribe a mano en una vista en lugar de en la config
     $html = $this->actingAs($this->user)->get('/')->assertSeeText('Zonas')->getContent();
-    preg_match_all('/(?:\bv|versión )(\d+\.\d+\.\d+)/u', (string) $html, $shown);
+    // La versión actual del pie no es un anuncio: el día de la release coincide con la última publicada
+    $html = str_replace(__('version :version', ['version' => config('app.version')]), '', (string) $html);
+    preg_match_all('/(?:\bv|versión )(\d+\.\d+\.\d+)/u', $html, $shown);
 
     expect($shown[1])->toContain('0.10.0');
     foreach ($shown[1] as $version) {

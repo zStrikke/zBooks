@@ -23,4 +23,4 @@ La PR de cierre (#357): retro, CHANGELOG `[0.8.0]`, versión `0.8.0`, README y A
 
 ---
 
-← [#153 — El diario en cadena y las dependencias al día](2026-12-10-153-diario-en-cadena-y-dependencias.md)
+← [#153 — El diario en cadena y las dependencias al día](2026-12-10-153-diario-en-cadena-y-dependencias.md) · [#155 — Cierre de la v0.8.0 y retro de la consolidación (#357)](2026-12-10-155-cierre-de-la-v0.8.0-y-retro.md) →

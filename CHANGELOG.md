@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-10
+
+**Consolidación de la v0.7.0, con funciones nuevas:** editar un libro con una única fuente de verdad para cada dato, reportar un error en sus datos, Google Books de respaldo de Open Library, el género en el registro para niveles e insignias en femenino o masculino, y la ficha de socio para imprimir. Además, mucho pulido de UX (el sello «Capturado por ti», el mapa unido a la lista en Libros cerca) y calidad interna: contratos para los adaptadores externos, modo estricto de Eloquent, vistas sin consultas, índices, `CHECK` en los enums y la documentación revisada contra el código.
+
 ### Added
 - Descargar la ficha de socio para imprimir (#293): «Descargar para imprimir», en tu perfil y en Mi cuenta, abre una A4 apaisada con el anverso y el reverso juntos a tamaño tarjeta (85,6 × 54 mm), con marcas de corte, una línea dorada para doblar e instrucciones. Al doblarla, el reverso queda detrás del anverso, sin imprimir a doble cara. El PDF lo hace el navegador, como la etiqueta del libro, y en color. Solo la tuya: la dirección (`/account/card`) no lleva nombre de usuario.
 - El género en el registro (#281): «Género» (Femenino, Masculino o Prefiero no decirlo), obligatorio y sin cambiarlo después. Los niveles y las insignias salen según el género en el perfil, la ficha de socio y los avisos (Lectora, Liberadora, Bibliotecaria, Madrina, Vecina…); «Prefiero no decirlo» usa el masculino de siempre. El género no se enseña en ningún sitio. Las cuentas que ya había quedan en «Prefiero no decirlo», y la columna no tiene valor por defecto: un alta sin género falla.
@@ -45,6 +49,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Dependencias con avisos de seguridad al día (#352): Laravel 13.46.0, Guzzle 8.6.5, Carbon 3.15.2, `spomky-labs/*` y `web-auth/webauthn-lib`, y lo que arrastran (Symfony 8.2.1). Dos avisos de Laravel en Packagist (PKSA-4hy6-m98j-dz9f y PKSA-8qx3-n5y5-vvnd) tienen el rango mal escrito y marcan todas las versiones: se ignoran en `composer.json` con su motivo. Como PHP Insights no deja ignorarlos, su comprobación de seguridad se apaga por ahora y la hace `composer audit` en el CI; otro paso avisa cuando Packagist los corrija para volver a encenderla (#354).
 
 ### Fixed
+- El test que vigila que no se anuncien versiones ya publicadas (#297) leía también la versión del pie, y fallaba justo el día de la release: ahora la descarta.
 - El límite del botón de likes se comprueba y se suma en un paso (#320): dos clics a la vez ya no pueden pasarse del máximo.
 - Buscar el ZBID de un libro borrado explica que no existe, en vez de llevar a una ficha que da 404 (#311).
 - Mi cuenta: al quitar la zona, el aviso «Zona quitada» ya se ve (#317). Estaba dentro de los botones, que se ocultan sin zona. El test del navegador pasaba porque reutilizaba el mismo usuario en memoria, con la zona de antes todavía cargada.
@@ -277,7 +282,8 @@ Primera versión: entorno de desarrollo, calidad, CI y esqueleto de la API. Toda
 - Diario de desarrollo, README y estructura de documentación.
 - Diagramas UML y ER en Mermaid (`docs/diagramas/`), incluida la arquitectura web + API y la secuencia de autenticación.
 
-[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/zStrikke/zBooks/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/zStrikke/zBooks/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/zStrikke/zBooks/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zStrikke/zBooks/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zStrikke/zBooks/compare/v0.4.0...v0.5.0
