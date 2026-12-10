@@ -25,3 +25,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa en local → `/code-review medium`, PR y, cuando se fusione, reseñar un ejemplar (#221).
+
+---
+
+← [#092 — Refinamiento de la v0.6.0 (#219)](2026-11-30-092-refinamiento-de-la-v0-6-0-219.md) · [#094 — Reseñar un ejemplar (#221)](2026-11-30-094-resenar-un-ejemplar-221.md) →

@@ -21,3 +21,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → #171: pestaña «Viaje» en la ficha.
+
+---
+
+← [#073 — Mapas en el navegador (#167)](2026-11-29-073-mapas-en-el-navegador-167.md) · [#075 — Pestaña «Viaje» (#171)](2026-11-29-075-pestana-viaje-171.md) →

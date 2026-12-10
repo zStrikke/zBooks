@@ -21,3 +21,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO lo prueba con VS Code y fusiona → **chat nuevo**: refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con las once preguntas y maquetas antes de programar.
+
+---
+
+← [#088 — Preparar el refinamiento de la v0.6.0 (#208)](2026-11-30-088-preparar-el-refinamiento-de-la-v0-6-0-208.md) · [#090 — `make status` (#212)](2026-11-30-090-make-status-212.md) →

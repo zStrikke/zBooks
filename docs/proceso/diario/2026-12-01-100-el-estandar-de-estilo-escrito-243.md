@@ -19,3 +19,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Retirar un libro deteriorado (#224), una vez fusionada esta PR.
+
+---
+
+← [#099 — Reportes en el panel (#223, PR 2 de 2)](2026-12-01-099-reportes-en-el-panel-223-pr-2-de-2.md) · [#101 — La demo empieza de cero cada vez (#245)](2026-12-02-101-la-demo-empieza-de-cero-cada-vez-245.md) →

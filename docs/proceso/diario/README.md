@@ -26,6 +26,12 @@ iteracion: "vX.Y.Z"
 ## Problemas / bloqueos
 ## Aprendido
 ## Siguiente paso
+
+---
+
+← [#NNN-1 — Título de la anterior](AAAA-MM-DD-NNN-1-titulo.md)
 ```
+
+3. Enlaza la cadena (#355): la nota nueva acaba con la línea de navegación a la anterior, y a la anterior se le añade al final ` · [#NNN — Título](AAAA-MM-DD-NNN-titulo.md) →`. Los títulos son el `# …` de cada nota. Así el diario sale como una cadena en el grafo de Obsidian y se puede recorrer también en GitHub.
 
 Las notas se ordenan solas por el nombre, de la más antigua a la más reciente. La última es la que dice dónde lo dejamos.

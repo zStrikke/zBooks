@@ -18,3 +18,7 @@ iteracion: "1 (v0.2.0)"
 
 ## Aprendido
 - **La CI puede romperse sin cambiar nada:** los avisos nuevos llegan solos. Mismo caso que la #60; Dependabot vigila las acciones, pero no las dependencias de Composer.
+
+---
+
+← [#039 — Interruptor de Mi zona (#99)](2026-11-06-039-interruptor-de-mi-zona-99.md) · [#041 — Cierre de la iteración 1 y v0.2.0 (#103)](2026-11-28-041-cierre-de-la-iteracion-1-y-v0-2-0-103.md) →

@@ -25,3 +25,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #267: ganar puntos cuando mis libros circulan (`point_transactions` y el listener en cola).
+
+---
+
+← [#112 — Registrar como mucho 3 libros al día (#265)](2026-12-03-112-registrar-como-mucho-3-libros-al-dia-265.md) · [#114 — Ganar puntos cuando mis libros circulan (#267)](2026-12-04-114-ganar-puntos-cuando-mis-libros-circulan-267.md) →

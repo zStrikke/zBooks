@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Cerrar la consolidación v0.7.x: quedan las mejoras #293 y #281, sin refinar.
+
+---
+
+← [#147 — Detalles de la revisión de código (#320)](2026-12-06-147-detalles-de-la-revision-320.md) · [#149 — Maquetas y refinamiento: el género y la ficha para imprimir (#281, #293)](2026-12-06-149-maquetas-del-genero-y-la-ficha-281-293.md) →

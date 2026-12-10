@@ -19,3 +19,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #291 terminada. Siguiente: #309, #308 o #328, según diga el PO.
+
+---
+
+← [#135 — Editar un libro: quién corrige qué y cuándo (#291, H1)](2026-12-05-135-editar-un-libro-quien-corrige-que-y-cuando-291.md) · [#137 — Registrar: Open Library fuera de la transacción (#309)](2026-12-06-137-open-library-fuera-de-la-transaccion-309.md) →

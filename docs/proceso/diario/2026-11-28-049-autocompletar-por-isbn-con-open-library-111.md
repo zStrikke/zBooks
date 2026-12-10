@@ -23,3 +23,7 @@ iteracion: "2 (v0.3.0)"
 - **Subir una portada propia, al backlog** (#124): en el refinamiento quedó fuera del MVP.
 - **La portada se enlaza a `covers.openlibrary.org`**, sin descargarla, con `referrerpolicy="no-referrer"` para no contarle a Open Library desde qué ficha se pide. Descargarlas a nuestro almacenamiento queda para cuando haga falta.
 - **Sin el botón cuando no hay JavaScript:** el formulario se ve y funciona igual, solo sin autocompletar.
+
+---
+
+← [#048 — Corregir los datos de un libro (#110)](2026-11-28-048-corregir-los-datos-de-un-libro-110.md) · [#050 — Cierre de la iteración 2 y v0.3.0 (#127)](2026-11-28-050-cierre-de-la-iteracion-2-y-v0-3-0-127.md) →

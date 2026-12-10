@@ -22,3 +22,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Visto bueno del PO → `/code-review medium`, PR de la #224 → perdido a los 12 meses (#225).
+
+---
+
+← [#101 — La demo empieza de cero cada vez (#245)](2026-12-02-101-la-demo-empieza-de-cero-cada-vez-245.md) · [#103 — Perdido a los 12 meses (#225)](2026-12-02-103-perdido-a-los-12-meses-225.md) →

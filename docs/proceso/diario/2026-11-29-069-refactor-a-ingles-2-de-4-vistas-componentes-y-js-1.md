@@ -21,3 +21,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → PR 3 (PHP y Form Requests, y lo que quedó acoplado: `zbid.buscar`, anclas, panel).
+
+---
+
+← [#068 — Refactor a inglés, 1 de 4: tokens de Tailwind (#163)](2026-11-29-068-refactor-a-ingles-1-de-4-tokens-de-tailwind-163.md) · [#070 — Refactor a inglés, 3 de 4: PHP (#163)](2026-11-29-070-refactor-a-ingles-3-de-4-php-163.md) →

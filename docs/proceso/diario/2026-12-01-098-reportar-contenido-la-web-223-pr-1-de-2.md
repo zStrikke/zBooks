@@ -25,3 +25,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Cuando se fusione la PR 1, la PR 2 de la #223: el panel (lista por contenido, ocultar, restaurar y descartar).
+
+---
+
+← [#097 — El límite de capturas de invitados ya no gasta intentos fallidos (#205)](2026-12-01-097-el-limite-de-capturas-de-invitados-ya-no-gasta-int.md) · [#099 — Reportes en el panel (#223, PR 2 de 2)](2026-12-01-099-reportes-en-el-panel-223-pr-2-de-2.md) →

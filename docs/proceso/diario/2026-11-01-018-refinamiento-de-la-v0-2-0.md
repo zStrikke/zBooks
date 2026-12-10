@@ -34,3 +34,7 @@ Ajustar el alcance, el orden y los detalles de la v0.2.0 antes de programar.
 
 ## Siguiente paso
 Diseño de las pantallas de registro, login y perfil → #48 (Claude) y #15 (PO) en paralelo.
+
+---
+
+← [#017 — Presentación del avance y guía del desarrollador (#51)](2026-11-01-017-presentacion-del-avance-y-guia-del-desarrollador-5.md) · [#019 — Diseño de pantallas de la v0.2.0 y ayuda del tablero (#56)](2026-11-01-019-diseno-de-pantallas-de-la-v0-2-0-y-ayuda-del-table.md) →

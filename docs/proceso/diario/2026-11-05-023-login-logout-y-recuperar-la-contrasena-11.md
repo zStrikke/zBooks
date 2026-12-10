@@ -33,3 +33,7 @@ Que un miembro pueda entrar, salir y recuperar su contraseña.
 
 ## Siguiente paso
 #12 (registro y verificación desde la API).
+
+---
+
+← [#022 — Registro en la web y verificación de email (#10)](2026-11-05-022-registro-en-la-web-y-verificacion-de-email-10.md) · [#024 — Pantallas de cuenta en Blade y Alpine (#69)](2026-11-05-024-pantallas-de-cuenta-en-blade-y-alpine-69.md) →

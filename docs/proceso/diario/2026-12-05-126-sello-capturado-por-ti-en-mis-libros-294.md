@@ -17,3 +17,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #295 (punto del mapa ↔ fila en Libros cerca).
+
+---
+
+← [#125 — El interruptor de Mi zona, sin texto (#292)](2026-12-05-125-el-interruptor-de-mi-zona-sin-texto-292.md) · [#127 — Comentarios etiquetados y revisión del código](2026-12-05-127-comentarios-etiquetados-y-revision-del-codigo.md) →

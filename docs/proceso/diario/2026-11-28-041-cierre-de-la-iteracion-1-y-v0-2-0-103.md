@@ -40,3 +40,7 @@ Cerrar la v0.2.0 con su retrospectiva y fijar cómo evitar que el alcance vuelva
 
 ## Siguiente paso
 Etiqueta `v0.2.0`, release y `0.3.0-dev` → refinamiento de la v0.3.0 (libros y ZBID): MVP, hoja de ruta y orden.
+
+---
+
+← [#040 — Avisos de seguridad en las dependencias (#101)](2026-11-28-040-avisos-de-seguridad-en-las-dependencias-101.md) · [#042 — Refinamiento de la v0.3.0 con el MVP como marco (#106)](2026-11-28-042-refinamiento-de-la-v0-3-0-con-el-mvp-como-marco-10.md) →

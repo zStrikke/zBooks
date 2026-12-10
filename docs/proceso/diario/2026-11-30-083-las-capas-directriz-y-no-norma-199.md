@@ -21,3 +21,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO fusiona → refinamiento de la v0.6.0 con `0.6.0-dev` → PR 2 de la #195.
+
+---
+
+← [#082 — Capas: ADR-0020, test de arquitectura y closures (#195, 1 de 4)](2026-11-30-082-capas-adr-0020-test-de-arquitectura-y-closures-195.md) · [#084 — ZBID en la ruta y lecturas en Actions (#195, PR 2)](2026-11-30-084-zbid-en-la-ruta-y-lecturas-en-actions-195-pr-2.md) →

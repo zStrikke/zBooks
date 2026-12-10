@@ -25,3 +25,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → cierre de la v0.5.0 (CHANGELOG `0.5.0`, versión, retro y hito).
+
+---
+
+← [#076 — Libros cerca (#172)](2026-11-29-076-libros-cerca-172.md) · [#078 — Falta `ext-sockets` en Docker (#189)](2026-11-29-078-falta-ext-sockets-en-docker-189.md) →

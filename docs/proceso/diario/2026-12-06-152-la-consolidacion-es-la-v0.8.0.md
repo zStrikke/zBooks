@@ -18,3 +18,7 @@ iteracion: "v0.8.0 (consolidación)"
 
 ## Siguiente paso
 La release `v0.8.0` y la retrospectiva.
+
+---
+
+← [#151 — Descargar la ficha de socio (#293)](2026-12-06-151-descargar-la-ficha-de-socio-293.md) · [#153 — El diario en cadena y las dependencias al día](2026-12-10-153-diario-en-cadena-y-dependencias.md) →

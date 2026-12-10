@@ -21,3 +21,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO fusiona la PR de la #245 → retirar un libro deteriorado (#224).
+
+---
+
+← [#100 — El estándar de estilo, escrito (#243)](2026-12-01-100-el-estandar-de-estilo-escrito-243.md) · [#102 — Retirar un libro de zBooks (#224)](2026-12-02-102-retirar-un-libro-de-zbooks-224.md) →

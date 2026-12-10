@@ -18,3 +18,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Con las dudas abiertas del refinamiento resueltas: H1 de #291.
+
+---
+
+← [#133 — Documentación técnica centrada en el código (#327)](2026-12-05-133-documentacion-tecnica-centrada-en-el-codigo-327.md) · [#135 — Editar un libro: quién corrige qué y cuándo (#291, H1)](2026-12-05-135-editar-un-libro-quien-corrige-que-y-cuando-291.md) →

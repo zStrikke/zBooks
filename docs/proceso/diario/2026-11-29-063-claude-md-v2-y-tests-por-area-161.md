@@ -17,3 +17,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 Activar la protección de `master` (PO) → prueba manual → retro de la iteración 3 → release 0.4.0.
+
+---
+
+← [#062 — CLAUDE.md y cómo trabajar con Claude (#159)](2026-11-29-062-claude-md-y-como-trabajar-con-claude-159.md) · [#064 — Prueba manual: el mapa de la ciudad salía vacío (#164)](2026-11-29-064-prueba-manual-el-mapa-de-la-ciudad-salia-vacio-164.md) →

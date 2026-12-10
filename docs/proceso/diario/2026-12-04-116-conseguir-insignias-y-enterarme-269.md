@@ -27,3 +27,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #270: ver lo que han provocado mis libros.
+
+---
+
+← [#115 — Subir de nivel (#268)](2026-12-04-115-subir-de-nivel-268.md) · [#117 — Ver lo que han provocado mis libros (#270)](2026-12-04-117-ver-lo-que-han-provocado-mis-libros-270.md) →

@@ -39,3 +39,7 @@ Primero con las [preguntas para empezar un refinamiento](../APRENDIZAJES.md#preg
 
 ## Siguiente paso
 Maquetas de la v0.4.0 en móvil y escritorio → primera tanda: #129 → #33 → #130.
+
+---
+
+← [#050 — Cierre de la iteración 2 y v0.3.0 (#127)](2026-11-28-050-cierre-de-la-iteracion-2-y-v0-3-0-127.md) · [#052 — Maquetas de la v0.4.0 (#129–#133)](2026-11-28-052-maquetas-de-la-v0-4-0-129-133.md) →

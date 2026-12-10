@@ -24,3 +24,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #265: registrar como mucho 3 libros al día, ya con `<x-notice>`.
+
+---
+
+← [#110 — Avisos en crudo en el layout (#259)](2026-12-03-110-avisos-en-crudo-en-el-layout-259.md) · [#112 — Registrar como mucho 3 libros al día (#265)](2026-12-03-112-registrar-como-mucho-3-libros-al-dia-265.md) →

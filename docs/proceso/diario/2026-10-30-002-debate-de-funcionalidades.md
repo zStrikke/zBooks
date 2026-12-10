@@ -58,3 +58,7 @@ Ampliar el alcance con nuevas funcionalidades y simular un proceso de proyecto r
 
 ## Siguiente paso
 Fase D: diagramas UML/ER en Mermaid + ADRs 0001–0005 + backlog de historias.
+
+---
+
+← [#001 — Arranque y análisis funcional](2026-10-30-001-arranque-y-analisis-funcional.md) · [#003 — Nombre definitivo y repositorio](2026-10-30-003-nombre-definitivo-y-repositorio.md) →

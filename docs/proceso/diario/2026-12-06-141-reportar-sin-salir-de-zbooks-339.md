@@ -20,3 +20,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #338 (portada e idioma de Google Books cuando Open Library no los tiene).
+
+---
+
+← [#140 — Google Books de respaldo de Open Library (#328, PR 2 de 2)](2026-12-06-140-google-books-de-respaldo-328.md) · [#142 — Portada e idioma de Google Books cuando faltan (#338)](2026-12-06-142-portada-e-idioma-de-google-books-338.md) →

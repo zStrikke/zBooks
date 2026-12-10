@@ -20,3 +20,7 @@ iteracion: "3 (v0.4.0)"
 
 ## Siguiente paso
 Fin de la primera tanda: revisión del PO. Después, la segunda: #131 capturar sin cuenta → #133 aviso por email → #132 reclamar.
+
+---
+
+← [#054 — Privacidad del ciclo (#33)](2026-11-28-054-privacidad-del-ciclo-33.md) · [#056 — Capturar sin cuenta (#131)](2026-11-28-056-capturar-sin-cuenta-131.md) →

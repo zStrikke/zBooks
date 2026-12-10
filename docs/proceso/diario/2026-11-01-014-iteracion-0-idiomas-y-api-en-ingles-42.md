@@ -28,3 +28,7 @@ Decidir los idiomas antes de cerrar la v0.1.0 y dejar el contrato de la API en i
 
 ## Siguiente paso
 Revisión del PR → #9 (README: cómo arrancar el proyecto) y cierre de la iteración 0.
+
+---
+
+← [#013 — Iteración 0: esqueleto de la API v1 (#8)](2026-11-01-013-iteracion-0-esqueleto-de-la-api-v1-8.md) · [#015 — Iteración 0: README para arrancar el proyecto (#9)](2026-11-01-015-iteracion-0-readme-para-arrancar-el-proyecto-9.md) →

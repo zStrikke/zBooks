@@ -19,3 +19,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 Visto bueno del PO → `/code-review medium` y PR de la #249. Con ella se cierra el hito v0.6.0.
+
+---
+
+← [#105 — Fotos en el diario (#217)](2026-12-02-105-fotos-en-el-diario-217.md) · [#107 — Nota: perspectivas de usuario y de negocio (#253)](2026-12-03-107-nota-perspectivas-de-usuario-y-de-negocio-253.md) →

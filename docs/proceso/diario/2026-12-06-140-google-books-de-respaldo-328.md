@@ -23,3 +23,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #328 terminada. Siguiente, lo que diga el PO.
+
+---
+
+← [#139 — Contrato del buscador de direcciones (#328, PR 1 de 2)](2026-12-06-139-contrato-del-buscador-de-direcciones-328.md) · [#141 — Reportar sin salir de zBooks (#339)](2026-12-06-141-reportar-sin-salir-de-zbooks-339.md) →

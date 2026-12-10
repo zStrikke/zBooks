@@ -22,3 +22,7 @@ iteracion: "6 (v0.7.0)"
 
 ## Siguiente paso
 #266: eventos de dominio en las Actions (ADR-0023).
+
+---
+
+← [#111 — Avisos con el componente `<x-notice>` (#276)](2026-12-03-111-avisos-con-el-componente-x-notice-276.md) · [#113 — Eventos de dominio en las Actions (#266)](2026-12-04-113-eventos-de-dominio-en-las-actions-266.md) →

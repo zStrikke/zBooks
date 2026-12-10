@@ -28,3 +28,7 @@ Diseñar las pantallas de acceso y perfil antes de programarlas, y aclarar cómo
 
 ## Siguiente paso
 #48 (RGPD mínimo) → #15 (PO) en paralelo.
+
+---
+
+← [#018 — Refinamiento de la v0.2.0](2026-11-01-018-refinamiento-de-la-v0-2-0.md) · [#020 — RGPD mínimo: textos legales y consentimiento (#48)](2026-11-01-020-rgpd-minimo-textos-legales-y-consentimiento-48.md) →

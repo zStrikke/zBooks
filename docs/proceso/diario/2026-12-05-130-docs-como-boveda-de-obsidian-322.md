@@ -26,3 +26,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Abrir `docs/` en Obsidian y probarlo; después, #295, #316, #309 y #308.
+
+---
+
+← [#129 — Libros cerca: punto del mapa ↔ fila (#295)](2026-12-05-129-libros-cerca-punto-del-mapa-fila-295.md) · [#131 — `make analisis` en un contenedor temporal (#325)](2026-12-05-131-make-analisis-en-un-contenedor-temporal-325.md) →

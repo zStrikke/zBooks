@@ -21,3 +21,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Lo que diga el PO. Quedan en v0.7.x: #318 (Docker), #320 (detalles) y las mejoras #293 y #281.
+
+---
+
+← [#145 — Las vistas solo pintan (#317)](2026-12-06-145-las-vistas-solo-pintan-317.md) · [#147 — Detalles de la revisión de código (#320)](2026-12-06-147-detalles-de-la-revision-320.md) →

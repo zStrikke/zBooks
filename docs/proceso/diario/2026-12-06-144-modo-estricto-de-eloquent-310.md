@@ -18,3 +18,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Lo que diga el PO. Quedan en v0.7.x: #311, #317, #318, #320 y las mejoras #293 y #281.
+
+---
+
+← [#143 — Registrar el ISBN de una obra borrada (#340)](2026-12-06-143-isbn-de-una-obra-borrada-340.md) · [#145 — Las vistas solo pintan (#317)](2026-12-06-145-las-vistas-solo-pintan-317.md) →

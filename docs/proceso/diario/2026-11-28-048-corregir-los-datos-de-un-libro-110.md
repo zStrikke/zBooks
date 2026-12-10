@@ -19,3 +19,7 @@ iteracion: "2 (v0.3.0)"
 - **Sin maqueta nueva:** es el formulario de registrar, ya validado, con lo que hay ahora y el ticket del ZBID con «No cambia».
 - **El ISBN manda** (PO, ADR-0017): con ISBN, los datos son de la obra y no se corrigen desde un ejemplar. La primera versión de la PR separaba el ejemplar en una obra propia; se descartó tras debatirlo, porque rompía el vínculo con el ISBN y dejaba escribir el mismo título de mil formas.
 - **Lo que queda pendiente:** hasta la #111, los datos de una obra con ISBN son los que escribió quien la registró primero. Cambiar el ISBN de un ejemplar mal registrado va al backlog (#121).
+
+---
+
+← [#047 — Etiqueta para imprimir con su QR (#32)](2026-11-28-047-etiqueta-para-imprimir-con-su-qr-32.md) · [#049 — Autocompletar por ISBN con Open Library (#111)](2026-11-28-049-autocompletar-por-isbn-con-open-library-111.md) →

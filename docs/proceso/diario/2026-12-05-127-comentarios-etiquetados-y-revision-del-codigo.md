@@ -35,3 +35,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Fusionar esta PR. Después, #295, #316, #309 y #308 en la terminal; los diagramas (#312), desde el chat.
+
+---
+
+← [#126 — Sello «Capturado por ti» en Mis libros (#294)](2026-12-05-126-sello-capturado-por-ti-en-mis-libros-294.md) · [#128 — Diagramas de clases por flujo (#312)](2026-12-05-128-diagramas-de-clases-por-flujo-312.md) →

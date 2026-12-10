@@ -52,3 +52,7 @@ Con las preguntas de [Aprendizajes](../APRENDIZAJES.md#preguntas-para-una-retro)
 
 ## Siguiente paso
 Etiqueta `v0.3.0` y release (PO) → cerrar el hito y `0.4.0-dev` → refinamiento de la v0.4.0 (liberar y capturar), empezando por sus preguntas.
+
+---
+
+← [#049 — Autocompletar por ISBN con Open Library (#111)](2026-11-28-049-autocompletar-por-isbn-con-open-library-111.md) · [#051 — Refinamiento de la v0.4.0: liberar y capturar (#135)](2026-11-28-051-refinamiento-de-la-v0-4-0-liberar-y-capturar-135.md) →

@@ -57,7 +57,7 @@ Clon de BookCrossing con Laravel, personal y de aprendizaje, hecho por iteracion
 
 ## Al terminar una sesión
 
-Una nota nueva en `docs/proceso/diario/` con «Hecho» y «Siguiente paso».
+Una nota nueva en `docs/proceso/diario/` con «Hecho» y «Siguiente paso». Acaba con la línea de navegación (`---` y `← [#anterior](…)`), y a la nota anterior se le añade ` · [#nueva](…) →`: el diario es una cadena en el grafo de Obsidian. Plantilla en su [README](docs/proceso/diario/README.md).
 
 ## Se aplica por herramienta, no por memoria
 

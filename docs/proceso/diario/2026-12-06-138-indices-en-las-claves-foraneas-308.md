@@ -20,3 +20,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 #328 (contratos y service provider para la geocodificación y el ISBN).
+
+---
+
+← [#137 — Registrar: Open Library fuera de la transacción (#309)](2026-12-06-137-open-library-fuera-de-la-transaccion-309.md) · [#139 — Contrato del buscador de direcciones (#328, PR 1 de 2)](2026-12-06-139-contrato-del-buscador-de-direcciones-328.md) →

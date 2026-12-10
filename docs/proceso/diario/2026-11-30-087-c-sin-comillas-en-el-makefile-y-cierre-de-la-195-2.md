@@ -24,3 +24,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO fusiona → **arranque de la v0.6.0 en un chat nuevo**: `0.6.0-dev` en `config/app.php` y refinamiento de la épica #23 (Filament: recursos, roles y denuncias; reseñas y valoración media por obra), con la pregunta 11 y maquetas antes de programar.
+
+---
+
+← [#086 — El enlace de reclamación, dentro de la captura (#195, PR 3)](2026-11-30-086-el-enlace-de-reclamacion-dentro-de-la-captura-195.md) · [#088 — Preparar el refinamiento de la v0.6.0 (#208)](2026-11-30-088-preparar-el-refinamiento-de-la-v0-6-0-208.md) →

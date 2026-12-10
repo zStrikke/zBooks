@@ -24,3 +24,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Lo que diga el PO. Quedan en v0.7.x: #310, #311, #317, #318, #320 (técnicas) y #293, #281 (mejoras sin refinar).
+
+---
+
+← [#142 — Portada e idioma de Google Books cuando faltan (#338)](2026-12-06-142-portada-e-idioma-de-google-books-338.md) · [#144 — Modo estricto de Eloquent (#310)](2026-12-06-144-modo-estricto-de-eloquent-310.md) →

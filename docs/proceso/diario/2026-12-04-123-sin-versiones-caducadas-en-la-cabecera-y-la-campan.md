@@ -17,3 +17,7 @@ iteracion: "v0.7.x (consolidación)"
 
 ## Siguiente paso
 Maquetas de #294 y #295 (PO, en la app). Mientras, #292 (el interruptor de Mi zona sin texto).
+
+---
+
+← [#122 — Cierre de la v0.7.0 y retro de la iteración 6 (#301)](2026-12-04-122-cierre-de-la-v0-7-0-y-retro-de-la-iteracion-6-301.md) · [#124 — Maquetas de #294 y #295](2026-12-05-124-maquetas-de-294-y-295.md) →

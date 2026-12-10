@@ -16,3 +16,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → propuesta del refactor → cierre de la v0.5.0.
+
+---
+
+← [#079 — Demo más completa (#191)](2026-11-29-079-demo-mas-completa-191.md) · [#081 — Cierre de la v0.5.0 y retro de la iteración 4 (#196)](2026-11-30-081-cierre-de-la-v0-5-0-y-retro-de-la-iteracion-4-196.md) →

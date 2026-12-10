@@ -22,3 +22,7 @@ iteracion: "5 (v0.6.0)"
 
 ## Siguiente paso
 El PO revisa y fusiona → PR 2: route binding del ZBID y lecturas con lógica de `BookController` (`index`, `page`, `caught`).
+
+---
+
+← [#081 — Cierre de la v0.5.0 y retro de la iteración 4 (#196)](2026-11-30-081-cierre-de-la-v0-5-0-y-retro-de-la-iteracion-4-196.md) · [#083 — Las capas, directriz y no norma (#199)](2026-11-30-083-las-capas-directriz-y-no-norma-199.md) →

@@ -24,3 +24,7 @@ Priorizar funcionalidades en la web sin perder la API. Propuesta del PO.
 
 ## Siguiente paso
 #16 (perfil público) → #18 (zona habitual).
+
+---
+
+← [#025 — Roles por migración (#71)](2026-11-05-025-roles-por-migracion-71.md) · [#027 — Perfil público (#16)](2026-11-05-027-perfil-publico-16.md) →

@@ -16,3 +16,7 @@ iteracion: "4 (v0.5.0)"
 
 ## Siguiente paso
 El PO fusiona → #180: Form Requests con sus tests.
+
+---
+
+← [#070 — Refactor a inglés, 3 de 4: PHP (#163)](2026-11-29-070-refactor-a-ingles-3-de-4-php-163.md) · [#072 — Form Requests (#180)](2026-11-29-072-form-requests-180.md) →

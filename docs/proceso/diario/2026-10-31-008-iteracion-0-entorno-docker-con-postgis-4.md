@@ -47,3 +47,7 @@ Todos son del entorno de Claude, no del proyecto; en la máquina del PO no ocurr
 
 ## Siguiente paso
 Revisión del PR → #5 (Tailwind, Livewire y layout).
+
+---
+
+← [#007 — Fase D: backlog y forma de trabajar](2026-10-31-007-fase-d-backlog-y-forma-de-trabajar.md) · [#009 — Iteración 0: Laravel base, Tailwind, Livewire y layout (#5)](2026-10-31-009-iteracion-0-laravel-base-tailwind-livewire-y-layou.md) →

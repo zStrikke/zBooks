@@ -17,3 +17,7 @@ iteracion: "1 (v0.2.0)"
 - **El PO quería que lo ejecutara**, no solo que lo dijera: la gracia es no tener que pensar tras un pull.
 - **Lo que borra datos o toca ficheros personales sigue siendo a mano:** `make fresh` y el `.env`.
 - **Si un comando falla, para:** los siguientes pueden depender de él (las migraciones, de las dependencias).
+
+---
+
+← [#031 — Mi zona (#18)](2026-11-05-031-mi-zona-18.md) · [#033 — Web traducible (#43)](2026-11-05-033-web-traducible-43.md) →

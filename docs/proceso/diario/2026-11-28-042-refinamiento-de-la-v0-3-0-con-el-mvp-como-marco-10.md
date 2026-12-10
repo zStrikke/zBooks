@@ -30,3 +30,7 @@ Aplicar la frase del MVP a los hitos v0.3.0 a v0.5.0 y dividir la épica #20 en 
 
 ## Siguiente paso
 Maquetas de la v0.3.0 (registrar, Mis libros, ficha del ejemplar, etiqueta) → #107 (ZBID).
+
+---
+
+← [#041 — Cierre de la iteración 1 y v0.2.0 (#103)](2026-11-28-041-cierre-de-la-iteracion-1-y-v0-2-0-103.md) · [#043 — Maquetas de la v0.3.0 y formato del ZBID (#107)](2026-11-28-043-maquetas-de-la-v0-3-0-y-formato-del-zbid-107.md) →
