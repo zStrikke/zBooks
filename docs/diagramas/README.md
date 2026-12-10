@@ -13,7 +13,7 @@ Diagramas como código en [Mermaid](https://mermaid.js.org/). GitHub los renderi
 | 07 | [Despliegue](07-despliegue.md) | UML (despliegue) | Contenedores Docker |
 | 08 | [Arquitectura web + API](08-arquitectura-web-api.md) | Capas | Web y API v1 sobre el mismo dominio; convenciones de la API |
 | 09 | [Secuencia: autenticación](09-secuencia-autenticacion.md) | UML (secuencia) | Registro, verificación por email, sesión web y tokens Sanctum |
-| 10 | [Clases por flujo](10-clases-por-flujo.md) | UML (clases) | Qué clases intervienen en cada flujo (controladores, Form Requests, Policies, Actions, dominio, eventos y listeners); están las 33 Actions |
+| 10 | [Clases por flujo](10-clases-por-flujo.md) | UML (clases) | Qué clases intervienen en cada flujo (controladores, Form Requests, Policies, Actions, dominio, eventos y listeners); están las 34 Actions |
 
 ## Convenciones
 

@@ -41,7 +41,7 @@ describe('cliente de Open Library', function () {
             'cover_url' => 'https://covers.openlibrary.org/b/id/12345-M.jpg',
         ]);
 
-        Http::assertSent(fn ($r) => str_contains($r->url(), 'bibkeys=ISBN%3A'.ISBN_SHADOW) && str_starts_with($r->header('User-Agent')[0], 'zBooks/'));
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'bibkeys=ISBN%3A'.ISBN_SHADOW) && str_starts_with($r->header('User-Agent')[0], 'zBooks (+https://'));
     });
 
     it('junta varios autores, deja el idioma vacío si no es uno de los nuestros y sin portada da null', function () {
