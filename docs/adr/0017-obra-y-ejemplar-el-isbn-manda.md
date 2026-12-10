@@ -1,13 +1,13 @@
 ---
 tipo: adr
 numero: 17
-estado: aceptado
+estado: sustituido
 fecha: 2026-11-28
 ---
 
 # ADR-0017: Obra y ejemplar: el ISBN manda sobre los datos de la obra
 
-- **Estado:** Aceptado
+- **Estado:** Sustituido por [ADR-0024](0024-editar-un-libro-una-fuente-de-verdad.md) en lo que toca a editar (quién corrige los datos de un libro y cuándo). Lo demás sigue vigente: el ISBN manda sobre los datos de la obra.
 - **Fecha:** 2026-11-28
 - **Decisores:** PO, Claude
 

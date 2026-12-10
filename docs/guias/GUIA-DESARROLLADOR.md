@@ -293,7 +293,7 @@ Las ejecuta el servicio `scheduler` (`schedule:work`), que arranca con `make up`
 
 - **Perdido a los 12 meses** (#225): cada noche. Para probarlo sin esperar, cambia la fecha de las entradas del diario de un libro liberado (`make psql`) y lánzala a mano: `make artisan c="zbooks:mark-lost"`.
 
-**¿Y en producción?** Los emails los entrega un proveedor (por decidir en el despliegue, v0.6.0), que guarda un registro técnico de cada envío (a quién, asunto, si llegó) durante unos días. zBooks no guarda el email de los invitados, pero ese registro existe: hay que configurar la retención mínima y contarlo en la política de privacidad.
+**¿Y en producción?** Los emails los entrega un proveedor (por decidir en el despliegue, v1.0.0), que guarda un registro técnico de cada envío (a quién, asunto, si llegó) durante unos días. zBooks no guarda el email de los invitados, pero ese registro existe: hay que configurar la retención mínima y contarlo en la política de privacidad.
 
 ### Depurar con Xdebug (VS Code)
 

@@ -183,7 +183,7 @@ describe('buscador de direcciones', function () {
             ->assertOk()
             ->assertExactJson(['results' => [['name' => 'Plaça del Sol, Gràcia, Barcelona', 'label' => 'Plaça del Sol, Gràcia, Barcelona', 'latitude' => 41.4031, 'longitude' => 2.1567]]]);
 
-        Http::assertSent(fn (Request $request) => str_starts_with($request->header('User-Agent')[0], 'zBooks/')
+        Http::assertSent(fn (Request $request) => str_starts_with($request->header('User-Agent')[0], 'zBooks (+https://')
             && $request['q'] === 'plaça del sol'
             && $request['format'] === 'jsonv2');
     });

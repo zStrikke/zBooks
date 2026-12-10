@@ -60,7 +60,7 @@ return [
     */
     'nominatim' => [
         'url' => env('NOMINATIM_URL', 'https://nominatim.openstreetmap.org/search'),
-        'user_agent' => env('NOMINATIM_USER_AGENT', 'zBooks/0.2 (+https://github.com/zStrikke/zBooks)'),
+        'user_agent' => env('NOMINATIM_USER_AGENT', 'zBooks (+https://github.com/zStrikke/zBooks)'),
     ],
 
     /*
@@ -125,7 +125,7 @@ return [
     */
     'open_library' => [
         'url' => env('OPEN_LIBRARY_URL', 'https://openlibrary.org/api/books'),
-        'user_agent' => env('OPEN_LIBRARY_USER_AGENT', 'zBooks/0.3 (+https://github.com/zStrikke/zBooks)'),
+        'user_agent' => env('OPEN_LIBRARY_USER_AGENT', 'zBooks (+https://github.com/zStrikke/zBooks)'),
     ],
 
     /*
@@ -135,7 +135,7 @@ return [
     'google_books' => [
         'url' => env('GOOGLE_BOOKS_URL', 'https://www.googleapis.com/books/v1/volumes'),
         'key' => env('GOOGLE_BOOKS_KEY'),
-        'user_agent' => env('GOOGLE_BOOKS_USER_AGENT', 'zBooks/0.7 (+https://github.com/zStrikke/zBooks)'),
+        'user_agent' => env('GOOGLE_BOOKS_USER_AGENT', 'zBooks (+https://github.com/zStrikke/zBooks)'),
     ],
 
     /*

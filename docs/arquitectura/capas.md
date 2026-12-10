@@ -72,7 +72,7 @@ Los efectos secundarios (puntos, insignias) no van en la Action: la Action lanza
 
 ### Notificaciones — [`app/Notifications`](../../app/Notifications)
 
-Emails en cola (`ShouldQueue`) con `afterCommit()`: se envían desde la Action, pero solo salen si la transacción termina bien.
+Emails en cola (`ShouldQueue`) con `afterCommit()`: se envían desde la Action, pero solo salen si la transacción termina bien. Los avisos en la web (`BadgeEarned`, `LevelReached`) van por el canal `database`, sin cola: los crean `AwardBadges` y `RaiseLevel`, que ya corren en la cola porque los llaman sus listeners.
 
 ## Lo que queda fuera del recorrido
 
@@ -93,9 +93,12 @@ Emails en cola (`ShouldQueue`) con `afterCommit()`: se envían desde la Action, 
 En [`tests/Arch/ArquitecturaTest.php`](../../tests/Arch/ArquitecturaTest.php), grupo `critico`:
 
 - `app/Books` no usa `App\Actions`.
+- Solo `AdapterServiceProvider` conoce a `Nominatim`, `OpenLibrary` y `GoogleBooks`: los demás piden el contrato (`Geocoder`, `BookLookup`; #328, ADR-0025).
+- Los modelos extienden de Eloquent.
 - Las Actions no usan `Validator` (salvo las de Fortify).
 - Los Form Requests extienden de `FormRequest`.
 - Los eventos implementan `ShouldDispatchAfterCommit`.
-- Nada de `dd()`, `dump()` ni `env()` fuera de `config/`.
+- Nada de `dd()`, `dump()`, `ray()`, `var_dump()` ni `die()`; `env()` solo en `config/` (no en `app/` ni `database/`).
+- Los presets `php` y `security` de Pest (funciones peligrosas o desaconsejadas).
 
 El resto (controladores finos, sin lógica en las rutas) es directriz: se revisa en la PR.

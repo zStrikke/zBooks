@@ -24,4 +24,4 @@ La release `v0.8.0` y la retrospectiva.
 
 ---
 
-← [#152 — La consolidación es la v0.8.0](2026-12-06-152-la-consolidacion-es-la-v0.8.0.md)
+← [#152 — La consolidación es la v0.8.0](2026-12-06-152-la-consolidacion-es-la-v0.8.0.md) · [#154 — La documentación, revisada contra el código](2026-12-10-154-documentacion-revisada-contra-el-codigo.md) →

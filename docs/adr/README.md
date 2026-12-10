@@ -35,7 +35,7 @@ Un ADR documenta **una** decisión de arquitectura importante: el contexto, la d
 | [0014](0014-mapas-teselas-y-geocodificacion.md) | Mapas: Leaflet, teselas de OpenStreetMap y Nominatim desde el servidor | Aceptado | 2026-11-05 |
 | [0015](0015-formato-del-zbid.md) | Formato del ZBID: 8 caracteres aleatorios en Base32 de Crockford | Aceptado | 2026-11-28 |
 | [0016](0016-etiqueta-como-pagina-para-imprimir.md) | La etiqueta es una página para imprimir; el PDF lo hace el navegador | Aceptado | 2026-11-28 |
-| [0017](0017-obra-y-ejemplar-el-isbn-manda.md) | Obra y ejemplar: el ISBN manda sobre los datos de la obra | Aceptado | 2026-11-28 |
+| [0017](0017-obra-y-ejemplar-el-isbn-manda.md) | Obra y ejemplar: el ISBN manda sobre los datos de la obra | Sustituido por [ADR-0024](0024-editar-un-libro-una-fuente-de-verdad.md) en lo que toca a editar | 2026-11-28 |
 | [0018](0018-la-ubicacion-vive-en-el-diario.md) | La ubicación vive en el diario, no en el libro ni en una tabla de liberaciones | Aceptado | 2026-11-28 |
 | [0019](0019-validacion-en-form-requests.md) | La forma de los datos se valida en Form Requests; las reglas de dominio, en las Actions | Aceptado | 2026-11-29 |
 | [0020](0020-capas-controladores-actions-y-dominio.md) | Capas: controladores finos, Actions para los casos de uso y `app/Books` para el vocabulario del dominio | Retirado (directriz en `CLAUDE.md`) | 2026-11-30 |

@@ -106,8 +106,8 @@ return [
         // Pint (preset Laravel) quita los paréntesis de `new Clase`; estas reglas los piden
         NewWithBracesFixer::class,
         'PHP_CodeSniffer\Standards\PSR12\Sniffs\Classes\ClassInstantiationSniff',
-        // Temporal (#354): no deja ignorar avisos y Packagist tiene dos de Laravel mal
-        // escritos que marcan todas las versiones. La seguridad la mira composer audit en el CI.
+        // Temporal (#354): no deja ignorar avisos y Packagist tiene uno de laravel/mcp mal
+        // escrito que marca todas las versiones. La seguridad la mira composer audit en el CI.
         ForbiddenSecurityIssues::class,
     ],
 
