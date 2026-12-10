@@ -38,6 +38,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Primeros comentarios etiquetados en el código, con fin didáctico y sin cambiar nada de lo que hace: 30 «Why this way» y «Good for learning» en los flujos principales (registrar, liberar, capturar y reclamar, puntos y niveles, Libros cerca y viaje con PostGIS, moderación, likes y privacidad). Se encuentran con `grep -rn "Why this way\|Good for learning" app`.
 - Comentarios etiquetados (#297): «Why this way» y «Good for learning» van en el código, como comentarios permanentes; «Must see» y «Should see», en el diff de la PR (`CONTRIBUTING.md` §5). Versión `0.8.0-dev` (la consolidación de la v0.7.0, que trae funciones nuevas: ver «Versiones» en `CONTRIBUTING.md` §6).
 
+### Security
+- Dependencias con avisos de seguridad al día (#352): Laravel 13.46.0, Guzzle 8.6.5, Carbon 3.15.2, `spomky-labs/*` y `web-auth/webauthn-lib`, y lo que arrastran (Symfony 8.2.1). Dos avisos de Laravel en Packagist (PKSA-4hy6-m98j-dz9f y PKSA-8qx3-n5y5-vvnd) tienen el rango mal escrito y marcan todas las versiones: se ignoran en `composer.json` con su motivo. Como PHP Insights no deja ignorarlos, su comprobación de seguridad se apaga por ahora y la hace `composer audit` en el CI; otro paso avisa cuando Packagist los corrija para volver a encenderla (#354).
+
 ### Fixed
 - El límite del botón de likes se comprueba y se suma en un paso (#320): dos clics a la vez ya no pueden pasarse del máximo.
 - Buscar el ZBID de un libro borrado explica que no existe, en vez de llevar a una ficha que da 404 (#311).

@@ -116,6 +116,12 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-4hy6-m98j-dz9f": "Rango mal escrito en Packagist: marca todas las versiones de Laravel (#354)",
+                "PKSA-8qx3-n5y5-vvnd": "Rango mal escrito en Packagist: marca todas las versiones de Laravel (#354)"
+            }
         }
     },
     "minimum-stability": "stable",

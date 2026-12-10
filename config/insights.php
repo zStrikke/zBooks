@@ -6,6 +6,7 @@ use NunoMaduro\PhpInsights\Domain\Insights\ForbiddenDefineFunctions;
 use NunoMaduro\PhpInsights\Domain\Insights\ForbiddenFinalClasses;
 use NunoMaduro\PhpInsights\Domain\Insights\ForbiddenNormalClasses;
 use NunoMaduro\PhpInsights\Domain\Insights\ForbiddenPrivateMethods;
+use NunoMaduro\PhpInsights\Domain\Insights\ForbiddenSecurityIssues;
 use NunoMaduro\PhpInsights\Domain\Insights\ForbiddenTraits;
 use NunoMaduro\PhpInsights\Domain\Metrics\Architecture\Classes;
 use PhpCsFixer\Fixer\Basic\BracesFixer;
@@ -105,6 +106,9 @@ return [
         // Pint (preset Laravel) quita los paréntesis de `new Clase`; estas reglas los piden
         NewWithBracesFixer::class,
         'PHP_CodeSniffer\Standards\PSR12\Sniffs\Classes\ClassInstantiationSniff',
+        // Temporal (#354): no deja ignorar avisos y Packagist tiene dos de Laravel mal
+        // escritos que marcan todas las versiones. La seguridad la mira composer audit en el CI.
+        ForbiddenSecurityIssues::class,
     ],
 
     'config' => [

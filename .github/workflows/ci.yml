@@ -63,6 +63,22 @@ jobs:
       - name: PHP Insights (mínimo 90 por categoría)
         run: php artisan insights --no-interaction --format=github-action
 
+      # La seguridad de las dependencias, con composer audit y no con Insights, mientras
+      # Packagist tenga mal escritos dos avisos de Laravel (#354). Ignorados en composer.json.
+      - name: Seguridad de las dependencias (composer audit)
+        run: composer audit --locked
+
+      # Avisa (sin fallar) cuando Packagist corrija los dos avisos: entonces se cierra #354.
+      - name: ¿Ya están corregidos los avisos de Laravel? (#354)
+        run: |
+          actual=$(curl -sf "https://packagist.org/api/security-advisories/?packages[]=laravel/framework" \
+            | jq -r '[.advisories["laravel/framework"][]
+                | select(.advisoryId == "PKSA-4hy6-m98j-dz9f" or .advisoryId == "PKSA-8qx3-n5y5-vvnd")
+                | .affectedVersions] | sort | join(" ; ")') || exit 0
+          if [ "$actual" != "<11.44.1|>=12|<12.1.1 ; >=12.45.0|<13.27.0" ]; then
+            echo "::warning::Packagist ha cambiado los avisos de Laravel ($actual): vuelve a activar ForbiddenSecurityIssues en config/insights.php y quita audit.ignore de composer.json (#354)"
+          fi
+
   # ---------------------------------------------------------------------------
   # Tests contra PostgreSQL + PostGIS reales, como en local
   # ---------------------------------------------------------------------------
