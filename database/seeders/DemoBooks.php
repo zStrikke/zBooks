@@ -30,7 +30,7 @@ class DemoBooks
     private static function aroundGracia(): array
     {
         return [
-            ['Nada', 'Carmen Laforet', 'nuria', 40, [self::release('virreina', 'nuria', 3, 11, 'En el banco de la esquina, junto a la iglesia.')]],
+            ['Nada', 'Carmen Laforet', 'laura', 40, [self::release('virreina', 'laura', 3, 11, 'En el banco de la esquina, junto a la iglesia.')]],
             ['La plaza del Diamante', 'Mercè Rodoreda', 'oriol', 50, [self::release('vila', 'oriol', 6, 19, 'Al pie del campanario.')]],
             ['Marina', 'Carlos Ruiz Zafón', 'laia', 30, [self::release('abaceria', 'laia', 9, 8)]],
             ['El túnel', 'Ernesto Sabato', 'sergi', 60, [self::release('bib-gracia', 'sergi', 12, 16, 'En la estantería de intercambio de la entrada.')]],
@@ -39,12 +39,16 @@ class DemoBooks
             ['Mujercitas', 'Louisa May Alcott', 'marcos', 45, [self::release('llibertat', 'marcos', 18, 21)]],
             ['Cien años de soledad', 'Gabriel García Márquez', 'jordi', 70, [self::release('guell', 'jordi', 40, 12, 'Al lado del banco de mosaico, en una bolsa.')]],
             ['Ficciones', 'Jorge Luis Borges', 'pau', 35, [self::release('vicens', 'pau', 15, 13)]],
-            ['Pedro Páramo', 'Juan Rulfo', 'nuria', 80, [self::release('putget', 'nuria', 20, 18, 'En el mirador, debajo del banco.')]],
+            ['Pedro Páramo', 'Juan Rulfo', 'laura', 80, [self::release('putget', 'laura', 20, 18, 'En el mirador, debajo del banco.')]],
             ['Patria', 'Fernando Aramburu', 'oriol', 25, [self::release('batllo', 'oriol', 4, 10)]],
             ['El infinito en un junco', 'Irene Vallejo', 'laia', 40, [self::release('clinic', 'laia', 7, 20)]],
             ['Sapiens', 'Yuval Noah Harari', 'sergi', 55, [self::release('universitat', 'sergi', 27, 15)]],
             ['1984', 'George Orwell', 'pau', 65, [self::release('catalunya', 'pau', 33, 11, 'Junto a la fuente, en el lado de la Rambla.')]],
-            ['Fahrenheit 451', 'Ray Bradbury', 'nuria', 75, [self::release('sant-pau', 'nuria', 45, 9)]],
+            ['Fahrenheit 451', 'Ray Bradbury', 'laura', 75, [
+                self::release('sant-pau', 'laura', 45, 9),
+                self::catchAt('sant-pau', 'jordi', 40, 18),
+                self::release('sagrada', 'jordi', 38, 10),
+            ]],
             ['Momo', 'Michael Ende', 'carla', 85, [self::release('bunkers', 'carla', 50, 19, 'Al atardecer hay gente: está detrás del muro.')]],
             ['La ciudad y los perros', 'Mario Vargas Llosa', 'marcos', 30, [self::release('sagrada', 'marcos', 1, 22)]],
             ['El Hobbit', 'J. R. R. Tolkien', 'oriol', 45, [self::release('macba', 'oriol', 11, 17)]],
@@ -65,14 +69,22 @@ class DemoBooks
             ['Matilda', 'Roald Dahl', 'laia', 35, [self::release('sant-antoni', 'laia', 8, 12)]],
             ['Orgullo y prejuicio', 'Jane Austen', 'sergi', 45, [self::release('boqueria', 'sergi', 14, 10, 'En la barra del bar del fondo.')]],
             ['Don Quijote de la Mancha', 'Miguel de Cervantes', 'jordi', 90, [self::release('catedral', 'jordi', 22, 18)]],
-            ['La casa de los espíritus', 'Isabel Allende', 'nuria', 30, [self::release('barceloneta', 'nuria', 3, 20, 'En el chiringuito, junto a la ducha.')]],
+            ['La casa de los espíritus', 'Isabel Allende', 'laura', 30, [
+                self::release('barceloneta', 'laura', 6, 20, 'En el chiringuito, junto a la ducha.'),
+                self::catchAt('barceloneta', 'laia', 3, 19),
+                self::release('barceloneta', 'laia', 1, 10),
+            ]],
             ['Tokio blues', 'Haruki Murakami', 'pau', 25, [self::release('rambla-poblenou', 'pau', 6, 21)]],
             ['Kafka en la orilla', 'Haruki Murakami', 'oriol', 40, [self::release('parc-poblenou', 'oriol', 10, 14)]],
             ['El olvido que seremos', 'Héctor Abad Faciolince', 'laia', 50, [self::release('bib-garcia-marquez', 'laia', 16, 11)]],
             ['Rebelión en la granja', 'George Orwell', 'sergi', 45, [self::release('espanya-industrial', 'sergi', 19, 9)]],
             ['La metamorfosis', 'Franz Kafka', 'carla', 55, [self::release('miro', 'carla', 24, 16)]],
             ['Crónica de una muerte anunciada', 'Gabriel García Márquez', 'pau', 60, [self::release('pedralbes', 'pau', 29, 12)]],
-            ['El lector', 'Bernhard Schlink', 'nuria', 70, [self::release('laberint', 'nuria', 36, 17, 'En la entrada del laberinto, no dentro.')]],
+            ['El lector', 'Bernhard Schlink', 'laura', 70, [
+                self::release('laberint', 'laura', 36, 17, 'En la entrada del laberinto, no dentro.'),
+                self::catchAt('laberint', 'pau', 30, 12),
+                self::release('parc-poblenou', 'pau', 28, 19),
+            ]],
         ];
     }
 
@@ -96,8 +108,8 @@ class DemoBooks
                 self::release('batllo', 'marcos', 30, 11),
                 self::catchAt('universitat', null, 28, 12),
                 self::release('sant-antoni', null, 28, 13),
-                self::catchAt('catalunya', 'nuria', 20, 18),
-                self::release('macba', 'nuria', 19, 10),
+                self::catchAt('catalunya', 'laura', 20, 18),
+                self::release('macba', 'laura', 19, 10),
             ]],
             ['Viaje al centro de la Tierra', 'Julio Verne', 'jordi', 120, [
                 self::release('sants', 'jordi', 80, 8),
@@ -124,8 +136,8 @@ class DemoBooks
                 self::catchNowhere(null, 45, 11, 'Estaba en una mesa del bar.'),
                 self::release('clinic', null, 45, 12),
             ]],
-            ['Los pilares de la Tierra', 'Ken Follett', 'nuria', 100, [
-                self::release('sants', 'nuria', 70, 9),
+            ['Los pilares de la Tierra', 'Ken Follett', 'laura', 100, [
+                self::release('sants', 'laura', 70, 9),
                 self::catchAt('sabadell', null, 60, 18, city: true),
                 self::catchAt('terrassa', null, 40, 12, city: true),
                 self::catchAt('badalona', null, 20, 20, city: true, comment: 'Lo termino y lo vuelvo a soltar.'),
@@ -169,7 +181,7 @@ class DemoBooks
             ['Niebla', 'Miguel de Unamuno', 'ana', 8, []],
             ['Entre visillos', 'Carmen Martín Gaite', 'lucia', 20, []],
             ['Bodas de sangre', 'Federico García Lorca', 'marcos', 12, []],
-            ['Platero y yo', 'Juan Ramón Jiménez', 'sergi', 5, []],
+            ['Platero y yo', 'Juan Ramon Jiménez', 'sergi', 5, []],
         ];
     }
 

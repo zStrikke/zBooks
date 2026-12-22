@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Changed
+- La demo enseña lo que trae la v0.8.0 (#360): las personas tienen género (niveles e insignias en femenino, en masculino y con «Prefiero no decirlo»), y Laura (antes Nuria) llega a «Liberadora». 32 libros traen ISBN y portada de ediciones en español de Open Library; el resto, los datos a mano. Hay reseñas con likes (una obra con valoración media de dos), y el panel trae reportes: una reseña con datos personales por debajo del umbral y «Datos erróneos» pendientes y revisados. Sin `--fresh`, reutiliza la obra que ya tenga el ISBN. La guía de `make demo` dice qué enseña cada persona.
+
 ## [0.8.0] - 2026-12-10
 
 **Consolidación de la v0.7.0, con funciones nuevas:** editar un libro con una única fuente de verdad para cada dato, reportar un error en sus datos, Google Books de respaldo de Open Library, el género en el registro para niveles e insignias en femenino o masculino, y la ficha de socio para imprimir. Además, mucho pulido de UX (el sello «Capturado por ti», el mapa unido a la lista en Libros cerca) y calidad interna: contratos para los adaptadores externos, modo estricto de Eloquent, vistas sin consultas, índices, `CHECK` en los enums y la documentación revisada contra el código.

@@ -1,17 +1,24 @@
 <?php
 
 use App\Actions\Books\FindNearbyBooks;
+use App\Actions\Books\RateWork;
 use App\Actions\Books\TraceJourney;
 use App\Actions\Gamification\BadgeCriteria;
 use App\Enums\Badge;
+use App\Enums\Gender;
 use App\Enums\JournalEntryType;
 use App\Enums\Level;
 use App\Models\Book;
+use App\Models\DetailsReport;
 use App\Models\JournalEntry;
+use App\Models\Like;
 use App\Models\PointTransaction;
+use App\Models\Report;
+use App\Models\Review;
 use App\Models\User;
 use App\Models\UserBadge;
 use App\Models\Work;
+use Database\Seeders\DemoReviews;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Support\Carbon;
 
@@ -54,6 +61,40 @@ it('trae todas las variantes del viaje', function () {
         ->and($places('Demian')[0])->toBeFalse()
         ->and($journey('Rayuela')->isWithReader())->toBeTrue()
         ->and($journey('Los pilares de la Tierra')->approximate)->toBeTrue();
+});
+
+it('trae libros con ISBN y portada de Open Library, y otros con los datos a mano (#360)', function () {
+    $this->artisan('zbooks:demo')->assertSuccessful();
+
+    expect(Work::whereNotNull('isbn')->whereLike('cover_url', 'https://covers.openlibrary.org/%')->count())->toBeGreaterThanOrEqual(30)
+        ->and(Work::whereNull('isbn')->whereNull('cover_url')->count())->toBeGreaterThanOrEqual(10);
+});
+
+it('trae reseñas con likes, y la valoración media de una obra con dos (#360)', function () {
+    $this->artisan('zbooks:demo')->assertSuccessful();
+    $shadow = Work::where('title', 'La sombra del viento')->firstOrFail();
+
+    expect(Review::count())->toBe(count(DemoReviews::reviews()))
+        ->and(Like::count())->toBe(array_sum(array_map(fn (array $review) => count($review[6]), DemoReviews::reviews())))
+        ->and(app(RateWork::class)->rate($shadow)?->reviews)->toBe(2);
+});
+
+it('reutiliza la obra si ya había una con el mismo ISBN, sin --fresh (#360)', function () {
+    $work = Work::factory()->create(['title' => '1984', 'author' => 'George Orwell', 'isbn' => '9788419260154']);
+
+    $this->artisan('zbooks:demo')->assertSuccessful();
+
+    expect(Work::where('isbn', '9788419260154')->count())->toBe(1)
+        ->and(Book::where('work_id', $work->id)->exists())->toBeTrue();
+});
+
+it('el panel trae reportes: una reseña sin ocultar y datos erróneos pendientes y revisados (#360)', function () {
+    $this->artisan('zbooks:demo')->assertSuccessful();
+
+    expect(Report::count())->toBe(count(DemoReviews::reports()))
+        ->and(Review::whereNotNull('hidden_at')->exists())->toBeFalse()
+        ->and(DetailsReport::whereNull('resolved_at')->exists())->toBeTrue()
+        ->and(DetailsReport::whereNotNull('resolved_at')->exists())->toBeTrue();
 });
 
 it('reparte las fechas en los últimos meses, para ver franjas y fechas sin franja', function () {
@@ -107,6 +148,12 @@ describe('con gamificación (#272)', function () {
 
         expect($this->demo->sum('points_total'))->toBeGreaterThan(0)
             ->and($this->demo->pluck('level')->unique()->count())->toBeGreaterThan(1);
+    });
+
+    it('enseña los niveles en femenino, en masculino y sin decirlo (#360)', function () {
+        expect($this->demo->pluck('gender')->unique()->values()->all())->toEqualCanonicalizing(Gender::cases())
+            ->and($this->demo->firstWhere('username', 'demo_laura')->level)->toBe(Level::Liberator)
+            ->and($this->demo->firstWhere('username', 'demo_ana')->level)->toBe(Level::Reader);
     });
 
     it('quien ha liberado tiene «Primer vuelo», con la fecha de su primera liberación', function () {
