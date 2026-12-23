@@ -15,14 +15,16 @@ class AuthenticateUser
 {
     public function __invoke(Request $request): ?User
     {
-        $user = $this->find(mb_strtolower(trim((string) $request->input(Fortify::username()))));
+        $user = self::find((string) $request->input(Fortify::username()));
         $password = (string) $request->input('password');
 
         return $user !== null && Hash::check($password, $user->password) ? $user : null;
     }
 
-    private function find(string $login): ?User
+    /** La persona a la que se refiere lo escrito; también la usa LoginRateLimiter */
+    public static function find(string $login): ?User
     {
+        $login = mb_strtolower(trim($login));
         if ($login === '') {
             return null;
         }

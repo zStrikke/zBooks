@@ -6,6 +6,7 @@ use App\Actions\Fortify\AuthenticateUser;
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
+use App\Auth\LoginRateLimiter;
 use App\Http\Responses\EmailVerificationNotificationSentResponse;
 use App\Http\Responses\FailedPasswordResetLinkRequestResponse;
 use App\Http\Responses\PasswordUpdateResponse;
@@ -18,6 +19,7 @@ use Laravel\Fortify\Contracts\PasswordUpdateResponse as PasswordUpdateContract;
 use Laravel\Fortify\Contracts\RegisterResponse as RegisterResponseContract;
 use Laravel\Fortify\Contracts\VerifyEmailResponse as VerifyEmailResponseContract;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\LoginRateLimiter as FortifyLoginRateLimiter;
 
 /**
  * Fortify sin vistas (ADR-0012): pone las acciones y las rutas POST y de
@@ -32,6 +34,8 @@ class FortifyServiceProvider extends ServiceProvider
         $this->app->singleton(VerificationSentContract::class, EmailVerificationNotificationSentResponse::class);
         $this->app->bind(FailedResetLinkContract::class, FailedPasswordResetLinkRequestResponse::class);
         $this->app->singleton(PasswordUpdateContract::class, PasswordUpdateResponse::class);
+        // Los intentos de login cuentan por persona, buscada como en el login (#360)
+        $this->app->bind(FortifyLoginRateLimiter::class, LoginRateLimiter::class);
     }
 
     public function boot(): void
