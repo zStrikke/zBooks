@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Unreleased]
 
+### Security
+- Dependencias con avisos de seguridad, al día (`composer audit` paraba la CI): Symfony 8.2.2, Guzzle 8.8.1, Fortify 1.45, Pint 1.33, CommonMark 2.11.1 y nette/php-generator 4.2.5; con ellas, Laravel 13.48 y Passkeys 0.3.1.
+- Los 5 intentos de login por minuto cuentan por persona (#360): «zStrikke», «ZSTRIKKE» y su email comparten el límite, y cambiar cómo se escribe ya no da intentos nuevos. Fortify 1.45 busca a la persona con el campo `login`, que no es una columna, y en PostgreSQL abortaba la transacción: `App\Auth\LoginRateLimiter` la busca como el propio login.
+- Aviso de openspout (PKSA-fzw3-cjhk-3239, lectores ODS y XLSX), ignorado en `composer audit` con su motivo: está corregido en la 5.16.1, pero Filament 5.12 exige la 4.x, que no tiene arreglo. Solo se usa al importar en el panel, y no hay ninguna importación. Quitarlo cuando Filament admita la 5.x: #369.
+
+### Changed
+- La demo enseña lo que trae la v0.8.0 (#360): las personas tienen género (niveles e insignias en femenino, en masculino y con «Prefiero no decirlo»), y Laura (antes Nuria) llega a «Liberadora». 32 libros traen ISBN y portada de ediciones en español de Open Library; el resto, los datos a mano. Hay reseñas con likes (una obra con valoración media de dos), y el panel trae reportes: una reseña con datos personales por debajo del umbral y «Datos erróneos» pendientes y revisados. Sin `--fresh`, reutiliza la obra que ya tenga el ISBN. La guía de `make demo` dice qué enseña cada persona.
+
 ## [0.8.0] - 2026-12-10
 
 **Consolidación de la v0.7.0, con funciones nuevas:** editar un libro con una única fuente de verdad para cada dato, reportar un error en sus datos, Google Books de respaldo de Open Library, el género en el registro para niveles e insignias en femenino o masculino, y la ficha de socio para imprimir. Además, mucho pulido de UX (el sello «Capturado por ti», el mapa unido a la lista en Libros cerca) y calidad interna: contratos para los adaptadores externos, modo estricto de Eloquent, vistas sin consultas, índices, `CHECK` en los enums y la documentación revisada contra el código.

@@ -80,5 +80,6 @@ class DemoData extends Command
         foreach (DemoSeeder::GUIDE as $username => $case) {
             $this->components->twoColumnDetail($username, $case);
         }
+        $this->components->info('Cualquiera descarga su ficha de socio para imprimir en Mi cuenta. Unos libros traen ISBN y portada; otros, los datos a mano.');
     }
 }

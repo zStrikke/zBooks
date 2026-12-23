@@ -71,6 +71,16 @@ it('bloquea tras 5 intentos fallidos en un minuto', function () {
     $this->assertAuthenticated();
 })->group('critico');
 
+it('cuenta los intentos por persona: con el username y con el email, el mismo límite', function () {
+    foreach (['zStrikke', 'ZSTRIKKE', 'zstrikke@example.com', ' zStrikke ', 'ZStrikke@Example.com'] as $login) {
+        $this->post('/login', ['login' => $login, 'password' => 'mal']);
+    }
+
+    $this->post('/login', ['login' => 'zstrikke@example.com', 'password' => 'una-clave-larga']);
+
+    $this->assertGuest();
+})->group('critico');
+
 it('«Mantener la sesión iniciada» guarda la cookie de recordar', function () {
     $response = $this->post('/login', ['login' => 'zStrikke', 'password' => 'una-clave-larga', 'remember' => '1']);
 

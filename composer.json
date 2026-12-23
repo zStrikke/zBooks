@@ -119,7 +119,8 @@
         },
         "audit": {
             "ignore": {
-                "PKSA-88pq-9bwm-q4nh": "Rango mal escrito en Packagist: marca todas las versiones de laravel/mcp, corregido en 1.1.0; solo desarrollo, vía laravel/boost (#354)"
+                "PKSA-88pq-9bwm-q4nh": "Rango mal escrito en Packagist: marca todas las versiones de laravel/mcp, corregido en 1.1.0; solo desarrollo, vía laravel/boost (#354)",
+                "PKSA-fzw3-cjhk-3239": "openspout 4.x sin arreglo (corregido en 5.16.1) y Filament 5.12 exige ^4.23; solo lee ODS/XLSX al importar en el panel, y no hay ninguna importación (#369)"
             }
         }
     },
